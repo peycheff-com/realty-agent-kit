@@ -1,0 +1,44 @@
+# Minimal SearXNG settings for self-hosted Balkan Realty monitor-worker.
+# Enables JSON output for internal programmatic queries while keeping telemetry off.
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "Balkan Realty Harness Search"
+  enable_metrics: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "all"
+  formats:
+    - html
+    - json
+
+server:
+  port: 8080
+  bind_address: "0.0.0.0"
+  # Overridden by SEARXNG_SECRET env var in docker-compose.yml
+  secret_key: "replace-via-env-SEARXNG_SECRET"
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  method: "GET"
+
+outgoing:
+  request_timeout: 6.0
+  max_request_timeout: 12.0
+  useragent_suffix: "balkan-realty-agent-kit/1.0"
+  pool_connections: 50
+  pool_maxsize: 10
+  enable_http2: true
+
+engines:
+  - name: google
+    disabled: false
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: startpage
+    disabled: false

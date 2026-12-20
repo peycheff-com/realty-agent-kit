@@ -1,0 +1,29 @@
+{
+  "name": "@peycheff/balkan-realty-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency stdio-to-Streamable-HTTP MCP bridge for Peycheff Realty Balkan real estate (https://realty.peycheff.com/mcp).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://realty.peycheff.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peycheff-com/balkan-realty-agent-kit.git",
+    "directory": "mcp-bridge"
+  },
+  "bin": {
+    "balkan-realty-mcp": "./bin/balkan-realty-mcp.mjs"
+  },
+  "files": [
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "real-estate",
+    "balkans",
+    "stdio-bridge"
+  ]
+}

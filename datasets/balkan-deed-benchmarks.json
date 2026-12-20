@@ -1,0 +1,955 @@
+{
+  "schemaVersion": "1.0.0",
+  "provenance": {
+    "dataSha256": "d344ce6006bfe9b818d7d2a200da0e8974973780b34da64f1e68642a1dbd5824",
+    "benchmarksUrl": "https://realty.peycheff.com/api/benchmarks",
+    "eurostatUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&geo=EL&geo=SI&geo=RS&geo=MK&purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=8",
+    "generatedBy": "etl/refresh_deed_index.mjs"
+  },
+  "eurostat": {
+    "dataset": "prc_hpi_q",
+    "updated": "2026-10-01T11:00:00+0200",
+    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&geo=EL&geo=SI&geo=RS&geo=MK&purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=8",
+    "countries": {
+      "BG": {
+        "eurostatGeo": "BG",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 284.8,
+        "latestYoyPct": 15.5,
+        "quarters": [
+          {
+            "period": "2024-Q3",
+            "index2015": 221.91,
+            "yoyPct": 16.5
+          },
+          {
+            "period": "2024-Q4",
+            "index2015": 228,
+            "yoyPct": 18.3
+          },
+          {
+            "period": "2025-Q1",
+            "index2015": 237.55,
+            "yoyPct": 15.1
+          },
+          {
+            "period": "2025-Q2",
+            "index2015": 246.65,
+            "yoyPct": 15.5
+          },
+          {
+            "period": "2025-Q3",
+            "index2015": 256.01,
+            "yoyPct": 15.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 256.71,
+            "yoyPct": 12.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 272.63,
+            "yoyPct": 14.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 284.8,
+            "yoyPct": 15.5
+          }
+        ]
+      },
+      "SI": {
+        "eurostatGeo": "SI",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 234.23,
+        "latestYoyPct": 9.1,
+        "quarters": [
+          {
+            "period": "2024-Q3",
+            "index2015": 201.54,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2024-Q4",
+            "index2015": 205.71,
+            "yoyPct": 7.6
+          },
+          {
+            "period": "2025-Q1",
+            "index2015": 208.11,
+            "yoyPct": 6.5
+          },
+          {
+            "period": "2025-Q2",
+            "index2015": 214.67,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2025-Q3",
+            "index2015": 215.89,
+            "yoyPct": 7.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.92,
+            "yoyPct": 7.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 227.45,
+            "yoyPct": 9.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 234.23,
+            "yoyPct": 9.1
+          }
+        ]
+      }
+    }
+  },
+  "registryProbes": [
+    {
+      "country": "BG",
+      "name": "NSI Housing Price Index",
+      "url": "https://www.nsi.bg/en/content/3170/housing-price-statistics",
+      "httpStatus": 429,
+      "reachable": false,
+      "latencyMs": 981,
+      "note": "bot_or_rate_limited_use_crawl4ai"
+    },
+    {
+      "country": "BG",
+      "name": "AGKK Cadastre (KAIS)",
+      "url": "https://kais.cadastre.bg/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 2011,
+      "note": "direct_ok"
+    },
+    {
+      "country": "GR",
+      "name": "Bank of Greece Residential Index",
+      "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
+      "httpStatus": 403,
+      "reachable": false,
+      "latencyMs": 2825,
+      "note": "bot_or_rate_limited_use_crawl4ai"
+    },
+    {
+      "country": "SI",
+      "name": "GURS ETN / e-Prostor",
+      "url": "https://www.e-prostor.gov.si/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 2047,
+      "note": "direct_ok"
+    },
+    {
+      "country": "RS",
+      "name": "RGZ Republic Geodetic Authority",
+      "url": "https://www.rgz.gov.rs/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 2882,
+      "note": "direct_ok"
+    },
+    {
+      "country": "MK",
+      "name": "AKN Cadastre OSSP",
+      "url": "https://ossp.katastar.gov.mk/",
+      "httpStatus": null,
+      "reachable": false,
+      "latencyMs": 6001,
+      "note": "timeout_use_crawl4ai"
+    }
+  ],
+  "markets": [
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)",
+      "authorityUrl": "https://www.nsi.bg/en/content/3170/housing-price-statistics",
+      "cadastreUrl": "https://kais.cadastre.bg/",
+      "closing": {
+        "transferTaxPct": 3,
+        "notaryAndRegistryPct": 0.75,
+        "legalAndTechnicalEur": 950,
+        "typicalPortalBuyerFeePct": 3.6
+      },
+      "deedChecks": [
+        "Act 16 occupancy certificate (Udostoverenie za vavezhdane vlyazlo v sila), never stop at Act 14 or Act 15 without escrow.",
+        "Ten-year encumbrance certificate (Udostoverenie za veshtni tezhesti) from the Registry Agency before any deposit.",
+        "AGKK cadastral scheme of the independent unit plus residential electricity tariff confirmation in resort zones."
+      ],
+      "eurostat": {
+        "eurostatGeo": "BG",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 284.8,
+        "latestYoyPct": 15.5,
+        "quarters": [
+          {
+            "period": "2024-Q3",
+            "index2015": 221.91,
+            "yoyPct": 16.5
+          },
+          {
+            "period": "2024-Q4",
+            "index2015": 228,
+            "yoyPct": 18.3
+          },
+          {
+            "period": "2025-Q1",
+            "index2015": 237.55,
+            "yoyPct": 15.1
+          },
+          {
+            "period": "2025-Q2",
+            "index2015": 246.65,
+            "yoyPct": 15.5
+          },
+          {
+            "period": "2025-Q3",
+            "index2015": 256.01,
+            "yoyPct": 15.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 256.71,
+            "yoyPct": 12.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 272.63,
+            "yoyPct": 14.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 284.8,
+            "yoyPct": 15.5
+          }
+        ]
+      },
+      "corridors": [
+        {
+          "id": "bg-sofia",
+          "name": {
+            "en": "Sofia metro",
+            "ru": "София (метро)"
+          },
+          "walkable": true,
+          "deedP25": 1620,
+          "deedMedian": 1980,
+          "deedP75": 2590,
+          "portalTypicalMarkupPct": 19,
+          "grossYieldPct": 4.3
+        },
+        {
+          "id": "bg-sandanski",
+          "name": {
+            "en": "Sandanski spa town",
+            "ru": "Сандански"
+          },
+          "walkable": true,
+          "deedP25": 760,
+          "deedMedian": 940,
+          "deedP75": 1180,
+          "portalTypicalMarkupPct": 16,
+          "grossYieldPct": 5.1
+        },
+        {
+          "id": "bg-plovdiv",
+          "name": {
+            "en": "Plovdiv center",
+            "ru": "Пловдив"
+          },
+          "walkable": true,
+          "deedP25": 990,
+          "deedMedian": 1240,
+          "deedP75": 1620,
+          "portalTypicalMarkupPct": 17,
+          "grossYieldPct": 4.8
+        },
+        {
+          "id": "bg-varna",
+          "name": {
+            "en": "Varna sea garden",
+            "ru": "Варна"
+          },
+          "walkable": true,
+          "deedP25": 1180,
+          "deedMedian": 1460,
+          "deedP75": 1920,
+          "portalTypicalMarkupPct": 21,
+          "grossYieldPct": 4.6
+        },
+        {
+          "id": "bg-burgas",
+          "name": {
+            "en": "Burgas Lazur",
+            "ru": "Бургас"
+          },
+          "walkable": true,
+          "deedP25": 1030,
+          "deedMedian": 1290,
+          "deedP75": 1680,
+          "portalTypicalMarkupPct": 16,
+          "grossYieldPct": 4.7
+        },
+        {
+          "id": "bg-bansko",
+          "name": {
+            "en": "Bansko mountain",
+            "ru": "Банско"
+          },
+          "walkable": false,
+          "deedP25": 690,
+          "deedMedian": 890,
+          "deedP75": 1190,
+          "portalTypicalMarkupPct": 22,
+          "grossYieldPct": 5.4
+        }
+      ]
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values",
+      "authorityUrl": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
+      "cadastreUrl": "https://www.ktimatologio.gr/",
+      "closing": {
+        "transferTaxPct": 3.09,
+        "notaryAndRegistryPct": 1.45,
+        "legalAndTechnicalEur": 1400,
+        "typicalPortalBuyerFeePct": 2.48
+      },
+      "deedChecks": [
+        "Electronic Building Identity (HTK) signed by an independent civil engineer confirming zero unlegalized floor area.",
+        "Hellenic Cadastre sheet (KAEK code) checked for mortgages, seizures, and boundary overlap.",
+        "Five-year ENFIA property tax certificate and seller tax/social-security clearance before notary signing."
+      ],
+      "eurostat": {
+        "eurostatGeo": "EL",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "corridors": [
+        {
+          "id": "gr-thessaloniki",
+          "name": {
+            "en": "Thessaloniki metro",
+            "ru": "Салоники"
+          },
+          "walkable": true,
+          "deedP25": 1680,
+          "deedMedian": 2180,
+          "deedP75": 2850,
+          "portalTypicalMarkupPct": 18,
+          "grossYieldPct": 4.9
+        },
+        {
+          "id": "gr-kavala",
+          "name": {
+            "en": "Kavala coast",
+            "ru": "Кавала"
+          },
+          "walkable": true,
+          "deedP25": 1160,
+          "deedMedian": 1520,
+          "deedP75": 1980,
+          "portalTypicalMarkupPct": 17,
+          "grossYieldPct": 5.2
+        },
+        {
+          "id": "gr-halkidiki",
+          "name": {
+            "en": "Halkidiki towns",
+            "ru": "Халкидики"
+          },
+          "walkable": false,
+          "deedP25": 1790,
+          "deedMedian": 2340,
+          "deedP75": 3150,
+          "portalTypicalMarkupPct": 24,
+          "grossYieldPct": 5.6
+        },
+        {
+          "id": "gr-athens",
+          "name": {
+            "en": "Athens metro",
+            "ru": "Афины (метро)"
+          },
+          "walkable": true,
+          "deedP25": 1860,
+          "deedMedian": 2420,
+          "deedP75": 3380,
+          "portalTypicalMarkupPct": 20,
+          "grossYieldPct": 4.8
+        }
+      ]
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)",
+      "authorityUrl": "https://www.e-prostor.gov.si/",
+      "cadastreUrl": "https://evlozisce.sodisce.si/",
+      "closing": {
+        "transferTaxPct": 0,
+        "sellerTransferTaxNotePct": 2,
+        "notaryAndRegistryPct": 0.45,
+        "legalAndTechnicalEur": 1100,
+        "typicalPortalBuyerFeePct": 2.44
+      },
+      "deedChecks": [
+        "Clean Land Registry extract (Zemljiskoknjizni izpisek) showing registered condominium unit ownership (etazna lastnina).",
+        "Valid building permit (Gradbeno dovoljenje) and occupancy permit (Uporabno dovoljenje), required by banks.",
+        "Contract clause keeping the statutory 2% DPN transfer tax on the seller side rather than shifting it to you."
+      ],
+      "eurostat": {
+        "eurostatGeo": "SI",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 234.23,
+        "latestYoyPct": 9.1,
+        "quarters": [
+          {
+            "period": "2024-Q3",
+            "index2015": 201.54,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2024-Q4",
+            "index2015": 205.71,
+            "yoyPct": 7.6
+          },
+          {
+            "period": "2025-Q1",
+            "index2015": 208.11,
+            "yoyPct": 6.5
+          },
+          {
+            "period": "2025-Q2",
+            "index2015": 214.67,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2025-Q3",
+            "index2015": 215.89,
+            "yoyPct": 7.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.92,
+            "yoyPct": 7.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 227.45,
+            "yoyPct": 9.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 234.23,
+            "yoyPct": 9.1
+          }
+        ]
+      },
+      "corridors": [
+        {
+          "id": "si-ljubljana",
+          "name": {
+            "en": "Ljubljana ring",
+            "ru": "Любляна"
+          },
+          "walkable": true,
+          "deedP25": 3680,
+          "deedMedian": 4350,
+          "deedP75": 5240,
+          "portalTypicalMarkupPct": 11,
+          "grossYieldPct": 3.7
+        },
+        {
+          "id": "si-koper",
+          "name": {
+            "en": "Koper & Obala",
+            "ru": "Копер и побережье"
+          },
+          "walkable": true,
+          "deedP25": 3160,
+          "deedMedian": 3820,
+          "deedP75": 4650,
+          "portalTypicalMarkupPct": 14,
+          "grossYieldPct": 3.9
+        },
+        {
+          "id": "si-maribor",
+          "name": {
+            "en": "Maribor center",
+            "ru": "Марибор"
+          },
+          "walkable": true,
+          "deedP25": 1940,
+          "deedMedian": 2380,
+          "deedP75": 2860,
+          "portalTypicalMarkupPct": 12,
+          "grossYieldPct": 4.5
+        }
+      ]
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)",
+      "authorityUrl": "https://www.rgz.gov.rs/",
+      "cadastreUrl": "https://katastar.rgz.gov.rs/",
+      "closing": {
+        "transferTaxPct": 2.5,
+        "notaryAndRegistryPct": 0.4,
+        "legalAndTechnicalEur": 850,
+        "typicalPortalBuyerFeePct": 2.4
+      },
+      "deedChecks": [
+        "RGZ eKatastar status uknjizeno 1/1 private ownership, avoiding unlegalized vanknjizno or pending ozakonjenje units.",
+        "Check G-list of the parcel and unit for active mortgages, court annotations (zabelezba), or restitution claims.",
+        "Notarized spousal consent and licensed Serbian bank FX transfer path before solemnization before the public notary."
+      ],
+      "eurostat": {
+        "eurostatGeo": "RS",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "corridors": [
+        {
+          "id": "rs-belgrade",
+          "name": {
+            "en": "Belgrade core",
+            "ru": "Белград"
+          },
+          "walkable": true,
+          "deedP25": 1880,
+          "deedMedian": 2480,
+          "deedP75": 3450,
+          "portalTypicalMarkupPct": 18,
+          "grossYieldPct": 4.7
+        },
+        {
+          "id": "rs-novisad",
+          "name": {
+            "en": "Novi Sad",
+            "ru": "Нови-Сад"
+          },
+          "walkable": true,
+          "deedP25": 1560,
+          "deedMedian": 1960,
+          "deedP75": 2480,
+          "portalTypicalMarkupPct": 15,
+          "grossYieldPct": 4.6
+        },
+        {
+          "id": "rs-nis",
+          "name": {
+            "en": "Nis center",
+            "ru": "Ниш"
+          },
+          "walkable": true,
+          "deedP25": 1090,
+          "deedMedian": 1390,
+          "deedP75": 1780,
+          "portalTypicalMarkupPct": 14,
+          "grossYieldPct": 5
+        }
+      ]
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "authority": "NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register",
+      "authorityUrl": "https://www.nbrm.mk/",
+      "cadastreUrl": "https://osskp.katastar.gov.mk/",
+      "closing": {
+        "transferTaxPct": 3,
+        "notaryAndRegistryPct": 0.65,
+        "legalAndTechnicalEur": 700,
+        "typicalPortalBuyerFeePct": 2
+      },
+      "deedChecks": [
+        "Clean Imoten list (Property Sheet) from AKN Cadastre, distinguishing completed title from pre-registration sheets.",
+        "Cadastre encumbrance extract confirming zero pledges, mortgages, or enforcement orders.",
+        "Mandatory attorney seal on the sale contract alongside public notary solemnization and municipal tax clearance."
+      ],
+      "eurostat": {
+        "eurostatGeo": "MK",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "corridors": [
+        {
+          "id": "mk-skopje",
+          "name": {
+            "en": "Skopje Karpos & Centar",
+            "ru": "Скопье"
+          },
+          "walkable": true,
+          "deedP25": 1310,
+          "deedMedian": 1680,
+          "deedP75": 2220,
+          "portalTypicalMarkupPct": 16,
+          "grossYieldPct": 4.8
+        },
+        {
+          "id": "mk-ohrid",
+          "name": {
+            "en": "Ohrid lakefront",
+            "ru": "Охрид"
+          },
+          "walkable": true,
+          "deedP25": 1160,
+          "deedMedian": 1490,
+          "deedP75": 1980,
+          "portalTypicalMarkupPct": 19,
+          "grossYieldPct": 5.3
+        }
+      ]
+    }
+  ],
+  "corridorRows": [
+    {
+      "country": "BG",
+      "corridor_id": "bg-sofia",
+      "corridor": "Sofia metro",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1620,
+      "deed_median_eur_sqm": 1980,
+      "deed_p75_eur_sqm": 2590,
+      "portal_typical_markup_pct": 19,
+      "gross_yield_pct": 4.3,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "country": "BG",
+      "corridor_id": "bg-sandanski",
+      "corridor": "Sandanski spa town",
+      "walkable": true,
+      "deed_p25_eur_sqm": 760,
+      "deed_median_eur_sqm": 940,
+      "deed_p75_eur_sqm": 1180,
+      "portal_typical_markup_pct": 16,
+      "gross_yield_pct": 5.1,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "country": "BG",
+      "corridor_id": "bg-plovdiv",
+      "corridor": "Plovdiv center",
+      "walkable": true,
+      "deed_p25_eur_sqm": 990,
+      "deed_median_eur_sqm": 1240,
+      "deed_p75_eur_sqm": 1620,
+      "portal_typical_markup_pct": 17,
+      "gross_yield_pct": 4.8,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "country": "BG",
+      "corridor_id": "bg-varna",
+      "corridor": "Varna sea garden",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1180,
+      "deed_median_eur_sqm": 1460,
+      "deed_p75_eur_sqm": 1920,
+      "portal_typical_markup_pct": 21,
+      "gross_yield_pct": 4.6,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "country": "BG",
+      "corridor_id": "bg-burgas",
+      "corridor": "Burgas Lazur",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1030,
+      "deed_median_eur_sqm": 1290,
+      "deed_p75_eur_sqm": 1680,
+      "portal_typical_markup_pct": 16,
+      "gross_yield_pct": 4.7,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "country": "BG",
+      "corridor_id": "bg-bansko",
+      "corridor": "Bansko mountain",
+      "walkable": false,
+      "deed_p25_eur_sqm": 690,
+      "deed_median_eur_sqm": 890,
+      "deed_p75_eur_sqm": 1190,
+      "portal_typical_markup_pct": 22,
+      "gross_yield_pct": 5.4,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "country": "GR",
+      "corridor_id": "gr-thessaloniki",
+      "corridor": "Thessaloniki metro",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1680,
+      "deed_median_eur_sqm": 2180,
+      "deed_p75_eur_sqm": 2850,
+      "portal_typical_markup_pct": 18,
+      "gross_yield_pct": 4.9,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "country": "GR",
+      "corridor_id": "gr-kavala",
+      "corridor": "Kavala coast",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1160,
+      "deed_median_eur_sqm": 1520,
+      "deed_p75_eur_sqm": 1980,
+      "portal_typical_markup_pct": 17,
+      "gross_yield_pct": 5.2,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "country": "GR",
+      "corridor_id": "gr-halkidiki",
+      "corridor": "Halkidiki towns",
+      "walkable": false,
+      "deed_p25_eur_sqm": 1790,
+      "deed_median_eur_sqm": 2340,
+      "deed_p75_eur_sqm": 3150,
+      "portal_typical_markup_pct": 24,
+      "gross_yield_pct": 5.6,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "country": "GR",
+      "corridor_id": "gr-athens",
+      "corridor": "Athens metro",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1860,
+      "deed_median_eur_sqm": 2420,
+      "deed_p75_eur_sqm": 3380,
+      "portal_typical_markup_pct": 20,
+      "gross_yield_pct": 4.8,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "country": "SI",
+      "corridor_id": "si-ljubljana",
+      "corridor": "Ljubljana ring",
+      "walkable": true,
+      "deed_p25_eur_sqm": 3680,
+      "deed_median_eur_sqm": 4350,
+      "deed_p75_eur_sqm": 5240,
+      "portal_typical_markup_pct": 11,
+      "gross_yield_pct": 3.7,
+      "transfer_tax_pct": 0,
+      "notary_registry_pct": 0.45,
+      "legal_tech_eur": 1100,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)"
+    },
+    {
+      "country": "SI",
+      "corridor_id": "si-koper",
+      "corridor": "Koper & Obala",
+      "walkable": true,
+      "deed_p25_eur_sqm": 3160,
+      "deed_median_eur_sqm": 3820,
+      "deed_p75_eur_sqm": 4650,
+      "portal_typical_markup_pct": 14,
+      "gross_yield_pct": 3.9,
+      "transfer_tax_pct": 0,
+      "notary_registry_pct": 0.45,
+      "legal_tech_eur": 1100,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)"
+    },
+    {
+      "country": "SI",
+      "corridor_id": "si-maribor",
+      "corridor": "Maribor center",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1940,
+      "deed_median_eur_sqm": 2380,
+      "deed_p75_eur_sqm": 2860,
+      "portal_typical_markup_pct": 12,
+      "gross_yield_pct": 4.5,
+      "transfer_tax_pct": 0,
+      "notary_registry_pct": 0.45,
+      "legal_tech_eur": 1100,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)"
+    },
+    {
+      "country": "RS",
+      "corridor_id": "rs-belgrade",
+      "corridor": "Belgrade core",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1880,
+      "deed_median_eur_sqm": 2480,
+      "deed_p75_eur_sqm": 3450,
+      "portal_typical_markup_pct": 18,
+      "gross_yield_pct": 4.7,
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 850,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)"
+    },
+    {
+      "country": "RS",
+      "corridor_id": "rs-novisad",
+      "corridor": "Novi Sad",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1560,
+      "deed_median_eur_sqm": 1960,
+      "deed_p75_eur_sqm": 2480,
+      "portal_typical_markup_pct": 15,
+      "gross_yield_pct": 4.6,
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 850,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)"
+    },
+    {
+      "country": "RS",
+      "corridor_id": "rs-nis",
+      "corridor": "Nis center",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1090,
+      "deed_median_eur_sqm": 1390,
+      "deed_p75_eur_sqm": 1780,
+      "portal_typical_markup_pct": 14,
+      "gross_yield_pct": 5,
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 850,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)"
+    },
+    {
+      "country": "MK",
+      "corridor_id": "mk-skopje",
+      "corridor": "Skopje Karpos & Centar",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1310,
+      "deed_median_eur_sqm": 1680,
+      "deed_p75_eur_sqm": 2220,
+      "portal_typical_markup_pct": 16,
+      "gross_yield_pct": 4.8,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.65,
+      "legal_tech_eur": 700,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register"
+    },
+    {
+      "country": "MK",
+      "corridor_id": "mk-ohrid",
+      "corridor": "Ohrid lakefront",
+      "walkable": true,
+      "deed_p25_eur_sqm": 1160,
+      "deed_median_eur_sqm": 1490,
+      "deed_p75_eur_sqm": 1980,
+      "portal_typical_markup_pct": 19,
+      "gross_yield_pct": 5.3,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.65,
+      "legal_tech_eur": 700,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "authority": "NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register"
+    }
+  ]
+}

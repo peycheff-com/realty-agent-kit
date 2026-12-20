@@ -1,0 +1,17 @@
+name = "balkan-deal-inbox-worker"
+main = "worker.js"
+compatibility_date = "2025-03-01"
+workers_dev = false
+
+[vars]
+# Non-secret defaults. Configure secrets via `wrangler secret put`:
+#   wrangler secret put INBOX_WEBHOOK_URL
+#   wrangler secret put INBOX_WEBHOOK_SECRET
+#   wrangler secret put TELEGRAM_BOT_TOKEN
+#   wrangler secret put TELEGRAM_CHAT_ID
+INBOX_DOMAIN = "realty.peycheff.com"
+INBOX_PREFIX = "brief-"
+
+# Cloudflare Email Routing binding:
+# In the Cloudflare Dashboard (Email -> Email Routing -> Routing Rules), route
+# catch-all or `brief-*@realty.peycheff.com` to Worker `balkan-deal-inbox-worker`.

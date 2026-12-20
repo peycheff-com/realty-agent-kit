@@ -1,0 +1,36 @@
+name: Refresh Official Balkan Deed Index
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run official Eurostat and Balkan deed ETL
+        run: node etl/refresh_deed_index.mjs
+
+      - name: Commit updated datasets if changed
+        run: |
+          if git diff --quiet datasets/; then
+            echo "No dataset changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add datasets/
+          git commit -m "data: refresh official Balkan deed & Eurostat index"
+          git push

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.peycheff-com/balkan-realty",
+  "description": "Cross-border Balkan real estate X-Ray, official deed benchmarks, total landed closing cost calculator, and expiring broker briefs across BG, GR, SI, RS, and MK.",
+  "title": "Peycheff Realty Balkan MCP",
+  "repository": {
+    "url": "https://github.com/peycheff-com/balkan-realty-agent-kit",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://realty.peycheff.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://realty.peycheff.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@peycheff/balkan-realty-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

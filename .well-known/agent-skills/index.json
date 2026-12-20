@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agentskills.io/schemas/index-v1.json",
+  "skills": [
+    {
+      "name": "balkan-realty",
+      "description": "Audit Balkan real estate listings across Bulgaria, Greece, Slovenia, Serbia, and North Macedonia against official deed benchmarks, closing costs, and registry red flags via Peycheff Realty MCP.",
+      "path": "skills/balkan-realty/SKILL.md",
+      "mcp": {
+        "transport": "streamable-http",
+        "url": "https://realty.peycheff.com/mcp"
+      },
+      "tags": [
+        "real-estate",
+        "balkans",
+        "due-diligence",
+        "mcp",
+        "bulgaria",
+        "greece",
+        "slovenia",
+        "serbia",
+        "north-macedonia"
+      ]
+    }
+  ]
+}

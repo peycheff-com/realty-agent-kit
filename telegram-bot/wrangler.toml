@@ -1,0 +1,15 @@
+name = "balkan-realty-telegram-bot"
+main = "src/worker.js"
+compatibility_date = "2025-03-01"
+
+[vars]
+REALTY_API_BASE = "https://realty.peycheff.com"
+
+# Configure secrets before deploying:
+#   wrangler secret put TELEGRAM_BOT_TOKEN
+#   wrangler secret put TELEGRAM_WEBHOOK_SECRET
+#
+# Then register webhook with Telegram:
+#   curl -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
+#     -H "Content-Type: application/json" \
+#     -d '{"url":"https://<your-worker>.workers.dev/webhook","secret_token":"<your-secret>"}'

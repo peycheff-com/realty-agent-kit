@@ -1,0 +1,14 @@
+{
+  "name": "@peycheff/balkan-realty-telegram-bot",
+  "version": "1.0.0",
+  "description": "Zero-dependency Telegram bot for Balkan real estate X-Ray, cross-border corridor comparison, and 168h expiring zero-PII broker verification briefs.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/poll.js"
+  }
+}

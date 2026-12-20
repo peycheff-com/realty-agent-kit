@@ -1,0 +1,19 @@
+# Balkan Realty Agent Kit (Peycheff Realty)
+
+> Open-source AI-agent traffic, data, and execution kit for cross-border residential real estate across Bulgaria (BG), Greece (GR), Slovenia (SI), Serbia (RS), and North Macedonia (MK). Backed by the live zero-auth Peycheff Realty MCP and REST API at https://realty.peycheff.com.
+
+## Live Endpoints (Zero Auth, Zero API Keys)
+- Streamable HTTP MCP Server: https://realty.peycheff.com/mcp
+- Listing X-Ray API: POST https://realty.peycheff.com/api/xray
+- Deed Benchmarks API: GET https://realty.peycheff.com/api/benchmarks
+- Country Comparison API: POST https://realty.peycheff.com/api/compare
+- Expiring 168h Broker Brief Mint: POST https://realty.peycheff.com/api/briefs
+
+## Repository Modules
+- [Official Eurostat Deed ETL](etl/refresh_deed_index.mjs): Automated JSON-stat 2.0 pull from Eurostat `prc_hpi_q` + national cadastre/registry probe + SHA-256 provenance datasets in `datasets/`.
+- [10-Portal Manifest V3 Extension](extension/): Shadow-DOM X-Ray overlay for imot.bg, alo.bg, homes.bg, spitogatos.gr, xe.gr, nepremicnine.net, 4zida.rs, halooglasi.com, pazar3.mk, and reklama5.mk.
+- [Telegram Bot](telegram-bot/): Zero-dependency Node 24 / Cloudflare Workers bot for DMs, expat group URL auto-detection, inline queries, and 1-tap expiring broker brief links.
+- [MCP Stdio-to-HTTP Bridge](mcp-bridge/): Local `npx` stdio wrapper for desktop MCP clients that do not yet support Streamable HTTP directly.
+- [Agent Skill](skills/balkan-realty/SKILL.md): Installable `SKILL.md` for Claude Code, Codex, Cursor, and Antigravity (`npx skills add peycheff-com/balkan-realty-agent-kit`).
+- [Sovereign Agent Harness](agent-harness/): Docker Compose stack (SearXNG, Crawl4AI, changedetection.io, webhook bridge, monitor worker), Cloudflare Email Worker for dedicated deal inboxes, and LiveKit Agents SIP / Pipecat voice worker.
+- [Growth & Independent Title Lawyer Playbook](growth/TRAFFIC_AND_LAWYERS.md): Verified 5-country buyer-side real estate law firms, expat communities, GEO/SEO clusters, and MCP directory submission checklist.

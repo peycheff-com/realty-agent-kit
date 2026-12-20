@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Peycheff Realty X-Ray",
+  "version": "1.0.0",
+  "description": "Official notary deed benchmarks, landed closing costs, legal registry checks, and 168h broker briefs across 10 Balkan property portals.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Peycheff Realty X-Ray",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "host_permissions": [
+    "https://realty.peycheff.com/*",
+    "https://imot.bg/*",
+    "https://*.imot.bg/*",
+    "https://alo.bg/*",
+    "https://*.alo.bg/*",
+    "https://homes.bg/*",
+    "https://*.homes.bg/*",
+    "https://spitogatos.gr/*",
+    "https://*.spitogatos.gr/*",
+    "https://xe.gr/*",
+    "https://*.xe.gr/*",
+    "https://nepremicnine.net/*",
+    "https://*.nepremicnine.net/*",
+    "https://4zida.rs/*",
+    "https://*.4zida.rs/*",
+    "https://halooglasi.com/*",
+    "https://*.halooglasi.com/*",
+    "https://pazar3.mk/*",
+    "https://*.pazar3.mk/*",
+    "https://reklama5.mk/*",
+    "https://*.reklama5.mk/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://imot.bg/*",
+        "https://*.imot.bg/*",
+        "https://alo.bg/*",
+        "https://*.alo.bg/*",
+        "https://homes.bg/*",
+        "https://*.homes.bg/*",
+        "https://spitogatos.gr/*",
+        "https://*.spitogatos.gr/*",
+        "https://xe.gr/*",
+        "https://*.xe.gr/*",
+        "https://nepremicnine.net/*",
+        "https://*.nepremicnine.net/*",
+        "https://4zida.rs/*",
+        "https://*.4zida.rs/*",
+        "https://halooglasi.com/*",
+        "https://*.halooglasi.com/*",
+        "https://pazar3.mk/*",
+        "https://*.pazar3.mk/*",
+        "https://reklama5.mk/*",
+        "https://*.reklama5.mk/*"
+      ],
+      "js": [
+        "lib/parser.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

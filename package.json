@@ -1,0 +1,35 @@
+{
+  "name": "balkan-realty-agent-kit",
+  "version": "1.0.0",
+  "description": "Open-source AI-agent traffic & execution ecosystem for Balkan cross-border real estate (BG, GR, SI, RS, MK): official Eurostat deed ETL, 10-portal Chrome MV3 X-Ray extension, Telegram bot, MCP stdio bridge, and self-hosted autonomous deal harness.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://realty.peycheff.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peycheff-com/balkan-realty-agent-kit.git"
+  },
+  "keywords": [
+    "mcp",
+    "real-estate",
+    "ai-agents",
+    "balkans",
+    "bulgaria",
+    "greece",
+    "slovenia",
+    "serbia",
+    "north-macedonia",
+    "chrome-extension",
+    "telegram-bot",
+    "open-data",
+    "eurostat"
+  ],
+  "scripts": {
+    "etl:refresh": "node etl/refresh_deed_index.mjs",
+    "test": "node --test tests/kit.test.mjs",
+    "verify:extension": "node scripts/verify-extension.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

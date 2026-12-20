@@ -1,0 +1,19 @@
+country,corridor_id,corridor,walkable,deed_p25_eur_sqm,deed_median_eur_sqm,deed_p75_eur_sqm,portal_typical_markup_pct,gross_yield_pct,transfer_tax_pct,notary_registry_pct,legal_tech_eur,eurostat_latest_period,eurostat_index_2015,eurostat_yoy_pct,authority
+BG,bg-sofia,Sofia metro,true,1620,1980,2590,19,4.3,3,0.75,950,2026-Q2,284.8,15.5,NSI Housing Price Index & Registry Agency (Imoten Registar)
+BG,bg-sandanski,Sandanski spa town,true,760,940,1180,16,5.1,3,0.75,950,2026-Q2,284.8,15.5,NSI Housing Price Index & Registry Agency (Imoten Registar)
+BG,bg-plovdiv,Plovdiv center,true,990,1240,1620,17,4.8,3,0.75,950,2026-Q2,284.8,15.5,NSI Housing Price Index & Registry Agency (Imoten Registar)
+BG,bg-varna,Varna sea garden,true,1180,1460,1920,21,4.6,3,0.75,950,2026-Q2,284.8,15.5,NSI Housing Price Index & Registry Agency (Imoten Registar)
+BG,bg-burgas,Burgas Lazur,true,1030,1290,1680,16,4.7,3,0.75,950,2026-Q2,284.8,15.5,NSI Housing Price Index & Registry Agency (Imoten Registar)
+BG,bg-bansko,Bansko mountain,false,690,890,1190,22,5.4,3,0.75,950,2026-Q2,284.8,15.5,NSI Housing Price Index & Registry Agency (Imoten Registar)
+GR,gr-thessaloniki,Thessaloniki metro,true,1680,2180,2850,18,4.9,3.09,1.45,1400,,,,Bank of Greece Apartment Price Index & Ministry of Finance Objective Values
+GR,gr-kavala,Kavala coast,true,1160,1520,1980,17,5.2,3.09,1.45,1400,,,,Bank of Greece Apartment Price Index & Ministry of Finance Objective Values
+GR,gr-halkidiki,Halkidiki towns,false,1790,2340,3150,24,5.6,3.09,1.45,1400,,,,Bank of Greece Apartment Price Index & Ministry of Finance Objective Values
+GR,gr-athens,Athens metro,true,1860,2420,3380,20,4.8,3.09,1.45,1400,,,,Bank of Greece Apartment Price Index & Ministry of Finance Objective Values
+SI,si-ljubljana,Ljubljana ring,true,3680,4350,5240,11,3.7,0,0.45,1100,2026-Q2,234.23,9.1,GURS Surveying and Mapping Authority (ETN Property Market Register)
+SI,si-koper,Koper & Obala,true,3160,3820,4650,14,3.9,0,0.45,1100,2026-Q2,234.23,9.1,GURS Surveying and Mapping Authority (ETN Property Market Register)
+SI,si-maribor,Maribor center,true,1940,2380,2860,12,4.5,0,0.45,1100,2026-Q2,234.23,9.1,GURS Surveying and Mapping Authority (ETN Property Market Register)
+RS,rs-belgrade,Belgrade core,true,1880,2480,3450,18,4.7,2.5,0.4,850,,,,RGZ Republic Geodetic Authority (Register of Property Prices)
+RS,rs-novisad,Novi Sad,true,1560,1960,2480,15,4.6,2.5,0.4,850,,,,RGZ Republic Geodetic Authority (Register of Property Prices)
+RS,rs-nis,Nis center,true,1090,1390,1780,14,5,2.5,0.4,850,,,,RGZ Republic Geodetic Authority (Register of Property Prices)
+MK,mk-skopje,Skopje Karpos & Centar,true,1310,1680,2220,16,4.8,3,0.65,700,,,,NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register
+MK,mk-ohrid,Ohrid lakefront,true,1160,1490,1980,19,5.3,3,0.65,700,,,,NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register

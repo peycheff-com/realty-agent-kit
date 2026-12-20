@@ -1,0 +1,42 @@
+{
+  "_notice": "Template only — zero paid SIP trunks provisioned. Replace all REPLACE_WITH_* placeholders with your own LiveKit Server + BYO SIP carrier credentials.",
+  "livekit_sip_outbound_trunk": {
+    "trunk": {
+      "name": "balkan-realty-broker-outbound",
+      "address": "REPLACE_WITH_SIP_CARRIER_HOST:5060",
+      "numbers": [
+        "REPLACE_WITH_E164_CALLER_ID"
+      ],
+      "auth_username": "REPLACE_WITH_SIP_USERNAME",
+      "auth_password": "REPLACE_WITH_SIP_PASSWORD",
+      "transport": "SIP_TRANSPORT_TLS"
+    }
+  },
+  "livekit_sip_inbound_trunk": {
+    "trunk": {
+      "name": "balkan-realty-broker-callbacks",
+      "numbers": [
+        "REPLACE_WITH_E164_INBOUND_DID"
+      ],
+      "allowed_addresses": [
+        "REPLACE_WITH_SIP_CARRIER_CIDR"
+      ]
+    }
+  },
+  "livekit_sip_dispatch_rule": {
+    "name": "balkan-realty-broker-dispatch",
+    "rule": {
+      "dispatch_rule_individual": {
+        "room_prefix": "broker-qual-"
+      }
+    },
+    "room_config": {
+      "agents": [
+        {
+          "agent_name": "balkan-realty-voice-agent",
+          "metadata": "{\"mcp_url\":\"https://realty.peycheff.com/mcp\",\"pii_mode\":\"zero-buyer-pii\"}"
+        }
+      ]
+    }
+  }
+}
