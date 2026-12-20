@@ -1,0 +1,41 @@
+{
+  "iso2": "SI",
+  "name": "Slovenia",
+  "currency": "EUR",
+  "eurostatGeo": "SI",
+  "closingCosts": {
+    "transferTaxPct": 2,
+    "notaryRegistryPct": 0.7,
+    "legalTechEur": 1500,
+    "buyerBrokerTypicalPct": 2,
+    "notes": "2% DPN transfer tax (traditionally paid by seller, negotiable); 9.5% VAT on new-builds. Statutory total broker cap is 4% (often split 2%/2%)."
+  },
+  "foreignBuyerRule": "EU/EEA/OECD citizens buy freely. Non-EU/OECD citizens require bilateral reciprocity approval from the Ministry of Justice or purchase via a Slovenian d.o.o. company.",
+  "mandatoryTitleChecks": [
+    "Zemljiska knjiga (eSodstvo Land Registry) extract confirming clean title, ownership shares, and zero mortgages or plombe",
+    "GURS Kataster nepremicnin and ETN (Evidenca trga nepremicnin) realized transaction comparables",
+    "Gradbeno dovoljenje (building permit) and Uporabno dovoljenje (mandatory occupancy/use permit)",
+    "Energetska izkaznica (energy performance certificate)",
+    "Lokacijska informacija (municipal zoning certificate) and confirmation of no pre-emption right (predkupna pravica)"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "GURS ETN / e-Prostor",
+      "url": "https://www.e-prostor.gov.si/",
+      "accessType": "open_portal_csv",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Eurostat prc_hpi_q (SI)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=SI",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "nepremicnine.net",
+    "bolha.com"
+  ],
+  "brokerLocale": "sl-SI",
+  "brokerOutreachTemplate": "Pozdravljeni, zanima me nepremicnina {{listingUrl}}. Prosim za potrditev stevilke parc./dela stavbe za vpogled v Zemljisko knjigo, uporabnega dovoljenja in energetske izkaznice. Moj zacasni povzetek kupca: {{briefUrl}}"
+}

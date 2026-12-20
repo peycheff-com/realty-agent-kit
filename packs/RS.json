@@ -1,0 +1,37 @@
+{
+  "iso2": "RS",
+  "name": "Serbia",
+  "currency": "RSD",
+  "eurostatGeo": "RS",
+  "closingCosts": {
+    "transferTaxPct": 2.5,
+    "notaryRegistryPct": 0.7,
+    "legalTechEur": 1200,
+    "buyerBrokerTypicalPct": 2,
+    "notes": "2.5% absolute rights transfer tax on resale; 10% VAT on developer first sale. Residential listings in Belgrade/Novi Sad are quoted in EUR."
+  },
+  "foreignBuyerRule": "Foreign individuals may acquire residential apartments and houses under bilateral reciprocity (which covers EU, US, UK, Russia, and most countries). Foreign individuals cannot own agricultural land directly.",
+  "mandatoryTitleChecks": [
+    "RGZ eKatastar (ekatastar.rgz.gov.rs) extract confirming Uknjizeno (fully registered) legal status",
+    "List G (Tereti i zabelezbe) check for mortgages, court disputes, restitution notices, and pre-emption rights",
+    "Upotrebna dozvola (occupancy/use permit) and building permit chain — avoid unlegalized (neuknjizeno / u procesu ozakonjenja) units",
+    "Seller identity, marital consent, and APR check if buying from a developer",
+    "Verification that price is wired through bank accounts per Serbian FX law (Zakon o deviznom poslovanju)"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "RGZ Republic Geodetic Authority Market Index & eKatastar",
+      "url": "https://www.rgz.gov.rs/",
+      "accessType": "national_registry",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "4zida.rs",
+    "halooglasi.com",
+    "cityexpert.rs",
+    "nekretnine.rs"
+  ],
+  "brokerLocale": "sr-Latn-RS",
+  "brokerOutreachTemplate": "Pozdrav, zanima me nekretnina {{listingUrl}}. Pre obilaska mozete li potvrditi da li je stan 1/1 uknjizen u RGZ eKatastru, broj parcele i da li zgrada ima upotrebnu dozvolu? Moj privremeni profil kupca: {{briefUrl}}"
+}

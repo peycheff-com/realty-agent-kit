@@ -1,23 +1,104 @@
-# Balkan Realty Sovereign Agent Harness
+# Realty Agent Kit Sovereign Agent Harness (v2)
 # Tailored for a single 8 vCPU / 16 GB RAM host (e.g. Hetzner CX43 running Docker 29 + Coolify).
-# Zero extra paid API spend: all search, headless extraction, change detection, and alert routing
-# run locally and call the zero-auth https://realty.peycheff.com/api/xray endpoint.
+# All services bind strictly to 127.0.0.1 loopback, enforce mem_limit, and set no-new-privileges:true.
 #
-# Resource budget (total limits: 6.5 vCPU, 6.25 GB RAM — leaves >9.5 GB headroom for Coolify + OS):
-#   searxng         : 1.0 CPU,  512 MB RAM
-#   crawl4ai        : 3.0 CPU, 4096 MB RAM (2 GB /dev/shm for Chromium)
-#   changedetection : 1.0 CPU, 1024 MB RAM
-#   webhook-bridge  : 0.5 CPU,  256 MB RAM
-#   monitor-worker  : 1.0 CPU,  512 MB RAM
+# Always-on core RAM limits (~2.95 GB total, leaving >= 9 GB free on 15 GiB CX43):
+#   restate              : 512M  (127.0.0.1:8081 -> 8080 ingress, 127.0.0.1:9070 -> 9070 admin)
+#   falkordb             : 512M  (127.0.0.1:6379 -> 6379 RESP / Graphiti bi-temporal graph)
+#   qdrant               : 768M  (127.0.0.1:6333 -> 6333 vector DB)
+#   searxng              : 384M  (127.0.0.1:8082 -> 8080 metasearch; avoids coolify-proxy on 8080)
+#   changedetection      : 384M  (127.0.0.1:5000 -> 5000 price-drop watcher)
+#   realty-control-plane : 768M  (127.0.0.1:8787 -> 8787 Restate/FalkorDB/OUTBOUND_POLICY_GATE/AgentPhone)
+#
+# Optional profiles:
+#   --profile crawl    : crawl4ai, monitor-worker
+#   --profile voice    : livekit, livekit-sip, livekit-agents (v1.9 + Telnyx SIP + Gemini Live + pocket-tts/piper + AgentPhone)
+#   --profile whatsapp : evolution-api (strictly Official Meta Cloud API only, Baileys disabled)
 
-name: balkan-realty-harness
+name: realty-agent-kit
 
 services:
-  searxng:
-    image: docker.io/searxng/searxng:2025.3.26-a0c5884a0
+  restate:
+    image: docker.io/restatedev/restate:latest
     restart: unless-stopped
+    mem_limit: 512m
     ports:
-      - "127.0.0.1:${SEARXNG_PORT:-8080}:8080"
+      - "127.0.0.1:${RESTATE_INGRESS_PORT:-8081}:8080"
+      - "127.0.0.1:${RESTATE_ADMIN_PORT:-9070}:9070"
+    environment:
+      RESTATE_OBSERVABILITY_LOG: "info"
+    volumes:
+      - restate-data:/restate-data
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9070/health >/dev/null 2>&1 || wget -qO- http://127.0.0.1:9070/health >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:${FALKORDB_PORT:-6379}:6379"
+    volumes:
+      - falkordb-data:/var/lib/falkordb/data
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    mem_limit: 768m
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /healthz HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    mem_limit: 384m
+    ports:
+      - "127.0.0.1:${SEARXNG_PORT:-8082}:8080"
     environment:
       SEARXNG_BASE_URL: "${SEARXNG_BASE_URL:-http://searxng:8080/}"
       SEARXNG_SECRET: "${SEARXNG_SECRET:-replace-with-32-byte-random-hex-secret}"
@@ -41,7 +122,7 @@ services:
       resources:
         limits:
           cpus: "1.0"
-          memory: 512M
+          memory: 384M
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
       interval: 30s
@@ -49,34 +130,10 @@ services:
       retries: 3
       start_period: 15s
 
-  crawl4ai:
-    image: docker.io/unclecode/crawl4ai:0.6.3
-    restart: unless-stopped
-    shm_size: "2gb"
-    ports:
-      - "127.0.0.1:${CRAWL4AI_PORT:-11235}:11235"
-    environment:
-      MAX_CONCURRENT_TASKS: "${CRAWL4AI_MAX_CONCURRENT:-3}"
-      CRAWL4AI_API_TOKEN: "${CRAWL4AI_API_TOKEN:-}"
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - harness-net
-    deploy:
-      resources:
-        limits:
-          cpus: "3.0"
-          memory: 4096M
-    healthcheck:
-      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:11235/health', timeout=4)\" >/dev/null 2>&1 || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 30s
-
   changedetection:
-    image: ghcr.io/dgtlmoon/changedetection.io:0.49.12
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
     restart: unless-stopped
+    mem_limit: 384m
     ports:
       - "127.0.0.1:${CHANGEDETECTION_PORT:-5000}:5000"
     environment:
@@ -84,9 +141,9 @@ services:
       BASE_URL: "${CHANGEDETECTION_BASE_URL:-http://127.0.0.1:5000}"
       HIDE_REFERER: "true"
       MINIMUM_SECONDS_RECHECK_TIME: "${CHANGEDETECTION_MIN_RECHECK:-300}"
-      FETCH_WORKERS: "4"
+      FETCH_WORKERS: "2"
       SALTY_PASS: "${CHANGEDETECTION_PASSWORD:-}"
-      DEFAULT_NOTIFICATION_URL: "json://webhook-bridge:8787/webhook/changedetection"
+      DEFAULT_NOTIFICATION_URL: "json://realty-control-plane:8787/webhook/changedetection"
     volumes:
       - changedetection-data:/datastore
     security_opt:
@@ -94,50 +151,70 @@ services:
     networks:
       - harness-net
     depends_on:
-      webhook-bridge:
+      realty-control-plane:
         condition: service_healthy
     deploy:
       resources:
         limits:
           cpus: "1.0"
-          memory: 1024M
+          memory: 384M
     healthcheck:
       test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=4)\" >/dev/null 2>&1 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 20s
+      start_period: 25s
 
-  webhook-bridge:
+  realty-control-plane:
     build:
-      context: ./webhook-bridge
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ./control-plane/Dockerfile
     restart: unless-stopped
+    mem_limit: 768m
     ports:
-      - "127.0.0.1:${WEBHOOK_BRIDGE_PORT:-8787}:8787"
+      - "127.0.0.1:${CONTROL_PLANE_PORT:-8787}:8787"
     environment:
       PORT: "8787"
       HOST: "0.0.0.0"
       XRAY_API_URL: "${XRAY_API_URL:-https://realty.peycheff.com/api/xray}"
-      USER_AGENT: "${USER_AGENT:-balkan-realty-agent-kit/1.0}"
+      USER_AGENT: "${USER_AGENT:-realty-agent-kit-control-plane/2.0}"
       WEBHOOK_SHARED_SECRET: "${WEBHOOK_SHARED_SECRET:-}"
-      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
-      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:-}"
-      REQUEST_TIMEOUT_MS: "${REQUEST_TIMEOUT_MS:-15000}"
+      FALKORDB_HOST: "falkordb"
+      FALKORDB_PORT_INTERNAL: "6379"
+      FALKORDB_GRAPH: "${FALKORDB_GRAPH:-realty_bitemporal}"
+      QDRANT_URL: "http://qdrant:6333"
+      RESTATE_INGRESS_URL: "http://restate:8080"
+      SEARXNG_INTERNAL_URL: "http://searxng:8080"
+      OUTBOUND_MODE: "${OUTBOUND_MODE:-dry_run}"
+      OUTBOUND_REQUIRE_HUMAN_APPROVAL: "${OUTBOUND_REQUIRE_HUMAN_APPROVAL:-true}"
+      OUTBOUND_MAX_DAILY_CAP: "${OUTBOUND_MAX_DAILY_CAP:-10}"
+      OUTBOUND_ALLOWED_RECIPIENTS: "${OUTBOUND_ALLOWED_RECIPIENTS:-}"
+      OUTBOUND_APPROVAL_SECRET: "${OUTBOUND_APPROVAL_SECRET:-}"
+      OUTBOUND_AUDIT_LOG_PATH: "/tmp/outbound-audit.jsonl"
+      AGENTPHONE_API_KEY: "${AGENTPHONE_API_KEY:-}"
+      AGENTPHONE_ACCOUNT_ID: "${AGENTPHONE_ACCOUNT_ID:-}"
+      AGENTPHONE_AGENT_ID: "${AGENTPHONE_AGENT_ID:-}"
+      AGENTPHONE_NUMBER_ID: "${AGENTPHONE_NUMBER_ID:-}"
+      AGENTPHONE_PHONE_NUMBER: "${AGENTPHONE_PHONE_NUMBER:-}"
     read_only: true
     tmpfs:
-      - /tmp:size=16m
+      - /tmp:size=32m
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     networks:
       - harness-net
+    depends_on:
+      falkordb:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
     deploy:
       resources:
         limits:
-          cpus: "0.5"
-          memory: 256M
+          cpus: "1.0"
+          memory: 768M
     healthcheck:
       test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:8787/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
       interval: 20s
@@ -145,17 +222,49 @@ services:
       retries: 3
       start_period: 10s
 
+  # -------------------------------------------------------------------------
+  # Optional Profile: crawl (--profile crawl)
+  # -------------------------------------------------------------------------
+  crawl4ai:
+    profiles: ["crawl"]
+    image: docker.io/unclecode/crawl4ai:0.6.3
+    restart: unless-stopped
+    mem_limit: 3072m
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:${CRAWL4AI_PORT:-11235}:11235"
+    environment:
+      MAX_CONCURRENT_TASKS: "${CRAWL4AI_MAX_CONCURRENT:-2}"
+      CRAWL4AI_API_TOKEN: "${CRAWL4AI_API_TOKEN:-}"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 3072M
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:11235/health', timeout=4)\" >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
   monitor-worker:
+    profiles: ["crawl"]
     build:
       context: ./monitor
       dockerfile: Dockerfile
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       SEARXNG_URL: "${SEARXNG_INTERNAL_URL:-http://searxng:8080}"
       CRAWL4AI_URL: "${CRAWL4AI_INTERNAL_URL:-http://crawl4ai:11235}"
       CRAWL4AI_API_TOKEN: "${CRAWL4AI_API_TOKEN:-}"
       XRAY_API_URL: "${XRAY_API_URL:-https://realty.peycheff.com/api/xray}"
-      USER_AGENT: "${USER_AGENT:-balkan-realty-agent-kit/1.0}"
+      USER_AGENT: "${USER_AGENT:-realty-agent-kit-monitor/2.0}"
       MONITOR_QUERIES: "${MONITOR_QUERIES:-site:imot.bg Sofia 2-staen Act 16|site:spitogatos.gr Thessaloniki apartment|site:nepremicnine.net Ljubljana stanovanje|site:4zida.rs Beograd uknjizeno|site:pazar3.mk Skopje stan}"
       POLL_INTERVAL_SECONDS: "${POLL_INTERVAL_SECONDS:-1800}"
       RATE_LIMIT_SECONDS: "${RATE_LIMIT_SECONDS:-3.0}"
@@ -184,10 +293,107 @@ services:
           cpus: "1.0"
           memory: 512M
 
+  # -------------------------------------------------------------------------
+  # Optional Profile: voice (--profile voice)
+  # LiveKit + LiveKit SIP + LiveKit Agents v1.9 + Telnyx SIP + Gemini Live API
+  # + CPU fallback pocket-tts/piper + AgentPhone adapter
+  # -------------------------------------------------------------------------
+  livekit:
+    profiles: ["voice"]
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    mem_limit: 512m
+    command: ["--dev", "--bind", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:${LIVEKIT_PORT:-7880}:7880"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+
+  livekit-sip:
+    profiles: ["voice"]
+    image: livekit/sip:latest
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      SIP_CONFIG_BODY: "${LIVEKIT_SIP_CONFIG:-}"
+      LIVEKIT_URL: "ws://livekit:7880"
+      REDIS_ADDRESS: "falkordb:6379"
+      TELNYX_SIP_TRUNK_URI: "${TELNYX_SIP_TRUNK_URI:-sip.telnyx.com}"
+    ports:
+      - "127.0.0.1:${LIVEKIT_SIP_PORT:-5060}:5060/udp"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+    depends_on:
+      - livekit
+      - falkordb
+
+  livekit-agents:
+    profiles: ["voice"]
+    image: python:3.12-slim
+    restart: unless-stopped
+    mem_limit: 768m
+    working_dir: /app
+    volumes:
+      - ./voice-agent:/app:ro
+    environment:
+      LIVEKIT_AGENTS_VERSION: "1.9"
+      LIVEKIT_URL: "ws://livekit:7880"
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY:-devkey}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET:-secret}"
+      TELNYX_SIP_TRUNK_ID: "${TELNYX_SIP_TRUNK_ID:-}"
+      GEMINI_LIVE_API_MODEL: "${GEMINI_LIVE_API_MODEL:-gemini-2.5-flash-native-audio-preview}"
+      CPU_TTS_FALLBACK: "${CPU_TTS_FALLBACK:-pocket-tts,piper}"
+      AGENTPHONE_API_KEY: "${AGENTPHONE_API_KEY:-}"
+      AGENTPHONE_AGENT_ID: "${AGENTPHONE_AGENT_ID:-}"
+      AGENTPHONE_PHONE_NUMBER: "${AGENTPHONE_PHONE_NUMBER:-}"
+      OUTBOUND_MODE: "${OUTBOUND_MODE:-dry_run}"
+      OUTBOUND_REQUIRE_HUMAN_APPROVAL: "${OUTBOUND_REQUIRE_HUMAN_APPROVAL:-true}"
+    command: ["python3", "agent.py", "--dry-run"]
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+    depends_on:
+      - livekit
+      - livekit-sip
+
+  # -------------------------------------------------------------------------
+  # Optional Profile: whatsapp (--profile whatsapp)
+  # Strictly Official Meta Cloud API only (Baileys/unofficial clients disabled)
+  # -------------------------------------------------------------------------
+  evolution-api:
+    profiles: ["whatsapp"]
+    image: atendai/evolution-api:v2.2.3
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:${EVOLUTION_PORT:-8085}:8080"
+    environment:
+      SERVER_PORT: "8080"
+      AUTHENTICATION_API_KEY: "${EVOLUTION_API_KEY:-replace-with-local-key}"
+      WA_BUSINESS_TOKEN_WEBHOOK: "${META_WHATSAPP_VERIFY_TOKEN:-}"
+      WA_BUSINESS_URL: "https://graph.facebook.com"
+      WA_BUSINESS_VERSION: "v21.0"
+      WHATSAPP_BUSINESS_ONLY: "true"
+      BAILEYS_ENABLED: "false"
+      CONFIG_SESSION_PHONE_CLIENT: "MetaCloudAPI"
+      OUTBOUND_MODE: "${OUTBOUND_MODE:-dry_run}"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - harness-net
+
 networks:
   harness-net:
     driver: bridge
 
 volumes:
+  restate-data:
+  falkordb-data:
+  qdrant-data:
   searxng-cache:
   changedetection-data:

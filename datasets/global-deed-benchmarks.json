@@ -1,0 +1,5002 @@
+{
+  "schemaVersion": "2.0.0",
+  "provenance": {
+    "dataSha256": "ce3334804d35b484faf979ab18683a0da33867003b910957c8de914ced6e9772",
+    "eurostatUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+    "benchmarksUrl": "https://realty.peycheff.com/api/benchmarks",
+    "generatedBy": "etl/refresh_deed_index.mjs",
+    "confidenceTiers": {
+      "official_deed": "Government land registry, notary deed feed, or national statistical office HPI/valuation series.",
+      "cross_portal_comp": "Normalized asking-price distribution across multiple verified listing portals adjusted for market markup.",
+      "ai_estimate": "Model-inferred estimate where neither official deeds nor sufficient multi-portal comparables exist."
+    }
+  },
+  "eurostat": {
+    "dataset": "prc_hpi_q",
+    "updated": "2026-10-01T11:00:00+0200",
+    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+    "geoCount": 38,
+    "reportedGeoCount": 35,
+    "geos": {
+      "EU": {
+        "eurostatGeo": "EU",
+        "iso2": "EU",
+        "label": "European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 167.65,
+        "latestYoyPct": 4.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 162.65,
+            "yoyPct": 5.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 163.73,
+            "yoyPct": 5.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 165.6,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 167.65,
+            "yoyPct": 4.7
+          }
+        ]
+      },
+      "EU27_2020": {
+        "eurostatGeo": "EU27_2020",
+        "iso2": "EU27_2020",
+        "label": "European Union - 27 countries (from 2020)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 168.56,
+        "latestYoyPct": 4.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 163.54,
+            "yoyPct": 5.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 164.62,
+            "yoyPct": 5.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 166.51,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 168.56,
+            "yoyPct": 4.7
+          }
+        ]
+      },
+      "EU28": {
+        "eurostatGeo": "EU28",
+        "iso2": "EU28",
+        "label": "European Union - 28 countries (2013-2020)",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "EA": {
+        "eurostatGeo": "EA",
+        "iso2": "EA",
+        "label": "Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 158.77,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 155.04,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 155.73,
+            "yoyPct": 5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 157.09,
+            "yoyPct": 4.5
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 158.77,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "EA21": {
+        "eurostatGeo": "EA21",
+        "iso2": "EA21",
+        "label": "Euro area – 21 countries (from 2026)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 159.88,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 156.12,
+            "yoyPct": 5.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 156.82,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 158.19,
+            "yoyPct": 4.6
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 159.88,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "EA20": {
+        "eurostatGeo": "EA20",
+        "iso2": "EA20",
+        "label": "Euro area – 20 countries (2023-2025)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 158.81,
+        "latestYoyPct": 3.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 155.25,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 155.94,
+            "yoyPct": 5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 157.2,
+            "yoyPct": 4.5
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 158.81,
+            "yoyPct": 3.8
+          }
+        ]
+      },
+      "EA19": {
+        "eurostatGeo": "EA19",
+        "iso2": "EA19",
+        "label": "Euro area - 19 countries  (2015-2022)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 158.18,
+        "latestYoyPct": 3.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 154.72,
+            "yoyPct": 5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 155.37,
+            "yoyPct": 4.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 156.6,
+            "yoyPct": 4.4
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 158.18,
+            "yoyPct": 3.8
+          }
+        ]
+      },
+      "BE": {
+        "eurostatGeo": "BE",
+        "iso2": "BE",
+        "label": "Belgium",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 145.99,
+        "latestYoyPct": 2.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 146.32,
+            "yoyPct": 3.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 147.08,
+            "yoyPct": 3.5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 145.79,
+            "yoyPct": 1.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 145.99,
+            "yoyPct": 2.1
+          }
+        ]
+      },
+      "BG": {
+        "eurostatGeo": "BG",
+        "iso2": "BG",
+        "label": "Bulgaria",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 284.8,
+        "latestYoyPct": 15.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 256.01,
+            "yoyPct": 15.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 256.71,
+            "yoyPct": 12.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 272.63,
+            "yoyPct": 14.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 284.8,
+            "yoyPct": 15.5
+          }
+        ]
+      },
+      "CZ": {
+        "eurostatGeo": "CZ",
+        "iso2": "CZ",
+        "label": "Czechia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 263.9,
+        "latestYoyPct": 8.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 249,
+            "yoyPct": 10.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 254.1,
+            "yoyPct": 10.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 259.3,
+            "yoyPct": 10
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 263.9,
+            "yoyPct": 8.6
+          }
+        ]
+      },
+      "DK": {
+        "eurostatGeo": "DK",
+        "iso2": "DK",
+        "label": "Denmark",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 165.56,
+        "latestYoyPct": 9.4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 154.55,
+            "yoyPct": 6.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 156.71,
+            "yoyPct": 7.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 161.05,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 165.56,
+            "yoyPct": 9.4
+          }
+        ]
+      },
+      "DE": {
+        "eurostatGeo": "DE",
+        "iso2": "DE",
+        "label": "Germany",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 153.5,
+        "latestYoyPct": 0.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 153.7,
+            "yoyPct": 3.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 153,
+            "yoyPct": 2.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 153.1,
+            "yoyPct": 1.2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 153.5,
+            "yoyPct": 0.6
+          }
+        ]
+      },
+      "EE": {
+        "eurostatGeo": "EE",
+        "iso2": "EE",
+        "label": "Estonia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 236.72,
+        "latestYoyPct": 5.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 221.98,
+            "yoyPct": 5.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 221.27,
+            "yoyPct": 5.5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 228.72,
+            "yoyPct": 5.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 236.72,
+            "yoyPct": 5.8
+          }
+        ]
+      },
+      "IE": {
+        "eurostatGeo": "IE",
+        "iso2": "IE",
+        "label": "Ireland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 205.94,
+        "latestYoyPct": 6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 199.36,
+            "yoyPct": 7.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 203.23,
+            "yoyPct": 7
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 204.94,
+            "yoyPct": 6.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 205.94,
+            "yoyPct": 6
+          }
+        ]
+      },
+      "ES": {
+        "eurostatGeo": "ES",
+        "iso2": "ES",
+        "label": "Spain",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 200.6,
+        "latestYoyPct": 12.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 184.06,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 187.45,
+            "yoyPct": 12.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 194.06,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 200.6,
+            "yoyPct": 12.1
+          }
+        ]
+      },
+      "FR": {
+        "eurostatGeo": "FR",
+        "iso2": "FR",
+        "label": "France",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 125.54,
+        "latestYoyPct": -0.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 128.48,
+            "yoyPct": 0.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 127.46,
+            "yoyPct": 0.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 126.56,
+            "yoyPct": 0
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 125.54,
+            "yoyPct": -0.8
+          }
+        ]
+      },
+      "HR": {
+        "eurostatGeo": "HR",
+        "iso2": "HR",
+        "label": "Croatia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 252.62,
+        "latestYoyPct": 12.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 230.67,
+            "yoyPct": 13.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 238.27,
+            "yoyPct": 15.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 246.07,
+            "yoyPct": 14.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 252.62,
+            "yoyPct": 12.7
+          }
+        ]
+      },
+      "IT": {
+        "eurostatGeo": "IT",
+        "iso2": "IT",
+        "label": "Italy",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 121,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 117,
+            "yoyPct": 3.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 118,
+            "yoyPct": 4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 119.1,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 121,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "CY": {
+        "eurostatGeo": "CY",
+        "iso2": "CY",
+        "label": "Cyprus",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 159.13,
+        "latestYoyPct": 7.9,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 152.93,
+            "yoyPct": 4.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 152.91,
+            "yoyPct": 6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 155.34,
+            "yoyPct": 3.4
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 159.13,
+            "yoyPct": 7.9
+          }
+        ]
+      },
+      "LV": {
+        "eurostatGeo": "LV",
+        "iso2": "LV",
+        "label": "Latvia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 233.49,
+        "latestYoyPct": 11.4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 219.79,
+            "yoyPct": 7.9
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 223.11,
+            "yoyPct": 10.5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 224.65,
+            "yoyPct": 10.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 233.49,
+            "yoyPct": 11.4
+          }
+        ]
+      },
+      "LT": {
+        "eurostatGeo": "LT",
+        "iso2": "LT",
+        "label": "Lithuania",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 291.02,
+        "latestYoyPct": 14.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 262.01,
+            "yoyPct": 10.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 268.22,
+            "yoyPct": 10.8
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 277.17,
+            "yoyPct": 11.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 291.02,
+            "yoyPct": 14.3
+          }
+        ]
+      },
+      "LU": {
+        "eurostatGeo": "LU",
+        "iso2": "LU",
+        "label": "Luxembourg",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 166.4,
+        "latestYoyPct": -2.2,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 163.99,
+            "yoyPct": 1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 164.04,
+            "yoyPct": -0.1
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 164.58,
+            "yoyPct": 1.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 166.4,
+            "yoyPct": -2.2
+          }
+        ]
+      },
+      "HU": {
+        "eurostatGeo": "HU",
+        "iso2": "HU",
+        "label": "Hungary",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 389.61,
+        "latestYoyPct": 10.2,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 377.09,
+            "yoyPct": 21.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 389.63,
+            "yoyPct": 21
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 394.98,
+            "yoyPct": 14.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 389.61,
+            "yoyPct": 10.2
+          }
+        ]
+      },
+      "MT": {
+        "eurostatGeo": "MT",
+        "iso2": "MT",
+        "label": "Malta",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 183.86,
+        "latestYoyPct": 6.9,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 175.11,
+            "yoyPct": 6
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 177.69,
+            "yoyPct": 6.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 180.93,
+            "yoyPct": 6.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 183.86,
+            "yoyPct": 6.9
+          }
+        ]
+      },
+      "NL": {
+        "eurostatGeo": "NL",
+        "iso2": "NL",
+        "label": "Netherlands",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 222.62,
+        "latestYoyPct": 4.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 217.95,
+            "yoyPct": 7.9
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 219.02,
+            "yoyPct": 6.2
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 221.43,
+            "yoyPct": 5.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 222.62,
+            "yoyPct": 4.3
+          }
+        ]
+      },
+      "AT": {
+        "eurostatGeo": "AT",
+        "iso2": "AT",
+        "label": "Austria",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 175.42,
+        "latestYoyPct": 5.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 167.87,
+            "yoyPct": 1.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 168.24,
+            "yoyPct": 3.1
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 169.8,
+            "yoyPct": 2.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 175.42,
+            "yoyPct": 5.1
+          }
+        ]
+      },
+      "PL": {
+        "eurostatGeo": "PL",
+        "iso2": "PL",
+        "label": "Poland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 229.22,
+        "latestYoyPct": 6.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 217.54,
+            "yoyPct": 4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.82,
+            "yoyPct": 4.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 225.89,
+            "yoyPct": 5.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 229.22,
+            "yoyPct": 6.3
+          }
+        ]
+      },
+      "PT": {
+        "eurostatGeo": "PT",
+        "iso2": "PT",
+        "label": "Portugal",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 301.43,
+        "latestYoyPct": 16.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 269.35,
+            "yoyPct": 17.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 280.21,
+            "yoyPct": 18.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 290.98,
+            "yoyPct": 17.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 301.43,
+            "yoyPct": 16.5
+          }
+        ]
+      },
+      "RO": {
+        "eurostatGeo": "RO",
+        "iso2": "RO",
+        "label": "Romania",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 182.04,
+        "latestYoyPct": 12.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 166.14,
+            "yoyPct": 6.6
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 168.99,
+            "yoyPct": 6.7
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 174.41,
+            "yoyPct": 7.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 182.04,
+            "yoyPct": 12.1
+          }
+        ]
+      },
+      "SI": {
+        "eurostatGeo": "SI",
+        "iso2": "SI",
+        "label": "Slovenia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 234.23,
+        "latestYoyPct": 9.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 215.89,
+            "yoyPct": 7.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.92,
+            "yoyPct": 7.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 227.45,
+            "yoyPct": 9.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 234.23,
+            "yoyPct": 9.1
+          }
+        ]
+      },
+      "SK": {
+        "eurostatGeo": "SK",
+        "iso2": "SK",
+        "label": "Slovakia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 225.91,
+        "latestYoyPct": 13.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 208.52,
+            "yoyPct": 13.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 214.92,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 222.7,
+            "yoyPct": 14.4
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 225.91,
+            "yoyPct": 13.6
+          }
+        ]
+      },
+      "FI": {
+        "eurostatGeo": "FI",
+        "iso2": "FI",
+        "label": "Finland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 97.5,
+        "latestYoyPct": -2.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 98.7,
+            "yoyPct": -2.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 98.02,
+            "yoyPct": -2.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 97.19,
+            "yoyPct": -2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 97.5,
+            "yoyPct": -2.7
+          }
+        ]
+      },
+      "SE": {
+        "eurostatGeo": "SE",
+        "iso2": "SE",
+        "label": "Sweden",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 139.35,
+        "latestYoyPct": 4.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 133.4,
+            "yoyPct": 0.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 134,
+            "yoyPct": 1.2
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 136.76,
+            "yoyPct": 2.6
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 139.35,
+            "yoyPct": 4.8
+          }
+        ]
+      },
+      "IS": {
+        "eurostatGeo": "IS",
+        "iso2": "IS",
+        "label": "Iceland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 269.51,
+        "latestYoyPct": 2.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 265.13,
+            "yoyPct": 3.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 266.4,
+            "yoyPct": 3.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 265.73,
+            "yoyPct": 2.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 269.51,
+            "yoyPct": 2.7
+          }
+        ]
+      },
+      "NO": {
+        "eurostatGeo": "NO",
+        "iso2": "NO",
+        "label": "Norway",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 170.02,
+        "latestYoyPct": 4.2,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 162.28,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 161.36,
+            "yoyPct": 5.7
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 167.25,
+            "yoyPct": 4.6
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 170.02,
+            "yoyPct": 4.2
+          }
+        ]
+      },
+      "CH": {
+        "eurostatGeo": "CH",
+        "iso2": "CH",
+        "label": "Switzerland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": null,
+        "latestYoyPct": 3.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": null,
+            "yoyPct": 5.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": null,
+            "yoyPct": 3.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": null,
+            "yoyPct": 4.7
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": null,
+            "yoyPct": 3.5
+          }
+        ]
+      },
+      "UK": {
+        "eurostatGeo": "UK",
+        "iso2": "GB",
+        "label": "United Kingdom",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "TR": {
+        "eurostatGeo": "TR",
+        "iso2": "TR",
+        "label": "Türkiye",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      }
+    },
+    "countries": {
+      "EU": {
+        "eurostatGeo": "EU",
+        "iso2": "EU",
+        "label": "European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 167.65,
+        "latestYoyPct": 4.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 162.65,
+            "yoyPct": 5.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 163.73,
+            "yoyPct": 5.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 165.6,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 167.65,
+            "yoyPct": 4.7
+          }
+        ]
+      },
+      "EU27_2020": {
+        "eurostatGeo": "EU27_2020",
+        "iso2": "EU27_2020",
+        "label": "European Union - 27 countries (from 2020)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 168.56,
+        "latestYoyPct": 4.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 163.54,
+            "yoyPct": 5.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 164.62,
+            "yoyPct": 5.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 166.51,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 168.56,
+            "yoyPct": 4.7
+          }
+        ]
+      },
+      "EU28": {
+        "eurostatGeo": "EU28",
+        "iso2": "EU28",
+        "label": "European Union - 28 countries (2013-2020)",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "EA": {
+        "eurostatGeo": "EA",
+        "iso2": "EA",
+        "label": "Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 158.77,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 155.04,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 155.73,
+            "yoyPct": 5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 157.09,
+            "yoyPct": 4.5
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 158.77,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "EA21": {
+        "eurostatGeo": "EA21",
+        "iso2": "EA21",
+        "label": "Euro area – 21 countries (from 2026)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 159.88,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 156.12,
+            "yoyPct": 5.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 156.82,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 158.19,
+            "yoyPct": 4.6
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 159.88,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "EA20": {
+        "eurostatGeo": "EA20",
+        "iso2": "EA20",
+        "label": "Euro area – 20 countries (2023-2025)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 158.81,
+        "latestYoyPct": 3.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 155.25,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 155.94,
+            "yoyPct": 5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 157.2,
+            "yoyPct": 4.5
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 158.81,
+            "yoyPct": 3.8
+          }
+        ]
+      },
+      "EA19": {
+        "eurostatGeo": "EA19",
+        "iso2": "EA19",
+        "label": "Euro area - 19 countries  (2015-2022)",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 158.18,
+        "latestYoyPct": 3.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 154.72,
+            "yoyPct": 5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 155.37,
+            "yoyPct": 4.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 156.6,
+            "yoyPct": 4.4
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 158.18,
+            "yoyPct": 3.8
+          }
+        ]
+      },
+      "BE": {
+        "eurostatGeo": "BE",
+        "iso2": "BE",
+        "label": "Belgium",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 145.99,
+        "latestYoyPct": 2.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 146.32,
+            "yoyPct": 3.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 147.08,
+            "yoyPct": 3.5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 145.79,
+            "yoyPct": 1.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 145.99,
+            "yoyPct": 2.1
+          }
+        ]
+      },
+      "BG": {
+        "eurostatGeo": "BG",
+        "iso2": "BG",
+        "label": "Bulgaria",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 284.8,
+        "latestYoyPct": 15.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 256.01,
+            "yoyPct": 15.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 256.71,
+            "yoyPct": 12.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 272.63,
+            "yoyPct": 14.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 284.8,
+            "yoyPct": 15.5
+          }
+        ]
+      },
+      "CZ": {
+        "eurostatGeo": "CZ",
+        "iso2": "CZ",
+        "label": "Czechia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 263.9,
+        "latestYoyPct": 8.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 249,
+            "yoyPct": 10.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 254.1,
+            "yoyPct": 10.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 259.3,
+            "yoyPct": 10
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 263.9,
+            "yoyPct": 8.6
+          }
+        ]
+      },
+      "DK": {
+        "eurostatGeo": "DK",
+        "iso2": "DK",
+        "label": "Denmark",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 165.56,
+        "latestYoyPct": 9.4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 154.55,
+            "yoyPct": 6.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 156.71,
+            "yoyPct": 7.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 161.05,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 165.56,
+            "yoyPct": 9.4
+          }
+        ]
+      },
+      "DE": {
+        "eurostatGeo": "DE",
+        "iso2": "DE",
+        "label": "Germany",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 153.5,
+        "latestYoyPct": 0.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 153.7,
+            "yoyPct": 3.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 153,
+            "yoyPct": 2.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 153.1,
+            "yoyPct": 1.2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 153.5,
+            "yoyPct": 0.6
+          }
+        ]
+      },
+      "EE": {
+        "eurostatGeo": "EE",
+        "iso2": "EE",
+        "label": "Estonia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 236.72,
+        "latestYoyPct": 5.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 221.98,
+            "yoyPct": 5.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 221.27,
+            "yoyPct": 5.5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 228.72,
+            "yoyPct": 5.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 236.72,
+            "yoyPct": 5.8
+          }
+        ]
+      },
+      "IE": {
+        "eurostatGeo": "IE",
+        "iso2": "IE",
+        "label": "Ireland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 205.94,
+        "latestYoyPct": 6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 199.36,
+            "yoyPct": 7.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 203.23,
+            "yoyPct": 7
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 204.94,
+            "yoyPct": 6.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 205.94,
+            "yoyPct": 6
+          }
+        ]
+      },
+      "ES": {
+        "eurostatGeo": "ES",
+        "iso2": "ES",
+        "label": "Spain",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 200.6,
+        "latestYoyPct": 12.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 184.06,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 187.45,
+            "yoyPct": 12.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 194.06,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 200.6,
+            "yoyPct": 12.1
+          }
+        ]
+      },
+      "FR": {
+        "eurostatGeo": "FR",
+        "iso2": "FR",
+        "label": "France",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 125.54,
+        "latestYoyPct": -0.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 128.48,
+            "yoyPct": 0.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 127.46,
+            "yoyPct": 0.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 126.56,
+            "yoyPct": 0
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 125.54,
+            "yoyPct": -0.8
+          }
+        ]
+      },
+      "HR": {
+        "eurostatGeo": "HR",
+        "iso2": "HR",
+        "label": "Croatia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 252.62,
+        "latestYoyPct": 12.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 230.67,
+            "yoyPct": 13.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 238.27,
+            "yoyPct": 15.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 246.07,
+            "yoyPct": 14.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 252.62,
+            "yoyPct": 12.7
+          }
+        ]
+      },
+      "IT": {
+        "eurostatGeo": "IT",
+        "iso2": "IT",
+        "label": "Italy",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 121,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 117,
+            "yoyPct": 3.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 118,
+            "yoyPct": 4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 119.1,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 121,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "CY": {
+        "eurostatGeo": "CY",
+        "iso2": "CY",
+        "label": "Cyprus",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 159.13,
+        "latestYoyPct": 7.9,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 152.93,
+            "yoyPct": 4.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 152.91,
+            "yoyPct": 6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 155.34,
+            "yoyPct": 3.4
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 159.13,
+            "yoyPct": 7.9
+          }
+        ]
+      },
+      "LV": {
+        "eurostatGeo": "LV",
+        "iso2": "LV",
+        "label": "Latvia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 233.49,
+        "latestYoyPct": 11.4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 219.79,
+            "yoyPct": 7.9
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 223.11,
+            "yoyPct": 10.5
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 224.65,
+            "yoyPct": 10.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 233.49,
+            "yoyPct": 11.4
+          }
+        ]
+      },
+      "LT": {
+        "eurostatGeo": "LT",
+        "iso2": "LT",
+        "label": "Lithuania",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 291.02,
+        "latestYoyPct": 14.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 262.01,
+            "yoyPct": 10.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 268.22,
+            "yoyPct": 10.8
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 277.17,
+            "yoyPct": 11.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 291.02,
+            "yoyPct": 14.3
+          }
+        ]
+      },
+      "LU": {
+        "eurostatGeo": "LU",
+        "iso2": "LU",
+        "label": "Luxembourg",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 166.4,
+        "latestYoyPct": -2.2,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 163.99,
+            "yoyPct": 1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 164.04,
+            "yoyPct": -0.1
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 164.58,
+            "yoyPct": 1.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 166.4,
+            "yoyPct": -2.2
+          }
+        ]
+      },
+      "HU": {
+        "eurostatGeo": "HU",
+        "iso2": "HU",
+        "label": "Hungary",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 389.61,
+        "latestYoyPct": 10.2,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 377.09,
+            "yoyPct": 21.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 389.63,
+            "yoyPct": 21
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 394.98,
+            "yoyPct": 14.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 389.61,
+            "yoyPct": 10.2
+          }
+        ]
+      },
+      "MT": {
+        "eurostatGeo": "MT",
+        "iso2": "MT",
+        "label": "Malta",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 183.86,
+        "latestYoyPct": 6.9,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 175.11,
+            "yoyPct": 6
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 177.69,
+            "yoyPct": 6.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 180.93,
+            "yoyPct": 6.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 183.86,
+            "yoyPct": 6.9
+          }
+        ]
+      },
+      "NL": {
+        "eurostatGeo": "NL",
+        "iso2": "NL",
+        "label": "Netherlands",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 222.62,
+        "latestYoyPct": 4.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 217.95,
+            "yoyPct": 7.9
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 219.02,
+            "yoyPct": 6.2
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 221.43,
+            "yoyPct": 5.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 222.62,
+            "yoyPct": 4.3
+          }
+        ]
+      },
+      "AT": {
+        "eurostatGeo": "AT",
+        "iso2": "AT",
+        "label": "Austria",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 175.42,
+        "latestYoyPct": 5.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 167.87,
+            "yoyPct": 1.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 168.24,
+            "yoyPct": 3.1
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 169.8,
+            "yoyPct": 2.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 175.42,
+            "yoyPct": 5.1
+          }
+        ]
+      },
+      "PL": {
+        "eurostatGeo": "PL",
+        "iso2": "PL",
+        "label": "Poland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 229.22,
+        "latestYoyPct": 6.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 217.54,
+            "yoyPct": 4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.82,
+            "yoyPct": 4.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 225.89,
+            "yoyPct": 5.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 229.22,
+            "yoyPct": 6.3
+          }
+        ]
+      },
+      "PT": {
+        "eurostatGeo": "PT",
+        "iso2": "PT",
+        "label": "Portugal",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 301.43,
+        "latestYoyPct": 16.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 269.35,
+            "yoyPct": 17.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 280.21,
+            "yoyPct": 18.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 290.98,
+            "yoyPct": 17.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 301.43,
+            "yoyPct": 16.5
+          }
+        ]
+      },
+      "RO": {
+        "eurostatGeo": "RO",
+        "iso2": "RO",
+        "label": "Romania",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 182.04,
+        "latestYoyPct": 12.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 166.14,
+            "yoyPct": 6.6
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 168.99,
+            "yoyPct": 6.7
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 174.41,
+            "yoyPct": 7.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 182.04,
+            "yoyPct": 12.1
+          }
+        ]
+      },
+      "SI": {
+        "eurostatGeo": "SI",
+        "iso2": "SI",
+        "label": "Slovenia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 234.23,
+        "latestYoyPct": 9.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 215.89,
+            "yoyPct": 7.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.92,
+            "yoyPct": 7.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 227.45,
+            "yoyPct": 9.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 234.23,
+            "yoyPct": 9.1
+          }
+        ]
+      },
+      "SK": {
+        "eurostatGeo": "SK",
+        "iso2": "SK",
+        "label": "Slovakia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 225.91,
+        "latestYoyPct": 13.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 208.52,
+            "yoyPct": 13.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 214.92,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 222.7,
+            "yoyPct": 14.4
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 225.91,
+            "yoyPct": 13.6
+          }
+        ]
+      },
+      "FI": {
+        "eurostatGeo": "FI",
+        "iso2": "FI",
+        "label": "Finland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 97.5,
+        "latestYoyPct": -2.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 98.7,
+            "yoyPct": -2.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 98.02,
+            "yoyPct": -2.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 97.19,
+            "yoyPct": -2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 97.5,
+            "yoyPct": -2.7
+          }
+        ]
+      },
+      "SE": {
+        "eurostatGeo": "SE",
+        "iso2": "SE",
+        "label": "Sweden",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 139.35,
+        "latestYoyPct": 4.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 133.4,
+            "yoyPct": 0.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 134,
+            "yoyPct": 1.2
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 136.76,
+            "yoyPct": 2.6
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 139.35,
+            "yoyPct": 4.8
+          }
+        ]
+      },
+      "IS": {
+        "eurostatGeo": "IS",
+        "iso2": "IS",
+        "label": "Iceland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 269.51,
+        "latestYoyPct": 2.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 265.13,
+            "yoyPct": 3.5
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 266.4,
+            "yoyPct": 3.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 265.73,
+            "yoyPct": 2.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 269.51,
+            "yoyPct": 2.7
+          }
+        ]
+      },
+      "NO": {
+        "eurostatGeo": "NO",
+        "iso2": "NO",
+        "label": "Norway",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 170.02,
+        "latestYoyPct": 4.2,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 162.28,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 161.36,
+            "yoyPct": 5.7
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 167.25,
+            "yoyPct": 4.6
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 170.02,
+            "yoyPct": 4.2
+          }
+        ]
+      },
+      "CH": {
+        "eurostatGeo": "CH",
+        "iso2": "CH",
+        "label": "Switzerland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": null,
+        "latestYoyPct": 3.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": null,
+            "yoyPct": 5.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": null,
+            "yoyPct": 3.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": null,
+            "yoyPct": 4.7
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": null,
+            "yoyPct": 3.5
+          }
+        ]
+      },
+      "GB": {
+        "eurostatGeo": "UK",
+        "iso2": "GB",
+        "label": "United Kingdom",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "TR": {
+        "eurostatGeo": "TR",
+        "iso2": "TR",
+        "label": "Türkiye",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      }
+    }
+  },
+  "liveFeeds": {
+    "franceDvf": {
+      "country": "FR",
+      "name": "DGFiP Geo-DVF Open Deed CSV Index",
+      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 953,
+      "releaseYears": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "latestYear": "2025",
+      "confidenceTier": "official_deed"
+    },
+    "ukHmlr": {
+      "country": "GB",
+      "name": "HM Land Registry Price Paid Data (PPD)",
+      "url": "https://landregistry.data.gov.uk/app/root/doc/ppd",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1055,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok",
+      "sparqlEndpoint": "https://landregistry.data.gov.uk/landregistry/query",
+      "sparqlTemplate": "PREFIX lrppi: <http://landregistry.data.gov.uk/def/ppi/>\nPREFIX lrcommon: <http://landregistry.data.gov.uk/def/common/>\nSELECT ?date ?amount ?paon ?street ?town ?postcode\nWHERE {\n  ?trans lrppi:pricePaid ?amount ;\n         lrppi:transactionDate ?date ;\n         lrppi:propertyAddress ?addr .\n  ?addr lrcommon:postcode ?postcode .\n  OPTIONAL { ?addr lrcommon:paon ?paon }\n  OPTIONAL { ?addr lrcommon:street ?street }\n  OPTIONAL { ?addr lrcommon:town ?town }\n  FILTER(STRSTARTS(?postcode, \"{{POSTCODE_PREFIX}}\"))\n}\nORDER BY DESC(?date)\nLIMIT 50"
+    },
+    "spainIne": {
+      "country": "ES",
+      "name": "INE Spain House Price Index (IPV, table 25171)",
+      "url": "https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1714,
+      "seriesCount": 240,
+      "latestYear": 2025,
+      "latestPeriodCode": 22,
+      "nationalIndex": 186.75,
+      "nationalYoyPct": 12.9,
+      "nationalQoqPct": 1.8,
+      "confidenceTier": "official_deed"
+    },
+    "portugalIne": {
+      "country": "PT",
+      "name": "INE Portugal Bank Valuation Survey (0010042)",
+      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1025,
+      "latestPeriod": "November 2023",
+      "municipalityRowsWithValues": 426,
+      "portugalMedianEurSqm": 1530,
+      "lisboaMedianEurSqm": 3667,
+      "portoMedianEurSqm": 2328,
+      "confidenceTier": "official_deed"
+    },
+    "usFhfa": {
+      "country": "US",
+      "name": "FHFA House Price Index Master CSV",
+      "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1159,
+      "contentLengthBytes": 17265646,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    }
+  },
+  "registryProbes": [
+    {
+      "country": "IT",
+      "name": "Agenzia delle Entrate OMI Quotazioni",
+      "url": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1162,
+      "contentLengthBytes": 20,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "AE",
+      "name": "Dubai Land Department (DLD) Open Data",
+      "url": "https://dubailand.gov.ae/en/open-data/real-estate-data/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1493,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "US",
+      "name": "FHFA House Price Index Master CSV",
+      "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1159,
+      "contentLengthBytes": 17265646,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "GB",
+      "name": "HM Land Registry Price Paid Data (PPD)",
+      "url": "https://landregistry.data.gov.uk/app/root/doc/ppd",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 1055,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "HR",
+      "name": "Croatia OSS Land Registry (Uredjena Zemlja)",
+      "url": "https://oss.uredjenazemlja.hr/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 838,
+      "contentLengthBytes": 19503,
+      "lastModified": "Thu, 17 Dec 2026 13:32:20 GMT",
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "BG",
+      "name": "NSI Housing Price Index",
+      "url": "https://www.nsi.bg/en/content/3170/housing-price-statistics",
+      "httpStatus": 429,
+      "reachable": false,
+      "latencyMs": 224,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "bot_or_rate_limited_use_crawl4ai"
+    },
+    {
+      "country": "BG",
+      "name": "AGKK Cadastre (KAIS)",
+      "url": "https://kais.cadastre.bg/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 233,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "GR",
+      "name": "Bank of Greece Residential Index",
+      "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
+      "httpStatus": 403,
+      "reachable": false,
+      "latencyMs": 706,
+      "contentLengthBytes": 542,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "bot_or_rate_limited_use_crawl4ai"
+    },
+    {
+      "country": "SI",
+      "name": "GURS ETN / e-Prostor",
+      "url": "https://www.e-prostor.gov.si/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 328,
+      "contentLengthBytes": 40673,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "RS",
+      "name": "RGZ Republic Geodetic Authority",
+      "url": "https://www.rgz.gov.rs/",
+      "httpStatus": 200,
+      "reachable": true,
+      "latencyMs": 796,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "direct_ok"
+    },
+    {
+      "country": "MK",
+      "name": "AKN Cadastre OSSP",
+      "url": "https://ossp.katastar.gov.mk/",
+      "httpStatus": null,
+      "reachable": false,
+      "latencyMs": 8001,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
+      "note": "timeout_use_crawl4ai"
+    }
+  ],
+  "priorityMarkets": [
+    {
+      "iso2": "FR",
+      "name": "France",
+      "currency": "EUR",
+      "eurostatGeo": "FR",
+      "closingCosts": {
+        "transferTaxPct": 5.8,
+        "notaryRegistryPct": 1.9,
+        "legalTechEur": 1200,
+        "buyerBrokerTypicalPct": 4.5,
+        "notes": "Frais de notaire average 7.5%-8% on resale (droits de mutation + emoluments), 2%-3% on VEFA new-build."
+      },
+      "foreignBuyerRule": "No nationality restrictions on residential ownership. Non-residents must declare source of funds under TRACFIN AML rules and hold an EU/SEPA or notaire escrow transfer path.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "seloger.com",
+        "leboncoin.fr",
+        "bienici.com",
+        "pap.fr",
+        "logic-immo.com"
+      ],
+      "brokerLocale": "fr-FR",
+      "officialDeedSources": [
+        {
+          "name": "DGFiP DVF (Demandes de Valeurs Foncieres)",
+          "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/",
+          "accessType": "open_bulk_csv",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Eurostat prc_hpi_q (FR)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=FR",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "FR",
+        "iso2": "FR",
+        "label": "France",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 125.54,
+        "latestYoyPct": -0.8,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 128.48,
+            "yoyPct": 0.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 127.46,
+            "yoyPct": 0.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 126.56,
+            "yoyPct": 0
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 125.54,
+            "yoyPct": -0.8
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "eurostatGeo": "UK",
+      "closingCosts": {
+        "transferTaxPct": 5,
+        "notaryRegistryPct": 0.4,
+        "legalTechEur": 2800,
+        "buyerBrokerTypicalPct": 0,
+        "notes": "SDLT (England/NI), LBTT (Scotland), or LTT (Wales) is banded; +2% non-UK resident surcharge applies in England/NI. Seller typically pays estate agent fee."
+      },
+      "foreignBuyerRule": "No general nationality restriction on freehold or leasehold residential purchases. Non-UK residents face a 2% SDLT surcharge in England/NI; overseas entities buying UK land must register on the Companies House Register of Overseas Entities.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "rightmove.co.uk",
+        "zoopla.co.uk",
+        "onthemarket.com",
+        "primelocation.com"
+      ],
+      "brokerLocale": "en-GB",
+      "officialDeedSources": [
+        {
+          "name": "HM Land Registry Price Paid Data (PPD)",
+          "url": "https://landregistry.data.gov.uk/app/root/doc/ppd",
+          "accessType": "open_sparql_csv",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "UK House Price Index (HM Land Registry / ONS)",
+          "url": "https://landregistry.data.gov.uk/app/ukhpi",
+          "accessType": "open_sparql_csv",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "UK",
+        "iso2": "GB",
+        "label": "United Kingdom",
+        "reportedInEurostatPrcHpiQ": false,
+        "latestPeriod": null,
+        "latestIndex2015": null,
+        "latestYoyPct": null,
+        "quarters": []
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "IT",
+      "name": "Italy",
+      "currency": "EUR",
+      "eurostatGeo": "IT",
+      "closingCosts": {
+        "transferTaxPct": 9,
+        "notaryRegistryPct": 2,
+        "legalTechEur": 2200,
+        "buyerBrokerTypicalPct": 3,
+        "notes": "Imposta di registro is 9% on cadastral value for second homes (2% prima casa); VAT 4%/10% on developer new-builds. Buyer broker commission typically 3%-4% + VAT."
+      },
+      "foreignBuyerRule": "EU/EEA citizens buy freely. Non-EU citizens require bilateral reciprocity (condizione di reciprocita) verified by the Ministry of Foreign Affairs unless holding a valid Italian permesso di soggiorno.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "immobiliare.it",
+        "idealista.it",
+        "casa.it",
+        "subito.it"
+      ],
+      "brokerLocale": "it-IT",
+      "officialDeedSources": [
+        {
+          "name": "Agenzia delle Entrate OMI Quotazioni Immobiliari",
+          "url": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari",
+          "accessType": "open_portal_csv",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Eurostat prc_hpi_q (IT)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=IT",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "IT",
+        "iso2": "IT",
+        "label": "Italy",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 121,
+        "latestYoyPct": 4,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 117,
+            "yoyPct": 3.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 118,
+            "yoyPct": 4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 119.1,
+            "yoyPct": 5.1
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 121,
+            "yoyPct": 4
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "ES",
+      "name": "Spain",
+      "currency": "EUR",
+      "eurostatGeo": "ES",
+      "closingCosts": {
+        "transferTaxPct": 8,
+        "notaryRegistryPct": 1.5,
+        "legalTechEur": 1800,
+        "buyerBrokerTypicalPct": 0,
+        "notes": "ITP ranges from 6% (Madrid) to 10% (Catalonia/Valencia) on resale; 10% IVA + 1%-1.5% AJD on new-builds. Seller usually pays agency commission."
+      },
+      "foreignBuyerRule": "Foreigners may purchase residential property freely after obtaining a Spanish NIE (Numero de Identidad de Extranjero) and opening a compliant bank account. Military-zone rural land requires Defense Ministry authorization for non-EU nationals.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "idealista.com",
+        "fotocasa.es",
+        "habitaclia.com",
+        "pisos.com"
+      ],
+      "brokerLocale": "es-ES",
+      "officialDeedSources": [
+        {
+          "name": "INE Indice de Precios de Vivienda (IPV)",
+          "url": "https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2",
+          "accessType": "open_json_api",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Eurostat prc_hpi_q (ES)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=ES",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "ES",
+        "iso2": "ES",
+        "label": "Spain",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 200.6,
+        "latestYoyPct": 12.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 184.06,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 187.45,
+            "yoyPct": 12.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 194.06,
+            "yoyPct": 12.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 200.6,
+            "yoyPct": 12.1
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "PT",
+      "name": "Portugal",
+      "currency": "EUR",
+      "eurostatGeo": "PT",
+      "closingCosts": {
+        "transferTaxPct": 6,
+        "notaryRegistryPct": 1.3,
+        "legalTechEur": 1800,
+        "buyerBrokerTypicalPct": 0,
+        "notes": "IMT is progressive up to 6%-7.5% plus 0.8% Imposto do Selo (stamp duty). Seller typically pays AMI-licensed broker fee."
+      },
+      "foreignBuyerRule": "No nationality restrictions on residential ownership. Foreign buyers need a Portuguese NIF (tax number) and fiscal representative if resident outside the EU/EEA without digital notification enrollment.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "idealista.pt",
+        "imovirtual.com",
+        "casa.sapo.pt",
+        "supercasa.pt"
+      ],
+      "brokerLocale": "pt-PT",
+      "officialDeedSources": [
+        {
+          "name": "INE Portugal Bank Valuation Survey (0010042)",
+          "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
+          "accessType": "open_json_api",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Eurostat prc_hpi_q (PT)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PT",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "PT",
+        "iso2": "PT",
+        "label": "Portugal",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 301.43,
+        "latestYoyPct": 16.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 269.35,
+            "yoyPct": 17.7
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 280.21,
+            "yoyPct": 18.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 290.98,
+            "yoyPct": 17.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 301.43,
+            "yoyPct": 16.5
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "DE",
+      "name": "Germany",
+      "currency": "EUR",
+      "eurostatGeo": "DE",
+      "closingCosts": {
+        "transferTaxPct": 5.5,
+        "notaryRegistryPct": 2,
+        "legalTechEur": 1800,
+        "buyerBrokerTypicalPct": 3.57,
+        "notes": "Grunderwerbsteuer varies by state (3.5% Bavaria to 6.5% NRW/Brandenburg/Schleswig-Holstein). Residential broker commission is split 50/50 by law (typically 3.57% incl. VAT each)."
+      },
+      "foreignBuyerRule": "No nationality or residency restrictions on buying German residential real estate. Notarization before a German Notar and strict Geldwaschegesetz (GwG) AML verification apply.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "immobilienscout24.de",
+        "immowelt.de",
+        "kleinanzeigen.de"
+      ],
+      "brokerLocale": "de-DE",
+      "officialDeedSources": [
+        {
+          "name": "Eurostat prc_hpi_q (DE)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=DE",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Destatis Hauserpreisindex & Gutachterausschusse BORIS",
+          "url": "https://www.destatis.de/EN/Themes/Economy/Prices/Construction-Prices-And-Real-Property-Prices/_node.html",
+          "accessType": "open_portal",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "DE",
+        "iso2": "DE",
+        "label": "Germany",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 153.5,
+        "latestYoyPct": 0.6,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 153.7,
+            "yoyPct": 3.2
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 153,
+            "yoyPct": 2.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 153.1,
+            "yoyPct": 1.2
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 153.5,
+            "yoyPct": 0.6
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "NL",
+      "name": "Netherlands",
+      "currency": "EUR",
+      "eurostatGeo": "NL",
+      "closingCosts": {
+        "transferTaxPct": 2,
+        "notaryRegistryPct": 1.2,
+        "legalTechEur": 1600,
+        "buyerBrokerTypicalPct": 1.25,
+        "notes": "Overdrachtsbelasting is 2% for owner-occupiers (0% first-time buyers under 35 below cap) and 10.4% for investors/second homes."
+      },
+      "foreignBuyerRule": "No nationality restrictions on residential ownership. Municipalities in major cities enforce zelfbewoningsplicht (owner-occupancy rules) and opkoopbescherming (buy-to-let bans below WOZ thresholds).",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "funda.nl",
+        "pararius.com",
+        "jaap.nl"
+      ],
+      "brokerLocale": "nl-NL",
+      "officialDeedSources": [
+        {
+          "name": "Kadaster / CBS Existing Own Homes Price Index",
+          "url": "https://opendata.cbs.nl/statline/#/CBS/en/",
+          "accessType": "open_odata_api",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Eurostat prc_hpi_q (NL)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=NL",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "NL",
+        "iso2": "NL",
+        "label": "Netherlands",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 222.62,
+        "latestYoyPct": 4.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 217.95,
+            "yoyPct": 7.9
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 219.02,
+            "yoyPct": 6.2
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 221.43,
+            "yoyPct": 5.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 222.62,
+            "yoyPct": 4.3
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "PL",
+      "name": "Poland",
+      "currency": "PLN",
+      "eurostatGeo": "PL",
+      "closingCosts": {
+        "transferTaxPct": 2,
+        "notaryRegistryPct": 1.2,
+        "legalTechEur": 1200,
+        "buyerBrokerTypicalPct": 2.5,
+        "notes": "PCC transfer tax is 2% on secondary market (0% for first-time residential buyers); primary market developer sales carry 8% VAT included in price."
+      },
+      "foreignBuyerRule": "EU/EEA and Swiss citizens buy freely. Non-EU citizens may buy apartments (lokal mieszkalny) without a permit, but buying detached houses with land or border-zone properties requires a Ministry of Interior (MSWiA) permit.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "otodom.pl",
+        "olx.pl",
+        "morizon.pl",
+        "gratka.pl"
+      ],
+      "brokerLocale": "pl-PL",
+      "officialDeedSources": [
+        {
+          "name": "Eurostat prc_hpi_q (PL)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PL",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "NBP & GUS Residential Property Price Indices",
+          "url": "https://nbp.pl/en/publications/real-estate-market-reports/",
+          "accessType": "open_portal",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "PL",
+        "iso2": "PL",
+        "label": "Poland",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 229.22,
+        "latestYoyPct": 6.3,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 217.54,
+            "yoyPct": 4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.82,
+            "yoyPct": 4.3
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 225.89,
+            "yoyPct": 5.9
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 229.22,
+            "yoyPct": 6.3
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "SI",
+      "name": "Slovenia",
+      "currency": "EUR",
+      "eurostatGeo": "SI",
+      "closingCosts": {
+        "transferTaxPct": 2,
+        "notaryRegistryPct": 0.7,
+        "legalTechEur": 1500,
+        "buyerBrokerTypicalPct": 2,
+        "notes": "2% DPN transfer tax (traditionally paid by seller, negotiable); 9.5% VAT on new-builds. Statutory total broker cap is 4% (often split 2%/2%)."
+      },
+      "foreignBuyerRule": "EU/EEA/OECD citizens buy freely. Non-EU/OECD citizens require bilateral reciprocity approval from the Ministry of Justice or purchase via a Slovenian d.o.o. company.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "nepremicnine.net",
+        "bolha.com"
+      ],
+      "brokerLocale": "sl-SI",
+      "officialDeedSources": [
+        {
+          "name": "GURS ETN / e-Prostor",
+          "url": "https://www.e-prostor.gov.si/",
+          "accessType": "open_portal_csv",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Eurostat prc_hpi_q (SI)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=SI",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "SI",
+        "iso2": "SI",
+        "label": "Slovenia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 234.23,
+        "latestYoyPct": 9.1,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 215.89,
+            "yoyPct": 7.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.92,
+            "yoyPct": 7.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 227.45,
+            "yoyPct": 9.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 234.23,
+            "yoyPct": 9.1
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "currency": "EUR",
+      "eurostatGeo": "BG",
+      "closingCosts": {
+        "transferTaxPct": 3,
+        "notaryRegistryPct": 1.5,
+        "legalTechEur": 1200,
+        "buyerBrokerTypicalPct": 3,
+        "notes": "Municipal acquisition tax is 2.5%-3.5% depending on municipality (3.0% in Sofia/Burgas/Varna). Bulgaria adopted the EUR / fixed BGN peg."
+      },
+      "foreignBuyerRule": "Foreign individuals of any nationality may buy apartments (without land). Non-EU citizens cannot own land directly in their personal name and must acquire land/houses through a Bulgarian EOOD company.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "imot.bg",
+        "alo.bg",
+        "homes.bg"
+      ],
+      "brokerLocale": "bg-BG",
+      "officialDeedSources": [
+        {
+          "name": "Eurostat prc_hpi_q (BG)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "NSI Housing Price Index",
+          "url": "https://www.nsi.bg/en/content/3170/housing-price-statistics",
+          "accessType": "portal_rate_limited",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "AGKK Cadastre (KAIS)",
+          "url": "https://kais.cadastre.bg/",
+          "accessType": "cadastre_portal",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "BG",
+        "iso2": "BG",
+        "label": "Bulgaria",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 284.8,
+        "latestYoyPct": 15.5,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 256.01,
+            "yoyPct": 15.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 256.71,
+            "yoyPct": 12.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 272.63,
+            "yoyPct": 14.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 284.8,
+            "yoyPct": 15.5
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "GR",
+      "name": "Greece",
+      "currency": "EUR",
+      "eurostatGeo": "EL",
+      "closingCosts": {
+        "transferTaxPct": 3.09,
+        "notaryRegistryPct": 2.2,
+        "legalTechEur": 2200,
+        "buyerBrokerTypicalPct": 2,
+        "notes": "3.09% transfer tax (3% + 3% municipal surcharge) on objective or contract value (whichever is higher). 24% VAT on new-builds suspended through statutory extensions."
+      },
+      "foreignBuyerRule": "EU/EEA citizens buy freely. Non-EU citizens can buy freely except in designated border regions (requires local committee clearance). Golden Visa thresholds are EUR 800k in Attica/Thessaloniki/large islands, EUR 400k elsewhere, and EUR 250k for commercial-to-residential conversions or listed restorations.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "spitogatos.gr",
+        "xe.gr",
+        "plot.gr"
+      ],
+      "brokerLocale": "el-GR",
+      "officialDeedSources": [
+        {
+          "name": "Bank of Greece Residential Property Price Index",
+          "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
+          "accessType": "portal_bot_protected",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": null,
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "RS",
+      "name": "Serbia",
+      "currency": "RSD",
+      "eurostatGeo": "RS",
+      "closingCosts": {
+        "transferTaxPct": 2.5,
+        "notaryRegistryPct": 0.7,
+        "legalTechEur": 1200,
+        "buyerBrokerTypicalPct": 2,
+        "notes": "2.5% absolute rights transfer tax on resale; 10% VAT on developer first sale. Residential listings in Belgrade/Novi Sad are quoted in EUR."
+      },
+      "foreignBuyerRule": "Foreign individuals may acquire residential apartments and houses under bilateral reciprocity (which covers EU, US, UK, Russia, and most countries). Foreign individuals cannot own agricultural land directly.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "4zida.rs",
+        "halooglasi.com",
+        "cityexpert.rs",
+        "nekretnine.rs"
+      ],
+      "brokerLocale": "sr-Latn-RS",
+      "officialDeedSources": [
+        {
+          "name": "RGZ Republic Geodetic Authority Market Index & eKatastar",
+          "url": "https://www.rgz.gov.rs/",
+          "accessType": "national_registry",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": null,
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "currency": "MKD",
+      "eurostatGeo": "MK",
+      "closingCosts": {
+        "transferTaxPct": 3,
+        "notaryRegistryPct": 0.8,
+        "legalTechEur": 900,
+        "buyerBrokerTypicalPct": 2,
+        "notes": "Municipal property transfer tax is 2%-4% (3% standard in Skopje/Ohrid). New-build first sales carry 5% VAT."
+      },
+      "foreignBuyerRule": "EU and OECD citizens may buy apartments and construction land under the same terms as locals; non-EU/OECD citizens require bilateral reciprocity confirmation from the Ministry of Justice. Foreign individuals cannot own agricultural land directly.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "pazar3.mk",
+        "reklama5.mk"
+      ],
+      "brokerLocale": "mk-MK",
+      "officialDeedSources": [
+        {
+          "name": "AKN Agency for Real Estate Cadastre (OSSP)",
+          "url": "https://ossp.katastar.gov.mk/",
+          "accessType": "portal_timeout_crawl4ai",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": null,
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "HR",
+      "name": "Croatia",
+      "currency": "EUR",
+      "eurostatGeo": "HR",
+      "closingCosts": {
+        "transferTaxPct": 3,
+        "notaryRegistryPct": 0.6,
+        "legalTechEur": 1800,
+        "buyerBrokerTypicalPct": 3,
+        "notes": "3% Porez na promet nekretnina (RETT) on resale; 25% VAT included in new-build developer price (0% RETT)."
+      },
+      "foreignBuyerRule": "EU/EEA and Swiss citizens buy residential property on the same terms as Croatian citizens. Non-EU citizens require reciprocity approval from the Ministry of Justice and cannot buy agricultural or protected coastal land as individuals.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "njuskalo.hr",
+        "index.hr",
+        "crozilla.com",
+        "indomio.hr"
+      ],
+      "brokerLocale": "hr-HR",
+      "officialDeedSources": [
+        {
+          "name": "Eurostat prc_hpi_q (HR)",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=HR",
+          "accessType": "open_json_stat",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "DZS Croatia & eNekretnine",
+          "url": "https://oss.uredjenazemlja.hr/",
+          "accessType": "national_registry",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": {
+        "eurostatGeo": "HR",
+        "iso2": "HR",
+        "label": "Croatia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 252.62,
+        "latestYoyPct": 12.7,
+        "quarters": [
+          {
+            "period": "2025-Q3",
+            "index2015": 230.67,
+            "yoyPct": 13.3
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 238.27,
+            "yoyPct": 15.9
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 246.07,
+            "yoyPct": 14.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 252.62,
+            "yoyPct": 12.7
+          }
+        ]
+      },
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "AE",
+      "name": "United Arab Emirates (Dubai)",
+      "currency": "AED",
+      "eurostatGeo": null,
+      "closingCosts": {
+        "transferTaxPct": 4,
+        "notaryRegistryPct": 0.4,
+        "legalTechEur": 1500,
+        "buyerBrokerTypicalPct": 2,
+        "notes": "Dubai Land Department (DLD) transfer fee is 4% + AED 4,200 trustee fee + AED 580 title deed issuance. Agency fee is typically 2% + 5% VAT."
+      },
+      "foreignBuyerRule": "Foreign individuals of any nationality may own 100% freehold residential property in designated Dubai freehold zones (e.g., Dubai Marina, Downtown, Palm Jumeirah, JVC, Business Bay, Creek Harbour).",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "propertyfinder.ae",
+        "bayut.com",
+        "dubizzle.com"
+      ],
+      "brokerLocale": "en-AE",
+      "officialDeedSources": [
+        {
+          "name": "Dubai Land Department (DLD) Open Data",
+          "url": "https://dubailand.gov.ae/en/open-data/real-estate-data/",
+          "accessType": "open_portal_csv",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "Dubai Pulse Real Estate Transactions",
+          "url": "https://www.dubaipulse.gov.ae/organisation/dld",
+          "accessType": "open_portal_api",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": null,
+      "confidenceTier": "official_deed"
+    },
+    {
+      "iso2": "US",
+      "name": "United States",
+      "currency": "USD",
+      "eurostatGeo": null,
+      "closingCosts": {
+        "transferTaxPct": 0.5,
+        "notaryRegistryPct": 1,
+        "legalTechEur": 2500,
+        "buyerBrokerTypicalPct": 2.5,
+        "notes": "Transfer tax varies widely by state/county (0% in TX to ~2%+ in NYC/DC). Buyer closing costs average 2%-4% including title insurance, escrow, and inspections. Post-NAR settlement, buyer broker fees are explicitly negotiated."
+      },
+      "foreignBuyerRule": "Foreign nationals may purchase US residential real estate without citizenship or residency. Foreign sellers face FIRPTA withholding (15% of gross sale price) on exit, and all-cash LLC purchases trigger FinCEN residential real estate reporting.",
+      "mandatoryTitleChecksCount": 5,
+      "portals": [
+        "zillow.com",
+        "redfin.com",
+        "realtor.com",
+        "streeteasy.com"
+      ],
+      "brokerLocale": "en-US",
+      "officialDeedSources": [
+        {
+          "name": "FHFA House Price Index Master CSV",
+          "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+          "accessType": "open_bulk_csv",
+          "confidenceTier": "official_deed"
+        },
+        {
+          "name": "County Recorder / Assessor Public Rolls",
+          "url": "https://www.fhfa.gov/data/hpi",
+          "accessType": "county_public_records",
+          "confidenceTier": "official_deed"
+        }
+      ],
+      "eurostat": null,
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "rows": [
+    {
+      "record_type": "priority_market",
+      "iso2": "FR",
+      "eurostat_geo": "FR",
+      "market_name": "France",
+      "corridor_id": "fr-national",
+      "corridor": "France (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 5.8,
+      "notary_registry_pct": 1.9,
+      "legal_tech_eur": 1200,
+      "buyer_broker_typical_pct": 4.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 125.54,
+      "eurostat_yoy_pct": -0.8,
+      "national_metric_label": "dvf_latest_release_year",
+      "national_metric_value": "2025",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://files.data.gouv.fr/geo-dvf/latest/csv/",
+      "authority": "DGFiP DVF (Demandes de Valeurs Foncieres)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "GB",
+      "eurostat_geo": "UK",
+      "market_name": "United Kingdom",
+      "corridor_id": "gb-national",
+      "corridor": "United Kingdom (National)",
+      "currency": "GBP",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 2800,
+      "buyer_broker_typical_pct": 0,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://landregistry.data.gov.uk/app/root/doc/ppd",
+      "authority": "HM Land Registry Price Paid Data (PPD)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "IT",
+      "eurostat_geo": "IT",
+      "market_name": "Italy",
+      "corridor_id": "it-national",
+      "corridor": "Italy (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 9,
+      "notary_registry_pct": 2,
+      "legal_tech_eur": 2200,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 121,
+      "eurostat_yoy_pct": 4,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "121",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari",
+      "authority": "Agenzia delle Entrate OMI Quotazioni Immobiliari"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "ES",
+      "eurostat_geo": "ES",
+      "market_name": "Spain",
+      "corridor_id": "es-national",
+      "corridor": "Spain (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 8,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 0,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 200.6,
+      "eurostat_yoy_pct": 12.1,
+      "national_metric_label": "ine_ipv_national_index",
+      "national_metric_value": "186.75",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2",
+      "authority": "INE Indice de Precios de Vivienda (IPV)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "PT",
+      "eurostat_geo": "PT",
+      "market_name": "Portugal",
+      "corridor_id": "pt-national",
+      "corridor": "Portugal (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": 1530,
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 6,
+      "notary_registry_pct": 1.3,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 0,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 301.43,
+      "eurostat_yoy_pct": 16.5,
+      "national_metric_label": "ine_bank_eval_median_eur_sqm",
+      "national_metric_value": "1530",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
+      "authority": "INE Portugal Bank Valuation Survey (0010042)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "DE",
+      "eurostat_geo": "DE",
+      "market_name": "Germany",
+      "corridor_id": "de-national",
+      "corridor": "Germany (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 5.5,
+      "notary_registry_pct": 2,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 3.57,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 153.5,
+      "eurostat_yoy_pct": 0.6,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "153.5",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=DE",
+      "authority": "Eurostat prc_hpi_q (DE)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "NL",
+      "eurostat_geo": "NL",
+      "market_name": "Netherlands",
+      "corridor_id": "nl-national",
+      "corridor": "Netherlands (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 2,
+      "notary_registry_pct": 1.2,
+      "legal_tech_eur": 1600,
+      "buyer_broker_typical_pct": 1.25,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 222.62,
+      "eurostat_yoy_pct": 4.3,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "222.62",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://opendata.cbs.nl/statline/#/CBS/en/",
+      "authority": "Kadaster / CBS Existing Own Homes Price Index"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "PL",
+      "eurostat_geo": "PL",
+      "market_name": "Poland",
+      "corridor_id": "pl-national",
+      "corridor": "Poland (National)",
+      "currency": "PLN",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 2,
+      "notary_registry_pct": 1.2,
+      "legal_tech_eur": 1200,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 229.22,
+      "eurostat_yoy_pct": 6.3,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "229.22",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PL",
+      "authority": "Eurostat prc_hpi_q (PL)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "SI",
+      "eurostat_geo": "SI",
+      "market_name": "Slovenia",
+      "corridor_id": "si-national",
+      "corridor": "Slovenia (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 2,
+      "notary_registry_pct": 0.7,
+      "legal_tech_eur": 1500,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "234.23",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.e-prostor.gov.si/",
+      "authority": "GURS ETN / e-Prostor"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-national",
+      "corridor": "Bulgaria (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1200,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "284.8",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG",
+      "authority": "Eurostat prc_hpi_q (BG)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "GR",
+      "eurostat_geo": "EL",
+      "market_name": "Greece",
+      "corridor_id": "gr-national",
+      "corridor": "Greece (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 2.2,
+      "legal_tech_eur": 2200,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
+      "authority": "Bank of Greece Residential Property Price Index"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "RS",
+      "eurostat_geo": "RS",
+      "market_name": "Serbia",
+      "corridor_id": "rs-national",
+      "corridor": "Serbia (National)",
+      "currency": "RSD",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.7,
+      "legal_tech_eur": 1200,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.rgz.gov.rs/",
+      "authority": "RGZ Republic Geodetic Authority Market Index & eKatastar"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "MK",
+      "eurostat_geo": "MK",
+      "market_name": "North Macedonia",
+      "corridor_id": "mk-national",
+      "corridor": "North Macedonia (National)",
+      "currency": "MKD",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.8,
+      "legal_tech_eur": 900,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ossp.katastar.gov.mk/",
+      "authority": "AKN Agency for Real Estate Cadastre (OSSP)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "HR",
+      "eurostat_geo": "HR",
+      "market_name": "Croatia",
+      "corridor_id": "hr-national",
+      "corridor": "Croatia (National)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.6,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 252.62,
+      "eurostat_yoy_pct": 12.7,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "252.62",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=HR",
+      "authority": "Eurostat prc_hpi_q (HR)"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "AE",
+      "eurostat_geo": "",
+      "market_name": "United Arab Emirates (Dubai)",
+      "corridor_id": "ae-national",
+      "corridor": "United Arab Emirates (Dubai) (National)",
+      "currency": "AED",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 1500,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://dubailand.gov.ae/en/open-data/real-estate-data/",
+      "authority": "Dubai Land Department (DLD) Open Data"
+    },
+    {
+      "record_type": "priority_market",
+      "iso2": "US",
+      "eurostat_geo": "",
+      "market_name": "United States",
+      "corridor_id": "us-national",
+      "corridor": "United States (National)",
+      "currency": "USD",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 0.5,
+      "notary_registry_pct": 1,
+      "legal_tech_eur": 2500,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "fhfa_hpi_master_csv_bytes",
+      "national_metric_value": "17265646",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+      "authority": "FHFA House Price Index Master CSV"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EU",
+      "eurostat_geo": "EU",
+      "market_name": "European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020)",
+      "corridor_id": "eu-eurostat",
+      "corridor": "European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 167.65,
+      "eurostat_yoy_pct": 4.7,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "167.65",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EU27_2020",
+      "eurostat_geo": "EU27_2020",
+      "market_name": "European Union - 27 countries (from 2020)",
+      "corridor_id": "eu27_2020-eurostat",
+      "corridor": "European Union - 27 countries (from 2020) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 168.56,
+      "eurostat_yoy_pct": 4.7,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "168.56",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EU28",
+      "eurostat_geo": "EU28",
+      "market_name": "European Union - 28 countries (2013-2020)",
+      "corridor_id": "eu28-eurostat",
+      "corridor": "European Union - 28 countries (2013-2020) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "ai_estimate",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EA",
+      "eurostat_geo": "EA",
+      "market_name": "Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026)",
+      "corridor_id": "ea-eurostat",
+      "corridor": "Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 158.77,
+      "eurostat_yoy_pct": 4,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "158.77",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EA21",
+      "eurostat_geo": "EA21",
+      "market_name": "Euro area – 21 countries (from 2026)",
+      "corridor_id": "ea21-eurostat",
+      "corridor": "Euro area – 21 countries (from 2026) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 159.88,
+      "eurostat_yoy_pct": 4,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "159.88",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EA20",
+      "eurostat_geo": "EA20",
+      "market_name": "Euro area – 20 countries (2023-2025)",
+      "corridor_id": "ea20-eurostat",
+      "corridor": "Euro area – 20 countries (2023-2025) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 158.81,
+      "eurostat_yoy_pct": 3.8,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "158.81",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EA19",
+      "eurostat_geo": "EA19",
+      "market_name": "Euro area - 19 countries  (2015-2022)",
+      "corridor_id": "ea19-eurostat",
+      "corridor": "Euro area - 19 countries  (2015-2022) (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 158.18,
+      "eurostat_yoy_pct": 3.8,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "158.18",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "BE",
+      "eurostat_geo": "BE",
+      "market_name": "Belgium",
+      "corridor_id": "be-eurostat",
+      "corridor": "Belgium (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 145.99,
+      "eurostat_yoy_pct": 2.1,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "145.99",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "CZ",
+      "eurostat_geo": "CZ",
+      "market_name": "Czechia",
+      "corridor_id": "cz-eurostat",
+      "corridor": "Czechia (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 263.9,
+      "eurostat_yoy_pct": 8.6,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "263.9",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "DK",
+      "eurostat_geo": "DK",
+      "market_name": "Denmark",
+      "corridor_id": "dk-eurostat",
+      "corridor": "Denmark (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 165.56,
+      "eurostat_yoy_pct": 9.4,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "165.56",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "EE",
+      "eurostat_geo": "EE",
+      "market_name": "Estonia",
+      "corridor_id": "ee-eurostat",
+      "corridor": "Estonia (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 236.72,
+      "eurostat_yoy_pct": 5.8,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "236.72",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "IE",
+      "eurostat_geo": "IE",
+      "market_name": "Ireland",
+      "corridor_id": "ie-eurostat",
+      "corridor": "Ireland (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 205.94,
+      "eurostat_yoy_pct": 6,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "205.94",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "CY",
+      "eurostat_geo": "CY",
+      "market_name": "Cyprus",
+      "corridor_id": "cy-eurostat",
+      "corridor": "Cyprus (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 159.13,
+      "eurostat_yoy_pct": 7.9,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "159.13",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "LV",
+      "eurostat_geo": "LV",
+      "market_name": "Latvia",
+      "corridor_id": "lv-eurostat",
+      "corridor": "Latvia (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 233.49,
+      "eurostat_yoy_pct": 11.4,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "233.49",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "LT",
+      "eurostat_geo": "LT",
+      "market_name": "Lithuania",
+      "corridor_id": "lt-eurostat",
+      "corridor": "Lithuania (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 291.02,
+      "eurostat_yoy_pct": 14.3,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "291.02",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "LU",
+      "eurostat_geo": "LU",
+      "market_name": "Luxembourg",
+      "corridor_id": "lu-eurostat",
+      "corridor": "Luxembourg (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 166.4,
+      "eurostat_yoy_pct": -2.2,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "166.4",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "HU",
+      "eurostat_geo": "HU",
+      "market_name": "Hungary",
+      "corridor_id": "hu-eurostat",
+      "corridor": "Hungary (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 389.61,
+      "eurostat_yoy_pct": 10.2,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "389.61",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "MT",
+      "eurostat_geo": "MT",
+      "market_name": "Malta",
+      "corridor_id": "mt-eurostat",
+      "corridor": "Malta (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 183.86,
+      "eurostat_yoy_pct": 6.9,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "183.86",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "AT",
+      "eurostat_geo": "AT",
+      "market_name": "Austria",
+      "corridor_id": "at-eurostat",
+      "corridor": "Austria (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 175.42,
+      "eurostat_yoy_pct": 5.1,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "175.42",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "RO",
+      "eurostat_geo": "RO",
+      "market_name": "Romania",
+      "corridor_id": "ro-eurostat",
+      "corridor": "Romania (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 182.04,
+      "eurostat_yoy_pct": 12.1,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "182.04",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "SK",
+      "eurostat_geo": "SK",
+      "market_name": "Slovakia",
+      "corridor_id": "sk-eurostat",
+      "corridor": "Slovakia (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 225.91,
+      "eurostat_yoy_pct": 13.6,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "225.91",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "FI",
+      "eurostat_geo": "FI",
+      "market_name": "Finland",
+      "corridor_id": "fi-eurostat",
+      "corridor": "Finland (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 97.5,
+      "eurostat_yoy_pct": -2.7,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "97.5",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "SE",
+      "eurostat_geo": "SE",
+      "market_name": "Sweden",
+      "corridor_id": "se-eurostat",
+      "corridor": "Sweden (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 139.35,
+      "eurostat_yoy_pct": 4.8,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "139.35",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "IS",
+      "eurostat_geo": "IS",
+      "market_name": "Iceland",
+      "corridor_id": "is-eurostat",
+      "corridor": "Iceland (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 269.51,
+      "eurostat_yoy_pct": 2.7,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "269.51",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "NO",
+      "eurostat_geo": "NO",
+      "market_name": "Norway",
+      "corridor_id": "no-eurostat",
+      "corridor": "Norway (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 170.02,
+      "eurostat_yoy_pct": 4.2,
+      "national_metric_label": "eurostat_hpi_2015",
+      "national_metric_value": "170.02",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "CH",
+      "eurostat_geo": "CH",
+      "market_name": "Switzerland",
+      "corridor_id": "ch-eurostat",
+      "corridor": "Switzerland (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": 3.5,
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "eurostat_fallback",
+      "iso2": "TR",
+      "eurostat_geo": "TR",
+      "market_name": "Türkiye",
+      "corridor_id": "tr-eurostat",
+      "corridor": "Türkiye (Eurostat prc_hpi_q)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": "",
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 4,
+      "notary_registry_pct": 1.5,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 2.5,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "",
+      "national_metric_value": "",
+      "confidence_tier": "ai_estimate",
+      "primary_source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+      "authority": "Eurostat prc_hpi_q"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "PT",
+      "eurostat_geo": "PT",
+      "market_name": "Portugal",
+      "corridor_id": "pt-lisboa",
+      "corridor": "Lisboa (INE Bank Valuation)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": 3667,
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 6,
+      "notary_registry_pct": 1.3,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 0,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 301.43,
+      "eurostat_yoy_pct": 16.5,
+      "national_metric_label": "ine_bank_eval_median_eur_sqm",
+      "national_metric_value": "3667",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
+      "authority": "INE Portugal (varcd 0010042)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "PT",
+      "eurostat_geo": "PT",
+      "market_name": "Portugal",
+      "corridor_id": "pt-porto",
+      "corridor": "Porto (INE Bank Valuation)",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": "",
+      "deed_median_eur_sqm": 2328,
+      "deed_p75_eur_sqm": "",
+      "portal_typical_markup_pct": "",
+      "gross_yield_pct": "",
+      "transfer_tax_pct": 6,
+      "notary_registry_pct": 1.3,
+      "legal_tech_eur": 1800,
+      "buyer_broker_typical_pct": 0,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 301.43,
+      "eurostat_yoy_pct": 16.5,
+      "national_metric_label": "ine_bank_eval_median_eur_sqm",
+      "national_metric_value": "2328",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
+      "authority": "INE Portugal (varcd 0010042)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-sofia",
+      "corridor": "Sofia metro",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1620,
+      "deed_median_eur_sqm": 1980,
+      "deed_p75_eur_sqm": 2590,
+      "portal_typical_markup_pct": 19,
+      "gross_yield_pct": 4.3,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1980",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-sandanski",
+      "corridor": "Sandanski spa town",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 760,
+      "deed_median_eur_sqm": 940,
+      "deed_p75_eur_sqm": 1180,
+      "portal_typical_markup_pct": 16,
+      "gross_yield_pct": 5.1,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "940",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-plovdiv",
+      "corridor": "Plovdiv center",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 990,
+      "deed_median_eur_sqm": 1240,
+      "deed_p75_eur_sqm": 1620,
+      "portal_typical_markup_pct": 17,
+      "gross_yield_pct": 4.8,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1240",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-varna",
+      "corridor": "Varna sea garden",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1180,
+      "deed_median_eur_sqm": 1460,
+      "deed_p75_eur_sqm": 1920,
+      "portal_typical_markup_pct": 21,
+      "gross_yield_pct": 4.6,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1460",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-burgas",
+      "corridor": "Burgas Lazur",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1030,
+      "deed_median_eur_sqm": 1290,
+      "deed_p75_eur_sqm": 1680,
+      "portal_typical_markup_pct": 16,
+      "gross_yield_pct": 4.7,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1290",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "BG",
+      "eurostat_geo": "BG",
+      "market_name": "Bulgaria",
+      "corridor_id": "bg-bansko",
+      "corridor": "Bansko mountain",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 690,
+      "deed_median_eur_sqm": 890,
+      "deed_p75_eur_sqm": 1190,
+      "portal_typical_markup_pct": 22,
+      "gross_yield_pct": 5.4,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.75,
+      "legal_tech_eur": 950,
+      "buyer_broker_typical_pct": 3,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 284.8,
+      "eurostat_yoy_pct": 15.5,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "890",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NSI Housing Price Index & Registry Agency (Imoten Registar)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "GR",
+      "eurostat_geo": "EL",
+      "market_name": "Greece",
+      "corridor_id": "gr-thessaloniki",
+      "corridor": "Thessaloniki metro",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1680,
+      "deed_median_eur_sqm": 2180,
+      "deed_p75_eur_sqm": 2850,
+      "portal_typical_markup_pct": 18,
+      "gross_yield_pct": 4.9,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "2180",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "GR",
+      "eurostat_geo": "EL",
+      "market_name": "Greece",
+      "corridor_id": "gr-kavala",
+      "corridor": "Kavala coast",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1160,
+      "deed_median_eur_sqm": 1520,
+      "deed_p75_eur_sqm": 1980,
+      "portal_typical_markup_pct": 17,
+      "gross_yield_pct": 5.2,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1520",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "GR",
+      "eurostat_geo": "EL",
+      "market_name": "Greece",
+      "corridor_id": "gr-halkidiki",
+      "corridor": "Halkidiki towns",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1790,
+      "deed_median_eur_sqm": 2340,
+      "deed_p75_eur_sqm": 3150,
+      "portal_typical_markup_pct": 24,
+      "gross_yield_pct": 5.6,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "2340",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "GR",
+      "eurostat_geo": "EL",
+      "market_name": "Greece",
+      "corridor_id": "gr-athens",
+      "corridor": "Athens metro",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1860,
+      "deed_median_eur_sqm": 2420,
+      "deed_p75_eur_sqm": 3380,
+      "portal_typical_markup_pct": 20,
+      "gross_yield_pct": 4.8,
+      "transfer_tax_pct": 3.09,
+      "notary_registry_pct": 1.45,
+      "legal_tech_eur": 1400,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "2420",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "Bank of Greece Apartment Price Index & Ministry of Finance Objective Values"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "SI",
+      "eurostat_geo": "SI",
+      "market_name": "Slovenia",
+      "corridor_id": "si-ljubljana",
+      "corridor": "Ljubljana ring",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 3680,
+      "deed_median_eur_sqm": 4350,
+      "deed_p75_eur_sqm": 5240,
+      "portal_typical_markup_pct": 11,
+      "gross_yield_pct": 3.7,
+      "transfer_tax_pct": 0,
+      "notary_registry_pct": 0.45,
+      "legal_tech_eur": 1100,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "4350",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "SI",
+      "eurostat_geo": "SI",
+      "market_name": "Slovenia",
+      "corridor_id": "si-koper",
+      "corridor": "Koper & Obala",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 3160,
+      "deed_median_eur_sqm": 3820,
+      "deed_p75_eur_sqm": 4650,
+      "portal_typical_markup_pct": 14,
+      "gross_yield_pct": 3.9,
+      "transfer_tax_pct": 0,
+      "notary_registry_pct": 0.45,
+      "legal_tech_eur": 1100,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "3820",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "SI",
+      "eurostat_geo": "SI",
+      "market_name": "Slovenia",
+      "corridor_id": "si-maribor",
+      "corridor": "Maribor center",
+      "currency": "EUR",
+      "deed_p25_eur_sqm": 1940,
+      "deed_median_eur_sqm": 2380,
+      "deed_p75_eur_sqm": 2860,
+      "portal_typical_markup_pct": 12,
+      "gross_yield_pct": 4.5,
+      "transfer_tax_pct": 0,
+      "notary_registry_pct": 0.45,
+      "legal_tech_eur": 1100,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "2026-Q2",
+      "eurostat_index_2015": 234.23,
+      "eurostat_yoy_pct": 9.1,
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "2380",
+      "confidence_tier": "official_deed",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "GURS Surveying and Mapping Authority (ETN Property Market Register)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "RS",
+      "eurostat_geo": "RS",
+      "market_name": "Serbia",
+      "corridor_id": "rs-belgrade",
+      "corridor": "Belgrade core",
+      "currency": "RSD",
+      "deed_p25_eur_sqm": 1880,
+      "deed_median_eur_sqm": 2480,
+      "deed_p75_eur_sqm": 3450,
+      "portal_typical_markup_pct": 18,
+      "gross_yield_pct": 4.7,
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 850,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "2480",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "RS",
+      "eurostat_geo": "RS",
+      "market_name": "Serbia",
+      "corridor_id": "rs-novisad",
+      "corridor": "Novi Sad",
+      "currency": "RSD",
+      "deed_p25_eur_sqm": 1560,
+      "deed_median_eur_sqm": 1960,
+      "deed_p75_eur_sqm": 2480,
+      "portal_typical_markup_pct": 15,
+      "gross_yield_pct": 4.6,
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 850,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1960",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "RS",
+      "eurostat_geo": "RS",
+      "market_name": "Serbia",
+      "corridor_id": "rs-nis",
+      "corridor": "Nis center",
+      "currency": "RSD",
+      "deed_p25_eur_sqm": 1090,
+      "deed_median_eur_sqm": 1390,
+      "deed_p75_eur_sqm": 1780,
+      "portal_typical_markup_pct": 14,
+      "gross_yield_pct": 5,
+      "transfer_tax_pct": 2.5,
+      "notary_registry_pct": 0.4,
+      "legal_tech_eur": 850,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1390",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "RGZ Republic Geodetic Authority (Register of Property Prices)"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "MK",
+      "eurostat_geo": "MK",
+      "market_name": "North Macedonia",
+      "corridor_id": "mk-skopje",
+      "corridor": "Skopje Karpos & Centar",
+      "currency": "MKD",
+      "deed_p25_eur_sqm": 1310,
+      "deed_median_eur_sqm": 1680,
+      "deed_p75_eur_sqm": 2220,
+      "portal_typical_markup_pct": 16,
+      "gross_yield_pct": 4.8,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.65,
+      "legal_tech_eur": 700,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1680",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register"
+    },
+    {
+      "record_type": "corridor_benchmark",
+      "iso2": "MK",
+      "eurostat_geo": "MK",
+      "market_name": "North Macedonia",
+      "corridor_id": "mk-ohrid",
+      "corridor": "Ohrid lakefront",
+      "currency": "MKD",
+      "deed_p25_eur_sqm": 1160,
+      "deed_median_eur_sqm": 1490,
+      "deed_p75_eur_sqm": 1980,
+      "portal_typical_markup_pct": 19,
+      "gross_yield_pct": 5.3,
+      "transfer_tax_pct": 3,
+      "notary_registry_pct": 0.65,
+      "legal_tech_eur": 700,
+      "buyer_broker_typical_pct": 2,
+      "eurostat_latest_period": "",
+      "eurostat_index_2015": "",
+      "eurostat_yoy_pct": "",
+      "national_metric_label": "corridor_deed_median_eur_sqm",
+      "national_metric_value": "1490",
+      "confidence_tier": "cross_portal_comp",
+      "primary_source_url": "https://realty.peycheff.com/api/benchmarks",
+      "authority": "NBRNM Apartment Price Index & AKN Cadastre Price and Lease Register"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-# Traffic, buyer communities, and independent title lawyers
+# Traffic, buyer communities, independent title lawyers, and global distribution
 
-All law firms, official URLs, Reddit communities, and MCP or skill directory workflows below were verified via live web search. Unverified items, such as Telegram group invite links and unlisted working languages, are flagged rather than guessed.
+All 17 Balkan law firms, official Bar registry links, Reddit communities, and directory workflows below were verified against public sources. Unverified items, such as private Telegram group invite links and unlisted working languages, are flagged rather than guessed.
 
 Every firm in Section 1 is an independent, Bar-registered law firm (Chambers or Legal 500 ranked, or an established cross-border practice) that represents buyer interests. None are real-estate brokerages or developer-affiliated legal desks. Buyers should never rely on a seller's or brokerage's lawyer for title and cadastre due diligence.
 
-## Independent real-estate and title law firms
+## 1. Independent real-estate and title law firms (17 verified Balkan firms)
 
 ### Bulgaria (Sofia, Burgas, Varna: Act 14/15/16, Cadastre, Property Register)
 
@@ -25,7 +25,7 @@ BOYANOV & Co. and DGKV focus on institutional and high-value transactions. Black
 | Kyriakides Georgopoulos (KG) Law Firm | Athens and Thessaloniki (Politechniou Str.) | https://kglawfirm.gr | Legal 500 and Chambers ranked. Property acquisitions, zoning and environmental licensing, construction contracts, Greek Golden Visa filings. | Greek, English, French. (Russian not listed on site.) |
 | Lambadarios Law Firm | Athens (nationwide) | https://lambadarioslaw.gr | Legal 500 and Chambers ranked. Cross-border acquisitions, title due diligence, hospitality and residential projects, in-house notarial coordination. | Greek, English, French, German, Spanish. (Russian not listed on site.) |
 
-In Greek closings, the lawyer runs the 20+ year Ktimatologio and Mortgage Registry title check, while a licensed Greek civil engineer (politikos michanikos) issues the mandatory Electronic Building ID (HTK, Ηλεκτρονική Ταυτότητα Κτιρίου).
+In Greek closings, the lawyer runs the 20+ year Ktimatologio and Mortgage Registry title check, while a licensed Greek civil engineer (politikos michanikos) issues the mandatory Electronic Building ID (HTK).
 
 ### Slovenia (Ljubljana, Coast: GURS, ETN, Zemljiska knjiga)
 
@@ -52,18 +52,42 @@ In Greek closings, the lawyer runs the 20+ year Ktimatologio and Mortgage Regist
 | Georgi Dimitrov Attorneys | Skopje (nationwide) | https://dimitrov.com.mk (also georgidimitrov.com.mk) | Legal 500 and Chambers ranked (est. 1996). End-to-end acquisitions, zoning (DUP/GUP) checks, construction permits, investor due diligence. | Macedonian, English. (Russian not listed on site.) |
 | Polenak Law Firm | Skopje (nationwide) | https://www.polenak.com | Top-ranked Legal 500 and Chambers. Title examinations, AKN Imoten list and encumbrance checks, denationalization and restitution screening, property transfers. | Macedonian, English (EN/MK site). (Russian not listed on site.) |
 
-## Expat and cross-border buyer communities
+## 2. EU and global independent counsel verification framework
+
+For the 11 expansion markets in `packs/` (FR, GB, IT, ES, PT, DE, NL, PL, HR, AE, US), do not rely on unverified directory lists or broker referrals. Verify every buyer-side lawyer or notary directly in the statutory national Bar or Notary register before wiring a deposit:
+
+1. **Independence gate:** Confirm in writing that the lawyer or notary receives zero referral fee from the seller, developer, or brokerage.
+2. **Statutory license check:** Look up the lawyer's Bar ID or notary registration in the official national registry below.
+3. **Escrow rule:** Wire reservation deposits only to a regulated notary trust account, solicitor client account, or bank-backed developer escrow (never to a broker's operating account).
+4. **Mandatory registry extract:** Require a same-week official land-registry extract (see `mandatoryTitleChecks` in `packs/<iso2>.json`) before signing a binding preliminary contract.
+
+| Market | Official Bar / Notary verification registry | Required pre-deposit artifact |
+| :--- | :--- | :--- |
+| FR (France) | Conseil National des Barreaux (`cnb.avocat.fr`) and Notaires de France (`notaires.fr`) | Etat Hypothecaire, DDT diagnostics, 3 years of syndic AGM minutes |
+| GB (United Kingdom) | Solicitors Regulation Authority (`sra.org.uk`) / Law Society (`solicitors.lawsociety.org.uk`) | HM Land Registry Official Copy of Register of Title + CON29 local search |
+| IT (Italy) | Consiglio Nazionale Forense (`consiglionazionaleforense.it`) and Consiglio Nazionale del Notariato (`notariato.it`) | Visura + Planimetria Catastale matched to built state + Ispezione Ipotecaria |
+| ES (Spain) | Consejo General de la Abogacia Espanola (`abogacia.es`) | Fresh Nota Simple Informativa + Catastro alignment + LPO |
+| PT (Portugal) | Ordem dos Advogados (`portal.oa.pt`) | Certidao Permanente do Registo Predial + Caderneta Predial + Licenca de Utilizacao |
+| DE (Germany) | Bundesrechtsanwaltskammer (`brak.de`) and Bundesnotarkammer (`notar.de`) | Grundbuchauszug (Divisions I-III) + Teilungserklarung + WEG minutes |
+| NL (Netherlands) | Nederlandse Orde van Advocaten (`advocatenorde.nl`) and KNB (`notaris.nl`) | Kadaster Eigendomsinformatie + VvE MJOP + NEN 2580 measurement |
+| PL (Poland) | Krajowa Izba Radcow Prawnych (`kirp.pl`) / Naczelna Rada Adwokacka (`adwokatura.pl`) | Ksiega Wieczysta (`ekw.ms.gov.pl`) Sections I-IV |
+| HR (Croatia) | Hrvatska odvjetnicka komora (`hok-cba.hr`) | Zemljisne knjige Vlasnicki list + Uporabna dozvola |
+| AE (Dubai, UAE) | Government of Dubai Legal Affairs Department (`legal.dubai.gov.ae`) + RERA BRN check | Dubai REST Title Deed or Oqood + RERA Trakheesi permit + Mollak NOC |
+| US (United States) | State Bar licensee lookup (e.g., `apps.calbar.ca.gov`, `iapps.courts.state.ny.us`) | Preliminary Title Report + Owner Title Insurance commitment + FEMA flood check |
+
+## 3. Expat and cross-border buyer communities
 
 ### Verified Reddit communities
 
-- Regional and cross-border: [r/AskBalkans](https://www.reddit.com/r/AskBalkans/), [r/realestateinvesting](https://www.reddit.com/r/realestateinvesting/)
-- Bulgaria: [r/bulgaria](https://www.reddit.com/r/bulgaria/), [r/BulgariaExpats](https://www.reddit.com/r/BulgariaExpats/) (threads on EU vs. non-EU land ownership via EOOD company setup, village house scams, and Act 16)
-- Greece: [r/greece](https://www.reddit.com/r/greece/) (Golden Visa thresholds at EUR 250k, 400k, and 800k, short-term rental bans, older-home renovations)
-- Slovenia: [r/Slovenia](https://www.reddit.com/r/Slovenia/) (Ljubljana and Coast pricing, reciprocity rules, Zemljiska knjiga checks)
-- Serbia: [r/serbia](https://www.reddit.com/r/serbia/), [r/AskSerbia](https://www.reddit.com/r/AskSerbia/) (portal comparisons across cityexpert.rs, 4zida.rs, halooglasi.com, and nekretnine.rs, plus legalization and uknjizba warnings)
-- North Macedonia: [r/mkd](https://www.reddit.com/r/mkd/) (Skopje new-build quality, pricing, liquidity)
+- Regional and cross-border: [r/AskBalkans](https://www.reddit.com/r/AskBalkans/), [r/realestateinvesting](https://www.reddit.com/r/realestateinvesting/), [r/EuropeFIRE](https://www.reddit.com/r/EuropeFIRE/)
+- Bulgaria: [r/bulgaria](https://www.reddit.com/r/bulgaria/), [r/BulgariaExpats](https://www.reddit.com/r/BulgariaExpats/)
+- Greece: [r/greece](https://www.reddit.com/r/greece/)
+- Slovenia: [r/Slovenia](https://www.reddit.com/r/Slovenia/)
+- Serbia: [r/serbia](https://www.reddit.com/r/serbia/), [r/AskSerbia](https://www.reddit.com/r/AskSerbia/)
+- North Macedonia: [r/mkd](https://www.reddit.com/r/mkd/)
+- Western Europe and global buyers: [r/HousingUK](https://www.reddit.com/r/HousingUK/), [r/vosfinances](https://www.reddit.com/r/vosfinances/), [r/SpainFIRE](https://www.reddit.com/r/SpainFIRE/), [r/PortugalExpats](https://www.reddit.com/r/PortugalExpats/), [r/dubai](https://www.reddit.com/r/dubai/)
 
-Specific Telegram group invite links were not verified via live search and are omitted rather than hardcoded. Use the verified Reddit communities above and official national registry portals (`e-prostor.gov.si`, `ekatastar.rgz.gov.rs`, `kais.cadastre.bg`, `ossp.katastar.gov.mk`).
+Specific Telegram group invite links are omitted unless verified live. Use the Reddit communities above and official national registries (`e-prostor.gov.si`, `ekatastar.rgz.gov.rs`, `kais.cadastre.bg`, `ossp.katastar.gov.mk`, `files.data.gouv.fr/geo-dvf`, `landregistry.data.gov.uk`).
 
 ### High-intent GEO and SEO keyword clusters
 
@@ -74,53 +98,40 @@ Specific Telegram group invite links were not verified via live search and are o
 | Slovenia (SI) | `GURS ETN Slovenia realized property prices`, `Zemljiska knjiga Slovenia title check`, `buy property in Slovenia reciprocity non-EU`, `Slovenia building use permit uporabno dovoljenje` | `GURS ETN Словения реальные цены сделок`, `проверка недвижимости Земельная книга Словения`, `покупка недвижимости в Словении взаимность`, `e-prostor Словения кадастр` | `GURS ETN evidenca trga nepremičnin`, `Zemljiška knjiga eSodstvo vpogled`, `uporabno dovoljenje preverjanje`, `Kataster nepremičnin e-prostor` |
 | Serbia (RS) | `RGZ eKatastar Serbia property check`, `uknjizeno meaning Serbia real estate`, `buy apartment in Belgrade foreigner reciprocity`, `Serbia cadastre encumbrance List G check` | `RGZ eKatastar Сербия проверка недвижимости`, `что значит укнижено Сербия`, `проверка обременений Лист Г кадастр Сербия`, `покупка квартиры в Белграде иностранец взаимность` | `RGZ eKatastar provera nepokretnosti`, `ekatastar.rgz.gov.rs uvid`, `uknjiženo vs neuknjiženo stan`, `List G tereti i zabeležbe`, `upotrebna dozvola provera` |
 | North Macedonia (MK) | `imoten list check North Macedonia`, `AKN cadastre North Macedonia title deed`, `buy property in Skopje Ohrid foreigner`, `North Macedonia restitution claim check` | `Имотен лист Северная Македония проверка`, `кадастр AKN Македония проверка собственности`, `купить квартиру в Скопье Охриде иностранец` | `имотен лист проверка Агенција за катастар`, `АКН е-услуги катастар`, `одобрение за градба`, `имотен лист товар хипотека` |
+| EU / Global (FR, GB, ES, PT, IT, AE) | `France DVF actual sold price lookup`, `UK HM Land Registry price paid comps`, `Spain Nota Simple property check`, `Portugal INE bank valuation per m2`, `Dubai DLD title deed RERA Trakheesi check` | `Франция DVF реальные цены сделок`, `проверка Nota Simple Испания`, `проверка DLD Дубай застройщик` | `DVF prix immobilier reel`, `Nota Simple Registro Propiedad`, `Visura catastale planimetria`, `Caderneta Predial Portugal` |
 
-## MCP and agent-skill directory submission workflow
+## 4. 9-channel agent and developer distribution playbook
 
-### Official MCP Registry (`registry.modelcontextprotocol.io`)
+Ship the remote Streamable HTTP MCP endpoint (`https://realty.peycheff.com/mcp`), stdio bridge, country packs, and agent skill across all 9 discovery channels:
 
-Requires a published package (npm, PyPI, NuGet, or OCI) or a publicly reachable Streamable HTTP remote endpoint plus a root `server.json` matching the official schema (`https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`). This repository already includes `server.json` pointing to `https://realty.peycheff.com/mcp` and `@peycheff/balkan-realty-mcp`.
+1. **Official MCP Registry / AAIF (`registry.modelcontextprotocol.io`):** Validate `server.json` against the official schema and publish via `mcp-publisher`:
+   ```bash
+   mcp-publisher validate server.json
+   mcp-publisher login github
+   mcp-publisher publish
+   curl "https://registry.modelcontextprotocol.io/v0/servers"
+   ```
+2. **Docker MCP Catalog (`github.com/docker/mcp-registry`):** Submit a `server.yaml` PR pointing to the published container or remote Streamable HTTP endpoint so Docker Desktop MCP Toolkit users can enable it in one click.
+3. **Smithery (`smithery.ai`):** Connect the GitHub repo (using root `smithery.yaml`) and publish the remote Streamable HTTP endpoint:
+   ```bash
+   smithery auth login
+   smithery mcp publish https://realty.peycheff.com/mcp -n peycheff-com/balkan-realty
+   ```
+4. **Glama (`glama.ai/mcp`):** Submit the public GitHub repository URL at `https://glama.ai/mcp/servers`. Root `glama.json` declares `"maintainers": ["peycheff-com"]`.
+5. **PulseMCP (`pulsemcp.com`):** Submit the repository URL and `https://realty.peycheff.com/mcp` at `https://www.pulsemcp.com/submit`.
+6. **ClawHub and `skills.sh` (Vercel Agent Skills):** Keep `skills/*/SKILL.md` frontmatter and `.well-known/agent-skills/index.json` clean so both ClawHub and `npx skills add` index it automatically:
+   ```bash
+   npx skills add peycheff-com/balkan-realty-agent-kit
+   npx skills find balkan-realty
+   ```
+7. **Context7 (`context7.com`):** Submit the public GitHub repository URL to Context7 so coding agents querying `global-deed-benchmarks`, country packs, or the X-Ray API schema retrieve up-to-date docs without hallucinating endpoints.
+8. **npm registry (`@peycheff/balkan-realty-mcp`):** Publish the zero-dependency stdio bridge package to npm so `npx -y @peycheff/balkan-realty-mcp` works out of the box in Claude Desktop, Cursor, and Windsurf.
+9. **Awesome-lists (`punkpeye/awesome-mcp-servers` and geospatial/real-estate lists):** Open alphabetical PRs linking the repository and `datasets/global-deed-benchmarks.parquet`. Note that `modelcontextprotocol/servers` is restricted to official reference servers maintained by the MCP steering group.
 
-```bash
-mcp-publisher validate server.json
-mcp-publisher login github
-mcp-publisher publish
-curl "https://registry.modelcontextprotocol.io/v0/servers"
-```
+## 5. Organic growth loop: ChatGPT Business Hub, Monid, and fframes/Publora
 
-### Smithery (`smithery.ai`)
+Combine agentic distribution with automated content and buyer-monitoring loops:
 
-Connect the GitHub repository in the web UI at `https://smithery.ai`. This repository includes `smithery.yaml` at the root with a `stdio` `startCommand` pointing to `mcp-bridge/bin/balkan-realty-mcp.mjs`.
-
-```bash
-smithery auth login
-smithery mcp publish https://realty.peycheff.com/mcp -n peycheff-com/balkan-realty
-```
-
-### Glama (`glama.ai/mcp`)
-
-Submit the public GitHub repository URL via `https://glama.ai/mcp/servers` (Add MCP Server). Automated license, security, and health checks run within minutes. This repository includes `glama.json` at the root declaring `"maintainers": ["peycheff-com"]`.
-
-### PulseMCP (`pulsemcp.com`)
-
-Submit the public GitHub repository URL and the remote Streamable HTTP endpoint (`https://realty.peycheff.com/mcp`) at `https://www.pulsemcp.com/submit`.
-
-### `skills.sh` and Vercel Agent Skills (`npx skills add`)
-
-Decentralized indexing with no manual submission queue. Pushing a public GitHub repo containing `skills/balkan-realty/SKILL.md` (with `name` and `description` frontmatter) allows `skills.sh` to index and rank it via `npx skills add` install telemetry.
-
-```bash
-npx skills add peycheff-com/balkan-realty-agent-kit
-npx skills add peycheff-com/balkan-realty-agent-kit --skill balkan-realty -a claude-code
-npx skills find balkan-realty
-```
-
-### Awesome MCP Servers (`punkpeye/awesome-mcp-servers`)
-
-Fork `https://github.com/punkpeye/awesome-mcp-servers`, create a branch, add an alphabetical entry in the matching category in `README.md`, and open a pull request:
-
-```markdown
-- [peycheff-com/balkan-realty-agent-kit](https://github.com/peycheff-com/balkan-realty-agent-kit) - Cross-border Balkan real estate X-Ray, official deed benchmarks, closing cost models, and expiring broker briefs across BG, GR, SI, RS, and MK.
-```
-
-`https://github.com/modelcontextprotocol/servers` is restricted to official reference implementations maintained by the MCP steering group. Third-party servers should publish to `registry.modelcontextprotocol.io` and community directories such as `punkpeye/awesome-mcp-servers`.
+- **ChatGPT Business Hub & GPT Actions:** Expose the OpenAPI spec for `https://realty.peycheff.com` (zero-auth X-Ray, global benchmarks, compare, and 168h expiring broker brief endpoints) as a public ChatGPT Action and Business Hub connector so teams screening international listings invoke Peycheff Realty directly inside ChatGPT.
+- **Monid deal-watch loop:** Pair `datasets/global-deed-benchmarks.parquet` and `agent-harness/` price-drop monitors with Monid alert rules so buyers receive instant notifications when a listing drops below the corridor deed P25 or when a national registry updates quarterly HPI data.
+- **fframes + Publora short-form data video loop:** Each weekly GitHub Actions ETL refresh updates `datasets/global-deed-benchmarks.json` and `datasets/global-deed-benchmarks.parquet`. Feed the biggest quarterly Eurostat YoY moves and asking-vs-deed markups into `fframes` templates to render 30-second vertical data teardowns (deed median vs. asking price, closing cost breakdown, top title trap), then schedule cross-posting to YouTube Shorts, Instagram Reels, TikTok, X, and LinkedIn via `Publora` linking directly to the zero-auth X-Ray tool at `https://realty.peycheff.com`.

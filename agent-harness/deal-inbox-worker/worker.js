@@ -1,19 +1,24 @@
 /**
- * Cloudflare Email Routing Worker (cloudflare/agentic-inbox pattern)
- * Dedicated deal inboxes: brief-<slug>@realty.peycheff.com
+ * Cloudflare Agentic Inbox Worker (`realty-deal-inbox`)
+ * Supports:
+ *   - `deals@peycheff.com` and `deals+<slug>@peycheff.com`
+ *   - Legacy `brief-<slug>@realty.peycheff.com`
  *
- * Parses raw MIME broker replies & attachment filenames, extracts Balkan legal/registry
- * signals (BG Act 16, GR HTK, SI Zemljiska knjiga, RS uknjizeno/neuknjizeno, MK Imoten list),
- * redacts buyer email/phone/IBAN/ID PII, and forwards structured JSON to a configured webhook.
+ * Parses raw MIME broker replies & attachment filenames, extracts EU/Balkan legal/registry
+ * signals (BG Act 16, GR HTK, ES Nota Simple, FR DPE, SI ZK, RS uknjizeno/neuknjizeno,
+ * MK Imoten list, DE/AT Grundbuch), redacts PII, emits an HMAC-SHA256 broker-response receipt,
+ * archives redacted payload + receipt to R2 (`peycheff-personal-artifacts`), dispatches webhook,
+ * and gates any outbound Cloudflare Email Service behind `OUTBOUND_ENABLED=false`.
  */
 
 const MAX_RAW_EMAIL_BYTES = 2 * 1024 * 1024;
 const MAX_MIME_DEPTH = 4;
-const USER_AGENT = "balkan-realty-agent-kit/1.0";
+const USER_AGENT = "realty-agent-kit-deal-inbox/2.0";
 const BRIEF_RECIPIENT_RX = /^brief-([a-z0-9][a-z0-9-]{1,62})@realty\.peycheff\.com$/i;
+const DEALS_RECIPIENT_RX = /^deals(?:\+([a-z0-9][a-z0-9-]{0,62}))?@peycheff\.com$/i;
 
 /**
- * Extract the brief slug from a `brief-<slug>@realty.peycheff.com` address.
+ * Extract the brief slug from a `brief-<slug>@realty.peycheff.com` or `deals[+<slug>]@peycheff.com` address.
  * @param {string} addressHeader
  * @returns {string|null}
  */
@@ -21,14 +26,13 @@ export function extractBriefSlug(addressHeader) {
   if (typeof addressHeader !== "string" || !addressHeader.trim()) return null;
   const emailMatch = addressHeader.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
   const candidate = emailMatch ? emailMatch[0] : addressHeader.trim();
-  const m = candidate.match(BRIEF_RECIPIENT_RX);
-  return m ? m[1].toLowerCase() : null;
+  const briefMatch = candidate.match(BRIEF_RECIPIENT_RX);
+  if (briefMatch) return briefMatch[1].toLowerCase();
+  const dealsMatch = candidate.match(DEALS_RECIPIENT_RX);
+  if (dealsMatch) return (dealsMatch[1] || "general").toLowerCase();
+  return null;
 }
 
-/**
- * Decode RFC 2047 encoded-word header fragments (`=?UTF-8?B?...?=` / `=?UTF-8?Q?...?=`).
- * @param {string} value
- */
 function decodeMimeWords(value) {
   if (typeof value !== "string" || !value.includes("=?")) return value || "";
   return value.replace(
@@ -51,10 +55,6 @@ function decodeMimeWords(value) {
   );
 }
 
-/**
- * Decode quoted-printable transfer encoding to UTF-8 text.
- * @param {string} input
- */
 function decodeQuotedPrintable(input) {
   const unfolded = input.replace(/=\r?\n/g, "");
   const bytes = [];
@@ -69,16 +69,9 @@ function decodeQuotedPrintable(input) {
   return new TextDecoder("utf-8", { fatal: false }).decode(new Uint8Array(bytes));
 }
 
-/**
- * Decode MIME part body according to Content-Transfer-Encoding.
- * @param {string} body
- * @param {string} transferEncoding
- */
 function decodeTransferBody(body, transferEncoding) {
   const enc = (transferEncoding || "").trim().toLowerCase();
-  if (enc === "quoted-printable") {
-    return decodeQuotedPrintable(body);
-  }
+  if (enc === "quoted-printable") return decodeQuotedPrintable(body);
   if (enc === "base64") {
     try {
       const compact = body.replace(/\s+/g, "");
@@ -91,11 +84,6 @@ function decodeTransferBody(body, transferEncoding) {
   return body;
 }
 
-/**
- * Parse RFC 5322 header block into a lowercase-keyed map.
- * @param {string} headerBlock
- * @returns {Record<string, string>}
- */
 function parseHeaders(headerBlock) {
   const unfolded = headerBlock.replace(/\r?\n[ \t]+/g, " ");
   const headers = {};
@@ -104,20 +92,11 @@ function parseHeaders(headerBlock) {
     if (sep <= 0) continue;
     const key = line.slice(0, sep).trim().toLowerCase();
     const val = line.slice(sep + 1).trim();
-    if (key in headers) {
-      headers[key] = `${headers[key]}, ${val}`;
-    } else {
-      headers[key] = val;
-    }
+    headers[key] = key in headers ? `${headers[key]}, ${val}` : val;
   }
   return headers;
 }
 
-/**
- * Extract filename parameter from Content-Disposition or Content-Type headers.
- * @param {Record<string, string>} headers
- * @returns {string|null}
- */
 function extractAttachmentFilename(headers) {
   const combined = `${headers["content-disposition"] || ""}; ${headers["content-type"] || ""}`;
   const rfc2231 = combined.match(/(?:filename|name)\*\s*=\s*(?:[^']*'[^']*')([^;\r\n]+)/i);
@@ -147,9 +126,6 @@ function stripHtml(html) {
     .trim();
 }
 
-/**
- * Recursively walk MIME parts to gather text bodies and attachment filenames.
- */
 function walkMimeEntity(rawEntity, acc, depth = 0) {
   if (depth > MAX_MIME_DEPTH) return;
   const splitMatch = rawEntity.match(/\r?\n\r?\n/);
@@ -174,30 +150,18 @@ function walkMimeEntity(rawEntity, acc, depth = 0) {
     for (const part of parts) {
       if (part.startsWith("--")) break;
       const cleaned = part.replace(/^\r?\n/, "").replace(/\r?\n$/, "");
-      if (cleaned.trim()) {
-        walkMimeEntity(cleaned, acc, depth + 1);
-      }
+      if (cleaned.trim()) walkMimeEntity(cleaned, acc, depth + 1);
     }
     return;
   }
 
-  if (filename) {
-    acc.attachments.push(filename);
-  }
+  if (filename) acc.attachments.push(filename);
 
   const decoded = decodeTransferBody(body, headers["content-transfer-encoding"] || "");
-  if (/^text\/plain/i.test(contentType)) {
-    acc.plainParts.push(decoded.trim());
-  } else if (/^text\/html/i.test(contentType)) {
-    acc.htmlParts.push(stripHtml(decoded));
-  }
+  if (/^text\/plain/i.test(contentType)) acc.plainParts.push(decoded.trim());
+  else if (/^text\/html/i.test(contentType)) acc.htmlParts.push(stripHtml(decoded));
 }
 
-/**
- * Parse a raw RFC 5322 / MIME broker email into structured fields and attachment filenames.
- * @param {string} rawMime
- * @param {{ from?: string, to?: string }} [metadata]
- */
 export function parseBrokerEmail(rawMime, metadata = {}) {
   const source = typeof rawMime === "string" ? rawMime : "";
   const splitMatch = source.match(/\r?\n\r?\n/);
@@ -227,63 +191,30 @@ export function parseBrokerEmail(rawMime, metadata = {}) {
   };
 }
 
-/**
- * Redact buyer email addresses, phone numbers, IBANs, and labeled national IDs before forwarding.
- * Preserves numeric property prices (EUR/m2) and legal codes (Act 16).
- * @param {string} input
- * @returns {string}
- */
 export function redactPii(input) {
   if (typeof input !== "string" || !input) return "";
-
   let out = input;
-
-  // 1. Email addresses (including mailto:)
+  out = out.replace(/\b(?:mailto:)?[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b/gi, "[REDACTED_EMAIL]");
+  out = out.replace(/\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]{4}){2,7}(?:[ -]?[A-Z0-9]{1,4})?\b/g, "[REDACTED_IBAN]");
   out = out.replace(
-    /\b(?:mailto:)?[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b/gi,
-    "[REDACTED_EMAIL]"
-  );
-
-  // 2. IBANs (e.g. BG80 BNBG 9661 1020 3456 78, GR16..., SI56..., RS35..., MK07...)
-  out = out.replace(
-    /\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]{4}){2,7}(?:[ -]?[A-Z0-9]{1,4})?\b/g,
-    "[REDACTED_IBAN]"
-  );
-
-  // 3. Labeled personal IDs (EGN / JMBG / EMŠO / AFM / Passport)
-  out = out.replace(
-    /\b(EGN|ЕГН|JMBG|ЈМБГ|EMŠO|EMSO|AFM|ΑΦΜ|Passport|ID\s*No\.?)(\s*[:#-]?\s*)([A-Z0-9-]{6,15})\b/gi,
+    /\b(EGN|ЕГН|JMBG|ЈМБГ|EMŠO|EMSO|AFM|ΑΦΜ|NIE|NIF|DNI|Steuer-ID|Passport|ID\s*No\.?)(\s*[:#-]?\s*)([A-Z0-9-]{6,15})\b/gi,
     "$1$2[REDACTED_ID]"
   );
-
-  // 4. International phone numbers (+359, +30, +386, +381, +389, 00..., etc.)
-  out = out.replace(
-    /(?<!\w)(?:\+|00)\d{1,3}[\s./()-]*\d(?:[\s./()-]*\d){6,12}(?!\w)/g,
-    "[REDACTED_PHONE]"
-  );
-
-  // 5. Local Balkan mobile/landline numbers starting with 0 (e.g. 0888 123 456, 064/123-4567, 0889444555)
-  // Negative lookahead avoids matching currency amounts.
+  out = out.replace(/(?<!\w)(?:\+|00)\d{1,3}[\s./()-]*\d(?:[\s./()-]*\d){6,12}(?!\w)/g, "[REDACTED_PHONE]");
   out = out.replace(
     /\b0[1-9]\d{1,2}(?:[\s./-]?\d{2,4}){2,3}\b(?!\s*(?:€|EUR|BGN|RSD|MKD|m2|m²))/gi,
     "[REDACTED_PHONE]"
   );
-
   return out;
 }
 
-/**
- * Normalize Latin diacritics for reliable Balkan legal-term matching.
- * @param {string} value
- */
 function foldLatin(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 /**
- * Detect Balkan property legal & registry signals from email text and attachment filenames.
- * @param {string} text
- * @param {string[]} [attachments]
+ * Detect EU + Balkan property legal & registry signals:
+ * BG Act 16, GR HTK, ES Nota Simple, FR DPE, SI ZK, RS uknjizeno/neuknjizeno, MK Imoten list, DE/AT Grundbuch.
  */
 export function extractLegalSignals(text, attachments = []) {
   const safeText = typeof text === "string" ? text : "";
@@ -296,10 +227,7 @@ export function extractLegalSignals(text, attachments = []) {
     searchable: foldLatin(name.replace(/[_\-.]+/g, " ")),
   }));
 
-  const corpus = [
-    foldLatin(safeText),
-    ...normalizedAttachments.map((a) => a.searchable),
-  ].join("\n");
+  const corpus = [foldLatin(safeText), ...normalizedAttachments.map((a) => a.searchable)].join("\n");
 
   const positive = new Set();
   const blockers = new Set();
@@ -308,17 +236,14 @@ export function extractLegalSignals(text, attachments = []) {
 
   const recordAttachmentMatches = (rx) => {
     for (const item of normalizedAttachments) {
-      if (rx.test(item.searchable)) {
-        matchedAttachments.add(item.raw);
-      }
+      if (rx.test(item.searchable)) matchedAttachments.add(item.raw);
     }
   };
 
-  // Bulgaria: Act 16 / Act 14 / Act 15
+  // BG: Act 16 / Act 14 / Act 15
   const missingAct16Rx = /(?:no|without|missing|bez|без|няма)\s+(?:act|akt|акт)\s*16\b/i;
   const act16Rx = /(?:\b(?:act|akt)\s*16\b|акт\s*16|разрешение за ползване)/i;
   const act1415Rx = /(?:\b(?:act|akt)\s*(?:14|15)\b|акт\s*(?:14|15))/i;
-
   if (missingAct16Rx.test(corpus)) {
     blockers.add("missing_act_16");
     countries.add("BG");
@@ -333,7 +258,7 @@ export function extractLegalSignals(text, attachments = []) {
     recordAttachmentMatches(act1415Rx);
   }
 
-  // Greece: HTK (Electronic Building ID)
+  // GR: HTK (Electronic Building ID)
   const missingHtkRx = /(?:no|without|missing|χωρίς)\s+(?:htk|ητκ|electronic building id)/i;
   const htkRx = /(?:\bhtk\b|ητκ|\belectronic building id\b|ηλεκτρονική ταυτότητα κτιρίου)/i;
   if (missingHtkRx.test(corpus)) {
@@ -345,15 +270,36 @@ export function extractLegalSignals(text, attachments = []) {
     recordAttachmentMatches(htkRx);
   }
 
-  // Slovenia: Zemljiska knjiga / ZK izpisek / uporabno dovoljenje
-  const zkRx = /(?:\bzemljiska\s+knjiga\b|\bzk\s+izpisek\b|\bzemljiskoknjizn|\buporabno\s+dovoljenje\b)/i;
+  // ES: Nota Simple (Registro de la Propiedad)
+  const notaSimpleRx = /(?:\bnota\s+simple\b|\bregistro\s+de\s+la\s+propiedad\b)/i;
+  if (notaSimpleRx.test(corpus)) {
+    positive.add("nota_simple");
+    countries.add("ES");
+    recordAttachmentMatches(notaSimpleRx);
+  }
+
+  // FR: DPE (Diagnostic de Performance Energetique) + F/G passoire thermique blocker
+  const dpeBlockerRx = /\bdpe\s*[:=]?\s*[fg]\b|\bpassoire\s+thermique\b/i;
+  const dpeRx = /(?:\bdpe\b|\bdiagnostic\s+de\s+performance\s+energetique\b)/i;
+  if (dpeBlockerRx.test(corpus)) {
+    blockers.add("dpe_class_fg");
+    countries.add("FR");
+    recordAttachmentMatches(dpeRx);
+  } else if (dpeRx.test(corpus)) {
+    positive.add("dpe");
+    countries.add("FR");
+    recordAttachmentMatches(dpeRx);
+  }
+
+  // SI: Zemljiska knjiga / ZK izpisek / uporabno dovoljenje
+  const zkRx = /(?:\bzemljiska\s+knjiga\b|\bzk\s+izpisek\b|\bzk\b|\bzemljiskoknjizn|\buporabno\s+dovoljenje\b)/i;
   if (zkRx.test(corpus)) {
     positive.add("zemljiska_knjiga");
     countries.add("SI");
     recordAttachmentMatches(zkRx);
   }
 
-  // Serbia: neuknjizeno (blocker) vs uknjizeno (positive)
+  // RS: neuknjizeno vs uknjizeno
   const neuknjizenoRx = /(?:\bneuknjizeno\b|неукњижено|\bnije\s+uknjizeno\b|није\s+укњижено)/i;
   const uknjizenoRx = /(?:(?<![a-z])uknjizeno\b|(?<![а-яА-Я])укњижено)/i;
   if (neuknjizenoRx.test(corpus)) {
@@ -361,7 +307,6 @@ export function extractLegalSignals(text, attachments = []) {
     countries.add("RS");
     recordAttachmentMatches(neuknjizenoRx);
   }
-  // Check for standalone positive uknjizeno (excluding negated phrases)
   const strippedNegations = corpus.replace(neuknjizenoRx, " ");
   if (uknjizenoRx.test(strippedNegations)) {
     positive.add("uknjizeno");
@@ -369,7 +314,7 @@ export function extractLegalSignals(text, attachments = []) {
     recordAttachmentMatches(uknjizenoRx);
   }
 
-  // North Macedonia: Imoten list (AKN)
+  // MK: Imoten list (AKN)
   const imotenListRx = /(?:\bimoten\s+list\b|имотен\s+лист|\bakn\b)/i;
   if (imotenListRx.test(corpus)) {
     positive.add("imoten_list");
@@ -377,9 +322,16 @@ export function extractLegalSignals(text, attachments = []) {
     recordAttachmentMatches(imotenListRx);
   }
 
-  const detected = [...new Set([...positive, ...blockers])];
+  // DE/AT: Grundbuch / Grundbuchauszug
+  const grundbuchRx = /(?:\bgrundbuch(?:auszug)?\b|\bteilungserklarung\b)/i;
+  if (grundbuchRx.test(corpus)) {
+    positive.add("grundbuch");
+    countries.add("DE");
+    recordAttachmentMatches(grundbuchRx);
+  }
+
   return {
-    detected,
+    detected: [...new Set([...positive, ...blockers])],
     positive: [...positive],
     blockers: [...blockers],
     countries: [...countries],
@@ -387,11 +339,46 @@ export function extractLegalSignals(text, attachments = []) {
   };
 }
 
-/**
- * Read a ReadableStream up to a strict byte cap.
- * @param {ReadableStream<Uint8Array>} stream
- * @param {number} maxBytes
- */
+function toHex(buffer) {
+  return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function signBrokerReceipt(receiptBody, hmacSecret) {
+  const canonical = JSON.stringify(receiptBody);
+  const enc = new TextEncoder();
+  const payloadHash = toHex(await crypto.subtle.digest("SHA-256", enc.encode(canonical)));
+
+  if (!hmacSecret) {
+    return {
+      ...receiptBody,
+      payload_sha256: payloadHash,
+      signature_alg: "HMAC-SHA256",
+      signature_status: "unsigned_no_secret",
+      signature_hex: null,
+    };
+  }
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(hmacSecret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", key, enc.encode(canonical));
+  return {
+    ...receiptBody,
+    payload_sha256: payloadHash,
+    signature_alg: "HMAC-SHA256",
+    signature_status: "signed",
+    signature_hex: toHex(sigBuf),
+  };
+}
+
+export function canSendOutboundEmail(env) {
+  return String(env?.OUTBOUND_ENABLED || "false").trim().toLowerCase() === "true" && Boolean(env?.SEND_EMAIL);
+}
+
 async function readBoundedStream(stream, maxBytes) {
   const reader = stream.getReader();
   const chunks = [];
@@ -417,10 +404,10 @@ async function readBoundedStream(stream, maxBytes) {
 }
 
 export default {
-  async email(message, env, ctx) {
+  async email(message, env = {}, ctx = {}) {
     const slug = extractBriefSlug(message.to || "");
     if (!slug) {
-      message.setReject("Recipient must match brief-<slug>@realty.peycheff.com");
+      message.setReject("Recipient must match deals@peycheff.com or brief-<slug>@realty.peycheff.com");
       return;
     }
 
@@ -430,35 +417,66 @@ export default {
       to: message.to,
     });
 
-    const legalSignals = extractLegalSignals(
-      `${parsed.subject}\n${parsed.textBody}`,
-      parsed.attachments
-    );
+    const legalSignals = extractLegalSignals(`${parsed.subject}\n${parsed.textBody}`, parsed.attachments);
+    const receivedAt = new Date().toISOString();
+    const receiptId = `rcpt_${receivedAt.replace(/[^0-9]/g, "").slice(0, 14)}_${crypto.randomUUID().slice(0, 8)}`;
+
+    const receiptCore = {
+      receipt_id: receiptId,
+      schema: "realty-agent-kit.broker-receipt.v1",
+      received_at: receivedAt,
+      route_key: slug,
+      message_id: parsed.messageId,
+      attachments_redacted: parsed.attachments.map((name) => redactPii(name)),
+      legal_signals: legalSignals,
+    };
+    const signedReceipt = await signBrokerReceipt(receiptCore, env.RECEIPT_HMAC_SECRET || "");
 
     const payload = {
-      schema: "balkan-realty.deal-inbox.v1",
-      received_at: new Date().toISOString(),
+      schema: "realty-agent-kit.deal-inbox.v2",
+      received_at: receivedAt,
       brief_slug: slug,
-      recipient: `brief-${slug}@realty.peycheff.com`,
+      route_key: slug,
+      recipient: message.to || `deals@peycheff.com`,
       sender_redacted: redactPii(parsed.from),
       subject_redacted: redactPii(parsed.subject),
       message_id: parsed.messageId,
       body_redacted: redactPii(parsed.textBody).slice(0, 12_000),
-      attachments: parsed.attachments.map((name) => redactPii(name)),
+      attachments: receiptCore.attachments_redacted,
       legal_signals: legalSignals,
+      receipt: signedReceipt,
+      outbound_enabled: canSendOutboundEmail(env),
     };
 
-    const forwardTasks = [];
+    const tasks = [];
 
+    // 1. R2 Archival (redacted payload + signed receipt only, never raw PII)
+    if (env.DEAL_ARCHIVE_R2 && typeof env.DEAL_ARCHIVE_R2.put === "function") {
+      const prefix = (env.R2_ARCHIVE_PREFIX || "deal-inbox").replace(/^\/+|\/+$/g, "");
+      const datePath = receivedAt.slice(0, 7).replace("-", "/");
+      const r2Key = `${prefix}/${datePath}/${slug}/${receiptId}.json`;
+      tasks.push(
+        env.DEAL_ARCHIVE_R2.put(r2Key, JSON.stringify(payload, null, 2), {
+          httpMetadata: { contentType: "application/json; charset=utf-8" },
+          customMetadata: {
+            route_key: slug,
+            receipt_id: receiptId,
+            signature_status: signedReceipt.signature_status,
+          },
+        })
+      );
+    }
+
+    // 2. Webhook dispatch to control-plane
     if (env.INBOX_WEBHOOK_URL) {
       const headers = {
         "content-type": "application/json",
         "user-agent": USER_AGENT,
+        "x-receipt-id": receiptId,
       };
-      if (env.INBOX_WEBHOOK_SECRET) {
-        headers["x-webhook-secret"] = env.INBOX_WEBHOOK_SECRET;
-      }
-      forwardTasks.push(
+      if (env.INBOX_WEBHOOK_SECRET) headers["x-webhook-secret"] = env.INBOX_WEBHOOK_SECRET;
+      if (signedReceipt.signature_hex) headers["x-receipt-signature"] = signedReceipt.signature_hex;
+      tasks.push(
         fetch(env.INBOX_WEBHOOK_URL, {
           method: "POST",
           headers,
@@ -467,52 +485,27 @@ export default {
       );
     }
 
-    if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-      const summary = [
-        `[Deal Inbox | brief-${slug}]`,
-        `Subject: ${payload.subject_redacted.slice(0, 100)}`,
-        `Signals: ${legalSignals.detected.length ? legalSignals.detected.join(", ") : "none detected"}`,
-        legalSignals.blockers.length ? `Blockers: ${legalSignals.blockers.join(", ")}` : null,
-        payload.attachments.length ? `Files: ${payload.attachments.slice(0, 5).join(", ")}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n");
+    // 3. Outbound Cloudflare Email Service is strictly gated behind OUTBOUND_ENABLED=true
+    // Default is false — never sends unsolicited or automatic replies unless explicitly enabled.
 
-      forwardTasks.push(
-        fetch(
-          `https://api.telegram.org/bot${encodeURIComponent(env.TELEGRAM_BOT_TOKEN)}/sendMessage`,
-          {
-            method: "POST",
-            headers: {
-              "content-type": "application/json",
-              "user-agent": USER_AGENT,
-            },
-            body: JSON.stringify({
-              chat_id: env.TELEGRAM_CHAT_ID,
-              text: summary,
-              disable_web_page_preview: true,
-            }),
-          }
-        )
-      );
-    }
-
-    if (forwardTasks.length > 0 && ctx?.waitUntil) {
-      ctx.waitUntil(Promise.allSettled(forwardTasks));
-    } else if (forwardTasks.length > 0) {
-      await Promise.allSettled(forwardTasks);
+    if (tasks.length > 0 && ctx?.waitUntil) {
+      ctx.waitUntil(Promise.allSettled(tasks));
+    } else if (tasks.length > 0) {
+      await Promise.allSettled(tasks);
     }
   },
 
-  async fetch(request, env) {
+  async fetch(request, env = {}) {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/healthz") {
       return Response.json({
         ok: true,
-        service: "balkan-deal-inbox-worker",
-        pattern: "brief-<slug>@realty.peycheff.com",
+        service: "realty-deal-inbox",
+        accepted_patterns: ["deals@peycheff.com", "deals+<slug>@peycheff.com", "brief-<slug>@realty.peycheff.com"],
+        r2_archive_bound: Boolean(env.DEAL_ARCHIVE_R2),
         webhook_configured: Boolean(env.INBOX_WEBHOOK_URL),
-        telegram_configured: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID),
+        hmac_receipt_signing: Boolean(env.RECEIPT_HMAC_SECRET),
+        outbound_enabled: canSendOutboundEmail(env),
       });
     }
     return Response.json({ ok: false, error: "Not found" }, { status: 404 });

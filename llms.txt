@@ -1,19 +1,27 @@
-# Balkan Realty Agent Kit (Peycheff Realty)
+# Realty Agent Kit (Peycheff Realty)
 
-> Open-source AI-agent traffic, data, and execution kit for cross-border residential real estate across Bulgaria (BG), Greece (GR), Slovenia (SI), Serbia (RS), and North Macedonia (MK). Backed by the live zero-auth Peycheff Realty MCP and REST API at https://realty.peycheff.com.
+> Open-source global AI-agent traffic, data, and execution kit for cross-border residential real estate across 16 markets (EU, UK, UAE, US, Balkans). Backed by the live zero-auth Peycheff Realty MCP and REST API at https://realty.peycheff.com.
 
 ## Live Endpoints (Zero Auth, Zero API Keys)
 - Streamable HTTP MCP Server: https://realty.peycheff.com/mcp
 - Listing X-Ray API: POST https://realty.peycheff.com/api/xray
 - Deed Benchmarks API: GET https://realty.peycheff.com/api/benchmarks
-- Country Comparison API: POST https://realty.peycheff.com/api/compare
+- Country Comparison API: GET https://realty.peycheff.com/api/compare
 - Expiring 168h Broker Brief Mint: POST https://realty.peycheff.com/api/briefs
 
+## AAIF Discovery & Machine Interfaces
+- [Official MCP Registry Manifest](server.json): `io.github.peycheff-com/realty-agent-kit` (`@peycheff/realty-mcp`).
+- [Google A2A Agent Card](.well-known/agent-card.json): A2A v1.0 card with `supportedInterfaces`, capabilities, and skills.
+- [MCP Server Card](.well-known/mcp/server-card.json): Remote Streamable HTTP + Code Mode + SEP-1865 MCP App metadata.
+- [RFC 9727 API Catalog](.well-known/api-catalog): Linkset index for MCP, REST API, and Agent Skills.
+- [Full Agent Reference](llms-full.txt): Complete tool schemas, country packs, 3-tier truth model, x402 pricing, and verification commands.
+
 ## Repository Modules
-- [Official Eurostat Deed ETL](etl/refresh_deed_index.mjs): Automated JSON-stat 2.0 pull from Eurostat `prc_hpi_q` + national cadastre/registry probe + SHA-256 provenance datasets in `datasets/`.
-- [10-Portal Manifest V3 Extension](extension/): Shadow-DOM X-Ray overlay for imot.bg, alo.bg, homes.bg, spitogatos.gr, xe.gr, nepremicnine.net, 4zida.rs, halooglasi.com, pazar3.mk, and reklama5.mk.
-- [Telegram Bot](telegram-bot/): Zero-dependency Node 24 / Cloudflare Workers bot for DMs, expat group URL auto-detection, inline queries, and 1-tap expiring broker brief links.
-- [MCP Stdio-to-HTTP Bridge](mcp-bridge/): Local `npx` stdio wrapper for desktop MCP clients that do not yet support Streamable HTTP directly.
-- [Agent Skill](skills/balkan-realty/SKILL.md): Installable `SKILL.md` for Claude Code, Codex, Cursor, and Antigravity (`npx skills add peycheff-com/balkan-realty-agent-kit`).
-- [Sovereign Agent Harness](agent-harness/): Docker Compose stack (SearXNG, Crawl4AI, changedetection.io, webhook bridge, monitor worker), Cloudflare Email Worker for dedicated deal inboxes, and LiveKit Agents SIP / Pipecat voice worker.
-- [Growth & Independent Title Lawyer Playbook](growth/TRAFFIC_AND_LAWYERS.md): Verified 5-country buyer-side real estate law firms, expat communities, GEO/SEO clusters, and MCP directory submission checklist.
+- [Global Country Packs & ETL](etl/refresh_deed_index.mjs): 16 country packs, live Eurostat `prc_hpi_q` across 38 geos, national deed registry probes, EFEHR seismic/flood enrichment, and ZSTD Parquet dataset.
+- [Cloudflare Code Mode MCP Bridge & x402](mcp-bridge/bin/realty-mcp.mjs): Zero-dependency stdio bridge exposing 5 lean tools (~1,000 schema tokens), SEP-1865 MCP Apps (`ui://realty/xray-card`), x402 USDC/Base gating (`mcp-bridge/x402.mjs`), and `.mcpb` packager (`mcp-bridge/build-mcpb.mjs`).
+- [MCP Apps & W3C WebMCP](mcp-app/): Self-contained CSP-safe SVG deed-range gauge (`xray-card.html`) and browser `modelContext.registerTool` bridge (`webmcp-bridge.js`).
+- [32+ Portal Chrome MV3 Extension](extension/): Shadow-DOM X-Ray overlay across EU, UK, UAE, US, and Balkan portals plus universal fallback.
+- [Multimodal AI Auditor & Dedupe](ai-auditor/): 3-stage image deduplication and legal/CapEx trap detector with 3-tier truth tags.
+- [Global Telegram Bot](telegram-bot/): Zero-dependency Node 22+ / Cloudflare Workers bot with 32+ portal allowlist, universal `/xray`, voice/photo intake hooks, outbound policy guard, and strict group silence.
+- [Agent Skill](skills/global-realty/SKILL.md): Installable `SKILL.md` for Claude Code, Codex, Cursor, OpenClaw, and Antigravity (`npx skills add peycheff-com/realty-agent-kit`).
+- [Sovereign Agent Harness](agent-harness/): Docker Compose control plane (Restate, FalkorDB, Qdrant, SearXNG, changedetection.io), Cloudflare Email Worker (`deals@peycheff.com`), and hard outbound policy gate.

@@ -1,0 +1,43 @@
+{
+  "iso2": "PL",
+  "name": "Poland",
+  "currency": "PLN",
+  "eurostatGeo": "PL",
+  "closingCosts": {
+    "transferTaxPct": 2,
+    "notaryRegistryPct": 1.2,
+    "legalTechEur": 1200,
+    "buyerBrokerTypicalPct": 2.5,
+    "notes": "PCC transfer tax is 2% on secondary market (0% for first-time residential buyers); primary market developer sales carry 8% VAT included in price."
+  },
+  "foreignBuyerRule": "EU/EEA and Swiss citizens buy freely. Non-EU citizens may buy apartments (lokal mieszkalny) without a permit, but buying detached houses with land or border-zone properties requires a Ministry of Interior (MSWiA) permit.",
+  "mandatoryTitleChecks": [
+    "Ksiega Wieczysta (ekw.ms.gov.pl) Sections I-IV for ownership, usable area, easements, and mortgages (hipoteka)",
+    "Verification of legal title type: pelna wlasnosc (full ownership) vs spoldzielcze wlasnosciowe prawo (co-op right)",
+    "Local spatial plan (MPZP) or Warunki Zabudowy (WZ) and certificate of no registered residents (zaswiadczenie o braku osob zameldowanych)",
+    "Certificate of zero arrears from housing community (wspolnota mieszkaniowa) or cooperative",
+    "Swiadectwo charakterystyki energetycznej (mandatory energy performance certificate)"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Eurostat prc_hpi_q (PL)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PL",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "NBP & GUS Residential Property Price Indices",
+      "url": "https://nbp.pl/en/publications/real-estate-market-reports/",
+      "accessType": "open_portal",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "otodom.pl",
+    "olx.pl",
+    "morizon.pl",
+    "gratka.pl"
+  ],
+  "brokerLocale": "pl-PL",
+  "brokerOutreachTemplate": "Dzien dobry, jestem zainteresowany/a nieruchomoscia {{listingUrl}}. Przed spotkaniem prosze o numer Ksiegi Wieczystej, stan prawny (pelna wlasnosc czy spoldzielcze), wysokosc czynszu oraz swiadectwo energetyczne. Moj profil kupujacego (link tymczasowy): {{briefUrl}}"
+}

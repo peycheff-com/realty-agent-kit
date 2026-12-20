@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+  <title>Peycheff Realty X-Ray Card</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --border: #e4e2dc;
+      --ink: #16181d;
+      --muted: #5d6470;
+      --accent: #0f52ba;
+      --good: #0e7a4b;
+      --good-bg: #e7f6ee;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --t1: #0f52ba;
+      --t1-bg: #e6f0ff;
+      --t2: #0e7a4b;
+      --t2-bg: #e7f6ee;
+      --t3: #6d28d9;
+      --t3-bg: #f3e8ff;
+      --track: #e8e6df;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --border: #2a2f3a;
+        --ink: #f2f4f8;
+        --muted: #9aa3b2;
+        --accent: #60a5fa;
+        --good: #34d399;
+        --good-bg: #064e3b;
+        --warn: #fbbf24;
+        --warn-bg: #451a03;
+        --bad: #f87171;
+        --bad-bg: #450a0a;
+        --t1: #93c5fd;
+        --t1-bg: #172554;
+        --t2: #6ee7b7;
+        --t2-bg: #064e3b;
+        --t3: #d8b4fe;
+        --t3-bg: #3b0764;
+        --track: #272c36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .truth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--t1-bg);
+      color: var(--t1);
+    }
+    .truth-badge[data-tier="T2"] { background: var(--t2-bg); color: var(--t2); }
+    .truth-badge[data-tier="T3"] { background: var(--t3-bg); color: var(--t3); }
+    .verdict-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .verdict-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+    .verdict-pill[data-tone="good"] { background: var(--good-bg); color: var(--good); }
+    .verdict-pill[data-tone="bad"] { background: var(--bad-bg); color: var(--bad); }
+    .delta-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .gauge-wrap {
+      margin: 6px 0 12px;
+    }
+    svg.gauge {
+      width: 100%;
+      height: 74px;
+      display: block;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .metric-value {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .chip[data-level="low"] { border-color: var(--good); color: var(--good); }
+    .chip[data-level="moderate"] { border-color: var(--warn); color: var(--warn); }
+    .chip[data-level="high"] { border-color: var(--bad); color: var(--bad); }
+    .flags {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .flags li { margin: 3px 0; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .source-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    button.cta {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button.cta:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .status-line {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="xray-card" aria-live="polite">
+    <header class="header">
+      <div>
+        <div class="eyebrow" id="card-eyebrow">Peycheff Realty · Deed X-Ray</div>
+        <h1 id="card-title">Sofia · Lozenets (BG)</h1>
+      </div>
+      <span class="truth-badge" id="truth-badge" data-tier="T1">T1 · OFFICIAL DEED</span>
+    </header>
+
+    <div class="verdict-row">
+      <span class="verdict-pill" id="verdict-pill" data-tone="warn">Portal markup vs deeds</span>
+      <span class="delta-text" id="delta-text">+12.4% vs deed median</span>
+    </div>
+
+    <div class="gauge-wrap">
+      <svg class="gauge" id="deed-gauge" viewBox="0 0 480 74" role="img" aria-label="Asking price versus official notarized deed range">
+        <rect x="20" y="28" width="440" height="10" rx="5" fill="var(--track)" />
+        <rect id="gauge-deed-band" x="120" y="26" width="160" height="14" rx="7" fill="var(--good)" fill-opacity="0.35" stroke="var(--good)" stroke-width="1.5" />
+        <line id="gauge-median-line" x1="200" y1="20" x2="200" y2="46" stroke="var(--good)" stroke-width="2.5" stroke-linecap="round" />
+        <g id="gauge-ask-marker" transform="translate(290, 0)">
+          <polygon points="0,12 -6,4 6,4" fill="var(--ink)" />
+          <circle cx="0" cy="33" r="6" fill="var(--ink)" stroke="var(--surface)" stroke-width="2" />
+        </g>
+        <text id="gauge-min-label" x="20" y="64" font-size="11" fill="var(--muted)">€1,400/m²</text>
+        <text id="gauge-median-label" x="200" y="64" font-size="11" font-weight="700" text-anchor="middle" fill="var(--good)">Deed €1,950/m²</text>
+        <text id="gauge-max-label" x="460" y="64" font-size="11" text-anchor="end" fill="var(--muted)">€3,000/m²</text>
+      </svg>
+    </div>
+
+    <section class="metrics" aria-label="Key pricing figures">
+      <div class="metric">
+        <div class="metric-label">Asking / m²</div>
+        <div class="metric-value" id="m-asking">€2,256</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Deed Median / m²</div>
+        <div class="metric-value" id="m-deed">€1,950</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">All-In Landed</div>
+        <div class="metric-value" id="m-allin">€196,400</div>
+      </div>
+    </section>
+
+    <div class="section-title">Physical Hazard Chips (EFEHR / Climate)</div>
+    <div class="chips" id="risk-chips">
+      <span class="chip" data-level="moderate">Seismic: Moderate (ESHM20)</span>
+      <span class="chip" data-level="low">Flood: Low</span>
+      <span class="chip" data-level="low">Truth: T1 Deed + T2 Listing</span>
+    </div>
+
+    <div class="section-title">Title &amp; Registry Checks</div>
+    <ul class="flags" id="risk-flags">
+      <li>Verify occupancy permit (Act 16 / HTK / Nota Simple / ZK / Imoten list) before any deposit.</li>
+    </ul>
+
+    <footer class="footer">
+      <span class="source-note" id="source-note">Zero-auth MCP App · realty.peycheff.com</span>
+      <button type="button" class="cta" id="mint-btn">Mint 168h Zero-PII Brief</button>
+    </footer>
+    <div class="status-line" id="status-line"></div>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        corridorId: "bg-sofia",
+        askingEur: 185000,
+        areaSqm: 82,
+        rpcSeq: 1,
+      };
+
+      const el = {
+        eyebrow: document.getElementById("card-eyebrow"),
+        title: document.getElementById("card-title"),
+        truthBadge: document.getElementById("truth-badge"),
+        verdictPill: document.getElementById("verdict-pill"),
+        deltaText: document.getElementById("delta-text"),
+        mAsking: document.getElementById("m-asking"),
+        mDeed: document.getElementById("m-deed"),
+        mAllIn: document.getElementById("m-allin"),
+        gaugeBand: document.getElementById("gauge-deed-band"),
+        gaugeMedian: document.getElementById("gauge-median-line"),
+        gaugeAsk: document.getElementById("gauge-ask-marker"),
+        gaugeMinLbl: document.getElementById("gauge-min-label"),
+        gaugeMedLbl: document.getElementById("gauge-median-label"),
+        gaugeMaxLbl: document.getElementById("gauge-max-label"),
+        riskChips: document.getElementById("risk-chips"),
+        riskFlags: document.getElementById("risk-flags"),
+        sourceNote: document.getElementById("source-note"),
+        mintBtn: document.getElementById("mint-btn"),
+        statusLine: document.getElementById("status-line"),
+      };
+
+      function fmtEur(n) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return "€0";
+        return "€" + Math.round(v).toLocaleString("en-US");
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function renderCard(payload) {
+        if (!payload || typeof payload !== "object") return;
+        const x = payload.xray || payload;
+        const countryCode = (x.country && x.country.code) || x.countryCode || "EU";
+        const corridorName =
+          (x.corridor && x.corridor.name && (x.corridor.name.en || x.corridor.name)) ||
+          x.corridorName ||
+          x.city ||
+          "Cross-Border Listing";
+
+        state.corridorId = (x.corridor && x.corridor.id) || x.corridorId || state.corridorId;
+        state.askingEur = Number((x.input && x.input.askingEur) || x.askingEur || state.askingEur);
+        state.areaSqm = Number((x.input && x.input.areaSqm) || x.areaSqm || state.areaSqm);
+
+        el.title.textContent = corridorName + " (" + countryCode + ")";
+
+        const tier = String(payload.truthTier || x.truthTier || "T1").toUpperCase();
+        const tierKey = tier.startsWith("T3") ? "T3" : tier.startsWith("T2") ? "T2" : "T1";
+        el.truthBadge.dataset.tier = tierKey;
+        el.truthBadge.textContent =
+          tierKey === "T1"
+            ? "T1 · OFFICIAL DEED"
+            : tierKey === "T2"
+              ? "T2 · VERIFIED LISTING"
+              : "T3 · AI ESTIMATE";
+
+        const askingSqm = Number((x.metrics && x.metrics.askingPerSqm) || x.askingPerSqm || 0);
+        const deedSqm = Number((x.metrics && x.metrics.deedMedianPerSqm) || x.deedMedianPerSqm || 0);
+        const deedLow = Number((x.metrics && x.metrics.deedLowPerSqm) || Math.round(deedSqm * 0.85));
+        const deedHigh = Number((x.metrics && x.metrics.deedHighPerSqm) || Math.round(deedSqm * 1.15));
+        const delta = Number((x.metrics && x.metrics.deltaPct) || x.deltaPct || 0);
+        const allIn = Number(
+          (x.closing && (x.closing.allInWithFlatMandateEur || x.closing.allInTypicalPortalEur)) ||
+            x.allInEur ||
+            state.askingEur,
+        );
+
+        el.mAsking.textContent = fmtEur(askingSqm);
+        el.mDeed.textContent = fmtEur(deedSqm);
+        el.mAllIn.textContent = fmtEur(allIn);
+
+        const verdict = (x.metrics && x.metrics.verdict) || x.verdict || "portal_markup";
+        const verdictMap = {
+          fair_band: ["Inside notarized deed band", "good"],
+          below_deed_median: ["Below deed median", "good"],
+          portal_markup: ["Portal markup vs deeds", "warn"],
+          severe_overprice: ["Severe overprice vs deeds", "bad"],
+          suspicious_bait: ["Suspicious bait price", "bad"],
+        };
+        const [vLabel, vTone] = verdictMap[verdict] || [String(verdict), "warn"];
+        el.verdictPill.textContent = vLabel;
+        el.verdictPill.dataset.tone = vTone;
+        el.deltaText.textContent = (delta > 0 ? "+" : "") + delta.toFixed(1) + "% vs deed median";
+
+        // Update SVG deed-range gauge
+        const scaleMin = Math.max(200, Math.floor(Math.min(deedLow, askingSqm || deedLow) * 0.75));
+        const scaleMax = Math.max(scaleMin + 400, Math.ceil(Math.max(deedHigh, askingSqm || deedHigh) * 1.2));
+        const toX = (val) => 20 + clamp((val - scaleMin) / (scaleMax - scaleMin), 0, 1) * 440;
+        const bandX1 = toX(deedLow);
+        const bandX2 = toX(deedHigh);
+        const medX = toX(deedSqm);
+        const askX = toX(askingSqm || deedSqm);
+
+        el.gaugeBand.setAttribute("x", bandX1.toFixed(1));
+        el.gaugeBand.setAttribute("width", Math.max(8, bandX2 - bandX1).toFixed(1));
+        el.gaugeMedian.setAttribute("x1", medX.toFixed(1));
+        el.gaugeMedian.setAttribute("x2", medX.toFixed(1));
+        el.gaugeAsk.setAttribute("transform", "translate(" + askX.toFixed(1) + ", 0)");
+        el.gaugeMinLbl.textContent = fmtEur(scaleMin) + "/m²";
+        el.gaugeMedLbl.setAttribute("x", clamp(medX, 80, 400).toFixed(1));
+        el.gaugeMedLbl.textContent = "Deed " + fmtEur(deedSqm) + "/m²";
+        el.gaugeMaxLbl.textContent = fmtEur(scaleMax) + "/m²";
+
+        // Physical risk chips
+        const chips = Array.isArray(payload.physicalRiskChips)
+          ? payload.physicalRiskChips
+          : [
+              { label: "Seismic: " + ((payload.physicalRisk && payload.physicalRisk.seismicBand) || "Check EFEHR"), level: (payload.physicalRisk && payload.physicalRisk.seismicLevel) || "moderate" },
+              { label: "Flood: " + ((payload.physicalRisk && payload.physicalRisk.floodBand) || "Low/Verify"), level: (payload.physicalRisk && payload.physicalRisk.floodLevel) || "low" },
+              { label: "Area: " + state.areaSqm + " m²", level: "low" },
+            ];
+        el.riskChips.textContent = "";
+        for (const c of chips) {
+          const span = document.createElement("span");
+          span.className = "chip";
+          if (c.level) span.dataset.level = String(c.level);
+          span.textContent = String(c.label || "");
+          el.riskChips.appendChild(span);
+        }
+
+        // Legal / title flags
+        const flags = [];
+        if (Array.isArray(x.riskFlags)) {
+          for (const f of x.riskFlags.slice(0, 4)) {
+            flags.push(typeof f === "string" ? f : f.en || f.label || "");
+          }
+        }
+        if (flags.length === 0 && x.country && x.country.deedChecks && Array.isArray(x.country.deedChecks.en)) {
+          flags.push(...x.country.deedChecks.en.slice(0, 3));
+        }
+        el.riskFlags.textContent = "";
+        for (const txt of flags.filter(Boolean)) {
+          const li = document.createElement("li");
+          li.textContent = txt;
+          el.riskFlags.appendChild(li);
+        }
+
+        notifySize();
+      }
+
+      function postRpc(msg) {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(msg, "*");
+        }
+      }
+
+      function notifySize() {
+        const height = Math.ceil(document.documentElement.scrollHeight);
+        postRpc({
+          jsonrpc: "2.0",
+          method: "ui/notifications/size-change",
+          params: { height },
+        });
+      }
+
+      window.addEventListener("message", function (event) {
+        const msg = event.data;
+        if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return;
+        if (msg.method === "ui/notifications/tool-result" && msg.params) {
+          const data = msg.params.structuredContent || msg.params.result || msg.params;
+          renderCard(data);
+        } else if (msg.result && msg.result.brief) {
+          el.mintBtn.disabled = false;
+          el.statusLine.textContent = "168h Broker Brief: " + (msg.result.brief.brokerUrl || "ready");
+          notifySize();
+        } else if (msg.error) {
+          el.mintBtn.disabled = false;
+          el.statusLine.textContent = "Host error: " + (msg.error.message || "unknown");
+          notifySize();
+        }
+      });
+
+      el.mintBtn.addEventListener("click", function () {
+        el.mintBtn.disabled = true;
+        el.statusLine.textContent = "Requesting 168h zero-PII broker brief via MCP host...";
+        postRpc({
+          jsonrpc: "2.0",
+          id: state.rpcSeq++,
+          method: "tools/call",
+          params: {
+            name: "mint_verified_broker_brief",
+            arguments: {
+              corridorId: state.corridorId,
+              budgetEur: state.askingEur,
+              askingEur: state.askingEur,
+              areaSqm: state.areaSqm,
+            },
+          },
+        });
+      });
+
+      // Announce SEP-1865 MCP App readiness to host
+      postRpc({
+        jsonrpc: "2.0",
+        id: state.rpcSeq++,
+        method: "ui/initialize",
+        params: {
+          appInfo: { name: "realty-xray-card", version: "2.0.0" },
+          appCapabilities: { supportsToolCalls: true },
+        },
+      });
+      notifySize();
+    })();
+  </script>
+</body>
+</html>

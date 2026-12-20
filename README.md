@@ -1,8 +1,8 @@
-# Balkan Realty Agent Kit
+# Realty Agent Kit (Global + Balkan Open-Data & Agent Ecosystem)
 
-Open-source tools, datasets, and agent integrations for cross-border residential real estate due diligence across Bulgaria (BG), Greece (GR), Slovenia (SI), Serbia (RS), and North Macedonia (MK).
+Open-source country packs, live official deed ETL, ZSTD Parquet benchmarks, physical-risk open-data probes, browser X-Ray extension, Telegram bot, and MCP tooling for cross-border residential real estate due diligence across 16 priority markets (FR, GB, IT, ES, PT, DE, NL, PL, SI, BG, GR, RS, MK, HR, AE, US) plus pan-EU Eurostat coverage across all 38 Eurostat geos.
 
-All modules talk to the public, zero-auth Peycheff Realty MCP and REST API at `https://realty.peycheff.com`. No API keys or visitor accounts are required.
+All interactive endpoints run against the public, zero-auth Peycheff Realty MCP and REST API at `https://realty.peycheff.com`. Visitors and agents need no API keys or accounts.
 
 ## Live endpoints
 
@@ -12,96 +12,91 @@ All modules talk to the public, zero-auth Peycheff Realty MCP and REST API at `h
 - Cross-border comparison API: `POST https://realty.peycheff.com/api/compare`
 - Expiring 168-hour broker brief mint: `POST https://realty.peycheff.com/api/briefs`
 
-## Repository modules
+## Architecture and modules
 
 | Module | Path | What it does |
 | :--- | :--- | :--- |
-| Official deed ETL | `etl/refresh_deed_index.mjs` | Pulls Eurostat `prc_hpi_q` JSON-stat 2.0 data, probes 6 national cadastre/registry portals, merges corridor benchmarks from `realty.peycheff.com/api/benchmarks`, and writes SHA-256 stamped JSON, CSV, and Markdown files. |
-| Stamped datasets | `datasets/` | Generated `balkan-deed-benchmarks.json`, `balkan-deed-benchmarks.csv`, and `BALKAN_DEED_INDEX.md` covering 5 countries and 18 corridors. |
-| Chrome MV3 extension | `extension/` | Shadow-DOM X-Ray overlay and 1-tap 168h broker brief button scoped strictly to `realty.peycheff.com` and 10 Balkan portals (`imot.bg`, `alo.bg`, `homes.bg`, `spitogatos.gr`, `xe.gr`, `nepremicnine.net`, `4zida.rs`, `halooglasi.com`, `pazar3.mk`, `reklama5.mk`). |
-| Telegram bot | `telegram-bot/` | Zero-dependency Node 22/24 and Cloudflare Workers bot supporting DMs (`/xray`, `/compare`), passive listing URL detection in expat groups, inline queries, and 1-tap expiring broker brief links in EN and RU. |
-| MCP stdio bridge | `mcp-bridge/` | Zero-dependency newline-delimited JSON-RPC 2.0 stdio wrapper forwarding desktop MCP clients to `https://realty.peycheff.com/mcp`. |
-| Agent skill | `skills/balkan-realty/SKILL.md` | Installable due-diligence skill for Claude Code, Codex, Cursor, and Antigravity (`npx skills add`), also advertised via `.well-known/agent-skills/index.json`. |
-| Self-hosted agent harness | `agent-harness/` | Docker Compose stack (SearXNG, Crawl4AI, changedetection.io, webhook bridge, Python monitor), Cloudflare Email Routing worker for dedicated deal inboxes, and a LiveKit Agents SIP / Pipecat voice worker template. |
-| Growth and title lawyers | `growth/TRAFFIC_AND_LAWYERS.md` | 17 live-verified independent Bar-registered real-estate law firms across BG, GR, SI, RS, and MK, verified Reddit communities, EN/RU/local keyword clusters, and MCP/skill directory submission commands. |
+| Global country packs | `packs/index.json`, `packs/<iso2>.json` | 16 modular market packs (closing costs, foreign-buyer rules, mandatory title checks, official deed sources, local portals, localized broker outreach templates) plus a 38-geo Eurostat fallback. |
+| Official deed ETL | `etl/refresh_deed_index.mjs` | Pulls live Eurostat `prc_hpi_q` across all 38 geos, France DVF release index, Spain INE IPV JSON, Portugal INE bank valuations, UK HM Land Registry PPD probe + SPARQL template, US FHFA HPI CSV probe, and national registry probes (IT OMI, AE DLD, HR OSS, SI GURS, RS RGZ, BG NSI/KAIS, GR BoG, MK AKN). |
+| Physical risk ETL | `etl/enrich_physical_risk.mjs` | Live smoke probe and query builders for EFEHR Seismic Hazard OpenAPI 3.1, EEA Discomap Noise/Airbase REST services, and Overture Maps GeoParquet S3/DuckDB SQL templates. |
+| ZSTD Parquet export | `etl/export_parquet.py` | Converts `datasets/global-deed-benchmarks.csv` into ZSTD-compressed `datasets/global-deed-benchmarks.parquet` via DuckDB and verifies row count, schema, and SHA-256. |
+| Stamped datasets | `datasets/` | SHA-256 provenance-stamped `global-deed-benchmarks.{json,csv,parquet}`, `GLOBAL_DEED_INDEX.md`, and backward-compatible `balkan-deed-benchmarks.{json,csv}` + `BALKAN_DEED_INDEX.md`. |
+| Chrome MV3 extension | `extension/` | Shadow-DOM X-Ray overlay and 1-tap 168h broker brief button scoped to `realty.peycheff.com` and supported property portals. |
+| Telegram bot | `telegram-bot/` | Zero-dependency Node 22/24 and Cloudflare Workers bot supporting `/xray`, `/compare`, passive listing URL detection, inline queries, and expiring broker brief links. |
+| MCP stdio bridge | `mcp-bridge/` | Zero-dependency JSON-RPC 2.0 stdio wrapper forwarding desktop MCP clients to `https://realty.peycheff.com/mcp`. |
+| Agent skill | `skills/` | Installable due-diligence skill for Claude Code, Codex, Cursor, and Antigravity (`npx skills add`), also advertised via `.well-known/agent-skills/index.json`. |
+| Self-hosted harness | `agent-harness/` | Docker Compose stack (SearXNG, Crawl4AI, changedetection.io, webhook bridge, Python monitor), Cloudflare Email Routing deal inbox worker, and LiveKit SIP voice worker template. |
+| Growth and lawyers | `growth/TRAFFIC_AND_LAWYERS.md` | 17 live-verified independent Balkan law firms, EU/global statutory Bar verification framework, 9-channel agent distribution playbook, and ChatGPT Business Hub / Monid / fframes + Publora growth loops. |
 
-## Live Eurostat and deed snapshot
+## Live verified dataset snapshot
 
-Generated by `etl/refresh_deed_index.mjs` (provenance SHA-256: `d344ce6006bfe9b818d7d2a200da0e8974973780b34da64f1e68642a1dbd5824`, 18 corridors across 5 markets):
+Generated by `etl/refresh_deed_index.mjs` and `etl/export_parquet.py`:
 
-| Country | Eurostat `prc_hpi_q` status | Latest quarter | Index (2015=100) | YoY change |
-| :--- | :--- | :--- | ---: | ---: |
-| BG (Bulgaria) | Live Eurostat API | 2026-Q2 | 284.8 | +15.5% |
-| GR (Greece) | Not in Eurostat `prc_hpi_q` (national registry / Crawl4AI) | n/a | n/a | n/a |
-| SI (Slovenia) | Live Eurostat API | 2026-Q2 | 234.23 | +9.1% |
-| RS (Serbia) | Not in Eurostat `prc_hpi_q` (national registry / Crawl4AI) | n/a | n/a | n/a |
-| MK (North Macedonia) | Not in Eurostat `prc_hpi_q` (national registry / Crawl4AI) | n/a | n/a | n/a |
+- Global core data SHA-256: `ce3334804d35b484faf979ab18683a0da33867003b910957c8de914ced6e9772`
+- Parquet artifact (`datasets/global-deed-benchmarks.parquet`): 63 rows, 24 typed columns, 9,906 bytes (ZSTD), SHA-256 `4a42ad76fd24f22e40649d82b1808b94614e9daecc11adbf6702ac76ce2ea50c`
+- Eurostat `prc_hpi_q`: 38 geos tracked (35 with live quarterly observations)
+- Priority country packs: 16 (`FR, GB, IT, ES, PT, DE, NL, PL, SI, BG, GR, RS, MK, HR, AE, US`)
+- Live national feed signals: France DVF releases `2021-2025`, Spain INE national index `186.75`, Portugal INE bank valuation median `EUR 3,667/m2` (Lisboa) and `EUR 2,328/m2` (Porto), UK HMLR PPD HTTP 200, US FHFA `hpi_master.csv` HTTP 200 (16.47 MB), EFEHR OpenAPI 3.1.0 HTTP 200 (20 endpoints), EEA Discomap HTTP 200 (37 Noise + 3 Airbase services).
 
-Full corridor EUR/m2 tables (P25, median, P75, asking markup, gross yield, transfer tax) and direct HTTP probe results for all 6 national registries live in [`datasets/BALKAN_DEED_INDEX.md`](datasets/BALKAN_DEED_INDEX.md).
+Every benchmark row carries an explicit confidence tier: `official_deed`, `cross_portal_comp`, or `ai_estimate`. Full tables live in [`datasets/GLOBAL_DEED_INDEX.md`](datasets/GLOBAL_DEED_INDEX.md) and [`datasets/BALKAN_DEED_INDEX.md`](datasets/BALKAN_DEED_INDEX.md).
 
 ## Quickstarts
 
-Requires Node.js 22 or newer for local scripts and tests.
+Requires Node.js 22+ (and `uv` for DuckDB Parquet export).
 
-### Refresh the Eurostat and corridor deed datasets
-
-```bash
-npm run etl:refresh
-```
-
-Writes `datasets/balkan-deed-benchmarks.json`, `datasets/balkan-deed-benchmarks.csv`, and `datasets/BALKAN_DEED_INDEX.md` and prints the SHA-256 hash and row counts.
-
-### Load and verify the Chrome MV3 extension
-
-Open `chrome://extensions`, enable Developer Mode, click Load unpacked, and select `extension/`. To run the automated headless Chromium check against local portal fixtures and the live X-Ray API:
+### 1. Refresh global datasets and export ZSTD Parquet
 
 ```bash
-npm run verify:extension
+node etl/refresh_deed_index.mjs
+uv run --with duckdb python3 etl/export_parquet.py
+node etl/enrich_physical_risk.mjs
 ```
 
-### Run the Telegram bot
-
-Long-polling runtime (local or Docker):
+Query the ZSTD Parquet file directly with DuckDB:
 
 ```bash
-TELEGRAM_BOT_TOKEN=<your-bot-token> node telegram-bot/src/poll.js
+duckdb -c "SELECT iso2, market_name, eurostat_latest_period, eurostat_index_2015, eurostat_yoy_pct, confidence_tier FROM 'datasets/global-deed-benchmarks.parquet' WHERE record_type = 'priority_market' ORDER BY eurostat_yoy_pct DESC NULLS LAST;"
 ```
 
-Cloudflare Workers webhook deploy:
+### 2. Connect the MCP server
 
-```bash
-cd telegram-bot && npx wrangler deploy
-```
-
-### Connect the MCP server
-
-Clients that support Streamable HTTP can connect directly without local code:
+Streamable HTTP clients connect directly with zero local setup:
 
 ```json
 {
   "mcpServers": {
-    "balkan-realty": {
+    "realty-agent-kit": {
       "url": "https://realty.peycheff.com/mcp"
     }
   }
 }
 ```
 
-For stdio-only desktop clients, run the local bridge:
+For stdio-only desktop clients:
 
 ```bash
 node mcp-bridge/bin/balkan-realty-mcp.mjs
 ```
 
-### Install the agent skill
+### 3. Install the agent skill
 
 ```bash
 npx skills add peycheff-com/balkan-realty-agent-kit
 ```
 
-### Start the self-hosted agent harness
+### 4. Load the Chrome MV3 extension
 
-Copy `agent-harness/.env.example` to `agent-harness/.env`, then start SearXNG, Crawl4AI, changedetection.io, the webhook bridge, and the monitor worker:
+Open `chrome://extensions`, enable Developer Mode, click Load unpacked, and select `extension/`. Run the automated verification pass with:
+
+```bash
+npm run verify:extension
+```
+
+### 5. Run the Telegram bot or self-hosted harness
+
+```bash
+TELEGRAM_BOT_TOKEN=<your-bot-token> node telegram-bot/src/poll.js
+```
 
 ```bash
 docker compose -f agent-harness/docker-compose.yml up -d
@@ -109,18 +104,15 @@ docker compose -f agent-harness/docker-compose.yml up -d
 
 ## Verification
 
-Run the repository test suite:
-
 ```bash
 npm test
 ```
 
 ## Limitations and legal boundary
 
-- Eurostat `prc_hpi_q` publishes live quarterly series for Bulgaria and Slovenia. Greece, Serbia, and North Macedonia are not reported in `prc_hpi_q` and rely on national registries or Crawl4AI scraping.
-- Several national registry endpoints rate-limit or block direct HTTP HEAD probes (for example, NSI Bulgaria returns HTTP 429, Bank of Greece returns HTTP 403, and AKN North Macedonia OSSP times out). Use the Crawl4AI container in `agent-harness/` when fetching those portals.
-- Corridor EUR/m2 ranges and closing-cost models are reference estimates for screening and negotiation. They do not replace a title search by an independent Bar-registered real-estate lawyer or an on-site structural and legal check (Act 16 in BG, HTK by a licensed civil engineer in GR, Zemljiska knjiga in SI, RGZ eKatastar uknjizeno status in RS, AKN Imoten list in MK).
-- The voice worker in `agent-harness/voice-agent/` is a code and SIP configuration template; placing live calls requires your own LiveKit and SIP trunk credentials.
+- Eurostat `prc_hpi_q` covers 38 European geos; non-reporting markets (GR, RS, MK, AE, US) rely on national statistical feeds, land registries, or cross-portal comparables tagged transparently via `confidence_tier`.
+- Some national registries rate-limit or block direct HTTP HEAD probes (for example, NSI Bulgaria returns HTTP 429, Bank of Greece returns HTTP 403, and AKN North Macedonia times out). Use the Crawl4AI service in `agent-harness/` when fetching those portals.
+- Closing-cost models and EUR/m2 ranges are screening tools. They do not replace title due diligence by an independent, Bar-registered real-estate lawyer or notary.
 
 ## License
 

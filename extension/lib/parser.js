@@ -1,14 +1,25 @@
 (function (root) {
   'use strict';
 
+  // Units of foreign currency per 1 EUR (deterministic offline FX floor).
   const FX_RATES = Object.freeze({
     EUR: 1,
+    GBP: 0.855,
+    USD: 1.085,
+    CHF: 0.96,
+    AED: 3.985,
+    PLN: 4.30,
     BGN: 1.95583,
     RSD: 117.1,
-    MKD: 61.5
+    MKD: 61.5,
+    RON: 4.97
   });
 
+  const SQFT_TO_SQM = 0.09290304;
+
+  // 35 global EU / UK / UAE / US / Balkan property portals
   const PORTALS = Object.freeze([
+    // 10 Balkan portals
     { domain: 'imot.bg', countryCode: 'BG', defaultCorridor: 'bg-sofia', currency: 'EUR' },
     { domain: 'alo.bg', countryCode: 'BG', defaultCorridor: 'bg-sofia', currency: 'EUR' },
     { domain: 'homes.bg', countryCode: 'BG', defaultCorridor: 'bg-sofia', currency: 'EUR' },
@@ -18,10 +29,43 @@
     { domain: '4zida.rs', countryCode: 'RS', defaultCorridor: 'rs-belgrade', currency: 'EUR' },
     { domain: 'halooglasi.com', countryCode: 'RS', defaultCorridor: 'rs-belgrade', currency: 'EUR' },
     { domain: 'pazar3.mk', countryCode: 'MK', defaultCorridor: 'mk-skopje', currency: 'EUR' },
-    { domain: 'reklama5.mk', countryCode: 'MK', defaultCorridor: 'mk-skopje', currency: 'EUR' }
+    { domain: 'reklama5.mk', countryCode: 'MK', defaultCorridor: 'mk-skopje', currency: 'EUR' },
+    // Southern Europe (ES / PT / IT)
+    { domain: 'idealista.com', countryCode: 'ES', defaultCorridor: 'es-madrid', currency: 'EUR' },
+    { domain: 'fotocasa.es', countryCode: 'ES', defaultCorridor: 'es-madrid', currency: 'EUR' },
+    { domain: 'idealista.pt', countryCode: 'PT', defaultCorridor: 'pt-lisbon', currency: 'EUR' },
+    { domain: 'idealista.it', countryCode: 'IT', defaultCorridor: 'it-milan', currency: 'EUR' },
+    { domain: 'immobiliare.it', countryCode: 'IT', defaultCorridor: 'it-milan', currency: 'EUR' },
+    { domain: 'casa.it', countryCode: 'IT', defaultCorridor: 'it-milan', currency: 'EUR' },
+    // France
+    { domain: 'seloger.com', countryCode: 'FR', defaultCorridor: 'fr-paris', currency: 'EUR' },
+    { domain: 'leboncoin.fr', countryCode: 'FR', defaultCorridor: 'fr-paris', currency: 'EUR' },
+    { domain: 'bienici.com', countryCode: 'FR', defaultCorridor: 'fr-paris', currency: 'EUR' },
+    // DACH (DE / AT / CH)
+    { domain: 'immobilienscout24.de', countryCode: 'DE', defaultCorridor: 'de-berlin', currency: 'EUR' },
+    { domain: 'immobilienscout24.at', countryCode: 'AT', defaultCorridor: 'at-vienna', currency: 'EUR' },
+    { domain: 'willhaben.at', countryCode: 'AT', defaultCorridor: 'at-vienna', currency: 'EUR' },
+    { domain: 'homegate.ch', countryCode: 'CH', defaultCorridor: 'ch-zurich', currency: 'CHF' },
+    // UK
+    { domain: 'rightmove.co.uk', countryCode: 'GB', defaultCorridor: 'gb-london', currency: 'GBP' },
+    { domain: 'zoopla.co.uk', countryCode: 'GB', defaultCorridor: 'gb-london', currency: 'GBP' },
+    // Benelux & Central/Eastern Europe
+    { domain: 'funda.nl', countryCode: 'NL', defaultCorridor: 'nl-amsterdam', currency: 'EUR' },
+    { domain: 'otodom.pl', countryCode: 'PL', defaultCorridor: 'pl-warsaw', currency: 'PLN' },
+    { domain: 'njuskalo.hr', countryCode: 'HR', defaultCorridor: 'hr-zagreb', currency: 'EUR' },
+    { domain: 'realitica.com', countryCode: 'ME', defaultCorridor: 'me-podgorica', currency: 'EUR' },
+    { domain: 'imobiliare.ro', countryCode: 'RO', defaultCorridor: 'ro-bucharest', currency: 'EUR' },
+    { domain: 'storia.ro', countryCode: 'RO', defaultCorridor: 'ro-bucharest', currency: 'EUR' },
+    // UAE
+    { domain: 'propertyfinder.ae', countryCode: 'AE', defaultCorridor: 'ae-dubai', currency: 'AED' },
+    { domain: 'bayut.com', countryCode: 'AE', defaultCorridor: 'ae-dubai', currency: 'AED' },
+    // US
+    { domain: 'zillow.com', countryCode: 'US', defaultCorridor: 'us-nyc', currency: 'USD' },
+    { domain: 'redfin.com', countryCode: 'US', defaultCorridor: 'us-nyc', currency: 'USD' }
   ]);
 
   const CORRIDOR_PATTERNS = [
+    // Balkans
     { id: 'bg-sofia', country: 'BG', label: 'Sofia', re: /\b(sofia|lozenets|vitosha|krastova vada|mladost|iztok|oborishte)\b|(софия|лозенец|витоша|кръстова вада|младост|изток)/i },
     { id: 'bg-sandanski', country: 'BG', label: 'Sandanski', re: /\b(sandanski)\b|(сандански)/i },
     { id: 'bg-plovdiv', country: 'BG', label: 'Plovdiv', re: /\b(plovdiv|kapana|karshiaka)\b|(пловдив|капана|кършияка)/i },
@@ -39,10 +83,41 @@
     { id: 'rs-novisad', country: 'RS', label: 'Novi Sad', re: /\b(novi sad|liman|grbavica|detelinara|petrovaradin)\b|(нови сад|лиман|грбавица)/i },
     { id: 'rs-nis', country: 'RS', label: 'Nis', re: /\b(niš|nis|medijana|pantelej)\b|(ниш|медијана)/i },
     { id: 'mk-skopje', country: 'MK', label: 'Skopje', re: /\b(skopje|karpoš|karpos|centar|aerodrom|kisela voda|debar maalo|taftalidze|vodno)\b|(скопје|карпош|центар|аеродром|кисела вода|тафталиџе|водно)/i },
-    { id: 'mk-ohrid', country: 'MK', label: 'Ohrid', re: /\b(ohrid|struga|pestani)\b|(охрид|струга)/i }
+    { id: 'mk-ohrid', country: 'MK', label: 'Ohrid', re: /\b(ohrid|struga|pestani)\b|(охрид|струга)/i },
+    // Western / Southern / Central Europe
+    { id: 'es-madrid', country: 'ES', label: 'Madrid', re: /\b(madrid|salamanca|chamberí|chamberi|retiro|chamartín|chamartin|malasaña|malasana)\b/i },
+    { id: 'es-barcelona', country: 'ES', label: 'Barcelona', re: /\b(barcelona|eixample|gràcia|gracia|sarrià|sarria|poblenou|born)\b/i },
+    { id: 'es-malaga', country: 'ES', label: 'Malaga & Costa del Sol', re: /\b(málaga|malaga|marbella|estepona|fuengirola|costa del sol)\b/i },
+    { id: 'pt-lisbon', country: 'PT', label: 'Lisbon', re: /\b(lisbon|lisboa|chiado|príncipe real|principe real|cascais|oeiras|alfama)\b/i },
+    { id: 'pt-porto', country: 'PT', label: 'Porto', re: /\b(porto|matosinhos|foz do douro|boavista)\b/i },
+    { id: 'it-milan', country: 'IT', label: 'Milan', re: /\b(milan|milano|brera|navigli|porta nuova|isola|citylife)\b/i },
+    { id: 'it-rome', country: 'IT', label: 'Rome', re: /\b(rome|roma|prati|trastevere|parioli|testaccio|monti)\b/i },
+    { id: 'fr-paris', country: 'FR', label: 'Paris', re: /\b(paris|marais|neuilly|boulogne-billancourt|levallois|montmartre|batignolles)\b/i },
+    { id: 'fr-lyon', country: 'FR', label: 'Lyon', re: /\b(lyon|villeurbanne|croix-rousse|confluence)\b/i },
+    { id: 'fr-nice', country: 'FR', label: 'Nice & Cote dAzur', re: /\b(nice|cannes|antibes|menton|monaco)\b/i },
+    { id: 'de-berlin', country: 'DE', label: 'Berlin', re: /\b(berlin|mitte|prenzlauer berg|kreuzberg|charlottenburg|neukölln|neukolln)\b/i },
+    { id: 'de-munich', country: 'DE', label: 'Munich', re: /\b(munich|münchen|munchen|schwabing|bogenhausen|glockenbach)\b/i },
+    { id: 'at-vienna', country: 'AT', label: 'Vienna', re: /\b(vienna|wien|döbling|dobling|neubau|leopoldstadt|landstraße)\b/i },
+    { id: 'ch-zurich', country: 'CH', label: 'Zurich', re: /\b(zurich|zürich|zuerich|seefeld|enge|wiedikon)\b/i },
+    { id: 'gb-london', country: 'GB', label: 'London', re: /\b(london|kensington|chelsea|canary wharf|shoreditch|islington|clapham|battersea|hackney|sw1|e14|nw1)\b/i },
+    { id: 'gb-manchester', country: 'GB', label: 'Manchester', re: /\b(manchester|salford|ancoats|deansgate)\b/i },
+    { id: 'nl-amsterdam', country: 'NL', label: 'Amsterdam', re: /\b(amsterdam|jordaan|de pijp|oud-zuid|zuidas|amstelveen)\b/i },
+    { id: 'pl-warsaw', country: 'PL', label: 'Warsaw', re: /\b(warsaw|warszawa|mokotów|mokotow|śródmieście|srodmiescie|wilanów|wilanow|wola)\b/i },
+    { id: 'hr-zagreb', country: 'HR', label: 'Zagreb', re: /\b(zagreb|maksimir|trešnjevka|tresnjevka|jarun|donji grad)\b/i },
+    { id: 'hr-split', country: 'HR', label: 'Split & Dalmatia', re: /\b(split|dubrovnik|zadar|šibenik|sibenik|trogir)\b/i },
+    { id: 'me-podgorica', country: 'ME', label: 'Podgorica & Coast', re: /\b(podgorica|budva|kotor|tivat|herceg novi|bar)\b/i },
+    { id: 'ro-bucharest', country: 'RO', label: 'Bucharest', re: /\b(bucharest|bucurești|bucuresti|floreasca|herăstrău|herastrau|pipera|aviatorilor|sector\s*[1-6])\b/i },
+    // UAE & US
+    { id: 'ae-dubai', country: 'AE', label: 'Dubai', re: /\b(dubai|downtown dubai|dubai marina|palm jumeirah|business bay|jvc|jlt|difc|creek harbour)\b/i },
+    { id: 'ae-abudhabi', country: 'AE', label: 'Abu Dhabi', re: /\b(abu dhabi|saadiyat|yas island|al reem)\b/i },
+    { id: 'us-nyc', country: 'US', label: 'New York', re: /\b(new york|manhattan|brooklyn|queens|tribeca|soho|williamsburg|upper east side)\b/i },
+    { id: 'us-miami', country: 'US', label: 'Miami', re: /\b(miami|brickell|wynwood|coral gables|miami beach)\b/i },
+    { id: 'us-sf', country: 'US', label: 'San Francisco', re: /\b(san francisco|soma|mission district|pacific heights|palo alto)\b/i }
   ];
 
+  // Multi-language legal & structural trap rules (country: null applies globally)
   const LEGAL_RULES = [
+    // Bulgaria
     {
       id: 'bg-act16',
       country: 'BG',
@@ -58,11 +133,33 @@
       re: /(акт\s*14|акт\s*15|act\s*14|act\s*15|груб\s+строеж|в\s+строеж|на\s+зелено|без\s+акт\s*16)/i
     },
     {
+      id: 'bg-atelier-status',
+      country: 'BG',
+      label: 'Atelier status (non-residential utility/mortgage risk)',
+      status: 'warning',
+      re: /(статут\s+(на\s+)?ателие|ателие\s+за\s+творческа\s+дейност|\batelier\s+status\b|промишлен\s+ток)/i
+    },
+    {
+      id: 'gross-vs-net-common-parts',
+      country: null,
+      label: 'Gross-vs-net area (includes common parts / идеални части)',
+      status: 'warning',
+      re: /(общи\s+части|идеални\s+части|брутна\s+площ|gross\s+area|superficie\s+construida|superficie\s+commerciale|common\s+parts)/i
+    },
+    // Greece
+    {
       id: 'gr-htk',
       country: 'GR',
       label: 'HTK (Electronic Building ID)',
       status: 'verified',
       re: /(\bhtk\b|ητκ|ηλεκτρονική\s+ταυτότητα\s+κτιρίου|ηλεκτρονικη\s+ταυτοτητα\s+κτιριου|electronic\s+building\s+id)/i
+    },
+    {
+      id: 'gr-afthaireta',
+      country: 'GR',
+      label: 'Αυθαίρετα (Unauthorized construction / legalization required)',
+      status: 'warning',
+      re: /(αυθαίρετ[αοη]|αυθαιρετ[αοη]|ημιυπαίθρι[οα]|τακτοποίηση\s+αυθαιρέτων|unauthorized\s+structure)/i
     },
     {
       id: 'gr-offplan',
@@ -71,26 +168,102 @@
       status: 'warning',
       re: /(υπό\s+κατασκευή|υπο\s+κατασκευη|χωρίς\s+ητκ|under\s+construction|off[\s-]?plan)/i
     },
+    // Spain
+    {
+      id: 'es-nota-simple',
+      country: 'ES',
+      label: 'Nota Simple (Land Registry extract)',
+      status: 'verified',
+      re: /(nota\s+simple|registro\s+de\s+la\s+propiedad)/i
+    },
+    {
+      id: 'es-cedula',
+      country: 'ES',
+      label: 'Cédula de habitabilidad',
+      status: 'verified',
+      re: /(?<!sin\s)(c[eé]dula\s+de\s+habitabilidad|licencia\s+de\s+primera\s+ocupaci[oó]n)/i
+    },
+    {
+      id: 'es-no-cedula',
+      country: 'ES',
+      label: 'Missing Cédula de habitabilidad',
+      status: 'warning',
+      re: /(sin\s+c[eé]dula\s+de\s+habitabilidad|no\s+dispone\s+de\s+c[eé]dula)/i
+    },
+    {
+      id: 'es-okupas',
+      country: 'ES',
+      label: 'Okupas / Occupied without possession (eviction risk)',
+      status: 'warning',
+      re: /(\bokupas?\b|vivienda\s+ocupada|inmueble\s+ocupado|sin\s+posesi[oó]n|ocupado\s+ilegalmente)/i
+    },
+    // Italy
+    {
+      id: 'it-abuso-edilizio',
+      country: 'IT',
+      label: 'Abuso edilizio / Urban planning irregularity',
+      status: 'warning',
+      re: /(abuso\s+edilizio|abusi\s+edilizi|difformit[àa]\s+urbanistic|sanatoria\s+in\s+corso|non\s+mutuabile)/i
+    },
+    {
+      id: 'it-conformita',
+      country: 'IT',
+      label: 'Conformità urbanistica e catastale',
+      status: 'verified',
+      re: /(conformit[àa]\s+urbanistic|conformit[àa]\s+catastale|agibilit[àa]\s+presente)/i
+    },
+    // France
+    {
+      id: 'fr-dpe-passoire',
+      country: 'FR',
+      label: 'DPE F/G (Passoire thermique — rental ban & CapEx)',
+      status: 'warning',
+      re: /(dpe\s*[:\-]?\s*[fg]\b|classe\s+[eé]nergie\s*[:\-]?\s*[fg]\b|passoire\s+thermique|logement\s+[àa]\s+consommation\s+[eé]nerg[eé]tique\s+excessive)/i
+    },
+    {
+      id: 'fr-dpe-ok',
+      country: 'FR',
+      label: 'DPE A–D (Energy performance compliant)',
+      status: 'verified',
+      re: /(dpe\s*[:\-]?\s*[a-d]\b|classe\s+[eé]nergie\s*[:\-]?\s*[a-d]\b)/i
+    },
+    // UK
+    {
+      id: 'gb-leasehold',
+      country: 'GB',
+      label: 'Leasehold (check remaining term, ground rent & service charge)',
+      status: 'warning',
+      re: /(\bleasehold\b|short\s+lease|ground\s+rent|service\s+charge)/i
+    },
+    {
+      id: 'gb-freehold',
+      country: 'GB',
+      label: 'Freehold / Share of Freehold',
+      status: 'verified',
+      re: /(\bfreehold\b|share\s+of\s+freehold)/i
+    },
+    // Slovenia
     {
       id: 'si-zk',
       country: 'SI',
-      label: 'Zemljiska knjiga (Land Registry)',
+      label: 'Zemljiska knjiga / Uporabno dovoljenje',
       status: 'verified',
-      re: /(zemljišk[aeo]\s+knjig[aeo]|zemljisk[aeo]\s+knjig[aeo]|vpisano\s+v\s+zk|\bzk\s+urejeno\b|uporabno\s+dovoljenje)/i
+      re: /(zemljišk[aeo]\s+knjig[aeo]|zemljisk[aeo]\s+knjig[aeo]|vpisano\s+v\s+zk|\bzk\s+urejeno\b|(?<!brez\s)uporabno\s+dovoljenje)/i
     },
     {
       id: 'si-offplan',
       country: 'SI',
-      label: 'In construction / Missing permit',
+      label: 'In construction / Missing uporabno dovoljenje',
       status: 'warning',
       re: /(brez\s+uporabnega\s+dovoljenja|v\s+gradnji|neurejena\s+zk)/i
     },
+    // Serbia
     {
       id: 'rs-neuknjizeno',
       country: 'RS',
-      label: 'Neuknjizeno (Unregistered title)',
+      label: 'Neuknjizeno / Ozakonjenje (Unregistered title)',
       status: 'warning',
-      re: /(neuknjižen[oa]?|neuknjizen[oa]?|неукњижен[оа]?|u\s+izgradnji|у\s+изградњи|predato\s+za\s+legalizaciju)/i
+      re: /(neuknjižen[oa]?|neuknjizen[oa]?|неукњижен[оа]?|u\s+izgradnji|у\s+изградњи|predato\s+za\s+legalizaciju|ozakonjenje|озакоњење)/i
     },
     {
       id: 'rs-uknjizeno',
@@ -99,6 +272,7 @@
       status: 'verified',
       re: /(?<!ne)(uknjižen[oa]?|uknjizen[oa]?)|(?<!не)(укњижен[оа]?)|\brgz\b/i
     },
+    // North Macedonia
     {
       id: 'mk-no-imoten',
       country: 'MK',
@@ -111,7 +285,50 @@
       country: 'MK',
       label: 'Imoten list (AKN Cadastre Deed)',
       status: 'verified',
-      re: /(имотен\s+лист|imoten\s+list|чист\s+имотен\s+лист)/i
+      re: /(?<!без\s)(?<!bez\s)(имотен\s+лист|imoten\s+list|чист\s+имотен\s+лист)/i
+    },
+    // Croatia / Romania / DACH / NL / UAE / US
+    {
+      id: 'hr-vlasnicki',
+      country: 'HR',
+      label: 'Vlasnički list / Uporabna dozvola',
+      status: 'verified',
+      re: /(vlasni[čc]ki\s+list|uporabna\s+dozvola|uredno\s+vlasni[šs]tvo)/i
+    },
+    {
+      id: 'ro-intabulat',
+      country: 'RO',
+      label: 'Intabulat / Extras Carte Funciară',
+      status: 'verified',
+      re: /(intabulat|carte\s+funciar[ăa]|cadastru\s+[șs]i\s+intabulare)/i
+    },
+    {
+      id: 'de-erbbaurecht',
+      country: 'DE',
+      label: 'Erbbaurecht (Ground lease — verify remaining years)',
+      status: 'warning',
+      re: /(\berbbaurecht\b|\berbpacht\b)/i
+    },
+    {
+      id: 'nl-erfpacht',
+      country: 'NL',
+      label: 'Erfpacht (Municipal leasehold)',
+      status: 'warning',
+      re: /(\berfpacht\b)/i
+    },
+    {
+      id: 'ae-offplan',
+      country: 'AE',
+      label: 'Off-plan / Oqood (verify DLD escrow & handover)',
+      status: 'warning',
+      re: /(off[\s-]?plan|\boqood\b|handover\s+202[6-9])/i
+    },
+    {
+      id: 'us-hoa-special',
+      country: 'US',
+      label: 'HOA / Special Assessment / Co-op board approval',
+      status: 'warning',
+      re: /(special\s+assessment|\bco-?op\b|land\s+lease)/i
     }
   ];
 
@@ -136,16 +353,19 @@
     return Math.round(amount / rate);
   }
 
+  function convertSqftToSqm(sqft) {
+    if (!Number.isFinite(sqft) || sqft <= 0) return null;
+    return Math.round(sqft * SQFT_TO_SQM);
+  }
+
   function parseNumericToken(raw) {
-    if (!raw) return null;
+    if (raw === null || raw === undefined) return null;
     let cleaned = String(raw).replace(/\u00a0/g, ' ').trim();
     cleaned = cleaned.replace(/[^\d.,\s]/g, '').trim();
     if (!cleaned) return null;
 
-    // Normalize space-separated thousands: "185 000" -> "185000"
     cleaned = cleaned.replace(/\s+/g, '');
 
-    // Decide decimal vs thousands separator
     const dotCount = (cleaned.match(/\./g) || []).length;
     const commaCount = (cleaned.match(/,/g) || []).length;
 
@@ -153,10 +373,8 @@
       const lastDot = cleaned.lastIndexOf('.');
       const lastComma = cleaned.lastIndexOf(',');
       if (lastComma > lastDot) {
-        // European: 185.000,50
         cleaned = cleaned.replace(/\./g, '').replace(',', '.');
       } else {
-        // US: 185,000.50
         cleaned = cleaned.replace(/,/g, '');
       }
     } else if (dotCount > 1) {
@@ -184,22 +402,32 @@
   function extractPriceCandidates(text) {
     const candidates = [];
     const numPattern = '(\\d{1,3}(?:[\\s\\u00a0.,]\\d{3})+(?:[.,]\\d{1,2})?|\\d{4,10}(?:[.,]\\d{1,2})?)';
+    const perAreaNeg = '(?!\\s*(?:\\/|per)?\\s*(?:m2|m²|sq\\.?\\s*m|sq\\.?\\s*ft|sqft|ft²|кв\\.?\\s*м|τ\\.?μ\\.?))';
     const patterns = [
-      { currency: 'EUR', re: new RegExp(`(?:€|EUR)\\s*${numPattern}(?!\\s*(?:\\/|per)?\\s*(?:m2|m²|sq\\.?m|кв\\.?\\s*м|τ\\.?μ\\.?))`, 'gi') },
-      { currency: 'EUR', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:€|EUR|евро|ευρώ|evr)(?!\\s*(?:\\/|per)\\s*(?:m2|m²|sq\\.?m|кв\\.?\\s*м|τ\\.?μ\\.?))`, 'gi') },
-      { currency: 'BGN', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:лв\\.?|BGN|лева)(?!\\s*(?:\\/|per)\\s*(?:m2|m²|кв\\.?\\s*м))`, 'gi') },
-      { currency: 'RSD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:RSD|дин\\.?|din\\.?|dinara|динара)(?!\\s*(?:\\/|per)\\s*(?:m2|m²))`, 'gi') },
-      { currency: 'MKD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:MKD|ден\\.?|den\\.?|денари)(?!\\s*(?:\\/|per)\\s*(?:m2|m²))`, 'gi') }
+      { currency: 'EUR', re: new RegExp(`(?:€|EUR)\\s*${numPattern}${perAreaNeg}`, 'gi') },
+      { currency: 'EUR', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:€|EUR|евро|ευρώ|evr)${perAreaNeg}`, 'gi') },
+      { currency: 'GBP', re: new RegExp(`(?:£|GBP)\\s*${numPattern}${perAreaNeg}`, 'gi') },
+      { currency: 'GBP', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:£|GBP)${perAreaNeg}`, 'gi') },
+      { currency: 'USD', re: new RegExp(`(?:US\\$|USD|\\$)\\s*${numPattern}${perAreaNeg}`, 'gi') },
+      { currency: 'USD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:USD|US\\$)${perAreaNeg}`, 'gi') },
+      { currency: 'CHF', re: new RegExp(`(?:CHF|Fr\\.?)\\s*${numPattern}${perAreaNeg}`, 'gi') },
+      { currency: 'CHF', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*CHF${perAreaNeg}`, 'gi') },
+      { currency: 'AED', re: new RegExp(`(?:AED|د\\.إ)\\s*${numPattern}${perAreaNeg}`, 'gi') },
+      { currency: 'AED', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:AED|د\\.إ)${perAreaNeg}`, 'gi') },
+      { currency: 'PLN', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:zł|zl|PLN)${perAreaNeg}`, 'gi') },
+      { currency: 'RON', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:RON|lei)${perAreaNeg}`, 'gi') },
+      { currency: 'BGN', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:лв\\.?|BGN|лева)${perAreaNeg}`, 'gi') },
+      { currency: 'RSD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:RSD|дин\\.?|din\\.?|dinara|динара)${perAreaNeg}`, 'gi') },
+      { currency: 'MKD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:MKD|ден\\.?|den\\.?|денари)${perAreaNeg}`, 'gi') }
     ];
 
     for (const { currency, re } of patterns) {
       let match;
       while ((match = re.exec(text)) !== null) {
-        const rawNumber = match[1];
-        const value = parseNumericToken(rawNumber);
+        const value = parseNumericToken(match[1]);
         if (!value) continue;
         const eur = convertToEur(value, currency);
-        if (eur && eur >= 12000 && eur <= 15000000) {
+        if (eur && eur >= 12000 && eur <= 50000000) {
           candidates.push({
             rawAmount: Math.round(value),
             currency,
@@ -214,17 +442,251 @@
 
   function extractAreaCandidates(text) {
     const candidates = [];
-    const re = /(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:m²|m2|sq\.?\s*m|sqm|кв\.?\s*м\.?|τ\.?\s*μ\.?|τμ)/gi;
+    const sqmRe = /(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:m²|m2|sq\.?\s*m|sqm|кв\.?\s*м\.?|τ\.?\s*μ\.?|τμ)/gi;
     let match;
-    while ((match = re.exec(text)) !== null) {
+    while ((match = sqmRe.exec(text)) !== null) {
       const immediateBefore = text.slice(Math.max(0, match.index - 2), match.index);
       if (/\//.test(immediateBefore)) continue;
       const val = parseNumericToken(match[1]);
-      if (val && val >= 14 && val <= 1500) {
-        candidates.push({ areaSqm: Math.round(val), index: match.index });
+      if (val && val >= 14 && val <= 2500) {
+        candidates.push({ areaSqm: Math.round(val), unit: 'sqm', index: match.index });
       }
     }
+
+    const sqftRe = /(\d{3,5}(?:[,\s]\d{3})*(?:\.\d{1,2})?)\s*(?:sq\.?\s*ft\.?|sqft|ft²|ft2|square\s+feet)/gi;
+    while ((match = sqftRe.exec(text)) !== null) {
+      const immediateBefore = text.slice(Math.max(0, match.index - 2), match.index);
+      if (/\//.test(immediateBefore)) continue;
+      const val = parseNumericToken(match[1]);
+      const sqm = convertSqftToSqm(val);
+      if (sqm && sqm >= 14 && sqm <= 2500) {
+        candidates.push({ areaSqm: sqm, rawSqft: Math.round(val), unit: 'sqft', index: match.index });
+      }
+    }
+
+    candidates.sort((a, b) => a.index - b.index);
     return candidates;
+  }
+
+  function normalizeImageUrl(url) {
+    if (typeof url !== 'string') return null;
+    const trimmed = url.trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+      if (/\.(svg|ico)(\?|$)/i.test(trimmed)) return null;
+      if (/(logo|icon|avatar|sprite|pixel|tracking|badge)/i.test(trimmed)) return null;
+      return trimmed;
+    }
+    return null;
+  }
+
+  function flattenJsonLdNodes(parsed) {
+    const nodes = [];
+    const queue = Array.isArray(parsed) ? [...parsed] : [parsed];
+    while (queue.length > 0) {
+      const item = queue.shift();
+      if (!item || typeof item !== 'object') continue;
+      nodes.push(item);
+      if (Array.isArray(item['@graph'])) {
+        for (const g of item['@graph']) queue.push(g);
+      }
+      if (item.mainEntity && typeof item.mainEntity === 'object') {
+        queue.push(item.mainEntity);
+      }
+    }
+    return nodes;
+  }
+
+  function extractStructuredData(doc) {
+    const result = {
+      price: null,
+      currency: null,
+      areaSqm: null,
+      locationText: '',
+      descriptionText: '',
+      photoUrls: []
+    };
+    if (!doc) return result;
+
+    const seenPhotos = new Set();
+    const pushPhoto = (raw) => {
+      if (!raw) return;
+      if (Array.isArray(raw)) {
+        for (const item of raw) pushPhoto(item);
+        return;
+      }
+      const candidate = typeof raw === 'string' ? raw : (raw.url || raw.contentUrl || null);
+      const norm = normalizeImageUrl(candidate);
+      if (norm && !seenPhotos.has(norm) && seenPhotos.size < 24) {
+        seenPhotos.add(norm);
+        result.photoUrls.push(norm);
+      }
+    };
+
+    // 1. JSON-LD (RealEstateListing, Offer, Apartment, SingleFamilyResidence, Residence, Product)
+    try {
+      const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+      for (const script of scripts) {
+        const raw = (script.textContent || '').trim();
+        if (!raw || raw.length > 200000) continue;
+        let data;
+        try {
+          data = JSON.parse(raw);
+        } catch (_) {
+          continue;
+        }
+        const nodes = flattenJsonLdNodes(data);
+        for (const node of nodes) {
+          const types = [].concat(node['@type'] || []).map((t) => String(t).toLowerCase());
+          const isListing = types.some((t) =>
+            t.includes('realestatelisting') ||
+            t.includes('apartment') ||
+            t.includes('residence') ||
+            t.includes('house') ||
+            t.includes('offer') ||
+            t.includes('product') ||
+            t.includes('accommodation')
+          );
+          if (!isListing && !node.offers && !node.floorSize) continue;
+
+          const offer = Array.isArray(node.offers) ? node.offers[0] : (node.offers || node);
+          if (!result.price && offer && offer.price !== undefined) {
+            const p = parseNumericToken(offer.price);
+            if (p) {
+              result.price = p;
+              result.currency = String(offer.priceCurrency || node.priceCurrency || 'EUR').toUpperCase();
+            }
+          }
+
+          if (!result.areaSqm && node.floorSize) {
+            const fsVal = typeof node.floorSize === 'object' ? node.floorSize.value : node.floorSize;
+            const fsUnit = typeof node.floorSize === 'object'
+              ? String(node.floorSize.unitCode || node.floorSize.unitText || 'MTK').toUpperCase()
+              : 'MTK';
+            const parsedVal = parseNumericToken(fsVal);
+            if (parsedVal) {
+              const sqm = /(FTK|SQFT|SQ\.?\s*FT|FT2|FT²)/.test(fsUnit)
+                ? convertSqftToSqm(parsedVal)
+                : Math.round(parsedVal);
+              if (sqm && sqm >= 14 && sqm <= 2500) {
+                result.areaSqm = sqm;
+              }
+            }
+          }
+
+          if (!result.descriptionText && typeof node.description === 'string' && node.description.trim().length > 20) {
+            result.descriptionText = node.description.replace(/\s+/g, ' ').trim();
+          }
+
+          if (node.address && typeof node.address === 'object') {
+            const addrParts = [
+              node.address.streetAddress,
+              node.address.addressLocality,
+              node.address.addressRegion,
+              node.address.addressCountry
+            ].filter(Boolean);
+            if (addrParts.length > 0 && !result.locationText) {
+              result.locationText = addrParts.join(', ');
+            }
+          }
+
+          pushPhoto(node.image);
+          pushPhoto(node.photo);
+        }
+      }
+    } catch (_) {
+      // Ignore JSON-LD extraction errors
+    }
+
+    // 2. OpenGraph & meta tags fallback
+    const readMeta = (selector) => {
+      try {
+        const el = doc.querySelector(selector);
+        return el ? (el.getAttribute('content') || '').trim() : '';
+      } catch (_) {
+        return '';
+      }
+    };
+
+    const ogPrice = readMeta('meta[property="product:price:amount"], meta[property="og:price:amount"]');
+    const ogCurrency = readMeta('meta[property="product:price:currency"], meta[property="og:price:currency"]');
+    if (!result.price && ogPrice) {
+      const p = parseNumericToken(ogPrice);
+      if (p) {
+        result.price = p;
+        result.currency = (ogCurrency || 'EUR').toUpperCase();
+      }
+    }
+
+    const ogDesc = readMeta('meta[property="og:description"], meta[name="description"]');
+    if (!result.descriptionText && ogDesc) {
+      result.descriptionText = ogDesc;
+    }
+
+    const ogImg = readMeta('meta[property="og:image"], meta[name="twitter:image"]');
+    if (ogImg) pushPhoto(ogImg);
+
+    return result;
+  }
+
+  function extractPhotoUrls(doc, structuredPhotos) {
+    const urls = [];
+    const seen = new Set();
+    const add = (u) => {
+      const norm = normalizeImageUrl(u);
+      if (norm && !seen.has(norm) && urls.length < 24) {
+        seen.add(norm);
+        urls.push(norm);
+      }
+    };
+
+    if (Array.isArray(structuredPhotos)) {
+      for (const u of structuredPhotos) add(u);
+    }
+
+    if (doc) {
+      try {
+        const imgs = doc.querySelectorAll('img[src], img[data-src]');
+        for (let i = 0; i < Math.min(imgs.length, 40); i += 1) {
+          const img = imgs[i];
+          const w = Number(img.naturalWidth || img.width || 0);
+          const h = Number(img.naturalHeight || img.height || 0);
+          if ((w > 0 && w < 120) || (h > 0 && h < 90)) continue;
+          add(img.getAttribute('data-src') || img.getAttribute('src'));
+        }
+      } catch (_) {
+        // Ignore DOM image errors
+      }
+    }
+    return urls;
+  }
+
+  function extractDescriptionText(doc, structuredDesc) {
+    const parts = [];
+    if (structuredDesc) parts.push(structuredDesc);
+    if (doc) {
+      const descSelectors = [
+        '[data-testid*="description" i]',
+        '[class*="description" i]',
+        '[id*="description" i]',
+        'article p',
+        'main p'
+      ];
+      for (const sel of descSelectors) {
+        try {
+          const nodes = doc.querySelectorAll(sel);
+          for (let i = 0; i < Math.min(nodes.length, 8); i += 1) {
+            const t = (nodes[i].textContent || '').replace(/\s+/g, ' ').trim();
+            if (t.length >= 20 && !parts.includes(t)) {
+              parts.push(t);
+            }
+          }
+        } catch (_) {
+          // Ignore selector errors
+        }
+      }
+    }
+    return parts.join(' ').replace(/\s+/g, ' ').trim().slice(0, 4000);
   }
 
   function detectCorridor(text, urlStr, portal) {
@@ -263,7 +725,7 @@
     let hasVerified = false;
 
     for (const rule of LEGAL_RULES) {
-      if (countryCode && rule.country !== countryCode) continue;
+      if (rule.country && countryCode && rule.country !== countryCode) continue;
       if (rule.re.test(text)) {
         cues.push({ id: rule.id, label: rule.label, status: rule.status });
         if (rule.status === 'warning') hasWarning = true;
@@ -290,11 +752,13 @@
       '[id*="price" i]',
       '[class*="area" i]',
       '[class*="size" i]',
+      '[class*="surface" i]',
       '[class*="location" i]',
       '[class*="address" i]',
       '[class*="detail" i]',
       '[class*="spec" i]',
-      '[class*="param" i]'
+      '[class*="param" i]',
+      '[class*="feature" i]'
     ];
     const parts = [];
     if (doc.title) parts.push(doc.title);
@@ -311,25 +775,46 @@
     }
     const headline = parts.join(' | ');
     const bodyText = doc.body && doc.body.innerText
-      ? doc.body.innerText.replace(/\s+/g, ' ').slice(0, 12000)
-      : (doc.body && doc.body.textContent ? doc.body.textContent.replace(/\s+/g, ' ').slice(0, 12000) : '');
+      ? doc.body.innerText.replace(/\s+/g, ' ').slice(0, 14000)
+      : (doc.body && doc.body.textContent ? doc.body.textContent.replace(/\s+/g, ' ').slice(0, 14000) : '');
     return { headline, fullText: `${headline} | ${bodyText}` };
   }
 
   function parseListing(doc, urlStr) {
     const portal = detectPortal(urlStr || '');
+    const structured = extractStructuredData(doc);
     const { headline, fullText } = collectPriorityText(doc);
+    const combinedText = `${structured.locationText} ${structured.descriptionText} ${fullText}`.trim();
 
     const priorityPrices = extractPriceCandidates(headline);
-    const allPrices = priorityPrices.length > 0 ? priorityPrices : extractPriceCandidates(fullText);
-    const bestPrice = allPrices[0] || null;
+    const allPrices = priorityPrices.length > 0 ? priorityPrices : extractPriceCandidates(combinedText);
+    let bestPrice = allPrices[0] || null;
+
+    if (!bestPrice && structured.price) {
+      const cur = structured.currency || (portal && portal.currency) || 'EUR';
+      const eur = convertToEur(structured.price, cur);
+      if (eur && eur >= 12000 && eur <= 50000000) {
+        bestPrice = {
+          rawAmount: Math.round(structured.price),
+          currency: cur,
+          askingEur: eur,
+          index: -1
+        };
+      }
+    }
 
     const priorityAreas = extractAreaCandidates(headline);
-    const allAreas = priorityAreas.length > 0 ? priorityAreas : extractAreaCandidates(fullText);
-    const bestArea = allAreas[0] || null;
+    const allAreas = priorityAreas.length > 0 ? priorityAreas : extractAreaCandidates(combinedText);
+    let bestArea = allAreas[0] || null;
 
-    const location = detectCorridor(fullText, urlStr, portal);
-    const legal = detectLegalCues(fullText, location.countryCode);
+    if (!bestArea && structured.areaSqm) {
+      bestArea = { areaSqm: structured.areaSqm, unit: 'sqm', index: -1 };
+    }
+
+    const location = detectCorridor(combinedText, urlStr, portal);
+    const legal = detectLegalCues(combinedText, location.countryCode);
+    const photoUrls = extractPhotoUrls(doc, structured.photoUrls);
+    const descriptionText = extractDescriptionText(doc, structured.descriptionText);
 
     return {
       url: urlStr || '',
@@ -339,22 +824,29 @@
       city: location.city,
       askingEur: bestPrice ? bestPrice.askingEur : null,
       rawPriceAmount: bestPrice ? bestPrice.rawAmount : null,
-      rawCurrency: bestPrice ? bestPrice.currency : 'EUR',
+      rawCurrency: bestPrice ? bestPrice.currency : (portal ? portal.currency : 'EUR'),
       areaSqm: bestArea ? bestArea.areaSqm : null,
       titleStage: legal.titleStage,
       legalCues: legal.cues,
+      photoUrls,
+      descriptionText,
       snippet: headline.slice(0, 280)
     };
   }
 
   const api = {
     FX_RATES,
+    SQFT_TO_SQM,
     PORTALS,
     detectPortal,
     convertToEur,
+    convertSqftToSqm,
     parseNumericToken,
     extractPriceCandidates,
     extractAreaCandidates,
+    extractStructuredData,
+    extractPhotoUrls,
+    extractDescriptionText,
     detectCorridor,
     detectLegalCues,
     parseListing

@@ -1,0 +1,43 @@
+{
+  "iso2": "PT",
+  "name": "Portugal",
+  "currency": "EUR",
+  "eurostatGeo": "PT",
+  "closingCosts": {
+    "transferTaxPct": 6,
+    "notaryRegistryPct": 1.3,
+    "legalTechEur": 1800,
+    "buyerBrokerTypicalPct": 0,
+    "notes": "IMT is progressive up to 6%-7.5% plus 0.8% Imposto do Selo (stamp duty). Seller typically pays AMI-licensed broker fee."
+  },
+  "foreignBuyerRule": "No nationality restrictions on residential ownership. Foreign buyers need a Portuguese NIF (tax number) and fiscal representative if resident outside the EU/EEA without digital notification enrollment.",
+  "mandatoryTitleChecks": [
+    "Certidao Permanente do Registo Predial (Conservatoria) confirming ownership and absence of mortgages or liens",
+    "Caderneta Predial Urbana (Autoridade Tributaria) verifying tax value (VPT) and registered areas",
+    "Licenca de Utilizacao (municipal habitation license) or legal exemption certificate for pre-1951 buildings",
+    "Ficha Tecnica da Habitacao (for post-2004 construction) and Certificado Energetico (ADENE)",
+    "Declaracao de encargos do condominio confirming zero arrears and pending building works"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "INE Portugal Bank Valuation Survey (0010042)",
+      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
+      "accessType": "open_json_api",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Eurostat prc_hpi_q (PT)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PT",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "idealista.pt",
+    "imovirtual.com",
+    "casa.sapo.pt",
+    "supercasa.pt"
+  ],
+  "brokerLocale": "pt-PT",
+  "brokerOutreachTemplate": "Ola, tenho interesse no imovel {{listingUrl}}. Antes da visita, pode partilhar a Caderneta Predial, a Licenca de Utilizacao, o Certificado Energetico e o valor mensal de condominio? Segue o meu resumo de comprador (link temporario): {{briefUrl}}"
+}

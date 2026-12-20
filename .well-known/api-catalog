@@ -1,0 +1,49 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://realty.peycheff.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://github.com/peycheff-com/realty-agent-kit/blob/main/llms-full.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://realty.peycheff.com/api/benchmarks",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api",
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/.well-known/agent-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://github.com/peycheff-com/realty-agent-kit/blob/main/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/skills",
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/.well-known/agent-skills/index.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "iso2": "AE",
+  "name": "United Arab Emirates (Dubai)",
+  "currency": "AED",
+  "eurostatGeo": null,
+  "closingCosts": {
+    "transferTaxPct": 4,
+    "notaryRegistryPct": 0.4,
+    "legalTechEur": 1500,
+    "buyerBrokerTypicalPct": 2,
+    "notes": "Dubai Land Department (DLD) transfer fee is 4% + AED 4,200 trustee fee + AED 580 title deed issuance. Agency fee is typically 2% + 5% VAT."
+  },
+  "foreignBuyerRule": "Foreign individuals of any nationality may own 100% freehold residential property in designated Dubai freehold zones (e.g., Dubai Marina, Downtown, Palm Jumeirah, JVC, Business Bay, Creek Harbour).",
+  "mandatoryTitleChecks": [
+    "Dubai REST / DLD Title Deed verification (or Oqood registration for off-plan) confirming owner, unit area, and zero blocks",
+    "RERA Trakheesi listing permit number and broker BRN (Broker Registration Number) verification",
+    "For off-plan: DLD Escrow Account number verification and RERA project construction progress audit",
+    "Developer No Objection Certificate (NOC) confirming zero unpaid service charges (Mollak system)",
+    "Form F (Unified MOU) review and Manager Cheque transfer at a DLD Registration Trustee office"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Dubai Land Department (DLD) Open Data",
+      "url": "https://dubailand.gov.ae/en/open-data/real-estate-data/",
+      "accessType": "open_portal_csv",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Dubai Pulse Real Estate Transactions",
+      "url": "https://www.dubaipulse.gov.ae/organisation/dld",
+      "accessType": "open_portal_api",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "propertyfinder.ae",
+    "bayut.com",
+    "dubizzle.com"
+  ],
+  "brokerLocale": "en-AE",
+  "brokerOutreachTemplate": "Hi, I am interested in {{listingUrl}}. Before viewing, please share the RERA Trakheesi permit number, your BRN, the exact net sqft on the Title Deed (or Oqood), and the latest Mollak service charge rate per sqft. Buyer brief: {{briefUrl}}"
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "provenance": {
-    "dataSha256": "d344ce6006bfe9b818d7d2a200da0e8974973780b34da64f1e68642a1dbd5824",
+    "dataSha256": "3ab8ddaaf5ec54c169dfc4f4765b19cd2a7957139745d6e149b09d02d0335eba",
     "benchmarksUrl": "https://realty.peycheff.com/api/benchmarks",
     "eurostatUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&geo=EL&geo=SI&geo=RS&geo=MK&purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=8",
     "generatedBy": "etl/refresh_deed_index.mjs"
@@ -10,9 +10,13 @@
     "dataset": "prc_hpi_q",
     "updated": "2026-10-01T11:00:00+0200",
     "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG&geo=EL&geo=SI&geo=RS&geo=MK&purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=8",
-    "countries": {
+    "geoCount": 2,
+    "reportedGeoCount": 2,
+    "geos": {
       "BG": {
         "eurostatGeo": "BG",
+        "iso2": "BG",
+        "label": "Bulgaria",
         "reportedInEurostatPrcHpiQ": true,
         "latestPeriod": "2026-Q2",
         "latestIndex2015": 284.8,
@@ -62,6 +66,112 @@
       },
       "SI": {
         "eurostatGeo": "SI",
+        "iso2": "SI",
+        "label": "Slovenia",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 234.23,
+        "latestYoyPct": 9.1,
+        "quarters": [
+          {
+            "period": "2024-Q3",
+            "index2015": 201.54,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2024-Q4",
+            "index2015": 205.71,
+            "yoyPct": 7.6
+          },
+          {
+            "period": "2025-Q1",
+            "index2015": 208.11,
+            "yoyPct": 6.5
+          },
+          {
+            "period": "2025-Q2",
+            "index2015": 214.67,
+            "yoyPct": 8.2
+          },
+          {
+            "period": "2025-Q3",
+            "index2015": 215.89,
+            "yoyPct": 7.1
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 220.92,
+            "yoyPct": 7.4
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 227.45,
+            "yoyPct": 9.3
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 234.23,
+            "yoyPct": 9.1
+          }
+        ]
+      }
+    },
+    "countries": {
+      "BG": {
+        "eurostatGeo": "BG",
+        "iso2": "BG",
+        "label": "Bulgaria",
+        "reportedInEurostatPrcHpiQ": true,
+        "latestPeriod": "2026-Q2",
+        "latestIndex2015": 284.8,
+        "latestYoyPct": 15.5,
+        "quarters": [
+          {
+            "period": "2024-Q3",
+            "index2015": 221.91,
+            "yoyPct": 16.5
+          },
+          {
+            "period": "2024-Q4",
+            "index2015": 228,
+            "yoyPct": 18.3
+          },
+          {
+            "period": "2025-Q1",
+            "index2015": 237.55,
+            "yoyPct": 15.1
+          },
+          {
+            "period": "2025-Q2",
+            "index2015": 246.65,
+            "yoyPct": 15.5
+          },
+          {
+            "period": "2025-Q3",
+            "index2015": 256.01,
+            "yoyPct": 15.4
+          },
+          {
+            "period": "2025-Q4",
+            "index2015": 256.71,
+            "yoyPct": 12.6
+          },
+          {
+            "period": "2026-Q1",
+            "index2015": 272.63,
+            "yoyPct": 14.8
+          },
+          {
+            "period": "2026-Q2",
+            "index2015": 284.8,
+            "yoyPct": 15.5
+          }
+        ]
+      },
+      "SI": {
+        "eurostatGeo": "SI",
+        "iso2": "SI",
+        "label": "Slovenia",
         "reportedInEurostatPrcHpiQ": true,
         "latestPeriod": "2026-Q2",
         "latestIndex2015": 234.23,
@@ -118,7 +228,10 @@
       "url": "https://www.nsi.bg/en/content/3170/housing-price-statistics",
       "httpStatus": 429,
       "reachable": false,
-      "latencyMs": 981,
+      "latencyMs": 224,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
       "note": "bot_or_rate_limited_use_crawl4ai"
     },
     {
@@ -127,7 +240,10 @@
       "url": "https://kais.cadastre.bg/",
       "httpStatus": 200,
       "reachable": true,
-      "latencyMs": 2011,
+      "latencyMs": 233,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
       "note": "direct_ok"
     },
     {
@@ -136,7 +252,10 @@
       "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
       "httpStatus": 403,
       "reachable": false,
-      "latencyMs": 2825,
+      "latencyMs": 706,
+      "contentLengthBytes": 542,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
       "note": "bot_or_rate_limited_use_crawl4ai"
     },
     {
@@ -145,7 +264,10 @@
       "url": "https://www.e-prostor.gov.si/",
       "httpStatus": 200,
       "reachable": true,
-      "latencyMs": 2047,
+      "latencyMs": 328,
+      "contentLengthBytes": 40673,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
       "note": "direct_ok"
     },
     {
@@ -154,7 +276,10 @@
       "url": "https://www.rgz.gov.rs/",
       "httpStatus": 200,
       "reachable": true,
-      "latencyMs": 2882,
+      "latencyMs": 796,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
       "note": "direct_ok"
     },
     {
@@ -163,7 +288,10 @@
       "url": "https://ossp.katastar.gov.mk/",
       "httpStatus": null,
       "reachable": false,
-      "latencyMs": 6001,
+      "latencyMs": 8001,
+      "contentLengthBytes": null,
+      "lastModified": null,
+      "confidenceTier": "official_deed",
       "note": "timeout_use_crawl4ai"
     }
   ],
@@ -187,6 +315,8 @@
       ],
       "eurostat": {
         "eurostatGeo": "BG",
+        "iso2": "BG",
+        "label": "Bulgaria",
         "reportedInEurostatPrcHpiQ": true,
         "latestPeriod": "2026-Q2",
         "latestIndex2015": 284.8,
@@ -415,6 +545,8 @@
       ],
       "eurostat": {
         "eurostatGeo": "SI",
+        "iso2": "SI",
+        "label": "Slovenia",
         "reportedInEurostatPrcHpiQ": true,
         "latestPeriod": "2026-Q2",
         "latestIndex2015": 234.23,

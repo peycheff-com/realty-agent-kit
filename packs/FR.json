@@ -1,0 +1,44 @@
+{
+  "iso2": "FR",
+  "name": "France",
+  "currency": "EUR",
+  "eurostatGeo": "FR",
+  "closingCosts": {
+    "transferTaxPct": 5.8,
+    "notaryRegistryPct": 1.9,
+    "legalTechEur": 1200,
+    "buyerBrokerTypicalPct": 4.5,
+    "notes": "Frais de notaire average 7.5%-8% on resale (droits de mutation + emoluments), 2%-3% on VEFA new-build."
+  },
+  "foreignBuyerRule": "No nationality restrictions on residential ownership. Non-residents must declare source of funds under TRACFIN AML rules and hold an EU/SEPA or notaire escrow transfer path.",
+  "mandatoryTitleChecks": [
+    "Releve de propriete and Etat Hypothecaire (Service de la Publicite Fonciere) for 30-year title chain and mortgages",
+    "Dossier de Diagnostic Technique (DDT): DPE energy rating, asbestos, lead, gas, electrical, termites, ERP natural risks",
+    "Loi Carrez certified surface area measurement for co-ownership (copropriete) lots",
+    "Last 3 years of syndic AGM minutes (proces-verbaux), carnet d entretien, and voted capital works (appels de fonds)",
+    "Certificat d urbanisme and local PLU zoning / pre-emption right (DPU) clearance"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "DGFiP DVF (Demandes de Valeurs Foncieres)",
+      "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/",
+      "accessType": "open_bulk_csv",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Eurostat prc_hpi_q (FR)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=FR",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "seloger.com",
+    "leboncoin.fr",
+    "bienici.com",
+    "pap.fr",
+    "logic-immo.com"
+  ],
+  "brokerLocale": "fr-FR",
+  "brokerOutreachTemplate": "Bonjour, je suis interesse(e) par le bien {{listingUrl}}. Avant de planifier une visite, pouvez-vous transmettre le DPE complet, la surface Loi Carrez, les 3 derniers PV d AG de copropriete et le montant des charges annuelles ? Voici mon dossier acheteur verifiable (lien temporaire) : {{briefUrl}}"
+}

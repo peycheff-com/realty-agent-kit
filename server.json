@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.peycheff-com/balkan-realty",
-  "description": "Cross-border Balkan real estate X-Ray, official deed benchmarks, total landed closing cost calculator, and expiring broker briefs across BG, GR, SI, RS, and MK.",
-  "title": "Peycheff Realty Balkan MCP",
+  "name": "io.github.peycheff-com/realty-agent-kit",
+  "title": "Peycheff Realty Global MCP",
+  "description": "Global cross-border real estate X-Ray, official deed benchmarks across 16 countries (EU, UK, UAE, US, Balkans), physical hazard audit (EFEHR/flood), SEP-1865 MCP Apps cards, x402 deep-audit gating, and 168h expiring zero-PII broker briefs.",
+  "version": "2.0.0",
+  "websiteUrl": "https://realty.peycheff.com",
   "repository": {
-    "url": "https://github.com/peycheff-com/balkan-realty-agent-kit",
+    "url": "https://github.com/peycheff-com/realty-agent-kit",
     "source": "github"
   },
-  "version": "1.0.0",
-  "websiteUrl": "https://realty.peycheff.com",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,8 +18,9 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@peycheff/balkan-realty-mcp",
-      "version": "1.0.0",
+      "identifier": "@peycheff/realty-mcp",
+      "version": "2.0.0",
+      "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       }

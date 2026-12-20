@@ -1,0 +1,43 @@
+{
+  "iso2": "GB",
+  "name": "United Kingdom",
+  "currency": "GBP",
+  "eurostatGeo": "UK",
+  "closingCosts": {
+    "transferTaxPct": 5,
+    "notaryRegistryPct": 0.4,
+    "legalTechEur": 2800,
+    "buyerBrokerTypicalPct": 0,
+    "notes": "SDLT (England/NI), LBTT (Scotland), or LTT (Wales) is banded; +2% non-UK resident surcharge applies in England/NI. Seller typically pays estate agent fee."
+  },
+  "foreignBuyerRule": "No general nationality restriction on freehold or leasehold residential purchases. Non-UK residents face a 2% SDLT surcharge in England/NI; overseas entities buying UK land must register on the Companies House Register of Overseas Entities.",
+  "mandatoryTitleChecks": [
+    "HM Land Registry Official Copy of Register of Title and Title Plan (freehold vs leasehold, restrictive covenants, charges)",
+    "Local Authority Search (LLC1 and CON29), Environmental Search, and Water & Drainage Search",
+    "For leasehold: remaining lease length (>85 years), ground rent review clause, service charge accounts, and EWS1 cladding certificate",
+    "RICS Level 2 HomeBuyer or Level 3 Building Survey",
+    "Seller Property Information Form (TA6) and Fittings and Contents Form (TA10)"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "HM Land Registry Price Paid Data (PPD)",
+      "url": "https://landregistry.data.gov.uk/app/root/doc/ppd",
+      "accessType": "open_sparql_csv",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "UK House Price Index (HM Land Registry / ONS)",
+      "url": "https://landregistry.data.gov.uk/app/ukhpi",
+      "accessType": "open_sparql_csv",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "rightmove.co.uk",
+    "zoopla.co.uk",
+    "onthemarket.com",
+    "primelocation.com"
+  ],
+  "brokerLocale": "en-GB",
+  "brokerOutreachTemplate": "Hello, I am reviewing {{listingUrl}} and would like to confirm the tenure (freehold or remaining leasehold term), annual service charge and ground rent, EPC rating, and whether an EWS1 form applies. My buyer brief is available here: {{briefUrl}}"
+}

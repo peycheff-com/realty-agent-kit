@@ -1,0 +1,77 @@
+# Realty Agent Kit — Complete LLM & Agent Reference
+
+> Machine-readable guide to `peycheff-com/realty-agent-kit` and the live Peycheff Realty MCP & REST platform (`https://realty.peycheff.com`).
+> Zero user API keys required for open deed lookups, listing X-Ray, corridor comparisons, and 168h expiring broker verification briefs.
+
+## 1. Quick Connect (MCP, REST, A2A, WebMCP)
+
+### Streamable HTTP MCP (Remote, Zero Auth)
+Endpoint: `https://realty.peycheff.com/mcp`
+Protocol: MCP `2025-03-26` (JSON-RPC 2.0 over HTTP POST, supports `application/json` and `text/event-stream`).
+
+```json
+{
+  "mcpServers": {
+    "realty-agent-kit": {
+      "url": "https://realty.peycheff.com/mcp"
+    }
+  }
+}
+```
+
+### Stdio MCP Bridge (Cloudflare Code Mode + SEP-1865 MCP Apps + Local Country Packs)
+Package: `@peycheff/realty-mcp`
+Command: `node mcp-bridge/bin/realty-mcp.mjs` (or `npx -y @peycheff/realty-mcp`)
+
+The stdio bridge implements Cloudflare Code Mode: instead of exposing dozens of per-country tools, it exposes **5 compact tools** (~1,000 schema tokens total):
+1. `search_realty_capabilities` — Discover supported countries (16 packs + live upstream), portals (32+), closing cost rules, legal red flags, and physical risk datasets.
+2. `execute_realty_audit` — Run structured cross-border comparisons, country pack closing-cost & tax calculations, or upstream benchmark lookups.
+3. `xray_property_url` — Audit any residential listing URL or structured parameters (`url`, `countryCode`, `corridorId`, `askingEur`, `areaSqm`, `text`, `titleStage`). Returns 3-tier truth tags, ask-to-deed spread, landed closing costs, legal red flags, and SEP-1865 `_meta.ui.resourceUri: "ui://realty/xray-card"`.
+4. `audit_physical_risk` — Assess seismic hazard (EFEHR/ESHM20 PGA), flood/coastal exposure, and building-era structural risk for a location or coordinate pair.
+5. `mint_verified_broker_brief` — Mint an expiring 168-hour zero-PII broker verification link (`/b/<token>`) + private buyer receipt (`/r/<token>`) localized for the selling broker.
+
+### SEP-1865 MCP Apps Resource
+- Resource URI: `ui://realty/xray-card`
+- MIME Type: `text/html;profile=mcp-app`
+- File: `mcp-app/xray-card.html`
+- Features: CSP-safe self-contained HTML + inline SVG deed-range gauge, 3-tier truth badge, physical risk chips, and JSON-RPC 2.0 `postMessage` host bridge (zero external CDNs).
+
+### W3C WebMCP Browser Bridge
+- Module: `mcp-app/webmcp-bridge.js`
+- Registers `xray_property_url`, `search_realty_capabilities`, `audit_physical_risk`, and `mint_verified_broker_brief` via `navigator.modelContext.registerTool` / `document.modelContext.registerTool` when supported by the browser.
+
+### REST API Endpoints (Zero Auth)
+- `POST https://realty.peycheff.com/api/xray` — Body: `{ url?, text?, corridorId?, askingEur?, areaSqm?, titleStage?, walkableOnly? }`
+- `GET https://realty.peycheff.com/api/benchmarks` — Official deed benchmark ranges, statutory taxes, and registry URLs.
+- `GET https://realty.peycheff.com/api/compare?budgetEur=180000&targetAreaSqm=65&walkableOnly=true` — Cross-border corridor purchasing power comparison.
+- `POST https://realty.peycheff.com/api/briefs` — Body: `{ corridorId, budgetEur, askingEur?, areaSqm?, url?, financingMode?, walkableOnly?, mandateAccepted? }`
+
+## 2. 3-Tier Truth Architecture
+
+Every numeric figure and legal claim must carry an explicit provenance tier:
+- `T1_OFFICIAL_DEED` — Notarized transaction registries & official statistical indices (e.g., Eurostat `prc_hpi_q`, France DVF, UK HM Land Registry, Spain Registradores, Slovenia GURS, Serbia RGZ, Bulgaria NSI/Imoten Registar, Dubai DLD).
+- `T2_VERIFIED_LISTING` — Parsed asking price, floor area, or declared document cue extracted from a live listing portal or broker reply.
+- `T3_AI_ESTIMATE` — Modelled CapEx, seismic/flood heuristic, or inferred net-vs-gross adjustment. Never presented as an official deed figure.
+
+## 3. x402 Monetization (Open Free Tier + Deep Compute Gating)
+
+Implemented in `mcp-bridge/x402.mjs` following the Coinbase x402 HTTP 402 Payment Required specification:
+- **Free open tier**: Deed benchmark lookups, standard listing X-Ray, corridor comparisons, and 168h broker briefs remain free with zero API keys.
+- **x402 gated tier** (USDC on Base `eip155:8453`, asset `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`): Deep multi-document title OCR, full portfolio batch audits, and satellite/DEM physical hazard runs.
+- Exports: `validateX402Payment`, `buildPaymentRequiredResponse`, `bazaarManifest`.
+
+## 4. Global Portal Coverage (32+ Portals + Universal Fallback)
+
+Supported across the Chrome MV3 extension and Telegram bot:
+- **Balkans**: `imot.bg`, `alo.bg`, `homes.bg`, `spitogatos.gr`, `xe.gr`, `nepremicnine.net`, `4zida.rs`, `halooglasi.com`, `pazar3.mk`, `reklama5.mk`, `njuskalo.hr`, `imobiliare.ro`
+- **Western & Southern EU**: `idealista.com`, `idealista.pt`, `idealista.it`, `fotocasa.es`, `immobiliare.it`, `casa.it`, `seloger.com`, `leboncoin.fr`, `bienici.com`, `immobilienscout24.de`, `immowelt.de`, `funda.nl`, `willhaben.at`, `immoweb.be`, `otodom.pl`
+- **UK**: `rightmove.co.uk`, `zoopla.co.uk`, `onthemarket.com`
+- **UAE**: `propertyfinder.ae`, `bayut.com`, `dubizzle.com`
+- **US**: `zillow.com`, `redfin.com`, `realtor.com`, `streeteasy.com`
+- **Universal**: Explicit `/xray <any-url>` command works on any HTTPS residential listing URL.
+
+## 5. Safety & Outbound Policy
+
+- **Strict Group Silence**: In Telegram groups and supergroups, the bot stays completely silent on normal chat and only responds to explicit commands or allowlisted listing URLs.
+- **Hard Outbound Policy Gate**: Unsolicited cold outreach (email, SMS, voice, WhatsApp, Telegram DMs) is blocked by default (`OUTBOUND_MODE=dry_run`). Brokers opt in via the 168-hour expiring `/b/<token>` brief link.
+- **Zero-PII Default**: Broker briefs and deal-inbox receipts redact personal emails, phone numbers, IBANs, and national IDs before logging or forwarding.

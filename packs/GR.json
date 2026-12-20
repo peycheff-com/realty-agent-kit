@@ -1,0 +1,36 @@
+{
+  "iso2": "GR",
+  "name": "Greece",
+  "currency": "EUR",
+  "eurostatGeo": "EL",
+  "closingCosts": {
+    "transferTaxPct": 3.09,
+    "notaryRegistryPct": 2.2,
+    "legalTechEur": 2200,
+    "buyerBrokerTypicalPct": 2,
+    "notes": "3.09% transfer tax (3% + 3% municipal surcharge) on objective or contract value (whichever is higher). 24% VAT on new-builds suspended through statutory extensions."
+  },
+  "foreignBuyerRule": "EU/EEA citizens buy freely. Non-EU citizens can buy freely except in designated border regions (requires local committee clearance). Golden Visa thresholds are EUR 800k in Attica/Thessaloniki/large islands, EUR 400k elsewhere, and EUR 250k for commercial-to-residential conversions or listed restorations.",
+  "mandatoryTitleChecks": [
+    "20+ year title search at the Hellenic Cadastre (Ktimatologio) and Mortgage Registry (Ypothikofylakeio) by an independent Greek lawyer",
+    "Electronic Building ID (HTK, Ilektroniki Taftotita Ktiriou) issued by a licensed civil engineer (politikos michanikos)",
+    "Verification that all illegal constructions (afthaireta) are fully legalized and paid",
+    "ENFIA property tax clearance certificate for the last 5 years and TAP municipal clearance",
+    "Energy Performance Certificate (PEA) and Golden Visa / short-term rental eligibility check"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Bank of Greece Residential Property Price Index",
+      "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
+      "accessType": "portal_bot_protected",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "spitogatos.gr",
+    "xe.gr",
+    "plot.gr"
+  ],
+  "brokerLocale": "el-GR",
+  "brokerOutreachTemplate": "Γεια σας, ενδιαφέρομαι για το ακίνητο {{listingUrl}}. Πριν την επίσκεψη μπορείτε να επιβεβαιώσετε αν υπάρχει Ηλεκτρονική Ταυτότητα Κτιρίου (ΗΤΚ), ΚΑΕΚ Κτηματολογίου και πλήρης τακτοποίηση αυθαιρέτων; Προσωρινό προφίλ αγοραστή: {{briefUrl}}"
+}

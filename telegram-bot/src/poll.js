@@ -14,12 +14,13 @@ import {
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token) {
-  console.error("[balkan-realty-bot] Missing TELEGRAM_BOT_TOKEN environment variable.");
+  console.error("[realty-telegram-bot] Missing TELEGRAM_BOT_TOKEN environment variable.");
   process.exit(1);
 }
 
 const apiBase = process.env.REALTY_API_BASE || DEFAULT_API_BASE;
 const telegramApiBase = process.env.TELEGRAM_API_BASE || DEFAULT_TELEGRAM_API_BASE;
+const outboundMode = process.env.OUTBOUND_MODE || "dry_run";
 const pollTimeoutSec = Math.max(5, Math.min(50, Number(process.env.POLL_TIMEOUT_SEC || 30)));
 const healthPort = Number(process.env.PORT || process.env.HEALTH_PORT || 0);
 
@@ -35,9 +36,10 @@ if (healthPort > 0) {
       res.end(
         JSON.stringify({
           ok: true,
-          service: "balkan-realty-telegram-bot",
+          service: "realty-telegram-bot",
           mode: "long-polling",
           portals: ALLOWED_PORTALS.length,
+          outboundMode,
         }),
       );
       return;
@@ -45,13 +47,13 @@ if (healthPort > 0) {
     res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ ok: false, error: "not_found" }));
   });
-  healthServer.listen(healthPort, "0.0.0.0", () => {
-    console.error(`[balkan-realty-bot] health server listening on :${healthPort}`);
+  healthServer.listen(healthPort, "127.0.0.1", () => {
+    console.error(`[realty-telegram-bot] health server listening on 127.0.0.1:${healthPort}`);
   });
 }
 
 function shutdown(signal) {
-  console.error(`[balkan-realty-bot] received ${signal}, shutting down...`);
+  console.error(`[realty-telegram-bot] received ${signal}, shutting down...`);
   controller.abort();
   if (healthServer) {
     healthServer.close();
@@ -76,11 +78,12 @@ async function sleep(ms, signal) {
 }
 
 async function pollLoop() {
-  console.error(`[balkan-realty-bot] polling started (api=${apiBase}, timeout=${pollTimeoutSec}s)`);
+  console.error(`[realty-telegram-bot] polling started (api=${apiBase}, portals=${ALLOWED_PORTALS.length}, outbound=${outboundMode})`);
   const env = {
     TELEGRAM_BOT_TOKEN: token,
     REALTY_API_BASE: apiBase,
     TELEGRAM_API_BASE: telegramApiBase,
+    OUTBOUND_MODE: outboundMode,
   };
 
   while (!controller.signal.aborted) {
@@ -114,17 +117,17 @@ async function pollLoop() {
         try {
           await handleUpdate(update, env);
         } catch (err) {
-          console.error(`[balkan-realty-bot] failed update ${update.update_id}:`, err?.message ?? err);
+          console.error(`[realty-telegram-bot] failed update ${update.update_id}:`, err?.message ?? err);
         }
       }
     } catch (err) {
       if (controller.signal.aborted) break;
-      console.error(`[balkan-realty-bot] poll error (retrying in ${backoffMs}ms):`, err?.message ?? err);
+      console.error(`[realty-telegram-bot] poll error (retrying in ${backoffMs}ms):`, err?.message ?? err);
       await sleep(backoffMs, controller.signal);
       backoffMs = Math.min(30000, backoffMs * 2);
     }
   }
-  console.error("[balkan-realty-bot] polling stopped.");
+  console.error("[realty-telegram-bot] polling stopped.");
 }
 
 await pollLoop();

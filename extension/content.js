@@ -2,34 +2,14 @@
   'use strict';
 
   const HOST_ID = 'peycheff-xray-host';
-  if (document.getElementById(HOST_ID)) return;
+  const CONTROLLER_FLAG = '__peycheffXrayControllerLoaded';
+  if (globalThis[CONTROLLER_FLAG]) return;
+  globalThis[CONTROLLER_FLAG] = true;
 
   const parser = globalThis.BalkanRealtyParser;
   if (!parser) return;
 
-  const parsed = parser.parseListing(document, window.location.href);
-  if (!parsed.askingEur || !parsed.areaSqm) {
-    return;
-  }
-
-  const state = {
-    expanded: false,
-    loading: true,
-    error: null,
-    xray: null,
-    briefLoading: false,
-    briefError: null,
-    brief: null,
-    copied: false
-  };
-
-  const host = document.createElement('div');
-  host.id = HOST_ID;
-  host.setAttribute('data-portal', parsed.portalDomain || '');
-  const shadow = host.attachShadow({ mode: 'open' });
-
-  const styleEl = document.createElement('style');
-  styleEl.textContent = `
+  const SHADOW_CSS = `
     :host {
       all: initial;
       position: fixed;
@@ -441,10 +421,32 @@
     }
   `;
 
-  const shell = document.createElement('div');
-  shell.className = 'shell';
-  shadow.appendChild(styleEl);
-  shadow.appendChild(shell);
+  let host = null;
+  let shadow = null;
+  let shell = null;
+  let currentParsed = null;
+  let currentSignature = null;
+  let lastObservedUrl = window.location.href;
+  let requestSeq = 0;
+  let debounceTimer = null;
+
+  const state = {
+    expanded: false,
+    loading: true,
+    error: null,
+    xray: null,
+    briefLoading: false,
+    briefError: null,
+    brief: null,
+    copied: false
+  };
+
+  function safeHttpsUrl(url) {
+    if (typeof url === 'string' && url.startsWith('https://')) {
+      return url;
+    }
+    return 'https://realty.peycheff.com';
+  }
 
   function fmtEur(value) {
     if (!Number.isFinite(value)) return '—';
@@ -499,7 +501,73 @@
     return tr;
   }
 
-  function runXray() {
+  function ensureHostMounted(parsed) {
+    // Guard against any stale or duplicate host nodes
+    const existing = document.querySelectorAll(`#${HOST_ID}`);
+    for (let i = 0; i < existing.length; i += 1) {
+      if (existing[i] !== host) {
+        existing[i].remove();
+      }
+    }
+
+    if (!host) {
+      host = document.createElement('div');
+      host.id = HOST_ID;
+      shadow = host.attachShadow({ mode: 'open' });
+
+      const styleEl = document.createElement('style');
+      styleEl.textContent = SHADOW_CSS;
+
+      shell = document.createElement('div');
+      shell.className = 'shell';
+      shadow.appendChild(styleEl);
+      shadow.appendChild(shell);
+
+      shadow.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && state.expanded) {
+          state.expanded = false;
+          render();
+          const pill = shadow.querySelector('.pill');
+          if (pill) pill.focus();
+        }
+      });
+    }
+
+    host.setAttribute('data-portal', parsed.portalDomain || '');
+    host.setAttribute('data-listing-url', parsed.url || '');
+
+    if (!host.isConnected && document.documentElement) {
+      document.documentElement.appendChild(host);
+    }
+  }
+
+  function teardownHost() {
+    requestSeq += 1;
+    currentParsed = null;
+    currentSignature = null;
+    state.expanded = false;
+    state.loading = false;
+    state.error = null;
+    state.xray = null;
+    state.briefLoading = false;
+    state.briefError = null;
+    state.brief = null;
+    state.copied = false;
+
+    if (host && host.isConnected) {
+      host.remove();
+    }
+    const stragglers = document.querySelectorAll(`#${HOST_ID}`);
+    for (const node of stragglers) {
+      node.remove();
+    }
+  }
+
+  function runXray(seqToken) {
+    const activeSeq = typeof seqToken === 'number' ? seqToken : ++requestSeq;
+    const parsed = currentParsed;
+    if (!parsed) return;
+
     state.loading = true;
     state.error = null;
     render();
@@ -517,6 +585,7 @@
         }
       },
       (response) => {
+        if (activeSeq !== requestSeq || !currentParsed) return;
         if (chrome.runtime.lastError) {
           state.loading = false;
           state.error = chrome.runtime.lastError.message || 'Extension worker unavailable';
@@ -537,7 +606,10 @@
   }
 
   function mintBrief() {
-    if (state.briefLoading) return;
+    if (state.briefLoading || !currentParsed) return;
+    const activeSeq = requestSeq;
+    const parsed = currentParsed;
+
     state.briefLoading = true;
     state.briefError = null;
     state.copied = false;
@@ -556,6 +628,7 @@
         }
       },
       (response) => {
+        if (activeSeq !== requestSeq || !currentParsed) return;
         state.briefLoading = false;
         if (chrome.runtime.lastError) {
           state.briefError = chrome.runtime.lastError.message || 'Extension worker unavailable';
@@ -574,6 +647,7 @@
   }
 
   function renderCard() {
+    const parsed = currentParsed;
     const card = el('section', 'card');
     card.setAttribute('aria-label', 'Peycheff Realty X-Ray Receipt');
 
@@ -616,7 +690,7 @@
       errBox.appendChild(el('span', '', state.error || 'Unable to load deed receipt.'));
       const retryBtn = el('button', 'btn btn-secondary', 'Retry X-Ray');
       retryBtn.type = 'button';
-      retryBtn.addEventListener('click', runXray);
+      retryBtn.addEventListener('click', () => runXray(requestSeq));
       errBox.appendChild(retryBtn);
       card.appendChild(errBox);
       return card;
@@ -751,12 +825,12 @@
 
       const links = el('div', 'brief-links');
       const brokerLink = el('a', 'link', 'Open broker link');
-      brokerLink.href = state.brief.brokerUrl;
+      brokerLink.href = safeHttpsUrl(state.brief.brokerUrl);
       brokerLink.target = '_blank';
       brokerLink.rel = 'noopener noreferrer';
 
       const receiptLink = el('a', 'link', 'Buyer receipt');
-      receiptLink.href = state.brief.buyerReceiptUrl;
+      receiptLink.href = safeHttpsUrl(state.brief.buyerReceiptUrl);
       receiptLink.target = '_blank';
       receiptLink.rel = 'noopener noreferrer';
 
@@ -830,6 +904,7 @@
   }
 
   function render() {
+    if (!shell || !currentParsed) return;
     while (shell.firstChild) {
       shell.removeChild(shell.firstChild);
     }
@@ -839,15 +914,123 @@
     shell.appendChild(renderPill());
   }
 
-  shadow.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && state.expanded) {
-      state.expanded = false;
-      render();
-      const pill = shadow.querySelector('.pill');
-      if (pill) pill.focus();
+  function computeSignature(parsed) {
+    if (!parsed || !parsed.askingEur || !parsed.areaSqm) return null;
+    const cueIds = (parsed.legalCues || []).map((c) => c.id).join(',');
+    return [
+      parsed.url,
+      parsed.askingEur,
+      parsed.areaSqm,
+      parsed.corridorId,
+      parsed.titleStage,
+      cueIds
+    ].join('|');
+  }
+
+  function reconcileListing() {
+    const url = window.location.href;
+    lastObservedUrl = url;
+
+    const parsed = parser.parseListing(document, url);
+    const sig = computeSignature(parsed);
+
+    if (!sig) {
+      if (currentSignature !== null || (host && host.isConnected)) {
+        teardownHost();
+      }
+      return;
+    }
+
+    if (sig === currentSignature && host && host.isConnected) {
+      return;
+    }
+
+    currentParsed = parsed;
+    currentSignature = sig;
+    state.expanded = false;
+    state.loading = true;
+    state.error = null;
+    state.xray = null;
+    state.briefLoading = false;
+    state.briefError = null;
+    state.brief = null;
+    state.copied = false;
+
+    ensureHostMounted(parsed);
+    const nextSeq = ++requestSeq;
+    runXray(nextSeq);
+  }
+
+  function scheduleReconcile(delayMs) {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      debounceTimer = null;
+      reconcileListing();
+    }, delayMs);
+  }
+
+  // 1. Wrap history.pushState and history.replaceState
+  function wrapHistoryMethod(methodName) {
+    const original = history[methodName];
+    if (typeof original !== 'function') return;
+    history[methodName] = function wrappedHistoryMethod() {
+      const ret = original.apply(this, arguments);
+      scheduleReconcile(60);
+      return ret;
+    };
+  }
+
+  try {
+    wrapHistoryMethod('pushState');
+    wrapHistoryMethod('replaceState');
+  } catch (_) {
+    // Ignore read-only history edge cases
+  }
+
+  // 2. Listen to browser navigation events (popstate, hashchange, Navigation API)
+  window.addEventListener('popstate', () => scheduleReconcile(60));
+  window.addEventListener('hashchange', () => scheduleReconcile(60));
+  if (globalThis.navigation && typeof globalThis.navigation.addEventListener === 'function') {
+    try {
+      globalThis.navigation.addEventListener('navigatesuccess', () => scheduleReconcile(60));
+    } catch (_) {
+      // Ignore if Navigation API is restricted
+    }
+  }
+
+  // 3. Debounced MutationObserver for SPA dynamic hydration (React/Next/Vue)
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (host && (m.target === host || host.contains(m.target))) {
+        continue;
+      }
+      scheduleReconcile(180);
+      return;
     }
   });
 
-  document.documentElement.appendChild(host);
-  runXray();
+  if (document.documentElement) {
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
+
+  // 4. Lightweight cross-world URL change detector (catches MAIN-world pushState before DOM settles)
+  const urlWatcher = setInterval(() => {
+    if (window.location.href !== lastObservedUrl) {
+      lastObservedUrl = window.location.href;
+      scheduleReconcile(60);
+    }
+  }, 300);
+
+  window.addEventListener('pagehide', () => {
+    clearInterval(urlWatcher);
+    observer.disconnect();
+    if (debounceTimer) clearTimeout(debounceTimer);
+  });
+
+  // Initial pass
+  reconcileListing();
 })();

@@ -1,9 +1,10 @@
-name = "balkan-realty-telegram-bot"
+name = "realty-telegram-bot"
 main = "src/worker.js"
 compatibility_date = "2025-03-01"
 
 [vars]
 REALTY_API_BASE = "https://realty.peycheff.com"
+OUTBOUND_MODE = "dry_run"
 
 # Configure secrets before deploying:
 #   wrangler secret put TELEGRAM_BOT_TOKEN

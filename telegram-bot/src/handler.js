@@ -1,13 +1,18 @@
 /**
- * Pure, zero-dependency Telegram bot handler for Balkan Realty X-Ray.
+ * Pure, zero-dependency Telegram bot handler for Global Realty X-Ray.
+ * Covers 37 EU/UK/UAE/US/Balkan portals + universal /xray <any-url>,
+ * voice-note & photo AI intake hooks, hard outbound policy guard,
+ * and strict group silence on normal chat.
+ *
  * Runs identically in Cloudflare Workers and Node 22/24.
  */
 
 export const DEFAULT_API_BASE = "https://realty.peycheff.com";
-export const DEFAULT_USER_AGENT = "balkan-realty-agent-kit/1.0";
+export const DEFAULT_USER_AGENT = "realty-agent-kit/1.0";
 export const DEFAULT_TELEGRAM_API_BASE = "https://api.telegram.org";
 
 export const ALLOWED_PORTALS = Object.freeze([
+  // Balkans (12)
   "imot.bg",
   "alo.bg",
   "homes.bg",
@@ -18,11 +23,46 @@ export const ALLOWED_PORTALS = Object.freeze([
   "halooglasi.com",
   "pazar3.mk",
   "reklama5.mk",
+  "njuskalo.hr",
+  "imobiliare.ro",
+  // Western & Southern Europe (16)
+  "idealista.com",
+  "idealista.pt",
+  "idealista.it",
+  "fotocasa.es",
+  "habitaclia.com",
+  "immobiliare.it",
+  "casa.it",
+  "seloger.com",
+  "leboncoin.fr",
+  "bienici.com",
+  "immobilienscout24.de",
+  "immowelt.de",
+  "funda.nl",
+  "willhaben.at",
+  "immoweb.be",
+  "otodom.pl",
+  // United Kingdom (3)
+  "rightmove.co.uk",
+  "zoopla.co.uk",
+  "onthemarket.com",
+  // UAE (3)
+  "propertyfinder.ae",
+  "bayut.com",
+  "dubizzle.com",
+  // United States (4)
+  "zillow.com",
+  "redfin.com",
+  "realtor.com",
+  "streeteasy.com",
 ]);
 
 const URL_RE = /https?:\/\/[^\s<>()[\]"']+/gi;
 const CYRILLIC_RE = /[\u0400-\u04FF]/;
 const CORRIDOR_ID_RE = /^[a-z]{2}-[a-z0-9-]{2,32}$/;
+
+const PRIVATE_HOST_RE =
+  /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|\[?::1\]?)/i;
 
 const VERDICT_LABELS = {
   en: {
@@ -40,6 +80,38 @@ const VERDICT_LABELS = {
     suspicious_bait: "⚠️ Подозрительно низкая цена (приманка)",
   },
 };
+
+/**
+ * Hard Outbound Policy Gate:
+ * Prevents unsolicited cold Telegram sends.
+ * Only allows:
+ *   1. Direct reactive replies to an inbound user update (`isReplyToInbound === true`), OR
+ *   2. Explicitly human-approved sends when `outboundMode === "live"`.
+ */
+export function checkOutboundPolicy(
+  action,
+  {
+    outboundMode = "dry_run",
+    isReplyToInbound = false,
+    humanApproved = false,
+  } = {},
+) {
+  if (!action || typeof action !== "object") {
+    return { allowed: false, reason: "invalid_action" };
+  }
+  // Reactive replies to an inbound user command / portal URL / callback / inline query are always permitted
+  if (isReplyToInbound) {
+    return { allowed: true, reason: "reactive_inbound_reply" };
+  }
+  // Any proactive/unsolicited outbound send is strictly blocked unless live + humanApproved
+  if (String(outboundMode).toLowerCase() !== "live") {
+    return { allowed: false, reason: "outbound_policy_dry_run_blocked" };
+  }
+  if (!humanApproved) {
+    return { allowed: false, reason: "outbound_policy_requires_human_approval" };
+  }
+  return { allowed: true, reason: "explicit_human_approved_live" };
+}
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -66,13 +138,26 @@ export function detectLang(from, text = "") {
   return "en";
 }
 
-export function isAllowedPortalUrl(rawUrl) {
+export function isSafePublicHttpUrl(rawUrl) {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
       return false;
     }
     const host = parsed.hostname.toLowerCase();
+    if (!host || !host.includes(".") || PRIVATE_HOST_RE.test(host) || host.endsWith(".local") || host.endsWith(".internal")) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function isAllowedPortalUrl(rawUrl) {
+  if (!isSafePublicHttpUrl(rawUrl)) return false;
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
     return ALLOWED_PORTALS.some(
       (portal) => host === portal || host.endsWith(`.${portal}`),
     );
@@ -95,6 +180,26 @@ export function extractPortalUrl(text = "", entities = []) {
   for (const raw of matches) {
     const cleaned = raw.replace(/[.,;:!?)]+$/, "");
     if (isAllowedPortalUrl(cleaned)) {
+      return cleaned;
+    }
+  }
+  return null;
+}
+
+export function extractAnyPublicUrl(text = "", entities = []) {
+  if (Array.isArray(entities)) {
+    for (const ent of entities) {
+      if (ent?.type === "text_link" && typeof ent.url === "string") {
+        if (isSafePublicHttpUrl(ent.url)) {
+          return ent.url;
+        }
+      }
+    }
+  }
+  const matches = String(text ?? "").match(URL_RE) ?? [];
+  for (const raw of matches) {
+    const cleaned = raw.replace(/[.,;:!?)]+$/, "");
+    if (isSafePublicHttpUrl(cleaned)) {
       return cleaned;
     }
   }
@@ -154,19 +259,18 @@ function clampInt(val, min, max) {
   return Math.min(max, Math.max(min, n));
 }
 
-function parseXrayPayload(args, portalUrl) {
+function parseXrayPayload(args, targetUrl) {
   const payload = {};
-  if (portalUrl) {
-    payload.url = portalUrl;
+  if (targetUrl) {
+    payload.url = targetUrl;
   }
   const cleanText = String(args ?? "").trim();
   const nonUrlText = cleanText.replace(URL_RE, " ").replace(/\s+/g, " ").trim();
   if (nonUrlText) {
     payload.text = nonUrlText;
-  } else if (!portalUrl && cleanText) {
+  } else if (!targetUrl && cleanText) {
     payload.text = cleanText;
   }
-  // Extract explicit EUR price or m2 only from non-URL text (never from listing IDs in URLs)
   const priceMatch = nonUrlText.match(
     /(?:€|eur\s*)?(\d{2,3}(?:[.,\s]\d{3})+|\d{5,7}|\d{2,4}\s*[kк])\s*(?:€|eur|евро)?/i,
   );
@@ -189,12 +293,61 @@ function parseXrayPayload(args, portalUrl) {
   return payload;
 }
 
+/**
+ * Extracts voice-note or photo attachment descriptors for server-side AI
+ * transcription / CapEx photo audit pipelines (zero user API keys required).
+ */
+export function extractMediaIntake(msg) {
+  if (!msg || typeof msg !== "object") return null;
+  if (msg.voice && msg.voice.file_id) {
+    return {
+      kind: "voice",
+      route: "ai_voice_transcription_intake",
+      fileId: msg.voice.file_id,
+      durationSec: Number(msg.voice.duration ?? 0),
+      mimeType: msg.voice.mime_type || "audio/ogg",
+      caption: msg.caption || "",
+    };
+  }
+  if (msg.audio && msg.audio.file_id) {
+    return {
+      kind: "audio",
+      route: "ai_voice_transcription_intake",
+      fileId: msg.audio.file_id,
+      durationSec: Number(msg.audio.duration ?? 0),
+      mimeType: msg.audio.mime_type || "audio/mpeg",
+      caption: msg.caption || "",
+    };
+  }
+  if (Array.isArray(msg.photo) && msg.photo.length > 0) {
+    const largest = msg.photo[msg.photo.length - 1];
+    return {
+      kind: "photo",
+      route: "ai_capex_photo_intake",
+      fileId: largest.file_id,
+      width: Number(largest.width ?? 0),
+      height: Number(largest.height ?? 0),
+      caption: msg.caption || "",
+    };
+  }
+  if (msg.document && msg.document.file_id && String(msg.document.mime_type || "").startsWith("image/")) {
+    return {
+      kind: "photo",
+      route: "ai_capex_photo_intake",
+      fileId: msg.document.file_id,
+      mimeType: msg.document.mime_type,
+      fileName: msg.document.file_name || "image",
+      caption: msg.caption || "",
+    };
+  }
+  return null;
+}
+
 export function buildMintBriefCallbackData(xray) {
   const corridorId = String(xray?.corridor?.id ?? "bg-sofia");
   const askingEur = clampInt(xray?.input?.askingEur ?? 150000, 10000, 5000000);
   const areaSqm = clampInt(xray?.input?.areaSqm ?? 65, 15, 500);
   const data = `mint_brief:${corridorId}:${askingEur}:${areaSqm}`;
-  // Telegram callback_data limit is 64 bytes
   return data.length <= 64 ? data : `mint_brief:bg-sofia:${askingEur}:${areaSqm}`;
 }
 
@@ -212,25 +365,27 @@ export function parseMintBriefCallbackData(data) {
 export function formatStartHtml(lang) {
   if (lang === "ru") {
     return [
-      "<b>Balkan Realty X-Ray</b> — проверка объявлений по нотариальным сделкам (BG, GR, SI, RS, MK).",
+      `<b>Global Realty X-Ray</b> — проверка объявлений по нотариальным сделкам (${ALLOWED_PORTALS.length} порталов EU/UK/UAE/US/Balkans + универсальный <code>/xray</code>).`,
       "",
       "<b>Команды:</b>",
-      "• Просто отправьте ссылку с любого из 10 порталов (<code>imot.bg</code>, <code>spitogatos.gr</code>, <code>nepremicnine.net</code>, <code>4zida.rs</code>, <code>pazar3.mk</code> и др.)",
-      "• <code>/xray &lt;ссылка или город цена м²&gt;</code> — X-Ray анализ цены, налогов и рисков",
-      "• <code>/compare 180000</code> — сравнение 18 коридоров по бюджету (добавьте <code>walkable</code> для пеших локаций)",
-      "• В группах бот молчит на обычный чат и отвечает только на ссылки объявлений",
+      "• Отправьте ссылку с любого из 37 порталов (<code>imot.bg</code>, <code>spitogatos.gr</code>, <code>idealista.com</code>, <code>seloger.com</code>, <code>rightmove.co.uk</code>, <code>bayut.com</code>, <code>zillow.com</code> и др.)",
+      "• <code>/xray &lt;любая ссылка или город цена м²&gt;</code> — X-Ray анализ цены, налогов и рисков",
+      "• <code>/compare 180000</code> — сравнение коридоров по бюджету (добавьте <code>walkable</code>)",
+      "• Отправьте фото квартиры или голосовое сообщение в ЛС — разбор CapEx / транскрипция",
+      "• В группах бот строго молчит на обычный чат",
       "",
-      'Данные и MCP: <a href="https://realty.peycheff.com">realty.peycheff.com</a>',
+      'Web &amp; MCP: <a href="https://realty.peycheff.com">realty.peycheff.com</a>',
     ].join("\n");
   }
   return [
-    "<b>Balkan Realty X-Ray</b> — audit listings against notarized deed benchmarks across BG, GR, SI, RS, and MK.",
+    `<b>Global Realty X-Ray</b> — audit listings against notarized deed benchmarks (${ALLOWED_PORTALS.length} EU/UK/UAE/US/Balkan portals + universal <code>/xray</code>).`,
     "",
     "<b>How to use:</b>",
-    "• Paste any listing URL from 10 Balkan portals (<code>imot.bg</code>, <code>spitogatos.gr</code>, <code>nepremicnine.net</code>, <code>4zida.rs</code>, <code>pazar3.mk</code>, etc.)",
-    "• <code>/xray &lt;url or city price m2&gt;</code> — deed benchmark, closing costs &amp; title risks",
-    "• <code>/compare 180000</code> — compare 18 corridors by all-in budget (add <code>walkable</code> for car-free)",
-    "• In expat groups, the bot stays silent on chatter and only replies to listing URLs",
+    "• Paste any listing URL from 37 global portals (<code>imot.bg</code>, <code>spitogatos.gr</code>, <code>idealista.com</code>, <code>seloger.com</code>, <code>rightmove.co.uk</code>, <code>bayut.com</code>, <code>zillow.com</code>, etc.)",
+    "• <code>/xray &lt;any-url or city price m2&gt;</code> — universal deed benchmark, closing costs &amp; title risks",
+    "• <code>/compare 180000</code> — compare corridors by all-in budget (add <code>walkable</code> for car-free)",
+    "• Send a property photo or voice note in DM for server-side CapEx / voice intake",
+    "• In groups, the bot stays strictly silent on normal chatter",
     "",
     'Web &amp; MCP: <a href="https://realty.peycheff.com">realty.peycheff.com</a>',
   ].join("\n");
@@ -263,11 +418,11 @@ export function formatXrayHtml(data, lang = "en") {
 
   if (lang === "ru") {
     const lines = [
-      `<b>Balkan X-Ray · ${corridorName} (${countryName})</b>`,
+      `<b>Realty X-Ray · ${corridorName} (${countryName})</b>`,
       `${verdictLabel}`,
       "",
       `• <b>Запрос:</b> ${askingTotal} (${areaSqm} м² · ${askingSqm}/м²)`,
-      `• <b>Медиана сделок:</b> ${deedSqm}/м² (разница <b>${deltaSign}${delta}%</b>)`,
+      `• <b>Медиана сделок [T1]:</b> ${deedSqm}/м² (разница <b>${deltaSign}${delta}%</b>)`,
       `• <b>Налоги и нотариус:</b> ${statutoryClosing}`,
       `• <b>Итого под ключ:</b> ${allInFlat} (вместо ${allInPortal} на портале, экономия ${saved})`,
     ];
@@ -281,11 +436,11 @@ export function formatXrayHtml(data, lang = "en") {
   }
 
   const lines = [
-    `<b>Balkan X-Ray · ${corridorName} (${countryName})</b>`,
+    `<b>Realty X-Ray · ${corridorName} (${countryName})</b>`,
     `${verdictLabel}`,
     "",
     `• <b>Asking:</b> ${askingTotal} (${areaSqm} m² · ${askingSqm}/m²)`,
-    `• <b>Deed median:</b> ${deedSqm}/m² (delta <b>${deltaSign}${delta}%</b>)`,
+    `• <b>Deed median [T1]:</b> ${deedSqm}/m² (delta <b>${deltaSign}${delta}%</b>)`,
     `• <b>Statutory closing:</b> ${statutoryClosing}`,
     `• <b>All-in landed:</b> ${allInFlat} (vs ${allInPortal} typical portal, saves ${saved})`,
   ];
@@ -312,7 +467,7 @@ export function formatCompareHtml(data, lang = "en") {
 
   const header = lang === "ru"
     ? `<b>Сравнение коридоров · бюджет ${budget} (цель ${targetSqm} м²)</b>\n`
-    : `<b>Balkan Corridors · ${budget} budget (${targetSqm} m² target)</b>\n`;
+    : `<b>Cross-Border Corridors · ${budget} budget (${targetSqm} m² target)</b>\n`;
 
   const rows = top.map((c, idx) => {
     const name = escapeHtml(c.corridorName?.[lang] ?? c.corridorName?.en ?? c.corridorId);
@@ -368,6 +523,17 @@ export function formatBriefHtml(data, lang = "en") {
   ].join("\n");
 }
 
+function formatMediaIntakeHtml(intake, lang = "en") {
+  if (intake.kind === "voice" || intake.kind === "audio") {
+    return lang === "ru"
+      ? `🎙️ <b>Голосовая заявка принята</b> (${intake.durationSec}с). Маршрут: <code>${escapeHtml(intake.route)}</code>. Укажите ссылку или <code>/xray город цена м²</code> для мгновенного расчёта по сделкам.`
+      : `🎙️ <b>Voice note queued</b> (${intake.durationSec}s) for server-side transcription (<code>${escapeHtml(intake.route)}</code>). Add a listing URL or <code>/xray city price m2</code> for instant deed benchmarks.`;
+  }
+  return lang === "ru"
+    ? `📸 <b>Фото принято на CapEx-аудит</b>. Маршрут: <code>${escapeHtml(intake.route)}</code>. Добавьте подпись с ценой и м² или ссылку на объявление для полного X-Ray.`
+    : `📸 <b>Photo queued for CapEx &amp; condition audit</b> (<code>${escapeHtml(intake.route)}</code>). Add a caption with price &amp; m² or a listing URL for a full deed X-Ray.`;
+}
+
 function xrayReplyMarkup(xray, lang) {
   const callbackData = buildMintBriefCallbackData(xray);
   return {
@@ -380,7 +546,7 @@ function xrayReplyMarkup(xray, lang) {
       ],
       [
         {
-          text: lang === "ru" ? "Открыть Balkan X-Ray" : "Open Balkan X-Ray",
+          text: lang === "ru" ? "Открыть Realty X-Ray" : "Open Realty X-Ray",
           url: "https://realty.peycheff.com",
         },
       ],
@@ -435,7 +601,6 @@ export async function callTelegramApi(method, payload, { token, telegramApiBase 
 /**
  * Pure update planner: calls live Peycheff Realty APIs and returns an array of
  * Telegram API actions [{ method, payload }] without sending them yet.
- * Useful for unit/live smoke tests and runtime adapters.
  */
 export async function planUpdateActions(update, opts = {}) {
   const apiBase = opts.apiBase ?? DEFAULT_API_BASE;
@@ -510,8 +675,8 @@ export async function planUpdateActions(update, opts = {}) {
       results.push({
         type: "article",
         id: "help-xray",
-        title: lang === "ru" ? "Вставьте ссылку или бюджет (напр. 180000)" : "Paste a Balkan listing URL or budget (e.g. 180000)",
-        description: lang === "ru" ? "imot.bg, spitogatos.gr, nepremicnine.net, 4zida.rs, pazar3.mk" : "imot.bg, spitogatos.gr, nepremicnine.net, 4zida.rs, pazar3.mk",
+        title: lang === "ru" ? "Вставьте ссылку или бюджет (напр. 180000)" : "Paste a listing URL or budget (e.g. 180000)",
+        description: "37 EU/UK/UAE/US/Balkan portals + universal X-Ray",
         input_message_content: {
           message_text: formatStartHtml(lang),
           parse_mode: "HTML",
@@ -531,7 +696,7 @@ export async function planUpdateActions(update, opts = {}) {
         id: `cmp-${params.budgetEur}-${params.targetAreaSqm}`,
         title: lang === "ru"
           ? `Сравнение коридоров: ${formatEur(params.budgetEur)}`
-          : `Compare Balkan corridors: ${formatEur(params.budgetEur)}`,
+          : `Compare corridors: ${formatEur(params.budgetEur)}`,
         description: `${cmpRes.corridors?.length ?? 0} corridors · ${params.targetAreaSqm} m²`,
         input_message_content: {
           message_text: formatCompareHtml(cmpRes, lang),
@@ -540,14 +705,14 @@ export async function planUpdateActions(update, opts = {}) {
         },
       });
     } else {
-      const portalUrl = extractPortalUrl(q);
-      const xrayPayload = parseXrayPayload(q, portalUrl);
+      const anyUrl = extractAnyPublicUrl(q);
+      const xrayPayload = parseXrayPayload(q, anyUrl);
       const xrayRes = await callRealtyApi("/api/xray", {
         ...apiOpts,
         method: "POST",
         body: xrayPayload,
       });
-      const corridorName = xrayRes.xray?.corridor?.name?.[lang] ?? xrayRes.xray?.corridor?.name?.en ?? "Balkan";
+      const corridorName = xrayRes.xray?.corridor?.name?.[lang] ?? xrayRes.xray?.corridor?.name?.en ?? "Global";
       const delta = Number(xrayRes.xray?.metrics?.deltaPct ?? 0);
       results.push({
         type: "article",
@@ -584,7 +749,6 @@ export async function planUpdateActions(update, opts = {}) {
   if (!msg || !msg.chat?.id) {
     return { handled: false, actions: [] };
   }
-  // Ignore messages from other bots to prevent loops
   if (msg.from?.is_bot) {
     return { handled: false, actions: [] };
   }
@@ -596,6 +760,7 @@ export async function planUpdateActions(update, opts = {}) {
   const lang = detectLang(msg.from, text);
   const cmd = parseCommand(text);
   const portalUrl = extractPortalUrl(text, entities);
+  const mediaIntake = extractMediaIntake(msg);
 
   // /start or /help
   if (cmd && (cmd.name === "start" || cmd.name === "help")) {
@@ -643,12 +808,12 @@ export async function planUpdateActions(update, opts = {}) {
     };
   }
 
-  // /xray <url|params>
+  // /xray <any-url | params> (universal URL support!)
   if (cmd && cmd.name === "xray") {
     if (!cmd.args) {
       const hint = lang === "ru"
-        ? "Укажите ссылку или параметры, например:\n<code>/xray Sofia Lozenets 185000 EUR 68 m2</code>"
-        : "Provide a listing URL or params, e.g.:\n<code>/xray Sofia Lozenets 185000 EUR 68 m2</code>";
+        ? "Укажите любую ссылку или параметры, например:\n<code>/xray Sofia Lozenets 185000 EUR 68 m2</code>"
+        : "Provide any listing URL or params, e.g.:\n<code>/xray Sofia Lozenets 185000 EUR 68 m2</code>";
       return {
         handled: true,
         actions: [
@@ -664,7 +829,8 @@ export async function planUpdateActions(update, opts = {}) {
         ],
       };
     }
-    const payload = parseXrayPayload(cmd.args, portalUrl);
+    const universalUrl = portalUrl || extractAnyPublicUrl(cmd.args, entities);
+    const payload = parseXrayPayload(cmd.args, universalUrl);
     const xrayRes = await callRealtyApi("/api/xray", {
       ...apiOpts,
       method: "POST",
@@ -689,7 +855,7 @@ export async function planUpdateActions(update, opts = {}) {
     };
   }
 
-  // Passive URL detection (works in both DMs and expat group chats)
+  // Passive URL detection for 37 allowlisted global portals (DMs and groups)
   if (portalUrl) {
     const payload = parseXrayPayload(text, portalUrl);
     const xrayRes = await callRealtyApi("/api/xray", {
@@ -716,12 +882,37 @@ export async function planUpdateActions(update, opts = {}) {
     };
   }
 
-  // Strictly silent on non-listing group chatter
+  // Strictly silent on non-listing group chatter (including group photos/voice without commands)
   if (isGroup) {
     return { handled: false, actions: [] };
   }
 
-  // In private DMs without a command or portal URL, guide the user cleanly
+  // Voice-note & photo attachment intake hook in private DMs
+  if (mediaIntake) {
+    let hookResult = null;
+    if (typeof opts.mediaIntakeHook === "function") {
+      hookResult = await opts.mediaIntakeHook(mediaIntake, { chatId: msg.chat.id, lang });
+    }
+    return {
+      handled: true,
+      mediaIntake,
+      hookResult,
+      actions: [
+        {
+          method: "sendMessage",
+          payload: {
+            chat_id: msg.chat.id,
+            text: formatMediaIntakeHtml(mediaIntake, lang),
+            parse_mode: "HTML",
+            disable_web_page_preview: true,
+            reply_to_message_id: msg.message_id,
+          },
+        },
+      ],
+    };
+  }
+
+  // In private DMs without a command, portal URL, or media, guide the user cleanly
   return {
     handled: true,
     actions: [
@@ -739,18 +930,21 @@ export async function planUpdateActions(update, opts = {}) {
 }
 
 /**
- * Full runtime entrypoint: plans actions and executes them against Telegram Bot API.
+ * Full runtime entrypoint: plans actions, enforces hard outbound policy gate,
+ * and executes approved actions against Telegram Bot API.
  */
 export async function handleUpdate(update, env = {}, opts = {}) {
   const apiBase = opts.apiBase ?? env.REALTY_API_BASE ?? DEFAULT_API_BASE;
   const token = opts.token ?? env.TELEGRAM_BOT_TOKEN;
   const telegramApiBase = opts.telegramApiBase ?? env.TELEGRAM_API_BASE ?? DEFAULT_TELEGRAM_API_BASE;
+  const outboundMode = opts.outboundMode ?? env.OUTBOUND_MODE ?? "dry_run";
   const fetchImpl = opts.fetchImpl ?? fetch;
 
   const plan = await planUpdateActions(update, {
     apiBase,
     userAgent: opts.userAgent ?? DEFAULT_USER_AGENT,
     fetchImpl,
+    mediaIntakeHook: opts.mediaIntakeHook,
   });
 
   if (!plan.handled || plan.actions.length === 0) {
@@ -759,6 +953,15 @@ export async function handleUpdate(update, env = {}, opts = {}) {
 
   const responses = [];
   for (const action of plan.actions) {
+    const decision = checkOutboundPolicy(action, {
+      outboundMode,
+      isReplyToInbound: true,
+      humanApproved: Boolean(opts.humanApproved),
+    });
+    if (!decision.allowed) {
+      responses.push({ blocked: true, reason: decision.reason });
+      continue;
+    }
     const res = await callTelegramApi(action.method, action.payload, {
       token,
       telegramApiBase,

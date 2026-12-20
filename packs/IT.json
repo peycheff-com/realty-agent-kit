@@ -1,0 +1,43 @@
+{
+  "iso2": "IT",
+  "name": "Italy",
+  "currency": "EUR",
+  "eurostatGeo": "IT",
+  "closingCosts": {
+    "transferTaxPct": 9,
+    "notaryRegistryPct": 2,
+    "legalTechEur": 2200,
+    "buyerBrokerTypicalPct": 3,
+    "notes": "Imposta di registro is 9% on cadastral value for second homes (2% prima casa); VAT 4%/10% on developer new-builds. Buyer broker commission typically 3%-4% + VAT."
+  },
+  "foreignBuyerRule": "EU/EEA citizens buy freely. Non-EU citizens require bilateral reciprocity (condizione di reciprocita) verified by the Ministry of Foreign Affairs unless holding a valid Italian permesso di soggiorno.",
+  "mandatoryTitleChecks": [
+    "Visura Catastale and Planimetria Catastale (Agenzia delle Entrate) matched against actual floorplan for unpermitted works (abusi edilizi)",
+    "Ispezione Ipotecaria (Conservatoria dei Registri Immobiliari) covering 20-year title chain, mortgages, and judicial liens",
+    "Certificato di Agibilita / Abitabilita and urban planning conformity (conformita urbanistica) certified by a geometra or architect",
+    "Attestato di Prestazione Energetica (APE)",
+    "Condominium administrator statement confirming zero unpaid arrears and no pending extraordinary works"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Agenzia delle Entrate OMI Quotazioni Immobiliari",
+      "url": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari",
+      "accessType": "open_portal_csv",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Eurostat prc_hpi_q (IT)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=IT",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "immobiliare.it",
+    "idealista.it",
+    "casa.it",
+    "subito.it"
+  ],
+  "brokerLocale": "it-IT",
+  "brokerOutreachTemplate": "Buongiorno, sono interessato/a all immobile {{listingUrl}}. Prima della visita potrebbe condividere la planimetria catastale, la classe energetica APE, lo stato di conformita urbanistica e le spese condominiali annue? Scheda acquirente temporanea: {{briefUrl}}"
+}

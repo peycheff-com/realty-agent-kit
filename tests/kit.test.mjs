@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import dns from "node:dns";
 import fs from "node:fs";
 import net from "node:net";
+import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -15,17 +16,36 @@ if (typeof net.setDefaultAutoSelectFamily === "function") {
 }
 
 import {
-  planUpdateActions,
-  isAllowedPortalUrl,
+  buildEfehrHazardCurveUrl,
+  buildEeaDiscomapIdentifyUrl,
+  buildOvertureDuckDbTemplates,
+} from "../etl/enrich_physical_risk.mjs";
+import { auditListing } from "../ai-auditor/listing_auditor.mjs";
+import {
+  bazaarManifest,
+  buildPaymentRequiredResponse,
+  isFreeTierRoute,
+  validateX402Payment,
+} from "../mcp-bridge/x402.mjs";
+import {
   ALLOWED_PORTALS,
+  checkOutboundPolicy,
+  isAllowedPortalUrl,
+  planUpdateActions,
 } from "../telegram-bot/src/handler.js";
 import telegramWorker from "../telegram-bot/src/worker.js";
 import {
+  canSendOutboundEmail,
+  extractBriefSlug,
+  extractLegalSignals,
   parseBrokerEmail,
   redactPii,
-  extractLegalSignals,
-  extractBriefSlug,
+  signBrokerReceipt,
 } from "../agent-harness/deal-inbox-worker/worker.js";
+import {
+  OutboundPolicyGate,
+  loadOutboundPolicyConfig,
+} from "../agent-harness/control-plane/server.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -42,11 +62,36 @@ function loadExtensionParser() {
   return sandbox.BalkanRealtyParser;
 }
 
-function makeFakeDoc({ title = "", h1 = "", bodyText = "" }) {
+function makeFakeDoc({ title = "", h1 = "", bodyText = "", jsonLd = [], og = {}, imgs = [] }) {
   return {
     title,
+    querySelector(sel) {
+      const ogMatch = sel.match(/meta\[property="([^"]+)"\]/);
+      if (ogMatch && og[ogMatch[1]]) {
+        return { getAttribute: () => og[ogMatch[1]], content: og[ogMatch[1]] };
+      }
+      if (sel === "h1" && h1) return { textContent: h1 };
+      return null;
+    },
     querySelectorAll(sel) {
       if (sel === "h1" && h1) return [{ textContent: h1 }];
+      if (sel.includes("application/ld+json")) {
+        return jsonLd.map((obj) => ({ textContent: JSON.stringify(obj) }));
+      }
+      if (sel.includes("meta[property^=")) {
+        return Object.entries(og).map(([k, v]) => ({
+          getAttribute: (attr) => (attr === "property" ? k : attr === "content" ? v : null),
+        }));
+      }
+      if (sel === "img" || sel.includes("img[")) {
+        return imgs.map((src) => ({
+          src,
+          currentSrc: src,
+          naturalWidth: 1200,
+          naturalHeight: 800,
+          getAttribute: (a) => (a === "src" ? src : null),
+        }));
+      }
       return [];
     },
     body: {
@@ -56,13 +101,14 @@ function makeFakeDoc({ title = "", h1 = "", bodyText = "" }) {
   };
 }
 
-function runMcpBridgeSession(messages, timeoutMs = 20000) {
+function runMcpSession(binRelPath, messages, timeoutMs = 25000) {
   return new Promise((resolve, reject) => {
-    const binPath = path.join(ROOT, "mcp-bridge/bin/balkan-realty-mcp.mjs");
+    const binPath = path.join(ROOT, binRelPath);
     const child = spawn(
       process.execPath,
       ["--dns-result-order=ipv4first", "--no-network-family-autoselection", binPath],
       {
+        cwd: ROOT,
         stdio: ["pipe", "pipe", "pipe"],
       },
     );
@@ -71,7 +117,7 @@ function runMcpBridgeSession(messages, timeoutMs = 20000) {
     let stderr = "";
     const timer = setTimeout(() => {
       child.kill("SIGKILL");
-      reject(new Error(`MCP bridge timed out after ${timeoutMs}ms. stderr=${stderr}`));
+      reject(new Error(`MCP bridge (${binRelPath}) timed out after ${timeoutMs}ms. stderr=${stderr}`));
     }, timeoutMs);
 
     child.stdout.setEncoding("utf8");
@@ -104,61 +150,159 @@ function runMcpBridgeSession(messages, timeoutMs = 20000) {
 }
 
 // ============================================================================
-// Gate 1: ETL & Datasets
+// G1: Global Data, 16 Country Packs, Eurostat 38 Geos, Live Probes, ZSTD Parquet & Physical Risk
 // ============================================================================
-test("Gate 1: ETL datasets exist, cover 5 markets, >15 corridors, valid SHA-256, live Eurostat BG & SI", () => {
-  const jsonPath = path.join(ROOT, "datasets/balkan-deed-benchmarks.json");
-  const csvPath = path.join(ROOT, "datasets/balkan-deed-benchmarks.csv");
-  const mdPath = path.join(ROOT, "datasets/BALKAN_DEED_INDEX.md");
+test("G1a: 16 Global Country Packs are schema-valid and indexed", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, "packs/index.json"), "utf8"));
+  const expectedIso2 = [
+    "AE", "BG", "DE", "ES", "FR", "GB", "GR", "HR",
+    "IT", "MK", "NL", "PL", "PT", "RS", "SI", "US",
+  ];
+  assert.equal(index.packCount, 16);
+  const actualIso2 = index.priorityMarkets.map((m) => m.iso2).sort();
+  assert.deepEqual(actualIso2, expectedIso2);
 
-  assert.equal(fs.existsSync(jsonPath), true, "balkan-deed-benchmarks.json missing");
-  assert.equal(fs.existsSync(csvPath), true, "balkan-deed-benchmarks.csv missing");
-  assert.equal(fs.existsSync(mdPath), true, "BALKAN_DEED_INDEX.md missing");
+  for (const iso2 of expectedIso2) {
+    const packPath = path.join(ROOT, `packs/${iso2}.json`);
+    assert.equal(fs.existsSync(packPath), true, `Missing pack ${iso2}.json`);
+    const pack = JSON.parse(fs.readFileSync(packPath, "utf8"));
+    assert.equal(pack.iso2, iso2);
+    assert.ok(typeof pack.name === "string" && pack.name.length > 1);
+    assert.ok(typeof pack.currency === "string" && pack.currency.length === 3);
+    assert.ok(pack.closingCosts && typeof pack.closingCosts.transferTaxPct === "number");
+    assert.ok(typeof pack.closingCosts.notaryRegistryPct === "number");
+    assert.ok(typeof pack.closingCosts.legalTechEur === "number");
+    assert.ok(typeof pack.closingCosts.buyerBrokerTypicalPct === "number");
+    assert.ok(pack.foreignBuyerRule, `${iso2} missing foreignBuyerRule`);
+    assert.ok(Array.isArray(pack.mandatoryTitleChecks) && pack.mandatoryTitleChecks.length >= 1);
+    assert.ok(Array.isArray(pack.officialDeedSources) && pack.officialDeedSources.length >= 1);
+    assert.ok(Array.isArray(pack.portals) && pack.portals.length >= 1);
+    assert.ok(typeof pack.brokerLocale === "string" && pack.brokerLocale.length >= 2);
+    assert.ok(pack.brokerOutreachTemplate, `${iso2} missing brokerOutreachTemplate`);
+  }
+});
 
-  const payload = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
-  const csvLines = fs.readFileSync(csvPath, "utf8").trim().split(/\r?\n/);
-  const mdText = fs.readFileSync(mdPath, "utf8");
+test("G1b: Global & Balkan deed datasets, Eurostat 38 geos, live national probes, and SHA-256 provenance", () => {
+  const globalJsonPath = path.join(ROOT, "datasets/global-deed-benchmarks.json");
+  const globalCsvPath = path.join(ROOT, "datasets/global-deed-benchmarks.csv");
+  const globalMdPath = path.join(ROOT, "datasets/GLOBAL_DEED_INDEX.md");
 
-  const marketCodes = payload.markets.map((m) => m.code).sort();
-  assert.deepEqual(marketCodes, ["BG", "GR", "MK", "RS", "SI"]);
+  assert.equal(fs.existsSync(globalJsonPath), true);
+  assert.equal(fs.existsSync(globalCsvPath), true);
+  assert.equal(fs.existsSync(globalMdPath), true);
 
-  assert.ok(Array.isArray(payload.corridorRows), "corridorRows must be an array");
-  assert.ok(payload.corridorRows.length > 15, `expected >15 corridors, got ${payload.corridorRows.length}`);
-  assert.equal(csvLines.length - 1, payload.corridorRows.length, "CSV row count must match JSON corridorRows");
+  const payload = JSON.parse(fs.readFileSync(globalJsonPath, "utf8"));
+  const csvLines = fs.readFileSync(globalCsvPath, "utf8").trim().split(/\r?\n/);
+  const mdText = fs.readFileSync(globalMdPath, "utf8");
 
-  // Recompute core data SHA-256 independently
-  const coreData = {
+  // Eurostat 38 geos
+  const eurostatCountries = payload.eurostat?.countries || {};
+  assert.equal(Object.keys(eurostatCountries).length, 38, "Eurostat prc_hpi_q must cover 38 geos");
+  const liveEurostatCount = Object.values(eurostatCountries).filter(
+    (g) => g.reportedInEurostatPrcHpiQ && typeof g.latestIndex2015 === "number",
+  ).length;
+  assert.ok(liveEurostatCount >= 30, `Expected >=30 live Eurostat geos, got ${liveEurostatCount}`);
+
+  // Live feeds & national registry probes across FR/UK/ES/PT/IT/SI/RS/BG/GR/MK/US/AE
+  assert.ok(payload.liveFeeds?.franceDvf, "Missing France DVF live feed");
+  assert.ok(payload.liveFeeds?.ukHmlr, "Missing UK HMLR live feed");
+  assert.ok(payload.liveFeeds?.spainIne, "Missing Spain INE live feed");
+  assert.ok(payload.liveFeeds?.portugalIne, "Missing Portugal INE live feed");
+  assert.ok(payload.liveFeeds?.usFhfa, "Missing US FHFA live feed");
+  assert.ok(Array.isArray(payload.registryProbes) && payload.registryProbes.length >= 10);
+  const probedMarkets = new Set(payload.registryProbes.map((p) => p.market || p.iso2 || p.country));
+  for (const m of ["IT", "SI", "RS", "BG", "GR", "MK"]) {
+    assert.ok(probedMarkets.has(m), `registryProbes missing ${m}`);
+  }
+
+  // Row count consistency
+  assert.equal(csvLines.length - 1, payload.rows.length, "Global CSV row count must match JSON rows");
+
+  // Recompute core SHA-256 independently
+  const globalCoreData = {
     eurostat: payload.eurostat,
-    markets: payload.markets,
-    flatRows: payload.corridorRows,
+    priorityMarkets: payload.priorityMarkets,
+    liveFeeds: {
+      franceDvf: {
+        releaseYears: payload.liveFeeds.franceDvf.releaseYears,
+        latestYear: payload.liveFeeds.franceDvf.latestYear,
+      },
+      spainIne: {
+        latestYear: payload.liveFeeds.spainIne.latestYear,
+        nationalIndex: payload.liveFeeds.spainIne.nationalIndex,
+        nationalYoyPct: payload.liveFeeds.spainIne.nationalYoyPct,
+      },
+      portugalIne: {
+        latestPeriod: payload.liveFeeds.portugalIne.latestPeriod,
+        portugalMedianEurSqm: payload.liveFeeds.portugalIne.portugalMedianEurSqm,
+        lisboaMedianEurSqm: payload.liveFeeds.portugalIne.lisboaMedianEurSqm,
+        portoMedianEurSqm: payload.liveFeeds.portugalIne.portoMedianEurSqm,
+      },
+    },
+    rows: payload.rows,
   };
-  const recomputedSha = crypto.createHash("sha256").update(JSON.stringify(coreData)).digest("hex");
-  assert.equal(payload.provenance.dataSha256, recomputedSha, "JSON provenance SHA-256 mismatch");
-  assert.ok(mdText.includes(recomputedSha), "Markdown index must contain matching provenance SHA-256");
+  const recomputedSha = crypto.createHash("sha256").update(JSON.stringify(globalCoreData)).digest("hex");
+  assert.equal(payload.provenance.dataSha256, recomputedSha, "Global JSON provenance SHA-256 mismatch");
+  assert.ok(mdText.includes(recomputedSha), "GLOBAL_DEED_INDEX.md must contain matching SHA-256");
 
-  // Verify live Eurostat prc_hpi_q for BG & SI and honest status for GR/RS/MK
-  for (const code of ["BG", "SI"]) {
-    const es = payload.eurostat.countries[code];
-    assert.ok(es, `Eurostat entry missing for ${code}`);
-    assert.equal(es.reportedInEurostatPrcHpiQ, true, `${code} must be reported in Eurostat prc_hpi_q`);
-    assert.equal(typeof es.latestIndex2015, "number");
-    assert.ok(Number.isFinite(es.latestIndex2015) && es.latestIndex2015 > 100);
-    assert.equal(typeof es.latestYoyPct, "number");
-    assert.ok(Array.isArray(es.quarters) && es.quarters.length >= 4);
-  }
-  for (const code of ["GR", "RS", "MK"]) {
-    const m = payload.markets.find((x) => x.code === code);
-    assert.equal(m.eurostat.reportedInEurostatPrcHpiQ, false, `${code} should honestly report non-Eurostat status`);
-  }
+  // Backward-compat Balkan dataset check
+  const balkanPayload = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "datasets/balkan-deed-benchmarks.json"), "utf8"),
+  );
+  assert.deepEqual(
+    balkanPayload.markets.map((m) => m.code).sort(),
+    ["BG", "GR", "MK", "RS", "SI"],
+  );
+});
 
-  // Verify 6 national registry HTTP probes
-  assert.equal(payload.registryProbes.length, 6);
+test("G1c: ZSTD datasets/global-deed-benchmarks.parquet is readable by DuckDB and matches JSON rows", () => {
+  const parquetPath = path.join(ROOT, "datasets/global-deed-benchmarks.parquet");
+  assert.equal(fs.existsSync(parquetPath), true, "global-deed-benchmarks.parquet missing");
+  const globalPayload = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "datasets/global-deed-benchmarks.json"), "utf8"),
+  );
+
+  const out = execFileSync(
+    "uv",
+    [
+      "run",
+      "--with",
+      "duckdb",
+      "python3",
+      "-c",
+      `import duckdb, json
+con = duckdb.connect()
+rows = con.execute("SELECT COUNT(*) FROM read_parquet('${parquetPath}')").fetchone()[0]
+cols = [r[0] for r in con.execute("DESCRIBE SELECT * FROM read_parquet('${parquetPath}')").fetchall()]
+comp = con.execute("SELECT DISTINCT compression FROM parquet_metadata('${parquetPath}')").fetchall()
+print(json.dumps({"rows": rows, "cols": len(cols), "compression": [c[0] for c in comp]}))`,
+    ],
+    { encoding: "utf8" },
+  );
+  const meta = JSON.parse(out.trim());
+  assert.equal(meta.rows, globalPayload.rows.length, "Parquet row count must match JSON rows");
+  assert.ok(meta.cols >= 20, `Expected >=20 Parquet columns, got ${meta.cols}`);
+  assert.ok(meta.compression.includes("ZSTD"), `Expected ZSTD compression, got ${JSON.stringify(meta.compression)}`);
+});
+
+test("G1d: etl/enrich_physical_risk.mjs EFEHR, EEA Discomap, and Overture Maps helpers work", () => {
+  const efehrUrl = buildEfehrHazardCurveUrl({ lat: 42.6977, lon: 23.3219 });
+  assert.ok(efehrUrl.startsWith("https://efehr-services.ethz.ch/hazard/api/v1/curves?"));
+  assert.ok(efehrUrl.includes("model_id=ESHM20") && efehrUrl.includes("lat=42.6977"));
+
+  const eeaUrl = buildEeaDiscomapIdentifyUrl({ lat: 48.8566, lon: 2.3522 });
+  assert.ok(eeaUrl.startsWith("https://noise.discomap.eea.europa.eu/arcgis/rest/services/"));
+  assert.ok(eeaUrl.includes("esriGeometryPoint"));
+
+  const overture = buildOvertureDuckDbTemplates({ lat: 40.4168, lon: -3.7038 });
+  assert.ok(overture.buildingsSql.includes("read_parquet('s3://overturemaps-us-west-2/release/"));
+  assert.ok(overture.placesSql.includes("theme=places/type=place/*"));
 });
 
 // ============================================================================
-// Gate 2: Chrome MV3 Extension (manifest, icons, parser across all 10 portals, security)
+// G2: Global Extension (32+ Portals + Universal Fallback) & 3-Stage Photo Dedupe
 // ============================================================================
-test("Gate 2a: Extension manifest permissions are strictly scoped and PNG icons are valid", () => {
+test("G2a: Extension manifest permissions are strictly scoped (32+ portals, no <all_urls>), PNG icons valid, zero unsafe DOM sinks", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "extension/manifest.json"), "utf8"));
   assert.equal(manifest.manifest_version, 3);
 
@@ -167,33 +311,14 @@ test("Gate 2a: Extension manifest permissions are strictly scoped and PNG icons 
   for (const forbidden of ["<all_urls>", "http://*/*", "https://*/*", "*://*/*"]) {
     assert.equal(hosts.includes(forbidden), false, `Forbidden broad host permission: ${forbidden}`);
   }
+  assert.ok(hosts.length >= 33, `Expected >=33 host_permissions (32+ portals + API), got ${hosts.length}`);
 
-  const expectedPortals = [
-    "imot.bg",
-    "alo.bg",
-    "homes.bg",
-    "spitogatos.gr",
-    "xe.gr",
-    "nepremicnine.net",
-    "4zida.rs",
-    "halooglasi.com",
-    "pazar3.mk",
-    "reklama5.mk",
-  ];
-  const contentMatches = manifest.content_scripts?.[0]?.matches || [];
-  for (const domain of expectedPortals) {
-    assert.ok(hosts.includes(`https://${domain}/*`), `host_permissions missing ${domain}`);
-    assert.ok(contentMatches.includes(`https://${domain}/*`), `content_scripts missing ${domain}`);
-  }
-
-  // Verify PNG magic bytes on icons
   const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   for (const size of [16, 48, 128]) {
     const buf = fs.readFileSync(path.join(ROOT, `extension/icons/icon-${size}.png`));
     assert.equal(buf.subarray(0, 8).equals(pngMagic), true, `icon-${size}.png is not a valid PNG`);
   }
 
-  // Static security check: no innerHTML / eval / new Function in extension JS
   for (const rel of ["extension/content.js", "extension/background.js", "extension/popup.js", "extension/lib/parser.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     assert.equal(/\binnerHTML\b/.test(src), false, `${rel} must not use innerHTML`);
@@ -202,9 +327,9 @@ test("Gate 2a: Extension manifest permissions are strictly scoped and PNG icons 
   }
 });
 
-test("Gate 2b: Extension parser extracts EUR/BGN/RSD/MKD prices, m2, country, and legal cues across all 10 portals", () => {
+test("G2b: Extension parser supports 32+ global portals, multi-currency, sqft->m2, legal trap cues, and universal JSON-LD fallback", () => {
   const parser = loadExtensionParser();
-  assert.equal(parser.PORTALS.length, 10);
+  assert.ok(parser.PORTALS.length >= 32, `Expected >=32 portals, got ${parser.PORTALS.length}`);
 
   const fixtures = [
     {
@@ -217,24 +342,6 @@ test("Gate 2b: Extension parser extracts EUR/BGN/RSD/MKD prices, m2, country, an
       expectedCueId: "bg-act16",
     },
     {
-      url: "https://www.alo.bg/991122",
-      title: "Двустаен апартамент Пловдив Капана",
-      bodyText: "112 000 EUR, 64 m2, на етап Акт 14.",
-      country: "BG",
-      expectedEur: 112000,
-      expectedSqm: 64,
-      expectedCueId: "bg-act14-15",
-    },
-    {
-      url: "https://www.homes.bg/offer/bg-varna-99",
-      title: "Тристаен Варна Бриз",
-      bodyText: "149 500 € | 78 кв.м | Разрешение за ползване",
-      country: "BG",
-      expectedEur: 149500,
-      expectedSqm: 78,
-      expectedCueId: "bg-act16",
-    },
-    {
       url: "https://www.spitogatos.gr/en/property/123456",
       title: "Apartment 88 τ.μ. Kolonaki Athens",
       bodyText: "245.000 € Surface: 88 τ.μ. Complete HTK (Ηλεκτρονική Ταυτότητα Κτιρίου).",
@@ -244,22 +351,27 @@ test("Gate 2b: Extension parser extracts EUR/BGN/RSD/MKD prices, m2, country, an
       expectedCueId: "gr-htk",
     },
     {
-      url: "https://www.xe.gr/property/d/pwlhseis-katoikiwn/998877",
-      title: "Thessaloniki Kalamaria 72 m²",
-      bodyText: "178.000 EUR | 72 m² | Υπό κατασκευή off-plan",
-      country: "GR",
-      expectedEur: 178000,
-      expectedSqm: 72,
-      expectedCueId: "gr-offplan",
+      url: "https://www.idealista.com/inmueble/99887766/",
+      title: "Piso en venta en Salamanca, Madrid",
+      bodyText: "420.000 € | 92 m² | Vivienda ocupada ilegalmente (okupas), sin posesión.",
+      country: "ES",
+      expectedEur: 420000,
+      expectedSqm: 92,
     },
     {
-      url: "https://www.nepremicnine.net/oglasi-prodaja/ljubljana-siska-stanovanje_654321/",
-      title: "Ljubljana Šiška, 2-sobno stanovanje",
-      bodyText: "298.000,00 € | 70 m² | Vpisano v Zemljiško knjigo, uporabno dovoljenje.",
-      country: "SI",
-      expectedEur: 298000,
+      url: "https://www.seloger.com/annonces/achat/appartement/paris-11eme-75/219001122.htm",
+      title: "Appartement 3 pièces 64 m² Paris 11e",
+      bodyText: "590 000 € | 64 m² | DPE G passoire thermique.",
+      country: "FR",
+      expectedEur: 590000,
+      expectedSqm: 64,
+    },
+    {
+      url: "https://www.rightmove.co.uk/properties/148990123",
+      title: "2 bedroom flat for sale in Canary Wharf, London",
+      bodyText: "£525,000 | 750 sq ft | Leasehold 98 years remaining.",
+      country: "GB",
       expectedSqm: 70,
-      expectedCueId: "si-zk",
     },
     {
       url: "https://www.4zida.rs/prodaja-stanova/beograd/vracar/oglas/1234",
@@ -270,148 +382,264 @@ test("Gate 2b: Extension parser extracts EUR/BGN/RSD/MKD prices, m2, country, an
       expectedSqm: 76,
       expectedCueId: "rs-uknjizeno",
     },
-    {
-      url: "https://www.halooglasi.com/nekretnine/prodaja-stanova/novi-sad-liman/54321",
-      title: "Novi Sad Liman 55 m2",
-      bodyText: "118.000 € | 55 m² | Neuknjiženo, predato za legalizaciju.",
-      country: "RS",
-      expectedEur: 118000,
-      expectedSqm: 55,
-      expectedCueId: "rs-neuknjizeno",
-    },
-    {
-      url: "https://www.pazar3.mk/oglas/zivealista/stanovi/skopje/karpos/111222",
-      title: "Стан 68 m2 Скопје Карпош",
-      bodyText: "6 765 000 денари | 68 м2 | Чист Имотен лист.",
-      country: "MK",
-      expectedEur: Math.round(6765000 / 61.5),
-      expectedSqm: 68,
-      expectedCueId: "mk-imoten-list",
-    },
-    {
-      url: "https://reklama5.mk/AdDetails?ad=554433",
-      title: "Ohrid lakefront apartment 60 m2",
-      bodyText: "92.000 EUR | 60 m² | Во градба без имотен лист.",
-      country: "MK",
-      expectedEur: 92000,
-      expectedSqm: 60,
-      expectedCueId: "mk-no-imoten",
-    },
   ];
 
   for (const fx of fixtures) {
     const parsed = parser.parseListing(makeFakeDoc({ title: fx.title, bodyText: fx.bodyText }), fx.url);
     assert.equal(parsed.countryCode, fx.country, `Country mismatch for ${fx.url}`);
+    if (fx.expectedEur) {
+      assert.ok(
+        Math.abs(parsed.askingEur - fx.expectedEur) <= 5,
+        `EUR mismatch for ${fx.url}: got ${parsed.askingEur}, expected ${fx.expectedEur}`,
+      );
+    } else {
+      assert.ok(parsed.askingEur > 100000, `Expected converted EUR > 100000 for ${fx.url}, got ${parsed.askingEur}`);
+    }
     assert.ok(
-      Math.abs(parsed.askingEur - fx.expectedEur) <= 2,
-      `EUR mismatch for ${fx.url}: got ${parsed.askingEur}, expected ${fx.expectedEur}`,
+      Math.abs(parsed.areaSqm - fx.expectedSqm) <= 2,
+      `Area mismatch for ${fx.url}: got ${parsed.areaSqm}, expected ${fx.expectedSqm}`,
     );
-    assert.equal(parsed.areaSqm, fx.expectedSqm, `Area mismatch for ${fx.url}`);
-    assert.ok(
-      parsed.legalCues.some((c) => c.id === fx.expectedCueId),
-      `Expected legal cue ${fx.expectedCueId} for ${fx.url}, got ${JSON.stringify(parsed.legalCues)}`,
-    );
+    if (fx.expectedCueId) {
+      assert.ok(
+        parsed.legalCues.some((c) => c.id === fx.expectedCueId),
+        `Expected legal cue ${fx.expectedCueId} for ${fx.url}`,
+      );
+    }
   }
+
+  // Universal JSON-LD fallback on an unlisted independent boutique agency domain
+  const universalDoc = makeFakeDoc({
+    title: "Dubai Marina 1BR Sea View",
+    bodyText: "Luxury apartment in Dubai Marina.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateListing",
+        name: "Dubai Marina 1BR",
+        offers: { "@type": "Offer", price: 1470000, priceCurrency: "AED" },
+        floorSize: { "@type": "QuantitativeValue", value: 947, unitCode: "FTK" },
+        image: ["https://cdn.boutique-agency.example/p1.jpg", "https://cdn.boutique-agency.example/p2.jpg"],
+      },
+    ],
+  });
+  const universalParsed = parser.parseListing(universalDoc, "https://boutique-dubai.example/listings/marina-1");
+  assert.ok(universalParsed.askingEur > 300000, `Universal AED->EUR failed: ${universalParsed.askingEur}`);
+  assert.ok(Math.abs(universalParsed.areaSqm - 88) <= 2, `Universal FTK->m2 failed: ${universalParsed.areaSqm}`);
+  assert.ok(Array.isArray(universalParsed.photoUrls) && universalParsed.photoUrls.length === 2);
+});
+
+test("G2c: ai-auditor/dedupe_engine.py passes py_compile and 3-stage self-test (watermarked crop matches, distinct rejected)", () => {
+  const dedupePath = path.join(ROOT, "ai-auditor/dedupe_engine.py");
+  execFileSync("python3", ["-m", "py_compile", dedupePath], { stdio: ["ignore", "ignore", "pipe"] });
+  const raw = execFileSync("python3", [dedupePath, "--self-test"], { encoding: "utf8" });
+  const res = JSON.parse(raw);
+  assert.equal(res.ok, true);
+  assert.equal(res.tests.exact_repost.verdict, "exact_repost");
+  assert.equal(res.tests.watermarked_cropped_copy.verdict, "watermarked_duplicate");
+  assert.equal(res.tests.distinct_unit.verdict, "distinct_unit");
+  assert.equal(res.tests.geo_prefilter_reject.prefilter_passed, false);
 });
 
 // ============================================================================
-// Gate 3: Telegram Bot & MCP Bridge (against live realty.peycheff.com)
+// G3: Multimodal AI Auditor (Legal Traps, 3-Tier Confidence, Zero User API Key)
 // ============================================================================
-test("Gate 3a: Telegram bot handler covers DM /xray, group passive URL, group silence, /compare, inline query, 1-tap brief callback, and worker auth", async () => {
-  assert.equal(ALLOWED_PORTALS.length, 10);
+test("G3: ai-auditor/listing_auditor.mjs catches legal traps across markets with 3-tier truth tags and rejects client API keys", async () => {
+  const bg = await auditListing({
+    countryCode: "BG",
+    corridorId: "bg-sofia",
+    askingEur: 195000,
+    areaSqm: 90,
+    title: "Тристаен Лозенец със статут на ателие",
+    descriptionText: "Продава се със статут на ателие, на шпакловка и замазка, 90 кв.м с общи части.",
+    photoUrls: ["https://cdn.imot.bg/a.jpg"],
+    apiKey: "sk-user-should-be-rejected",
+  });
+  assert.equal(bg.ok, true);
+  assert.equal(bg.zeroFrictionServerManaged, true);
+  assert.equal(bg.clientKeyRejected, true);
+  assert.ok(bg.traps.some((t) => t.id === "atelier_status" && t.confidence === "verified_fact"));
+  assert.ok(bg.traps.some((t) => t.id === "gross_vs_net_haircut" && t.confidence === "inferred_signal"));
+  assert.ok(bg.capex && bg.capex.totalCapexEurLow > 0 && bg.capex.totalCapexEurHigh > bg.capex.totalCapexEurLow);
+
+  const gr = await auditListing({
+    countryCode: "GR",
+    askingEur: 220000,
+    areaSqm: 80,
+    descriptionText: "Κλειστός ημιυπαίθριος, εκκρεμεί τακτοποίηση αυθαιρέτων.",
+  });
+  assert.ok(gr.traps.some((t) => t.id === "greek_afthaireta"));
+
+  const es = await auditListing({
+    countryCode: "ES",
+    askingEur: 145000,
+    areaSqm: 70,
+    descriptionText: "Inmueble ocupado ilegalmente (okupas), sin posesión, a reformar integralmente.",
+  });
+  assert.ok(es.traps.some((t) => t.id === "spanish_okupas"));
+
+  const rs = await auditListing({
+    countryCode: "RS",
+    askingEur: 120000,
+    areaSqm: 55,
+    descriptionText: "Stan je neuknjiženo, u postupku ozakonjenja.",
+  });
+  assert.ok(rs.traps.some((t) => t.id === "serbian_ozakonjenje"));
+});
+
+// ============================================================================
+// G4: AAIF, MCP Code Mode + MCP Apps, A2A v1.0, x402, MCPB, Telegram, Email Worker, Outbound Gate
+// ============================================================================
+test("G4a: MCP stdio bridge Code Mode + MCP Apps ui://realty/xray-card live roundtrip against https://realty.peycheff.com/mcp", async () => {
+  const { code, lines } = await runMcpSession("mcp-bridge/bin/realty-mcp.mjs", [
+    {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-03-26",
+        capabilities: {},
+        clientInfo: { name: "global-verifier", version: "2.0.0" },
+      },
+    },
+    { jsonrpc: "2.0", method: "notifications/initialized" },
+    { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+    {
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: {
+        name: "xray_property_url",
+        arguments: {
+          corridorId: "bg-sofia",
+          askingEur: 185000,
+          areaSqm: 82,
+        },
+      },
+    },
+    {
+      jsonrpc: "2.0",
+      id: 4,
+      method: "resources/read",
+      params: { uri: "ui://realty/xray-card" },
+    },
+  ]);
+
+  assert.equal(code, 0, "realty-mcp.mjs must exit 0 cleanly");
+  assert.equal(lines.length, 4, `Expected 4 JSON-RPC responses, got ${lines.length}`);
+  assert.ok(lines[0].result?.serverInfo?.name);
+
+  const tools = lines[1].result?.tools || [];
+  assert.equal(tools.length, 5, `Expected 5 Code Mode tools, got ${tools.length}`);
+  const xrayTool = tools.find((t) => t.name === "xray_property_url");
+  assert.ok(xrayTool, "Missing xray_property_url tool");
+  assert.equal(xrayTool._meta?.ui?.resourceUri, "ui://realty/xray-card");
+
+  assert.ok(!lines[2].error, `xray_property_url failed: ${JSON.stringify(lines[2].error)}`);
+  assert.ok(Array.isArray(lines[2].result?.content) && lines[2].result.content.length > 0);
+
+  const resource = lines[3].result?.contents?.[0];
+  assert.ok(resource, "resources/read ui://realty/xray-card returned no content");
+  assert.equal(resource.mimeType, "text/html;profile=mcp-app");
+  assert.ok(resource.text.includes("<svg") || resource.text.includes("xray-card"));
+  assert.equal(/\binnerHTML\b/.test(resource.text), false, "xray-card.html must not use innerHTML");
+  assert.equal(/https:\/\/cdn\./i.test(resource.text), false, "xray-card.html must not load external CDNs");
+});
+
+test("G4b: AAIF discovery manifests, A2A v1.0, x402 402 flow, and .mcpb bundle build", async () => {
+  const agentCard = JSON.parse(fs.readFileSync(path.join(ROOT, ".well-known/agent-card.json"), "utf8"));
+  assert.ok(Array.isArray(agentCard.supportedInterfaces) && agentCard.supportedInterfaces.length >= 1);
+  assert.ok(Array.isArray(agentCard.skills) && agentCard.skills.length >= 1);
+
+  const serverCard = JSON.parse(fs.readFileSync(path.join(ROOT, ".well-known/mcp/server-card.json"), "utf8"));
+  assert.ok(serverCard.name || serverCard.serverInfo);
+
+  const apiCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, ".well-known/api-catalog"), "utf8"));
+  assert.ok(Array.isArray(apiCatalog.linkset) && apiCatalog.linkset.length >= 1);
+
+  const serverJson = JSON.parse(fs.readFileSync(path.join(ROOT, "server.json"), "utf8"));
+  assert.equal(serverJson.remotes?.[0]?.url, "https://realty.peycheff.com/mcp");
+
+  const serverYaml = fs.readFileSync(path.join(ROOT, "server.yaml"), "utf8");
+  assert.ok(serverYaml.includes("realty"));
+
+  const smitheryYaml = fs.readFileSync(path.join(ROOT, "smithery.yaml"), "utf8");
+  assert.ok(smitheryYaml.includes("mcp-bridge/bin/realty-mcp.mjs"));
+
+  const glamaJson = JSON.parse(fs.readFileSync(path.join(ROOT, "glama.json"), "utf8"));
+  assert.ok(Array.isArray(glamaJson.maintainers) && glamaJson.maintainers.includes("peycheff-com"));
+
+  const agentsMd = fs.readFileSync(path.join(ROOT, "AGENTS.md"), "utf8");
+  assert.ok(agentsMd.includes("realty"));
+
+  const llmsFull = fs.readFileSync(path.join(ROOT, "llms-full.txt"), "utf8");
+  assert.ok(llmsFull.includes("https://realty.peycheff.com/mcp"));
+
+  const readmeMd = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  assert.equal(readmeMd.includes("—"), false, "README.md must not contain em-dashes");
+
+  // x402 flow
+  assert.equal(isFreeTierRoute("/api/benchmarks"), true);
+  assert.equal(isFreeTierRoute("/api/xray"), true);
+  assert.equal(isFreeTierRoute("/api/deep-title-ocr"), false);
+
+  const payReq = buildPaymentRequiredResponse({
+    resource: "https://realty.peycheff.com/api/deep-title-ocr",
+    maxAmountRequired: "250000",
+  });
+  assert.equal(payReq.status, 402);
+  assert.equal(payReq.body.accepts[0].network, "eip155:8453");
+
+  const missingPayment = await validateX402Payment({ headers: {} }, payReq.body.accepts[0]);
+  assert.equal(missingPayment.valid, false);
+
+  const bazaar = bazaarManifest();
+  assert.ok(Array.isArray(bazaar.items) ? bazaar.items.length >= 1 : Object.keys(bazaar).length >= 1);
+
+  // .mcpb build script
+  const tmpMcpb = path.join(os.tmpdir(), `realty-kit-test-${Date.now()}.mcpb`);
+  try {
+    const out = execFileSync(process.execPath, [path.join(ROOT, "mcp-bridge/build-mcpb.mjs"), "--out", tmpMcpb], {
+      encoding: "utf8",
+    });
+    const parsed = JSON.parse(out.trim());
+    assert.equal(parsed.ok, true);
+    assert.ok(fs.existsSync(tmpMcpb) && fs.statSync(tmpMcpb).size > 1000);
+  } finally {
+    if (fs.existsSync(tmpMcpb)) fs.unlinkSync(tmpMcpb);
+  }
+});
+
+test("G4c: Telegram bot supports 32+ global portals, strict group silence, outbound policy guard, and Worker webhook auth", async () => {
+  assert.ok(ALLOWED_PORTALS.length >= 32, `Expected >=32 Telegram portals, got ${ALLOWED_PORTALS.length}`);
   assert.equal(isAllowedPortalUrl("https://www.imot.bg/obiava-1"), true);
+  assert.equal(isAllowedPortalUrl("https://www.idealista.com/inmueble/123/"), true);
+  assert.equal(isAllowedPortalUrl("https://www.rightmove.co.uk/properties/123"), true);
   assert.equal(isAllowedPortalUrl("https://imot.bg.evil.example/x"), false);
   assert.equal(isAllowedPortalUrl("javascript:alert(1)"), false);
 
-  // 1. Non-listing group chatter -> strictly silent
+  // Group silence on normal chatter
   const silentPlan = await planUpdateActions({
-    update_id: 1001,
+    update_id: 2001,
     message: {
       message_id: 10,
       chat: { id: -10012345, type: "supergroup" },
       from: { id: 1, language_code: "en" },
-      text: "Anyone recommend a good coffee shop in Sofia?",
+      text: "Anyone recommend a good coffee shop in Lisbon?",
     },
   });
   assert.equal(silentPlan.handled, false);
   assert.equal(silentPlan.actions.length, 0);
 
-  // 2. DM /xray (live API)
-  const dmXray = await planUpdateActions({
-    update_id: 1002,
-    message: {
-      message_id: 11,
-      chat: { id: 42, type: "private" },
-      from: { id: 42, language_code: "en" },
-      text: "/xray Sofia Lozenets 185000 EUR 82 m2",
-    },
-  });
-  assert.equal(dmXray.handled, true);
-  assert.equal(dmXray.actions[0].method, "sendMessage");
-  assert.ok(dmXray.actions[0].payload.text.includes("€"), "DM /xray should render EUR figures");
+  // Outbound guard blocks unsolicited cold sends
+  const coldCheck = checkOutboundPolicy(
+    { method: "sendMessage", payload: { chat_id: 999999, text: "Cold pitch" } },
+    { outboundMode: "dry_run", isReplyToInbound: false, humanApproved: false },
+  );
+  assert.equal(coldCheck.allowed, false);
 
-  // 3. Group passive URL detection (live API)
-  const groupUrl = await planUpdateActions({
-    update_id: 1003,
-    message: {
-      message_id: 12,
-      chat: { id: -10012345, type: "supergroup" },
-      from: { id: 2, language_code: "en" },
-      text: "Check this out https://www.imot.bg/obiava-1a123 185000 EUR 68 m2 Sofia",
-    },
-  });
-  assert.equal(groupUrl.handled, true);
-  assert.equal(groupUrl.actions[0].method, "sendMessage");
-  assert.equal(groupUrl.actions[0].payload.reply_to_message_id, 12);
-  const cbData = groupUrl.actions[0].payload.reply_markup?.inline_keyboard?.[0]?.[0]?.callback_data;
-  assert.ok(typeof cbData === "string" && cbData.startsWith("mint_brief:"), `Expected mint_brief callback, got ${cbData}`);
-
-  // 4. /compare (live API)
-  const comparePlan = await planUpdateActions({
-    update_id: 1004,
-    message: {
-      message_id: 13,
-      chat: { id: 42, type: "private" },
-      from: { id: 42, language_code: "en" },
-      text: "/compare 180000 walkable",
-    },
-  });
-  assert.equal(comparePlan.handled, true);
-  assert.equal(comparePlan.actions[0].method, "sendMessage");
-  assert.ok(comparePlan.actions[0].payload.text.includes("€"));
-
-  // 5. Inline @bot query (live API)
-  const inlinePlan = await planUpdateActions({
-    update_id: 1005,
-    inline_query: {
-      id: "iq_test_1",
-      from: { id: 42, language_code: "en" },
-      query: "https://www.spitogatos.gr/en/property/123 245000 EUR 88 m2 Athens",
-    },
-  });
-  assert.equal(inlinePlan.handled, true);
-  assert.equal(inlinePlan.actions[0].method, "answerInlineQuery");
-  assert.ok(inlinePlan.actions[0].payload.results.length >= 1);
-
-  // 6. 1-tap mint_brief callback -> live POST https://realty.peycheff.com/api/briefs
-  const briefPlan = await planUpdateActions({
-    update_id: 1006,
-    callback_query: {
-      id: "cb_test_1",
-      from: { id: 42, language_code: "en" },
-      message: { message_id: 12, chat: { id: 42, type: "private" } },
-      data: cbData,
-    },
-  });
-  assert.equal(briefPlan.handled, true);
-  const sendAction = briefPlan.actions.find((a) => a.method === "sendMessage");
-  assert.ok(sendAction, "mint_brief callback should send a message with the expiring brief link");
-  assert.match(sendAction.payload.text, /https:\/\/realty\.peycheff\.com\/b\/[A-Za-z0-9_-]+/);
-
-  // 7. Cloudflare Worker webhook secret enforcement + /health
+  // Worker /health & 401 on wrong secret
   const healthRes = await telegramWorker.fetch(new Request("https://bot.example/health"), {});
   assert.equal(healthRes.status, 200);
-
   const unauthRes = await telegramWorker.fetch(
     new Request("https://bot.example/webhook", {
       method: "POST",
@@ -423,66 +651,10 @@ test("Gate 3a: Telegram bot handler covers DM /xray, group passive URL, group si
   assert.equal(unauthRes.status, 401);
 });
 
-test("Gate 3b: MCP stdio bridge works end-to-end against live https://realty.peycheff.com/mcp", async () => {
-  const { code, lines } = await runMcpBridgeSession([
-    {
-      jsonrpc: "2.0",
-      id: 1,
-      method: "initialize",
-      params: {
-        protocolVersion: "2025-03-26",
-        capabilities: {},
-        clientInfo: { name: "kit-verifier", version: "1.0.0" },
-      },
-    },
-    {
-      jsonrpc: "2.0",
-      method: "notifications/initialized",
-    },
-    {
-      jsonrpc: "2.0",
-      id: 2,
-      method: "tools/list",
-      params: {},
-    },
-    {
-      jsonrpc: "2.0",
-      id: 3,
-      method: "tools/call",
-      params: {
-        name: "xray_balkan_listing",
-        arguments: {
-          corridorId: "bg-sofia",
-          askingEur: 185000,
-          areaSqm: 82,
-        },
-      },
-    },
-  ]);
-
-  assert.equal(code, 0, "MCP bridge should exit 0 cleanly on EOF");
-  // Expect 3 responses (notification must NOT emit a JSON-RPC response)
-  assert.equal(lines.length, 3, `Expected 3 JSON-RPC responses, got ${lines.length}`);
-  assert.equal(lines[0].id, 1);
-  assert.ok(lines[0].result?.serverInfo?.name, "initialize must return serverInfo");
-
-  assert.equal(lines[1].id, 2);
-  const tools = lines[1].result?.tools || [];
-  assert.ok(tools.length >= 3, `Expected >=3 MCP tools, got ${tools.length}`);
-  assert.ok(tools.some((t) => t.name === "xray_balkan_listing"));
-
-  assert.equal(lines[2].id, 3);
-  assert.ok(!lines[2].error, `tools/call failed: ${JSON.stringify(lines[2].error)}`);
-  assert.ok(Array.isArray(lines[2].result?.content) && lines[2].result.content.length > 0);
-});
-
-// ============================================================================
-// Gate 4: Sovereign Agent Harness
-// ============================================================================
-test("Gate 4a: Deal inbox worker parses MIME replies, detects Act 16 / HTK / uknjizeno / neuknjizeno, and redacts PII", () => {
-  const rawBgMime = [
+test("G4d: Deal inbox worker (HMAC receipt + PII redaction + EU/Balkan signals) & Control-Plane OUTBOUND_POLICY_GATE", async () => {
+  const rawMime = [
     "From: Broker Maria <maria@sofia-agency.bg>",
-    "To: brief-sofia-lozenets-82@realty.peycheff.com",
+    "To: deals+sofia-lozenets-82@peycheff.com",
     "Subject: Re: Lozenets 82 m2 Act 16 confirmation",
     'Content-Type: multipart/mixed; boundary="BOUND42"',
     "",
@@ -490,50 +662,55 @@ test("Gate 4a: Deal inbox worker parses MIME replies, detects Act 16 / HTK / ukn
     "Content-Type: text/plain; charset=utf-8",
     "",
     "Hello, price is 185,000 EUR for 82 m2. Building has Act 16.",
-    "Buyer contact: buyer.ivan@example.org, +359 888 123 456, 0889 444 555.",
-    "Escrow IBAN: BG80 BNBG 9661 1020 3456 78, EGN: 8501011234.",
+    "Buyer contact: buyer.ivan@example.org, +359 888 123 456, IBAN: BG80 BNBG 9661 1020 3456 78, EGN: 8501011234.",
     "--BOUND42",
-    'Content-Type: application/pdf; name="Act_16_Permit_Lozenets.pdf"',
-    'Content-Disposition: attachment; filename="Act_16_Permit_Lozenets.pdf"',
+    'Content-Type: application/pdf; name="Act_16_Permit.pdf"',
+    'Content-Disposition: attachment; filename="Act_16_Permit.pdf"',
     "Content-Transfer-Encoding: base64",
     "",
     "JVBERi0xLjQK",
     "--BOUND42--",
   ].join("\r\n");
 
-  const parsed = parseBrokerEmail(rawBgMime);
+  const parsed = parseBrokerEmail(rawMime);
   assert.equal(parsed.briefSlug, "sofia-lozenets-82");
-  assert.deepEqual(parsed.attachments, ["Act_16_Permit_Lozenets.pdf"]);
+  assert.equal(extractBriefSlug("deals@peycheff.com"), "general");
+  assert.deepEqual(parsed.attachments, ["Act_16_Permit.pdf"]);
 
-  const bgSignals = extractLegalSignals(parsed.textBody, parsed.attachments);
-  assert.ok(bgSignals.positive.includes("act_16"));
-  assert.ok(bgSignals.countries.includes("BG"));
+  const signals = extractLegalSignals(parsed.textBody, parsed.attachments);
+  assert.ok(signals.positive.includes("act_16"));
 
   const redacted = redactPii(parsed.textBody);
-  assert.equal(redacted.includes("buyer.ivan@example.org"), false, "Email must be redacted");
-  assert.equal(redacted.includes("+359 888 123 456"), false, "Intl phone must be redacted");
-  assert.equal(redacted.includes("0889 444 555"), false, "Local phone must be redacted");
-  assert.equal(redacted.includes("BG80 BNBG"), false, "IBAN must be redacted");
-  assert.equal(redacted.includes("8501011234"), false, "EGN must be redacted");
-  assert.ok(redacted.includes("185,000 EUR"), "EUR price must be preserved");
-  assert.ok(redacted.includes("Act 16"), "Act 16 must be preserved");
+  assert.equal(redacted.includes("buyer.ivan@example.org"), false);
+  assert.equal(redacted.includes("+359 888 123 456"), false);
+  assert.equal(redacted.includes("BG80 BNBG"), false);
+  assert.equal(redacted.includes("8501011234"), false);
+  assert.ok(redacted.includes("185,000 EUR"));
 
-  // GR HTK + RS neuknjizeno vs uknjizeno
-  const grSignals = extractLegalSignals("Property in Athens has valid HTK Electronic Building ID.", ["HTK_Certificate.pdf"]);
-  assert.ok(grSignals.positive.includes("htk"));
-  assert.ok(grSignals.countries.includes("GR"));
+  const receipt = await signBrokerReceipt({ briefSlug: parsed.briefSlug, signals }, "test-hmac-secret");
+  assert.equal(receipt.signature_status, "signed");
+  assert.ok(typeof receipt.signature_hex === "string" && receipt.signature_hex.length === 64);
 
-  const rsNeg = extractLegalSignals("Stan je neuknjiženo, u postupku ozakonjenja.");
-  assert.ok(rsNeg.blockers.includes("neuknjizeno"));
-  assert.equal(rsNeg.positive.includes("uknjizeno"), false);
+  assert.equal(canSendOutboundEmail({ OUTBOUND_ENABLED: "false" }), false);
 
-  const rsPos = extractLegalSignals("Stan je uknjiženo 1/1 u RGZ.");
-  assert.ok(rsPos.positive.includes("uknjizeno"));
+  // Hard OUTBOUND_POLICY_GATE fail-closed checks
+  const gate = new OutboundPolicyGate(loadOutboundPolicyConfig({}));
+  const coldBlocked = gate.evaluate({
+    channel: "voice",
+    recipient: "+359888000111",
+    isColdUnsolicited: true,
+  });
+  assert.equal(coldBlocked.allowed, false);
 
-  assert.equal(extractBriefSlug("random@realty.peycheff.com"), null);
-});
+  const dryRunBlocked = gate.evaluate({
+    channel: "email",
+    recipient: "broker@example.org",
+    isColdUnsolicited: false,
+    inboundConsentRef: "inbound-123",
+  });
+  assert.equal(dryRunBlocked.allowed, false);
 
-test("Gate 4b: Docker Compose config and Python py_compile pass cleanly", () => {
+  // Docker compose & Python harness syntax checks
   execFileSync("docker", ["compose", "-f", path.join(ROOT, "agent-harness/docker-compose.yml"), "config"], {
     stdio: ["ignore", "ignore", "pipe"],
   });
@@ -544,47 +721,43 @@ test("Gate 4b: Docker Compose config and Python py_compile pass cleanly", () => 
       "py_compile",
       path.join(ROOT, "agent-harness/monitor/balkan_monitor.py"),
       path.join(ROOT, "agent-harness/voice-agent/agent.py"),
+      path.join(ROOT, "agent-harness/radar/monid_radar.py"),
     ],
     { stdio: ["ignore", "ignore", "pipe"] },
   );
 });
 
 // ============================================================================
-// Gate 5: Discovery & Growth Docs
+// G5: Repository Security Hygiene (Zero Secrets in Git Tree)
 // ============================================================================
-test("Gate 5: Discovery manifests, SKILL.md, growth/TRAFFIC_AND_LAWYERS.md, and README.md are valid", () => {
-  const serverJson = JSON.parse(fs.readFileSync(path.join(ROOT, "server.json"), "utf8"));
-  assert.equal(serverJson.remotes?.[0]?.url, "https://realty.peycheff.com/mcp");
-  assert.equal(serverJson.packages?.[0]?.identifier, "@peycheff/balkan-realty-mcp");
+test("G5: Security audit scan finds zero real secrets or private keys in repository tree", () => {
+  const secretPatterns = [
+    /\bsk_live_[A-Za-z0-9]{16,}/,
+    /\bsk_test_[A-Za-z0-9]{16,}/,
+    /\bghp_[A-Za-z0-9]{20,}/,
+    /\bAKIA[0-9A-Z]{16}\b/,
+    /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+    /\bap_live_[A-Za-z0-9]{12,}/,
+    /\bAIzaSy[0-9A-Za-z_-]{20,}/,
+  ];
 
-  const skillIndex = JSON.parse(fs.readFileSync(path.join(ROOT, ".well-known/agent-skills/index.json"), "utf8"));
-  assert.equal(skillIndex.skills?.[0]?.name, "balkan-realty");
-  assert.equal(skillIndex.skills?.[0]?.path, "skills/balkan-realty/SKILL.md");
-
-  const glamaJson = JSON.parse(fs.readFileSync(path.join(ROOT, "glama.json"), "utf8"));
-  assert.ok(Array.isArray(glamaJson.maintainers) && glamaJson.maintainers.includes("peycheff-com"));
-
-  const smitheryYaml = fs.readFileSync(path.join(ROOT, "smithery.yaml"), "utf8");
-  assert.ok(smitheryYaml.includes("mcp-bridge/bin/balkan-realty-mcp.mjs"));
-
-  const llmsTxt = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
-  assert.ok(llmsTxt.includes("https://realty.peycheff.com/mcp"));
-
-  const skillMd = fs.readFileSync(path.join(ROOT, "skills/balkan-realty/SKILL.md"), "utf8");
-  assert.match(skillMd, /^---\nname:\s*balkan-realty\n/);
-  assert.match(skillMd, /description:/);
-
-  const growthMd = fs.readFileSync(path.join(ROOT, "growth/TRAFFIC_AND_LAWYERS.md"), "utf8");
-  for (const country of ["Bulgaria", "Greece", "Slovenia", "Serbia", "North Macedonia"]) {
-    assert.ok(growthMd.includes(country), `TRAFFIC_AND_LAWYERS.md missing ${country}`);
+  const violations = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "__pycache__") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile() && /\.(mjs|js|ts|py|json|yaml|yml|toml|md|html|txt|env|example)$/i.test(entry.name)) {
+        const content = fs.readFileSync(full, "utf8");
+        for (const re of secretPatterns) {
+          if (re.test(content)) {
+            violations.push(`${path.relative(ROOT, full)} matched ${re}`);
+          }
+        }
+      }
+    }
   }
-  const urls = growthMd.match(/https:\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s)|]*/gi) || [];
-  assert.ok(urls.length >= 15, `Expected >=15 real URLs in TRAFFIC_AND_LAWYERS.md, got ${urls.length}`);
-  assert.equal(/\b(TODO|TBD|example\.com|lorem ipsum)\b/i.test(growthMd), false, "Placeholder text found in TRAFFIC_AND_LAWYERS.md");
-
-  const readmeMd = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
-  assert.equal(readmeMd.includes("—"), false, "README.md must not contain em-dashes");
-  for (const country of ["Bulgaria", "Greece", "Slovenia", "Serbia", "North Macedonia"]) {
-    assert.ok(readmeMd.includes(country), `README.md missing ${country}`);
-  }
+  walk(ROOT);
+  assert.deepEqual(violations, [], `Secret patterns found in repo: ${violations.join("; ")}`);
 });

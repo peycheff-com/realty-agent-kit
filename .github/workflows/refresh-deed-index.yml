@@ -1,4 +1,4 @@
-name: Refresh Official Balkan Deed Index
+name: Refresh Global & Balkan Deed Index
 
 on:
   schedule:
@@ -20,8 +20,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run official Eurostat and Balkan deed ETL
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run global and Balkan deed ETL
         run: node etl/refresh_deed_index.mjs
+
+      - name: Run physical risk open-data smoke probe
+        run: node etl/enrich_physical_risk.mjs
+
+      - name: Export ZSTD Parquet via DuckDB
+        run: uv run --with duckdb python3 etl/export_parquet.py
 
       - name: Commit updated datasets if changed
         run: |
@@ -32,5 +41,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add datasets/
-          git commit -m "data: refresh official Balkan deed & Eurostat index"
+          git commit -m "data: refresh global deed, Eurostat 38-geo & Parquet index"
           git push

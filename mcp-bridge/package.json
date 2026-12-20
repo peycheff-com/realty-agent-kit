@@ -1,29 +1,39 @@
 {
-  "name": "@peycheff/balkan-realty-mcp",
-  "version": "1.0.0",
-  "description": "Zero-dependency stdio-to-Streamable-HTTP MCP bridge for Peycheff Realty Balkan real estate (https://realty.peycheff.com/mcp).",
+  "name": "@peycheff/realty-mcp",
+  "version": "2.0.0",
+  "description": "Zero-dependency Cloudflare Code Mode + SEP-1865 MCP Apps stdio-to-Streamable-HTTP bridge and x402 monetization middleware for Peycheff Realty Global MCP (https://realty.peycheff.com/mcp).",
   "type": "module",
   "license": "MIT",
   "homepage": "https://realty.peycheff.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/peycheff-com/balkan-realty-agent-kit.git",
+    "url": "https://github.com/peycheff-com/realty-agent-kit.git",
     "directory": "mcp-bridge"
   },
   "bin": {
+    "realty-mcp": "./bin/realty-mcp.mjs",
     "balkan-realty-mcp": "./bin/balkan-realty-mcp.mjs"
   },
+  "exports": {
+    ".": "./bin/realty-mcp.mjs",
+    "./x402": "./x402.mjs"
+  },
   "files": [
-    "bin/"
+    "bin/",
+    "x402.mjs",
+    "build-mcpb.mjs"
   ],
   "engines": {
     "node": ">=22.0.0"
   },
   "keywords": [
     "mcp",
+    "mcp-apps",
+    "code-mode",
+    "x402",
     "model-context-protocol",
     "real-estate",
-    "balkans",
+    "cross-border",
     "stdio-bridge"
   ]
 }

@@ -1,5 +1,5 @@
 /**
- * Cloudflare Workers webhook entrypoint for Balkan Realty Telegram Bot.
+ * Cloudflare Workers webhook entrypoint for Global Realty Telegram Bot.
  * Zero runtime npm dependencies.
  */
 
@@ -34,8 +34,9 @@ export default {
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
       return jsonResponse({
         ok: true,
-        service: "balkan-realty-telegram-bot",
+        service: "realty-telegram-bot",
         portals: ALLOWED_PORTALS.length,
+        outboundMode: env?.OUTBOUND_MODE ?? "dry_run",
       });
     }
 
@@ -63,7 +64,7 @@ export default {
     }
 
     const work = handleUpdate(update, env).catch((err) => {
-      console.error("[balkan-realty-bot] update error:", err?.message ?? err);
+      console.error("[realty-telegram-bot] update error:", err?.message ?? err);
     });
 
     if (ctx && typeof ctx.waitUntil === "function") {

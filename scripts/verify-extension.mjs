@@ -20,8 +20,9 @@ const FIXTURES = [
   {
     id: 'imot-bg',
     portal: 'imot.bg',
+    mode: 'initial_then_teardown',
     url: 'https://www.imot.bg/pcgi/imot.cgi?act=5&adv=1a1728394051',
-    expectCorridor: 'bg-sofia',
+    teardownUrl: 'https://www.imot.bg/pcgi/imot.cgi?act=3&slink=search-results',
     expectCue: 'Act 16',
     screenshotName: 'xray-imot-bg.png',
     mintBrief: true,
@@ -30,45 +31,13 @@ const FIXTURES = [
 <head>
   <meta charset="utf-8">
   <title>Продава 3-СТАЕН, град София, Лозенец — 361 828 лв. | imot.bg</title>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #f4f5f7; color: #1f2937; }
-    .topbar { background: #1e3a5f; color: #fff; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .nav { font-size: 13px; opacity: 0.9; }
-    .wrap { max-width: 1080px; margin: 28px auto; padding: 0 24px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 24px; }
-    .hero { height: 280px; border-radius: 8px; background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%); display: flex; align-items: flex-end; padding: 18px; color: #0f172a; font-weight: 600; }
-    h1 { margin: 18px 0 8px; font-size: 24px; color: #0f172a; }
-    .price-box { font-size: 28px; font-weight: 700; color: #b91c1c; margin: 10px 0; }
-    .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; padding: 14px; background: #f8fafc; border-radius: 8px; }
-    .spec-k { font-size: 11px; color: #64748b; }
-    .spec-v { font-size: 15px; font-weight: 600; color: #0f172a; }
-    p { line-height: 1.6; color: #334155; }
-  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">imot.bg</div>
-    <div class="nav">Продажби · София · Лозенец</div>
-  </header>
-  <main class="wrap">
-    <article class="card">
-      <div class="hero">София, ж.к. Лозенец — тухлена сграда до метростанция Джеймс Баучер</div>
-      <h1>Продава 3-СТАЕН апартамент, град София, Лозенец</h1>
-      <div class="price-box">361 828 лв.</div>
-      <div class="specs">
-        <div><div class="spec-k">Площ</div><div class="spec-v area-size">82 кв.м</div></div>
-        <div><div class="spec-k">Етаж</div><div class="spec-v">4-ти от 6</div></div>
-        <div><div class="spec-k">Строителство</div><div class="spec-v">Тухла, Акт 16 (2021)</div></div>
-      </div>
-      <p>Светъл тристаен апартамент в сърцето на Лозенец, на 4 минути пеша от метрото. Сградата е въведена в експлоатация с Акт 16 и поддържани общи части. Изложение юг/изток, ТЕЦ и климатици.</p>
-    </article>
-    <aside class="card">
-      <h3>Детайли по обявата</h3>
-      <p>Локация: София, Лозенец</p>
-      <p>Чиста площ: 82 кв.м</p>
-      <p>Статус: Акт 16 наличен</p>
-    </aside>
+  <main id="app">
+    <h1>Продава 3-СТАЕН апартамент, град София, Лозенец</h1>
+    <div class="price-box">361 828 лв.</div>
+    <div class="area-size">82 кв.м</div>
+    <p>Сградата е въведена в експлоатация с Акт 16 (2021) и поддържани общи части.</p>
   </main>
 </body>
 </html>`
@@ -76,106 +45,90 @@ const FIXTURES = [
   {
     id: 'spitogatos-gr',
     portal: 'spitogatos.gr',
+    mode: 'spa_search_to_listing_to_listing2',
+    searchUrl: 'https://www.spitogatos.gr/en/for_sale-homes/athens',
     url: 'https://www.spitogatos.gr/en/property/112948573',
-    expectCorridor: 'gr-athens',
+    secondUrl: 'https://www.spitogatos.gr/en/property/112999999',
     expectCue: 'HTK',
+    secondExpectCue: 'Αυθαίρετα',
     screenshotName: 'xray-spitogatos-gr.png',
     mintBrief: true,
-    html: `<!doctype html>
-<html lang="el">
-<head>
-  <meta charset="utf-8">
-  <title>Apartment for sale in Kolonaki, Athens — 245.000 € | Spitogatos.gr</title>
-  <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f7f7f5; color: #1c1917; }
-    .topbar { background: #ffffff; border-bottom: 1px solid #e7e5e4; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 20px; font-weight: 800; color: #e11d48; }
-    .wrap { max-width: 1080px; margin: 28px auto; padding: 0 24px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
-    .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; padding: 24px; }
-    .hero { height: 280px; border-radius: 8px; background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); display: flex; align-items: flex-end; padding: 18px; color: #1c1917; font-weight: 600; }
-    h1 { margin: 18px 0 8px; font-size: 24px; }
-    .price { font-size: 28px; font-weight: 700; color: #0f172a; margin: 10px 0; }
-    .specs { display: flex; gap: 20px; margin: 14px 0; padding: 14px; background: #fafaf9; border-radius: 8px; }
-    p { line-height: 1.6; color: #44403c; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">spitogatos.gr</div>
-    <div>Athens · Center · Kolonaki</div>
-  </header>
-  <main class="wrap">
-    <article class="card">
-      <div class="hero">Kolonaki, Athens — Renovated 2-Bedroom Apartment near Evangelismos Metro</div>
+    searchHtml: `<!doctype html><html lang="el"><head><meta charset="utf-8"><title>Spitogatos Search Results — Athens</title></head><body><main id="app"><h1>Browse properties in Athens</h1><p>Select a listing card to inspect details.</p></main></body></html>`,
+    listingInnerHtml: `
       <h1>Apartment, 88 τ.μ. in Kolonaki, Athens</h1>
       <div class="price">245.000 €</div>
-      <div class="specs">
-        <div><strong>Area:</strong> 88 τ.μ.</div>
-        <div><strong>Floor:</strong> 3rd</div>
-        <div><strong>Registry:</strong> ΗΤΚ ready (Electronic Building ID)</div>
-      </div>
-      <p>Renovated bright residence in Athens Kolonaki with hardwood floors, autonomous natural gas heating, and completed ΗΤΚ (Ηλεκτρονική Ταυτότητα Κτιρίου) ready for immediate notary transfer.</p>
-    </article>
-    <aside class="card">
-      <h3>Property Summary</h3>
-      <p>Location: Kolonaki, Athens</p>
-      <p>Surface: 88 τ.μ.</p>
-      <p>Building ID: ΗΤΚ verified</p>
-    </aside>
-  </main>
-</body>
-</html>`
+      <div class="specs">Area: 88 τ.μ. | Registry: ΗΤΚ ready (Electronic Building ID)</div>
+      <p>Renovated bright residence in Athens Kolonaki with completed ΗΤΚ ready for notary transfer.</p>
+    `,
+    secondListingInnerHtml: `
+      <h1>Apartment, 95 τ.μ. in Glyfada, Athens</h1>
+      <div class="price">310.000 €</div>
+      <div class="specs">Area: 95 τ.μ.</div>
+      <p>Spacious apartment in Glyfada with αυθαίρετα semi-open balcony enclosure requiring legalization.</p>
+    `
   },
   {
-    id: 'nepremicnine-net',
-    portal: 'nepremicnine.net',
-    url: 'https://www.nepremicnine.net/oglasi-prodaja/ljubljana-siska-stanovanje_6789123/',
-    expectCorridor: 'si-ljubljana',
-    expectCue: 'Zemljiska knjiga',
+    id: 'idealista-com',
+    portal: 'idealista.com',
+    mode: 'spa_search_to_listing',
+    searchUrl: 'https://www.idealista.com/venta-viviendas/madrid-madrid/',
+    url: 'https://www.idealista.com/inmueble/104829311/',
+    expectCue: 'Okupas',
     mintBrief: false,
-    html: `<!doctype html>
-<html lang="sl">
-<head><meta charset="utf-8"><title>Stanovanje, Ljubljana Šiška — 315.000 € | nepremicnine.net</title></head>
-<body>
-  <h1>3-sobno stanovanje, Ljubljana Šiška, 74 m²</h1>
-  <div class="price">315.000 €</div>
-  <p>Svetlo stanovanje v Šiški, Ljubljana. Velikost 74 m². Vpisano v Zemljiško knjigo (ZK urejeno) in ima uporabno dovoljenje.</p>
-</body>
-</html>`
+    searchHtml: `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Idealista — Viviendas en Madrid</title></head><body><main id="app"><h1>Resultados en Madrid</h1><p>Selecciona un anuncio.</p></main></body></html>`,
+    listingInnerHtml: `
+      <h1>Piso en venta en Salamanca, Madrid</h1>
+      <div class="price">420.000 €</div>
+      <div class="specs">92 m² · Planta 3ª</div>
+      <p>Nota Simple disponible. Atención: vivienda ocupada sin posesión (okupas), sin visitas interiores.</p>
+    `
+  },
+  {
+    id: 'seloger-com',
+    portal: 'seloger.com',
+    mode: 'spa_search_to_listing',
+    searchUrl: 'https://www.seloger.com/list.htm?projects=2&places=AD08FR31096',
+    url: 'https://www.seloger.com/annonces/achat/appartement/paris-11eme-75/219481023.htm',
+    expectCue: 'DPE F/G',
+    mintBrief: false,
+    searchHtml: `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>SeLoger — Achat Paris</title></head><body><main id="app"><h1>Recherche Paris</h1><p>Choisissez une annonce.</p></main></body></html>`,
+    listingInnerHtml: `
+      <h1>Appartement 3 pièces 64 m² — Paris 11ème</h1>
+      <div class="price">590 000 €</div>
+      <div class="specs">Surface : 64 m² | DPE : F (Passoire thermique)</div>
+      <p>Bel appartement haussmannien proche Marais. Classe énergie : F, travaux d'isolation à prévoir.</p>
+    `
+  },
+  {
+    id: 'rightmove-co-uk',
+    portal: 'rightmove.co.uk',
+    mode: 'spa_search_to_listing',
+    searchUrl: 'https://www.rightmove.co.uk/property-for-sale/London.html',
+    url: 'https://www.rightmove.co.uk/properties/148293011',
+    expectCue: 'Leasehold',
+    mintBrief: false,
+    searchHtml: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rightmove — Properties in London</title></head><body><main id="app"><h1>Properties for sale in London</h1><p>Pick a property to view details.</p></main></body></html>`,
+    listingInnerHtml: `
+      <h1>2 bedroom flat for sale in Canary Wharf, London E14</h1>
+      <div class="price">£485,000</div>
+      <div class="specs">820 sq ft · Leasehold (82 years remaining)</div>
+      <p>Modern riverside flat in London E14. Tenure: Leasehold with annual service charge and ground rent.</p>
+    `
   },
   {
     id: '4zida-rs',
     portal: '4zida.rs',
+    mode: 'spa_search_to_listing_then_teardown',
+    searchUrl: 'https://www.4zida.rs/prodaja-stanova/beograd',
     url: 'https://www.4zida.rs/prodaja-stanova/beograd/vracar/65a1b2c3d4e5',
-    expectCorridor: 'rs-belgrade',
     expectCue: 'Neuknjizeno',
     mintBrief: false,
-    html: `<!doctype html>
-<html lang="sr">
-<head><meta charset="utf-8"><title>Prodaja stana Beograd Vračar — 24.591.000 RSD | 4zida.rs</title></head>
-<body>
-  <h1>Trosoban stan, Beograd, Vračar, 76 m²</h1>
-  <div class="price">24.591.000 RSD</div>
-  <p>Stan na Vračaru, Beograd, površina 76 m². Napomena: neuknjiženo, predato za legalizaciju.</p>
-</body>
-</html>`
-  },
-  {
-    id: 'pazar3-mk',
-    portal: 'pazar3.mk',
-    url: 'https://www.pazar3.mk/oglas/zivealista/stanovi/prodazba/skopje/karpos/4928173',
-    expectCorridor: 'mk-skopje',
-    expectCue: 'Imoten list',
-    mintBrief: false,
-    html: `<!doctype html>
-<html lang="mk">
-<head><meta charset="utf-8"><title>Стан во Скопје Карпош — 6.765.000 ден | pazar3.mk</title></head>
-<body>
-  <h1>Се продава стан, Скопје, Карпош, 68 m²</h1>
-  <div class="price">6.765.000 ден</div>
-  <p>Нов стан во Карпош, Скопје, 68 кв.м со чист Имотен лист од АКН.</p>
-</body>
-</html>`
+    searchHtml: `<!doctype html><html lang="sr"><head><meta charset="utf-8"><title>4zida — Prodaja stanova Beograd</title></head><body><main id="app"><h1>Pretraga stanova Beograd</h1><p>Izaberite oglas.</p></main></body></html>`,
+    listingInnerHtml: `
+      <h1>Trosoban stan, Beograd, Vračar, 76 m²</h1>
+      <div class="price">24.591.000 RSD</div>
+      <p>Stan na Vračaru, Beograd, površina 76 m². Napomena: neuknjiženo, predato za ozakonjenje.</p>
+    `
   }
 ];
 
@@ -209,6 +162,47 @@ function resolveChromiumExecutable() {
   return undefined;
 }
 
+async function waitForXrayReady(page, expectedUrl) {
+  await page.waitForFunction((targetUrl) => {
+    const hosts = document.querySelectorAll('#peycheff-xray-host');
+    if (hosts.length !== 1) return false;
+    const host = hosts[0];
+    if (!host || !host.shadowRoot) return false;
+    if (targetUrl && host.getAttribute('data-listing-url') !== targetUrl) return false;
+    const pill = host.shadowRoot.querySelector('.pill');
+    const text = pill ? pill.textContent || '' : '';
+    return text.includes('/m²') && text.includes('vs deed');
+  }, expectedUrl, { timeout: 15000 });
+}
+
+async function waitForHostRemoved(page) {
+  await page.waitForFunction(() => {
+    return document.querySelectorAll('#peycheff-xray-host').length === 0;
+  }, null, { timeout: 8000 });
+}
+
+async function expandAndReadCard(page) {
+  await page.evaluate(() => {
+    const host = document.getElementById('peycheff-xray-host');
+    const btn = host.shadowRoot.querySelector('[data-action="toggle-xray"]');
+    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+  });
+
+  await page.waitForFunction(() => {
+    const host = document.getElementById('peycheff-xray-host');
+    return Boolean(host && host.shadowRoot && host.shadowRoot.querySelector('.card'));
+  }, null, { timeout: 5000 });
+
+  return page.evaluate(() => {
+    const hostsCount = document.querySelectorAll('#peycheff-xray-host').length;
+    const host = document.getElementById('peycheff-xray-host');
+    const sr = host.shadowRoot;
+    const pillText = (sr.querySelector('.pill')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const cardText = (sr.querySelector('.card')?.textContent || '').replace(/\s+/g, ' ').trim();
+    return { hostsCount, pillText, cardText };
+  });
+}
+
 async function run() {
   if (!fs.existsSync(path.join(EXT_DIR, 'manifest.json'))) {
     throw new Error(`Extension manifest not found at ${EXT_DIR}`);
@@ -232,7 +226,6 @@ async function run() {
       ]
     });
 
-    // Wait for service worker to register
     let [sw] = context.serviceWorkers();
     if (!sw) {
       sw = await context.waitForEvent('serviceworker', { timeout: 10000 });
@@ -242,35 +235,48 @@ async function run() {
     for (const fixture of FIXTURES) {
       const page = await context.newPage();
       await page.setViewportSize({ width: 1440, height: 900 });
-      await page.route(fixture.url, (route) =>
+
+      const initialUrl = fixture.mode === 'initial_then_teardown' ? fixture.url : fixture.searchUrl;
+      const initialHtml = fixture.mode === 'initial_then_teardown' ? fixture.html : fixture.searchHtml;
+
+      await page.route(initialUrl, (route) =>
         route.fulfill({
           status: 200,
           contentType: 'text/html; charset=utf-8',
-          body: fixture.html
+          body: initialHtml
         })
       );
-      await page.goto(fixture.url, { waitUntil: 'load' });
 
-      // Wait for Shadow DOM host and live realty.peycheff.com metric
-      await page.waitForFunction(() => {
-        const host = document.getElementById('peycheff-xray-host');
-        if (!host || !host.shadowRoot) return false;
-        const pill = host.shadowRoot.querySelector('.pill');
-        const text = pill ? pill.textContent || '' : '';
-        return text.includes('/m²') && text.includes('vs deed');
-      }, null, { timeout: 15000 });
+      await page.goto(initialUrl, { waitUntil: 'load' });
 
-      // Expand receipt card
-      await page.evaluate(() => {
-        const host = document.getElementById('peycheff-xray-host');
-        const btn = host.shadowRoot.querySelector('[data-action="toggle-xray"]');
-        if (btn) btn.click();
-      });
+      if (fixture.mode !== 'initial_then_teardown') {
+        // Confirm search page has 0 X-Ray hosts before SPA navigation
+        await page.waitForTimeout(350);
+        const preHostCount = await page.evaluate(() => document.querySelectorAll('#peycheff-xray-host').length);
+        if (preHostCount !== 0) {
+          throw new Error(`[${fixture.id}] Expected 0 hosts on search page, found ${preHostCount}`);
+        }
 
-      await page.waitForFunction(() => {
-        const host = document.getElementById('peycheff-xray-host');
-        return Boolean(host && host.shadowRoot && host.shadowRoot.querySelector('.card'));
-      }, null, { timeout: 5000 });
+        // Simulate SPA history.pushState navigation + dynamic React/Next DOM hydration
+        await page.evaluate(({ nextUrl, nextInnerHtml }) => {
+          window.history.pushState({ view: 'listing' }, '', nextUrl);
+          const app = document.getElementById('app');
+          if (app) app.innerHTML = nextInnerHtml;
+        }, { nextUrl: fixture.url, nextInnerHtml: fixture.listingInnerHtml });
+      }
+
+      await waitForXrayReady(page, fixture.url);
+      const summary = await expandAndReadCard(page);
+
+      if (summary.hostsCount !== 1) {
+        throw new Error(`[${fixture.id}] Expected strictly 1 host, found ${summary.hostsCount}`);
+      }
+      if (!summary.cardText.includes(fixture.expectCue)) {
+        throw new Error(`[${fixture.id}] Expected legal cue "${fixture.expectCue}" not found in card: ${summary.cardText}`);
+      }
+      if (!summary.cardText.includes('Statutory closing subtotal')) {
+        throw new Error(`[${fixture.id}] Missing statutory closing breakdown in card.`);
+      }
 
       let briefId = null;
       if (fixture.mintBrief) {
@@ -293,21 +299,6 @@ async function run() {
         });
       }
 
-      const summary = await page.evaluate(() => {
-        const host = document.getElementById('peycheff-xray-host');
-        const sr = host.shadowRoot;
-        const pillText = (sr.querySelector('.pill')?.textContent || '').replace(/\s+/g, ' ').trim();
-        const cardText = (sr.querySelector('.card')?.textContent || '').replace(/\s+/g, ' ').trim();
-        return { pillText, cardText };
-      });
-
-      if (!summary.cardText.includes(fixture.expectCue)) {
-        throw new Error(`[${fixture.id}] Expected legal cue "${fixture.expectCue}" not found in card: ${summary.cardText}`);
-      }
-      if (!summary.cardText.includes('Statutory closing subtotal')) {
-        throw new Error(`[${fixture.id}] Missing statutory closing breakdown in card.`);
-      }
-
       let screenshotPath = null;
       if (SCREENSHOT_DIR && fixture.screenshotName) {
         fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -315,13 +306,54 @@ async function run() {
         await page.screenshot({ path: screenshotPath, fullPage: false });
       }
 
+      // Test listing -> listing2 SPA transition (spitogatos.gr)
+      let spaSecondTransition = false;
+      if (fixture.mode === 'spa_search_to_listing_to_listing2') {
+        await page.evaluate(({ nextUrl, nextInnerHtml }) => {
+          window.history.pushState({ view: 'listing2' }, '', nextUrl);
+          const app = document.getElementById('app');
+          if (app) app.innerHTML = nextInnerHtml;
+        }, { nextUrl: fixture.secondUrl, nextInnerHtml: fixture.secondListingInnerHtml });
+
+        await waitForXrayReady(page, fixture.secondUrl);
+        const secondSummary = await expandAndReadCard(page);
+        if (secondSummary.hostsCount !== 1) {
+          throw new Error(`[${fixture.id}] Duplicate host on listing2 transition: ${secondSummary.hostsCount}`);
+        }
+        if (!secondSummary.cardText.includes(fixture.secondExpectCue)) {
+          throw new Error(`[${fixture.id}] Expected second cue "${fixture.secondExpectCue}" not found: ${secondSummary.cardText}`);
+        }
+        spaSecondTransition = true;
+      }
+
+      // Test listing -> search teardown (imot.bg & 4zida.rs)
+      let spaTeardownVerified = false;
+      if (fixture.mode === 'initial_then_teardown' || fixture.mode === 'spa_search_to_listing_then_teardown') {
+        const backUrl = fixture.teardownUrl || fixture.searchUrl;
+        await page.evaluate((nextUrl) => {
+          window.history.pushState({ view: 'search' }, '', nextUrl);
+          const app = document.getElementById('app');
+          if (app) app.innerHTML = '<h1>Search Results</h1><p>No active listing selected.</p>';
+        }, backUrl);
+        await waitForHostRemoved(page);
+        spaTeardownVerified = true;
+      }
+
       results.push({
         portal: fixture.portal,
+        mode: fixture.mode,
         pillText: summary.pillText,
         briefId,
+        spaSecondTransition,
+        spaTeardownVerified,
         screenshotPath
       });
-      console.log(`[PASS] ${fixture.portal} -> ${summary.pillText}${briefId ? ` | brief=${briefId}` : ''}`);
+      console.log(
+        `[PASS] ${fixture.portal} (${fixture.mode}) -> ${summary.pillText}` +
+        `${briefId ? ` | brief=${briefId}` : ''}` +
+        `${spaSecondTransition ? ' | SPA listing1->listing2 OK' : ''}` +
+        `${spaTeardownVerified ? ' | SPA teardown OK' : ''}`
+      );
       await page.close();
     }
 
@@ -336,7 +368,7 @@ async function run() {
     console.log(`[PASS] popup.html rendered (${popupTitle.trim()})`);
     await popupPage.close();
 
-    console.log(`\nVerified ${results.length}/5 portal fixtures + popup against live https://realty.peycheff.com/api/xray.`);
+    console.log(`\nVerified ${results.length}/6 global portal fixtures (initial load + SPA pushState + teardown) + popup against live https://realty.peycheff.com/api/xray.`);
   } finally {
     if (context) await context.close();
     fs.rmSync(userDataDir, { recursive: true, force: true });

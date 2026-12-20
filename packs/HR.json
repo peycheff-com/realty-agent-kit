@@ -1,0 +1,43 @@
+{
+  "iso2": "HR",
+  "name": "Croatia",
+  "currency": "EUR",
+  "eurostatGeo": "HR",
+  "closingCosts": {
+    "transferTaxPct": 3,
+    "notaryRegistryPct": 0.6,
+    "legalTechEur": 1800,
+    "buyerBrokerTypicalPct": 3,
+    "notes": "3% Porez na promet nekretnina (RETT) on resale; 25% VAT included in new-build developer price (0% RETT)."
+  },
+  "foreignBuyerRule": "EU/EEA and Swiss citizens buy residential property on the same terms as Croatian citizens. Non-EU citizens require reciprocity approval from the Ministry of Justice and cannot buy agricultural or protected coastal land as individuals.",
+  "mandatoryTitleChecks": [
+    "Zemljisne knjige (oss.uredjenazemlja.hr) Vlasnicki list (Sheets A, B, C) verifying clean 1/1 ownership and zero encumbrances (teretovnica)",
+    "Katastar alignment check — ensure cadastral parcel matches Land Registry (uskladjenost katastra i zemljisnih knjiga)",
+    "Uporabna dozvola (occupancy permit) or Rjesenje o izvedenom stanju (legalization decision) — mandatory for mortgages and resale",
+    "Energetski certifikat",
+    "Check coastal maritime domain (pomorsko dobro) boundaries for Adriatic properties"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Eurostat prc_hpi_q (HR)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=HR",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "DZS Croatia & eNekretnine",
+      "url": "https://oss.uredjenazemlja.hr/",
+      "accessType": "national_registry",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "njuskalo.hr",
+    "index.hr",
+    "crozilla.com",
+    "indomio.hr"
+  ],
+  "brokerLocale": "hr-HR",
+  "brokerOutreachTemplate": "Pozdrav, zanima me nekretnina {{listingUrl}}. Mozete li prije obilaska poslati broj cestice za provjeru u zemljisnim knjigama, potvrdu uporabne dozvole i energetski certifikat? Moj privremeni profil kupca: {{briefUrl}}"
+}

@@ -1,0 +1,42 @@
+{
+  "iso2": "NL",
+  "name": "Netherlands",
+  "currency": "EUR",
+  "eurostatGeo": "NL",
+  "closingCosts": {
+    "transferTaxPct": 2,
+    "notaryRegistryPct": 1.2,
+    "legalTechEur": 1600,
+    "buyerBrokerTypicalPct": 1.25,
+    "notes": "Overdrachtsbelasting is 2% for owner-occupiers (0% first-time buyers under 35 below cap) and 10.4% for investors/second homes."
+  },
+  "foreignBuyerRule": "No nationality restrictions on residential ownership. Municipalities in major cities enforce zelfbewoningsplicht (owner-occupancy rules) and opkoopbescherming (buy-to-let bans below WOZ thresholds).",
+  "mandatoryTitleChecks": [
+    "Kadaster Eigendomsinformatie verifying legal title, erfpacht (ground lease) terms, and mortgages",
+    "For apartments: VvE (Vereniging van Eigenaren) MJOP multi-year maintenance plan, reserve balance, and AGM minutes",
+    "Energielabel (EP-Online) and municipal foundation/subsidence risk (funderingsonderzoek) in pre-1970 buildings",
+    "Municipal zoning (Omgevingsplan) and opkoopbescherming / short-term rental restrictions",
+    "Bouwkundige keuring (independent structural inspection) and NEN 2580 measured floor area"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Kadaster / CBS Existing Own Homes Price Index",
+      "url": "https://opendata.cbs.nl/statline/#/CBS/en/",
+      "accessType": "open_odata_api",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Eurostat prc_hpi_q (NL)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=NL",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "funda.nl",
+    "pararius.com",
+    "jaap.nl"
+  ],
+  "brokerLocale": "nl-NL",
+  "brokerOutreachTemplate": "Goedendag, ik heb interesse in {{listingUrl}}. Kunt u vooraf het NEN 2580 meetrapport, het energielabel, de VvE-stukken (MJOP en reservefonds) en eventuele erfpachtvoorwaarden delen? Mijn kopersprofiel (tijdelijke link): {{briefUrl}}"
+}

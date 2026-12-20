@@ -2,12 +2,39 @@
   "$schema": "https://agentskills.io/schemas/index-v1.json",
   "skills": [
     {
-      "name": "balkan-realty",
-      "description": "Audit Balkan real estate listings across Bulgaria, Greece, Slovenia, Serbia, and North Macedonia against official deed benchmarks, closing costs, and registry red flags via Peycheff Realty MCP.",
-      "path": "skills/balkan-realty/SKILL.md",
+      "name": "global-realty",
+      "description": "Audit global residential property listings across 16 countries (EU, UK, UAE, US, Balkans) against official notarized deed benchmarks, landed closing costs, physical hazard risks (EFEHR/flood), legal title traps, and 168h expiring zero-PII broker briefs via Peycheff Realty MCP.",
+      "path": "skills/global-realty/SKILL.md",
       "mcp": {
         "transport": "streamable-http",
-        "url": "https://realty.peycheff.com/mcp"
+        "url": "https://realty.peycheff.com/mcp",
+        "stdio": "npx -y @peycheff/realty-mcp"
+      },
+      "tags": [
+        "real-estate",
+        "global",
+        "cross-border",
+        "due-diligence",
+        "mcp",
+        "mcp-apps",
+        "a2a",
+        "x402",
+        "europe",
+        "balkans",
+        "uk",
+        "uae",
+        "usa"
+      ]
+    },
+    {
+      "name": "balkan-realty",
+      "description": "Alias for global-realty focused on Bulgaria (BG), Greece (GR), Slovenia (SI), Serbia (RS), and North Macedonia (MK) residential real estate due diligence.",
+      "path": "skills/balkan-realty/SKILL.md",
+      "aliasOf": "global-realty",
+      "mcp": {
+        "transport": "streamable-http",
+        "url": "https://realty.peycheff.com/mcp",
+        "stdio": "npx -y @peycheff/realty-mcp"
       },
       "tags": [
         "real-estate",

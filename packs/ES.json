@@ -1,0 +1,43 @@
+{
+  "iso2": "ES",
+  "name": "Spain",
+  "currency": "EUR",
+  "eurostatGeo": "ES",
+  "closingCosts": {
+    "transferTaxPct": 8,
+    "notaryRegistryPct": 1.5,
+    "legalTechEur": 1800,
+    "buyerBrokerTypicalPct": 0,
+    "notes": "ITP ranges from 6% (Madrid) to 10% (Catalonia/Valencia) on resale; 10% IVA + 1%-1.5% AJD on new-builds. Seller usually pays agency commission."
+  },
+  "foreignBuyerRule": "Foreigners may purchase residential property freely after obtaining a Spanish NIE (Numero de Identidad de Extranjero) and opening a compliant bank account. Military-zone rural land requires Defense Ministry authorization for non-EU nationals.",
+  "mandatoryTitleChecks": [
+    "Nota Simple Informativa from Registro de la Propiedad verifying legal owner, boundaries, mortgages, and embargos",
+    "Catastro (Sede Electronica del Catastro) descriptive certificate matched to Registro de la Propiedad area",
+    "Licencia de Primera Ocupacion (LPO) / Cedula de Habitabilidad and tourist-rental license status if yield-focused",
+    "Certificado de Eficiencia Energetica (CEE) and Inspeccion Tecnica de Edificios (ITE) for older buildings",
+    "Certificado de estar al corriente de pagos with the Comunidad de Propietarios and last 4 years of IBI municipal tax receipts"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "INE Indice de Precios de Vivienda (IPV)",
+      "url": "https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2",
+      "accessType": "open_json_api",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "Eurostat prc_hpi_q (ES)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=ES",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "idealista.com",
+    "fotocasa.es",
+    "habitaclia.com",
+    "pisos.com"
+  ],
+  "brokerLocale": "es-ES",
+  "brokerOutreachTemplate": "Hola, estoy revisando la vivienda {{listingUrl}}. Antes de concertar visita, podria enviarme la Nota Simple reciente, el certificado energetico, la referencia catastral y los gastos de comunidad e IBI? Aqui tiene mi perfil de comprador (enlace temporal): {{briefUrl}}"
+}

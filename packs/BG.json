@@ -1,0 +1,48 @@
+{
+  "iso2": "BG",
+  "name": "Bulgaria",
+  "currency": "EUR",
+  "eurostatGeo": "BG",
+  "closingCosts": {
+    "transferTaxPct": 3,
+    "notaryRegistryPct": 1.5,
+    "legalTechEur": 1200,
+    "buyerBrokerTypicalPct": 3,
+    "notes": "Municipal acquisition tax is 2.5%-3.5% depending on municipality (3.0% in Sofia/Burgas/Varna). Bulgaria adopted the EUR / fixed BGN peg."
+  },
+  "foreignBuyerRule": "Foreign individuals of any nationality may buy apartments (without land). Non-EU citizens cannot own land directly in their personal name and must acquire land/houses through a Bulgarian EOOD company.",
+  "mandatoryTitleChecks": [
+    "10-year Certificate of Encumbrances (Udostoverenie za tezhesti) from the Property Register (Imoten registar)",
+    "AGKK Cadastre (KAIS) sketch/scheme confirming exact boundaries, floor area, and independent object ID",
+    "Act 16 (Razreshenie za polzvane / Certificate of Commissioning) — never pay Act 16 pricing for Act 14 or Act 15 shells",
+    "Tax valuation certificate (Danachna otsenka) and municipal tax clearance",
+    "Check for marital property consent (SIO) and restitution or inheritance claims"
+  ],
+  "officialDeedSources": [
+    {
+      "name": "Eurostat prc_hpi_q (BG)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=BG",
+      "accessType": "open_json_stat",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "NSI Housing Price Index",
+      "url": "https://www.nsi.bg/en/content/3170/housing-price-statistics",
+      "accessType": "portal_rate_limited",
+      "confidenceTier": "official_deed"
+    },
+    {
+      "name": "AGKK Cadastre (KAIS)",
+      "url": "https://kais.cadastre.bg/",
+      "accessType": "cadastre_portal",
+      "confidenceTier": "official_deed"
+    }
+  ],
+  "portals": [
+    "imot.bg",
+    "alo.bg",
+    "homes.bg"
+  ],
+  "brokerLocale": "bg-BG",
+  "brokerOutreachTemplate": "Здравейте, интересувам се от имота {{listingUrl}}. Преди оглед моля да потвърдите дали сградата има Акт 16, чистата застроена площ без общи части и кадастралния идентификатор за проверка на тежести. Ето моя временен профил на купувач: {{briefUrl}}"
+}

@@ -204,3 +204,217 @@ test("webhook-bridge: parses changedetection payload, verifies secret, and dispa
   });
   assert.match(formatted, /Spread: -7\.4%/);
 });
+
+import {
+  AgentPhoneClient,
+  BiTemporalGraphStore,
+  DealStateMachine,
+  OutboundPolicyGate,
+  createControlPlaneHandler,
+} from "../control-plane/server.mjs";
+import {
+  canSendOutboundEmail,
+  signBrokerReceipt,
+} from "../deal-inbox-worker/worker.js";
+import {
+  buildXrayTeardownSpec,
+  renderFframesRustModule,
+} from "../media/fframes_teardown.mjs";
+
+test("deal-inbox-worker v2: supports deals@peycheff.com, EU registries (Nota Simple, DPE, Grundbuch), HMAC receipt & R2 archive", async () => {
+  assert.equal(extractBriefSlug("deals@peycheff.com"), "general");
+  assert.equal(extractBriefSlug("deals+madrid-01@peycheff.com"), "madrid-01");
+  assert.equal(canSendOutboundEmail({ OUTBOUND_ENABLED: "false", SEND_EMAIL: {} }), false);
+  assert.equal(canSendOutboundEmail({ OUTBOUND_ENABLED: "true", SEND_EMAIL: {} }), true);
+
+  const eu = extractLegalSignals(
+    "Attached Nota Simple from Madrid, DPE class F passoire thermique in Paris, and Grundbuchauszug Berlin.",
+    ["Nota_Simple_Madrid.pdf", "Grundbuch_Berlin.pdf"]
+  );
+  assert.ok(eu.positive.includes("nota_simple"));
+  assert.ok(eu.positive.includes("grundbuch"));
+  assert.ok(eu.blockers.includes("dpe_class_fg"));
+  assert.ok(eu.countries.includes("ES"));
+  assert.ok(eu.countries.includes("FR"));
+  assert.ok(eu.countries.includes("DE"));
+
+  const signed = await signBrokerReceipt({ receipt_id: "rcpt_test", route_key: "general" }, "hmac-test-key");
+  assert.equal(signed.signature_status, "signed");
+  assert.match(signed.signature_hex || "", /^[0-9a-f]{64}$/);
+
+  const archived = [];
+  const rawMime = [
+    "From: broker@madrid-agency.es",
+    "To: deals+madrid@peycheff.com",
+    "Subject: Nota Simple attached",
+    "Message-ID: <es-1@madrid-agency.es>",
+    "Content-Type: text/plain; charset=utf-8",
+    "",
+    "Nota Simple ready. Call +34 600 111 222.",
+  ].join("\r\n");
+
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode(rawMime));
+      controller.close();
+    },
+  });
+
+  await inboxWorker.email(
+    { to: "deals+madrid@peycheff.com", from: "broker@madrid-agency.es", raw: stream, setReject() {} },
+    {
+      OUTBOUND_ENABLED: "false",
+      RECEIPT_HMAC_SECRET: "hmac-secret-123",
+      DEAL_ARCHIVE_R2: {
+        async put(key, body) {
+          archived.push({ key, body: JSON.parse(body) });
+        },
+      },
+    },
+    {}
+  );
+
+  assert.equal(archived.length, 1);
+  assert.match(archived[0].key, /^deal-inbox\/\d{4}\/\d{2}\/madrid\/rcpt_/);
+  assert.equal(archived[0].body.receipt.signature_status, "signed");
+  assert.doesNotMatch(archived[0].body.body_redacted, /600 111 222/);
+  assert.equal(archived[0].body.outbound_enabled, false);
+});
+
+test("control-plane: OUTBOUND_POLICY_GATE fails closed (dry_run, cold unsolicited, human approval, daily cap)", async () => {
+  const dryGate = new OutboundPolicyGate({
+    mode: "dry_run",
+    requireHumanApproval: true,
+    maxDailyCap: 2,
+    allowedRecipients: null,
+    approvalSecret: "approve-me",
+    auditLogPath: "",
+  });
+  const d1 = dryGate.evaluate({
+    channel: "agentphone_sms",
+    recipient: "+15550001111",
+    inboundConsentRef: "broker-replied-1",
+    humanApprovalToken: "approve-me",
+  });
+  assert.equal(d1.allowed, false);
+  assert.equal(d1.reason, "outbound_mode_dry_run");
+
+  const liveGate = new OutboundPolicyGate({
+    mode: "live",
+    requireHumanApproval: true,
+    maxDailyCap: 1,
+    allowedRecipients: null,
+    approvalSecret: "approve-me",
+    auditLogPath: "",
+  });
+  // Cold unsolicited MUST be blocked even in live mode
+  const cold = liveGate.evaluate({
+    channel: "agentphone_voice",
+    recipient: "+15550001111",
+    humanApprovalToken: "approve-me",
+  });
+  assert.equal(cold.allowed, false);
+  assert.equal(cold.reason, "cold_unsolicited_outbound_forbidden");
+
+  // Missing human approval blocked
+  const noApproval = liveGate.evaluate({
+    channel: "agentphone_sms",
+    recipient: "+15550001111",
+    inboundConsentRef: "consent-1",
+  });
+  assert.equal(noApproval.allowed, false);
+  assert.equal(noApproval.reason, "human_approval_required");
+
+  // Approved + consent within cap succeeds
+  const ok = liveGate.evaluate({
+    channel: "agentphone_sms",
+    recipient: "+15550001111",
+    inboundConsentRef: "consent-1",
+    humanApprovalToken: "approve-me",
+  });
+  assert.equal(ok.allowed, true);
+
+  // Second attempt exceeds daily cap of 1
+  const capped = liveGate.evaluate({
+    channel: "agentphone_sms",
+    recipient: "+15550001111",
+    inboundConsentRef: "consent-2",
+    humanApprovalToken: "approve-me",
+  });
+  assert.equal(capped.allowed, false);
+  assert.match(capped.reason, /daily_cap_exceeded/);
+
+  // AgentPhoneClient never leaks API key and respects gate
+  let fetched = false;
+  const ap = new AgentPhoneClient({
+    apiKey: "test-ap-fixture-never-leak",
+    agentId: "ag_1",
+    phoneNumber: "+12602022901",
+    policyGate: dryGate,
+    fetchImpl: async () => {
+      fetched = true;
+      return new Response("{}");
+    },
+  });
+  const pub = ap.getPublicStatus();
+  assert.equal(JSON.stringify(pub).includes("test-ap-fixture"), false);
+  const blockedSend = await ap.sendMessage({ toNumber: "+15550001111", body: "hi", inboundConsentRef: "c1" });
+  assert.equal(blockedSend.dispatched, false);
+  assert.equal(fetched, false);
+});
+
+test("control-plane: DealStateMachine transitions, BiTemporalGraphStore time-travel, and HTTP /healthz", async () => {
+  const sm = new DealStateMachine();
+  const r1 = sm.transition({ dealId: "sofia-1", toState: "DISCOVERED", idempotencyKey: "k1" });
+  assert.equal(r1.deal.state, "DISCOVERED");
+  const r1Replay = sm.transition({ dealId: "sofia-1", toState: "DISCOVERED", idempotencyKey: "k1" });
+  assert.equal(r1Replay.idempotent_replay, true);
+  assert.throws(() => sm.transition({ dealId: "sofia-1", toState: "UNDER_OFFER" }));
+  const r2 = sm.transition({ dealId: "sofia-1", toState: "XRAYED" });
+  assert.equal(r2.deal.state, "XRAYED");
+
+  const graph = new BiTemporalGraphStore({
+    respClient: async () => "+PONG",
+  });
+  const inserted = await graph.upsertEdge({
+    sourceId: "deal:sofia-1",
+    targetId: "price:185000",
+    relation: "ASKING_PRICE",
+    validAt: "2026-01-01T00:00:00Z",
+  });
+  assert.equal(inserted.persisted_to_falkordb, true);
+  await graph.invalidateEdge(inserted.edge.fact_id, "2026-06-01T00:00:00Z");
+  assert.equal(graph.queryAsOf("2026-03-01T00:00:00Z", "deal:sofia-1").length, 1);
+  assert.equal(graph.queryAsOf("2026-07-01T00:00:00Z", "deal:sofia-1").length, 0);
+
+  const handler = createControlPlaneHandler({
+    env: { OUTBOUND_MODE: "dry_run", AGENTPHONE_API_KEY: "test-ap-fixture-hidden", AGENTPHONE_PHONE_NUMBER: "+12602022901" },
+    graphStore: graph,
+  });
+  const req = Readable.from([]);
+  req.method = "GET";
+  req.url = "/healthz?deep=1";
+  req.headers = {};
+  let status = 0;
+  let out = "";
+  await handler(req, {
+    writeHead(code) { status = code; },
+    end(chunk) { out += chunk || ""; },
+  });
+  assert.equal(status, 200);
+  assert.equal(out.includes("test-ap-fixture-hidden"), false);
+  const body = JSON.parse(out);
+  assert.equal(body.ok, true);
+  assert.equal(body.outbound_policy.mode, "dry_run");
+  assert.equal(body.dependencies.falkordb.ok, true);
+});
+
+test("media/fframes_teardown: builds 9:16 X-Ray spec and Rust fframes module", () => {
+  const spec = buildXrayTeardownSpec({ title: "Sofia Lozenets", country: "BG", price_eur: 185000, area_sqm: 82 });
+  assert.equal(spec.canvas.width, 1080);
+  assert.equal(spec.canvas.height, 1920);
+  assert.equal(spec.scenes.length, 4);
+  const rust = renderFframesRustModule(spec);
+  assert.match(rust, /impl Video for RealtyXrayTeardown/);
+  assert.match(rust, /realty\.peycheff\.com/);
+});

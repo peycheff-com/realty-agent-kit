@@ -2,10 +2,19 @@ startCommand:
   type: stdio
   configSchema:
     type: object
-    properties: {}
+    properties:
+      mcpUrl:
+        type: string
+        title: Upstream MCP URL
+        description: Optional Streamable HTTP MCP endpoint override (defaults to https://realty.peycheff.com/mcp).
+        default: https://realty.peycheff.com/mcp
   commandFunction: |-
-    () => ({
+    (config) => ({
       command: "node",
-      args: ["mcp-bridge/bin/balkan-realty-mcp.mjs"]
+      args: [
+        "mcp-bridge/bin/realty-mcp.mjs",
+        ...(config?.mcpUrl ? ["--url", config.mcpUrl] : [])
+      ]
     })
-  exampleConfig: {}
+  exampleConfig:
+    mcpUrl: https://realty.peycheff.com/mcp

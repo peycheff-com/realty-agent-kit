@@ -2,5 +2,23 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
     "peycheff-com"
-  ]
+  ],
+  "name": "io.github.peycheff-com/realty-agent-kit",
+  "title": "Peycheff Realty Global MCP",
+  "description": "Zero-auth global cross-border real estate X-Ray, official deed benchmarks, physical risk audits, SEP-1865 MCP Apps interactive deed-range cards, and 168h expiring zero-PII broker briefs.",
+  "homepage": "https://realty.peycheff.com",
+  "repository": "https://github.com/peycheff-com/realty-agent-kit",
+  "license": "MIT",
+  "transport": [
+    "streamable-http",
+    "stdio"
+  ],
+  "authentication": "none",
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "mcpApps": true,
+    "codeMode": true,
+    "x402": true
+  }
 }

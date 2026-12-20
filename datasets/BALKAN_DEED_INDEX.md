@@ -2,7 +2,7 @@
 
 > Generated automatically by `etl/refresh_deed_index.mjs` from live Eurostat Dissemination API (`prc_hpi_q`), national registry reachability probes, and Peycheff Realty corridor deed benchmarks (`https://realty.peycheff.com/api/benchmarks`).
 
-- **Provenance SHA-256 (core data):** `d344ce6006bfe9b818d7d2a200da0e8974973780b34da64f1e68642a1dbd5824`
+- **Provenance SHA-256 (core data):** `3ab8ddaaf5ec54c169dfc4f4765b19cd2a7957139745d6e149b09d02d0335eba`
 - **Eurostat `prc_hpi_q` updated:** `2026-10-01T11:00:00+0200`
 - **Markets covered:** BG, GR, SI, RS, MK
 - **Corridor rows:** 18
@@ -17,28 +17,28 @@
 | RS (Serbia) | National registry / Crawl4AI (not in Eurostat prc_hpi_q) | n/a | n/a | n/a |
 | MK (North Macedonia) | National registry / Crawl4AI (not in Eurostat prc_hpi_q) | n/a | n/a | n/a |
 
-## Corridor Deed Benchmarks (EUR/m²)
+## Corridor Deed Benchmarks (EUR/m2)
 
 | Country | Corridor | Deed P25 | Deed Median | Deed P75 | Ask Markup | Gross Yield | Transfer Tax |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BG | Sofia metro | €1620 | €1980 | €2590 | +19% | 4.3% | 3% |
-| BG | Sandanski spa town | €760 | €940 | €1180 | +16% | 5.1% | 3% |
-| BG | Plovdiv center | €990 | €1240 | €1620 | +17% | 4.8% | 3% |
-| BG | Varna sea garden | €1180 | €1460 | €1920 | +21% | 4.6% | 3% |
-| BG | Burgas Lazur | €1030 | €1290 | €1680 | +16% | 4.7% | 3% |
-| BG | Bansko mountain | €690 | €890 | €1190 | +22% | 5.4% | 3% |
-| GR | Thessaloniki metro | €1680 | €2180 | €2850 | +18% | 4.9% | 3.09% |
-| GR | Kavala coast | €1160 | €1520 | €1980 | +17% | 5.2% | 3.09% |
-| GR | Halkidiki towns | €1790 | €2340 | €3150 | +24% | 5.6% | 3.09% |
-| GR | Athens metro | €1860 | €2420 | €3380 | +20% | 4.8% | 3.09% |
-| SI | Ljubljana ring | €3680 | €4350 | €5240 | +11% | 3.7% | 0% |
-| SI | Koper & Obala | €3160 | €3820 | €4650 | +14% | 3.9% | 0% |
-| SI | Maribor center | €1940 | €2380 | €2860 | +12% | 4.5% | 0% |
-| RS | Belgrade core | €1880 | €2480 | €3450 | +18% | 4.7% | 2.5% |
-| RS | Novi Sad | €1560 | €1960 | €2480 | +15% | 4.6% | 2.5% |
-| RS | Nis center | €1090 | €1390 | €1780 | +14% | 5% | 2.5% |
-| MK | Skopje Karpos & Centar | €1310 | €1680 | €2220 | +16% | 4.8% | 3% |
-| MK | Ohrid lakefront | €1160 | €1490 | €1980 | +19% | 5.3% | 3% |
+| BG | Sofia metro | EUR 1620 | EUR 1980 | EUR 2590 | +19% | 4.3% | 3% |
+| BG | Sandanski spa town | EUR 760 | EUR 940 | EUR 1180 | +16% | 5.1% | 3% |
+| BG | Plovdiv center | EUR 990 | EUR 1240 | EUR 1620 | +17% | 4.8% | 3% |
+| BG | Varna sea garden | EUR 1180 | EUR 1460 | EUR 1920 | +21% | 4.6% | 3% |
+| BG | Burgas Lazur | EUR 1030 | EUR 1290 | EUR 1680 | +16% | 4.7% | 3% |
+| BG | Bansko mountain | EUR 690 | EUR 890 | EUR 1190 | +22% | 5.4% | 3% |
+| GR | Thessaloniki metro | EUR 1680 | EUR 2180 | EUR 2850 | +18% | 4.9% | 3.09% |
+| GR | Kavala coast | EUR 1160 | EUR 1520 | EUR 1980 | +17% | 5.2% | 3.09% |
+| GR | Halkidiki towns | EUR 1790 | EUR 2340 | EUR 3150 | +24% | 5.6% | 3.09% |
+| GR | Athens metro | EUR 1860 | EUR 2420 | EUR 3380 | +20% | 4.8% | 3.09% |
+| SI | Ljubljana ring | EUR 3680 | EUR 4350 | EUR 5240 | +11% | 3.7% | 0% |
+| SI | Koper & Obala | EUR 3160 | EUR 3820 | EUR 4650 | +14% | 3.9% | 0% |
+| SI | Maribor center | EUR 1940 | EUR 2380 | EUR 2860 | +12% | 4.5% | 0% |
+| RS | Belgrade core | EUR 1880 | EUR 2480 | EUR 3450 | +18% | 4.7% | 2.5% |
+| RS | Novi Sad | EUR 1560 | EUR 1960 | EUR 2480 | +15% | 4.6% | 2.5% |
+| RS | Nis center | EUR 1090 | EUR 1390 | EUR 1780 | +14% | 5% | 2.5% |
+| MK | Skopje Karpos & Centar | EUR 1310 | EUR 1680 | EUR 2220 | +16% | 4.8% | 3% |
+| MK | Ohrid lakefront | EUR 1160 | EUR 1490 | EUR 1980 | +19% | 5.3% | 3% |
 
 ## National Registry Direct HTTP Probe
 

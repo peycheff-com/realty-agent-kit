@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "2.0.0",
+  "packCount": 16,
+  "priorityMarkets": [
+    {
+      "iso2": "FR",
+      "name": "France",
+      "currency": "EUR",
+      "eurostatGeo": "FR",
+      "brokerLocale": "fr-FR",
+      "file": "packs/FR.json",
+      "portalsCount": 5,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "eurostatGeo": "UK",
+      "brokerLocale": "en-GB",
+      "file": "packs/GB.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "IT",
+      "name": "Italy",
+      "currency": "EUR",
+      "eurostatGeo": "IT",
+      "brokerLocale": "it-IT",
+      "file": "packs/IT.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "ES",
+      "name": "Spain",
+      "currency": "EUR",
+      "eurostatGeo": "ES",
+      "brokerLocale": "es-ES",
+      "file": "packs/ES.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "PT",
+      "name": "Portugal",
+      "currency": "EUR",
+      "eurostatGeo": "PT",
+      "brokerLocale": "pt-PT",
+      "file": "packs/PT.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "DE",
+      "name": "Germany",
+      "currency": "EUR",
+      "eurostatGeo": "DE",
+      "brokerLocale": "de-DE",
+      "file": "packs/DE.json",
+      "portalsCount": 3,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "NL",
+      "name": "Netherlands",
+      "currency": "EUR",
+      "eurostatGeo": "NL",
+      "brokerLocale": "nl-NL",
+      "file": "packs/NL.json",
+      "portalsCount": 3,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "PL",
+      "name": "Poland",
+      "currency": "PLN",
+      "eurostatGeo": "PL",
+      "brokerLocale": "pl-PL",
+      "file": "packs/PL.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "SI",
+      "name": "Slovenia",
+      "currency": "EUR",
+      "eurostatGeo": "SI",
+      "brokerLocale": "sl-SI",
+      "file": "packs/SI.json",
+      "portalsCount": 2,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "currency": "EUR",
+      "eurostatGeo": "BG",
+      "brokerLocale": "bg-BG",
+      "file": "packs/BG.json",
+      "portalsCount": 3,
+      "officialDeedSourcesCount": 3
+    },
+    {
+      "iso2": "GR",
+      "name": "Greece",
+      "currency": "EUR",
+      "eurostatGeo": "EL",
+      "brokerLocale": "el-GR",
+      "file": "packs/GR.json",
+      "portalsCount": 3,
+      "officialDeedSourcesCount": 1
+    },
+    {
+      "iso2": "RS",
+      "name": "Serbia",
+      "currency": "RSD",
+      "eurostatGeo": "RS",
+      "brokerLocale": "sr-Latn-RS",
+      "file": "packs/RS.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 1
+    },
+    {
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "currency": "MKD",
+      "eurostatGeo": "MK",
+      "brokerLocale": "mk-MK",
+      "file": "packs/MK.json",
+      "portalsCount": 2,
+      "officialDeedSourcesCount": 1
+    },
+    {
+      "iso2": "HR",
+      "name": "Croatia",
+      "currency": "EUR",
+      "eurostatGeo": "HR",
+      "brokerLocale": "hr-HR",
+      "file": "packs/HR.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "AE",
+      "name": "United Arab Emirates (Dubai)",
+      "currency": "AED",
+      "eurostatGeo": null,
+      "brokerLocale": "en-AE",
+      "file": "packs/AE.json",
+      "portalsCount": 3,
+      "officialDeedSourcesCount": 2
+    },
+    {
+      "iso2": "US",
+      "name": "United States",
+      "currency": "USD",
+      "eurostatGeo": null,
+      "brokerLocale": "en-US",
+      "file": "packs/US.json",
+      "portalsCount": 4,
+      "officialDeedSourcesCount": 2
+    }
+  ],
+  "panEuEurostatFallback": {
+    "dataset": "prc_hpi_q",
+    "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?purchase=TOTAL&unit=I15_Q&unit=RCH_A&lastTimePeriod=4",
+    "geoCount": 38,
+    "geos": [
+      "EU",
+      "EU27_2020",
+      "EU28",
+      "EA",
+      "EA21",
+      "EA20",
+      "EA19",
+      "BE",
+      "BG",
+      "CZ",
+      "DK",
+      "DE",
+      "EE",
+      "IE",
+      "ES",
+      "FR",
+      "HR",
+      "IT",
+      "CY",
+      "LV",
+      "LT",
+      "LU",
+      "HU",
+      "MT",
+      "NL",
+      "AT",
+      "PL",
+      "PT",
+      "RO",
+      "SI",
+      "SK",
+      "FI",
+      "SE",
+      "IS",
+      "NO",
+      "CH",
+      "UK",
+      "TR"
+    ],
+    "defaultClosingCostsEstimate": {
+      "transferTaxPct": 4,
+      "notaryRegistryPct": 1.5,
+      "legalTechEur": 1800,
+      "buyerBrokerTypicalPct": 2.5,
+      "notes": "Fallback estimate for Eurostat geos without a dedicated country pack; always confirm municipal transfer tax and notary tariff with local independent counsel."
+    },
+    "defaultConfidenceTier": "official_deed"
+  }
+}
