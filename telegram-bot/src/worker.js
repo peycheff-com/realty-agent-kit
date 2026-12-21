@@ -3,52 +3,45 @@
  * Zero runtime npm dependencies.
  */
 
-import { ALLOWED_PORTALS, callTelegramApi, escapeHtml, handleUpdate } from "./handler.js";
+import { ALLOWED_PORTALS, DEFAULT_TELEGRAM_API_BASE, extractMediaIntake, handleUpdate } from "./handler.js";
 
-async function runLiveAiFollowup(update, env) {
-  const msg = update?.message;
-  const chat = msg?.chat;
-  const from = msg?.from;
-  const text = (msg?.text || msg?.caption || "").trim();
-  if (!msg || !chat || chat.type !== "private" || !from || from.is_bot === true || chat.id !== from.id) return { ran: false };
-  if (!text || /^\/(?:start|help)\b/i.test(text) || text.length < 12) return { ran: false };
-  if (!env?.TELEGRAM_BOT_TOKEN || env?.OUTBOUND_MODE !== "live") return { ran: false };
-  if (!env?.AI_AUDITOR && !env?.REALTY_AI_AUDITOR_URL) return { ran: false };
+function bytesToBase64(bytes) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
 
+async function fetchTelegramMediaPayload(update, env) {
+  const media = extractMediaIntake(update?.message);
+  if (!media?.fileId || !env?.TELEGRAM_BOT_TOKEN) return null;
+  const maxBytes = media.kind === "photo" ? 1_500_000 : 4_000_000;
   try {
-    const reqInit = {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text, country: "BG" }),
-      signal: AbortSignal.timeout(12000),
-    };
-    const res = env.AI_AUDITOR
-      ? await env.AI_AUDITOR.fetch("https://realty-ai-auditor.internal/audit", reqInit)
-      : await fetch(env.REALTY_AI_AUDITOR_URL, reqInit);
-    if (!res.ok) return { ran: true, ok: false, status: res.status };
-    const data = await res.json();
-    if (!data?.ok) return { ran: true, ok: false };
-    const summary = data.aiFindings?.summary || "";
-    const traps = [...(data.traps || []), ...(data.aiFindings?.semanticTraps || [])].slice(0, 4);
-    const lines = ["<b>AI Audit (Workers AI Live)</b>"];
-    if (summary) lines.push(escapeHtml(summary));
-    if (traps.length > 0) {
-      lines.push("Risks:");
-      for (const t of traps) {
-        lines.push(`• ${escapeHtml(t.title || t.id || "signal")} (${escapeHtml(t.severity || "medium")})`);
-      }
-    }
-    if (Array.isArray(data.modelsExecuted) && data.modelsExecuted.length > 0) {
-      lines.push(`Models: <code>${escapeHtml(data.modelsExecuted.join(", "))}</code>`);
-    }
-    await callTelegramApi(
-      "sendMessage",
-      { chat_id: chat.id, text: lines.join("\n"), parse_mode: "HTML", disable_web_page_preview: true },
-      { token: env.TELEGRAM_BOT_TOKEN }
+    const infoRes = await fetch(
+      `${DEFAULT_TELEGRAM_API_BASE}/bot${env.TELEGRAM_BOT_TOKEN}/getFile?file_id=${encodeURIComponent(media.fileId)}`,
+      { redirect: "error", signal: AbortSignal.timeout(8000) },
     );
-    return { ran: true, ok: true, models: data.modelsExecuted || [] };
+    if (!infoRes.ok) return null;
+    const info = await infoRes.json();
+    const filePath = info?.result?.file_path;
+    if (typeof filePath !== "string" || !filePath || filePath.includes("..") || filePath.startsWith("/")) return null;
+    const fileRes = await fetch(
+      `${DEFAULT_TELEGRAM_API_BASE}/file/bot${env.TELEGRAM_BOT_TOKEN}/${filePath}`,
+      { redirect: "error", signal: AbortSignal.timeout(10000) },
+    );
+    if (!fileRes.ok) return null;
+    const bytes = new Uint8Array(await fileRes.arrayBuffer());
+    if (!bytes.length || bytes.length > maxBytes) return null;
+    const b64 = bytesToBase64(bytes);
+    if (media.kind === "photo") {
+      const mime = media.mimeType || "image/jpeg";
+      return { imageDataUrl: `data:${mime};base64,${b64}` };
+    }
+    return { audioBase64: b64 };
   } catch {
-    return { ran: true, ok: false };
+    return null;
   }
 }
 
@@ -115,8 +108,8 @@ export default {
     }
 
     const work = (async () => {
-      await handleUpdate(update, env);
-      await runLiveAiFollowup(update, env);
+      const mediaPayload = await fetchTelegramMediaPayload(update, env);
+      await handleUpdate(update, env, { ...(mediaPayload ? { mediaPayload } : {}) });
     })().catch(() => {
       console.error("Realty update failed");
     });

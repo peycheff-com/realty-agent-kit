@@ -28,15 +28,172 @@ async function recordRestateDealEvent(dealId, stage, source, summary, fetchImpl 
   }
 }
 
-export const CONTROL_PLANE_VERSION = "2.3.0";
+export const CONTROL_PLANE_VERSION = "3.0.0";
 const MAX_BODY_BYTES = 128 * 1024;
 const DEFAULT_PORT = 8787;
 const DEFAULT_HOST = "0.0.0.0";
 const DEFAULT_XRAY_URL = "https://realty.peycheff.com/api/xray";
 const DEFAULT_VERIFY_UNIT_BASE_URL = "https://realty.peycheff.com/verify-unit";
-const DEFAULT_USER_AGENT = "realty-agent-kit-control-plane/2.3";
+const DEFAULT_OG_BASE_URL = "https://realty.peycheff.com/og";
+const DEFAULT_USER_AGENT = "realty-agent-kit-control-plane/3.0";
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_AGENTPHONE_BASE_URL = "https://api.agentphone.ai";
+const EUROPE_MARKETS_SUMMARY = Object.freeze({ countries: 33, languages: 25, portals: 52 });
+
+function escapeHtmlAttr(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function formatCompactEur(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= 0) return "—";
+  return `€${Math.round(num).toLocaleString("en-US")}`;
+}
+
+export function buildVisualDealEmailHtml({
+  title = "European Residential Verification",
+  subtitle = "",
+  body = "",
+  corridor = "eu",
+  country = "EU",
+  ogImageUrl = "",
+  askingEur = null,
+  benchmarkEur = null,
+  benchmarkPerSqmEur = null,
+  allInEur = null,
+  areaSqm = null,
+  spreadPct = null,
+  ctaLabel = "Confirm availability in 1 tap →",
+  ctaUrl = DEFAULT_VERIFY_UNIT_BASE_URL,
+  dealId = "",
+  replyTo = "deals@peycheff.com",
+} = {}) {
+  const safeSlug = String(corridor || country || "europe")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "") || "europe";
+  const resolvedOg =
+    typeof ogImageUrl === "string" && /^https:\/\/realty\.peycheff\.com\/og\/.+\.png(?:\?.*)?$/i.test(ogImageUrl)
+      ? ogImageUrl
+      : `${DEFAULT_OG_BASE_URL}/${encodeURIComponent(safeSlug)}.png`;
+  const resolvedCta =
+    typeof ctaUrl === "string" && /^https:\/\/realty\.peycheff\.com\//i.test(ctaUrl)
+      ? ctaUrl
+      : DEFAULT_VERIFY_UNIT_BASE_URL;
+
+  const askingDisplay = formatCompactEur(askingEur);
+  const benchmarkDisplay = Number.isFinite(Number(benchmarkEur)) && Number(benchmarkEur) > 0
+    ? formatCompactEur(benchmarkEur)
+    : Number.isFinite(Number(benchmarkPerSqmEur)) && Number(benchmarkPerSqmEur) > 0
+      ? `${formatCompactEur(benchmarkPerSqmEur)}/m²`
+      : "Registry Ref";
+  const allInDisplay = formatCompactEur(allInEur);
+
+  const spreadBadge = Number.isFinite(Number(spreadPct))
+    ? `${Number(spreadPct) >= 0 ? "+" : ""}${Number(spreadPct).toFixed(1)}% vs official benchmark`
+    : areaSqm
+      ? `${areaSqm} m² verified inquiry`
+      : "Sealed principal inquiry";
+
+  // Keep editorial prose concise and free of geek bullet lists.
+  const firstCleanLine = String(subtitle || body || "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[\s•*-]+/, "").trim())
+    .find((line) => line.length > 18 && !/^hello,?$|^to qualify/i.test(line) && !/^https?:\/\//i.test(line));
+  const summaryLine =
+    firstCleanLine ||
+    "A verified principal is reviewing this unit. Confirm availability and net floor area in one tap — buyer identity and budget remain sealed.";
+
+  const metaEyebrow = [String(country || "EU").toUpperCase(), areaSqm ? `${areaSqm} m²` : null, spreadBadge]
+    .filter(Boolean)
+    .join(" · ");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>${escapeHtmlAttr(title)}</title>
+<style>
+  @media only screen and (max-width: 520px) {
+    .outer-pad { padding: 14px 10px !important; }
+    .card-pad { padding: 20px 18px 22px !important; }
+    .metric-cell { display: block !important; width: 100% !important; padding: 12px 0 !important; border-right: none !important; border-bottom: 1px solid #E6E0D6 !important; }
+    .metric-cell-last { border-bottom: none !important; padding-bottom: 2px !important; }
+    .cta-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+    .hero-title { font-size: 21px !important; line-height: 1.24 !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#F2EDE5;color:#141413;-webkit-font-smoothing:antialiased;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F2EDE5;width:100%;">
+    <tr>
+      <td align="center" class="outer-pad" style="padding:28px 16px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#FCFBF8;border:1px solid #DFD8CC;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td style="background-color:#111113;padding:16px 24px;border-bottom:1px solid #242321;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#F3EEE6;">PEYCHEFF REALTY</td>
+                  <td align="right" style="font-size:12px;color:#B5ACA0;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(dealId || "ARI PRINCIPAL")}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#17171A;padding:0;line-height:0;">
+              <img src="${escapeHtmlAttr(resolvedOg)}" alt="${escapeHtmlAttr(title)}" width="600" height="315" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:#17171A;color:#F3EEE6;font-size:14px;">
+            </td>
+          </tr>
+          <tr>
+            <td class="card-pad" style="padding:26px 28px 28px;">
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6E665C;margin-bottom:8px;">${escapeHtmlAttr(metaEyebrow)}</div>
+              <h1 class="hero-title" style="margin:0 0 10px;font-size:24px;line-height:1.22;font-weight:600;letter-spacing:-0.02em;color:#141413;">${escapeHtmlAttr(title)}</h1>
+              <p style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#4A4640;">${escapeHtmlAttr(summaryLine)}</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E6E0D6;border-bottom:1px solid #E6E0D6;margin-bottom:24px;">
+                <tr>
+                  <td class="metric-cell" width="33.33%" valign="top" style="padding:16px 12px 16px 0;border-right:1px solid #E6E0D6;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#787066;margin-bottom:6px;">Asking</div>
+                    <div style="font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#141413;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(askingDisplay)}</div>
+                  </td>
+                  <td class="metric-cell" width="33.33%" valign="top" style="padding:16px 12px;border-right:1px solid #E6E0D6;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#787066;margin-bottom:6px;">Official Benchmark</div>
+                    <div style="font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#141413;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(benchmarkDisplay)}</div>
+                  </td>
+                  <td class="metric-cell metric-cell-last" width="33.33%" valign="top" style="padding:16px 0 16px 12px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#787066;margin-bottom:6px;">All-In Cash</div>
+                    <div style="font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#141413;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(allInDisplay)}</div>
+                  </td>
+                </tr>
+              </table>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="left">
+                    <a href="${escapeHtmlAttr(resolvedCta)}" class="cta-btn" style="display:inline-block;background-color:#141413;color:#FAF8F4;text-decoration:none;font-size:15px;font-weight:600;line-height:1.2;padding:15px 24px;border-radius:10px;letter-spacing:-0.01em;">${escapeHtmlAttr(ctaLabel)}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#F7F3EC;padding:14px 28px;border-top:1px solid #E6E0D6;font-size:12px;line-height:1.5;color:#787066;">
+              Reply directly to <span style="color:#141413;font-weight:500;">${escapeHtmlAttr(replyTo)}</span> · Private buyer ceiling &amp; identity stay sealed until mutual opt-in.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
 
 // ---------------------------------------------------------------------------
 // 2. Restate Durable Deal State-Machine
@@ -393,7 +550,7 @@ export class OutboundEmailClient {
     };
   }
 
-  async sendEmail({ toEmail, subject, body, dealId = null, listingRef = null, inboundConsentRef = null, templateId = null, humanApprovalToken = null }) {
+  async sendEmail({ toEmail, subject, body, html = null, card = null, dealId = null, listingRef = null, inboundConsentRef = null, templateId = null, humanApprovalToken = null }) {
     const decision = this.policyGate.evaluate({
       channel: "outbound_email",
       recipient: toEmail,
@@ -408,6 +565,27 @@ export class OutboundEmailClient {
     if (!decision.allowed) {
       return { dispatched: false, policy: decision };
     }
+    const renderedHtml =
+      typeof html === "string" && html.trim().length > 0
+        ? html
+        : buildVisualDealEmailHtml({
+            title: card?.title || subject || "European Residential Verification",
+            subtitle: card?.subtitle || "",
+            body,
+            corridor: card?.corridor || "eu",
+            country: card?.country || "EU",
+            ogImageUrl: card?.ogImageUrl || "",
+            askingEur: card?.askingEur ?? null,
+            benchmarkEur: card?.benchmarkEur ?? null,
+            benchmarkPerSqmEur: card?.benchmarkPerSqmEur ?? null,
+            allInEur: card?.allInEur ?? null,
+            areaSqm: card?.areaSqm ?? null,
+            spreadPct: card?.spreadPct ?? null,
+            ctaLabel: card?.ctaLabel || "Confirm availability in 1 tap →",
+            ctaUrl: card?.ctaUrl || DEFAULT_VERIFY_UNIT_BASE_URL,
+            dealId: dealId || "",
+            replyTo: dealId ? `deals+${dealId}@peycheff.com` : this.fromAddress,
+          });
     if (this.resendApiKey) {
       const res = await this.fetchImpl("https://api.resend.com/emails", {
         method: "POST",
@@ -415,7 +593,7 @@ export class OutboundEmailClient {
           Authorization: `Bearer ${this.resendApiKey}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ from: this.fromAddress, to: [toEmail], subject, text: body }),
+        body: JSON.stringify({ from: this.fromAddress, to: [toEmail], subject, text: body, html: renderedHtml }),
         redirect: "error",
         signal: AbortSignal.timeout(15_000),
       });
@@ -426,7 +604,7 @@ export class OutboundEmailClient {
       const res = await this.fetchImpl(this.webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ from: this.fromAddress, to: toEmail, subject, text: body, dealId }),
+        body: JSON.stringify({ from: this.fromAddress, to: toEmail, subject, text: body, html: renderedHtml, dealId }),
         redirect: "error",
         signal: AbortSignal.timeout(15_000),
       });
@@ -840,6 +1018,18 @@ export class PrincipalCoordinator {
           toEmail: recipient,
           subject: AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.subject,
           body: `${AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.body}\n\n${proposalSummary}`,
+          card: {
+            title: `Double Opt-In Match · ${corridor.toUpperCase()}`,
+            subtitle: proposalSummary,
+            corridor,
+            country: corridor.slice(0, 2).toUpperCase(),
+            askingEur: clearingPriceEur,
+            benchmarkEur: deedBenchmarkEur,
+            allInEur: Math.round(clearingPriceEur * 1.06),
+            spreadPct: deedDeltaPct,
+            ctaLabel: "Confirm availability in 1 tap →",
+            ctaUrl: `${this.verifyUnitBaseUrl}?deal_id=${encodeURIComponent(dealId)}`,
+          },
           dealId,
           listingRef,
           inboundConsentRef: consentRef,
@@ -1004,19 +1194,30 @@ export class PrincipalCoordinator {
         from: "deals@peycheff.com",
         reply_to: `deals+${dealId}@peycheff.com`,
         template_id: "principal_supply_vetting",
-        subject: `[Ari Supply Vetting] ${titleLabel} — X-Ray & 30s Cadastre Verification`,
+        subject: `${titleLabel} — Confirm availability in 1 tap`,
+        og_image_url: `${DEFAULT_OG_BASE_URL}/${encodeURIComponent(corridor)}.png`,
+        cta_label: "Confirm availability in 1 tap →",
         body: [
-          `Hello,`,
-          ``,
-          `Ari (Peycheff Realty) completed an automated X-Ray pre-read on ${titleLabel} (${listingUrl}):`,
-          `- Asking: EUR ${askingEur.toLocaleString("en-US")} (${askPerSqm} EUR/m2 for ${areaSqm} m2)`,
-          `- Official deed benchmark: EUR ${deedBenchmarkEurSqm}/m2 (spread: ${spreadPct >= 0 ? "+" : ""}${spreadPct}%)`,
-          `- Cross-portal duplicate spread: EUR ${duplicateSpreadEur.toLocaleString("en-US")}`,
-          `- Estimated buyer landed cash: EUR ${landedTotalEur.toLocaleString("en-US")}`,
-          ``,
-          `To qualify this listing for our active double-opt-in buyer pool (zero cold spam; buyer identity & ceiling remain strictly sealed), please reply to deals+${dealId}@peycheff.com with net interior m2 & registry status, and complete the 1-tap 30-second 3D/cadastre check:`,
-          verifyUnitUrl,
-        ].join("\n"),
+          `${titleLabel} (${listingUrl})`,
+          `Asking ${formatCompactEur(askingEur)} · Official Benchmark ${formatCompactEur(deedBenchmarkEurSqm)}/m² (${spreadPct >= 0 ? "+" : ""}${spreadPct}%) · All-In Cash ${formatCompactEur(landedTotalEur)}.`,
+          `Confirm availability and complete the 30-second cadastre check: ${verifyUnitUrl}`,
+        ].join("\n\n"),
+        html: buildVisualDealEmailHtml({
+          title: titleLabel,
+          subtitle: `Confirm current availability and net floor area for this ${areaSqm} m² listing.${dupClause}`,
+          corridor,
+          country,
+          ogImageUrl: `${DEFAULT_OG_BASE_URL}/${encodeURIComponent(corridor)}.png`,
+          askingEur: Math.round(askingEur),
+          benchmarkPerSqmEur: deedBenchmarkEurSqm,
+          allInEur: landedTotalEur,
+          areaSqm,
+          spreadPct,
+          ctaLabel: "Confirm availability in 1 tap →",
+          ctaUrl: verifyUnitUrl,
+          dealId,
+          replyTo: `deals+${dealId}@peycheff.com`,
+        }),
       },
     };
 
@@ -1259,6 +1460,7 @@ export function createControlPlaneHandler(options = {}) {
         outbound_email: emailClient.getPublicStatus(),
         duplicates_buffered: recentDuplicates.length,
         principal: principalCoordinator.getPublicCounts(),
+        europe_markets: EUROPE_MARKETS_SUMMARY,
         ...(deep ? { dependencies: deps } : {}),
       });
     }

@@ -13,18 +13,34 @@ VERSION = "2026-07-28"
 TOOL = "xray_balkan_listing"
 PLACES = frozenset("""bg-sofia bg-sandanski bg-plovdiv bg-varna bg-burgas bg-bansko
 gr-thessaloniki gr-kavala gr-halkidiki gr-athens si-ljubljana si-koper si-maribor
-rs-belgrade rs-novisad rs-nis mk-skopje mk-ohrid
+rs-belgrade rs-novisad rs-nis mk-skopje mk-ohrid me-podgorica me-budva me-kotor
 es-madrid es-barcelona es-valencia es-malaga
 pt-lisbon pt-porto pt-faro
 it-milan it-rome it-florence
 fr-paris fr-lyon fr-nice
 de-berlin de-munich de-frankfurt
 at-vienna at-graz at-salzburg
+ch-zurich ch-geneva ch-basel
 nl-amsterdam nl-rotterdam nl-utrecht
+be-brussels be-antwerp be-ghent
+lu-luxembourg
 gb-london gb-manchester gb-edinburgh
+ie-dublin ie-cork
 pl-warsaw pl-krakow pl-gdansk
+cz-prague cz-brno
+sk-bratislava sk-kosice
+hu-budapest hu-debrecen
 ro-bucharest ro-cluj ro-brasov
-hr-zagreb hr-split hr-dubrovnik""".split())
+hr-zagreb hr-split hr-dubrovnik
+dk-copenhagen dk-aarhus
+se-stockholm se-gothenburg se-malmo
+no-oslo no-bergen
+fi-helsinki fi-tampere
+ee-tallinn ee-tartu
+lv-riga lv-jurmala
+lt-vilnius lt-kaunas
+cy-limassol cy-nicosia cy-paphos
+mt-valletta mt-sliema""".split())
 
 
 def inputs(place: str, price: int, area: float) -> dict:
@@ -167,7 +183,7 @@ def fetch_preread_xray(
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "realty-agent-kit/2.3",
+            "User-Agent": "realty-agent-kit/3.0",
         },
     )
     with client.open(request, timeout=8) as response:

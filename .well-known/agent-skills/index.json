@@ -18,9 +18,9 @@
     {
       "name": "peycheff-realty-principal",
       "type": "skill-md",
-      "description": "Use when a buyer, seller, or real estate operator asks to submit an off-market Principal brief to Ari, inspect a Building Ledger, generate a shareable Negotiation Action Replay card, or audit a residential property listing across European and global portals via Peycheff Realty MCP.",
+      "description": "Use when a buyer, seller, or real estate operator asks to submit an off-market Principal brief to Ari, inspect a Building Ledger, generate a shareable Negotiation Action Replay card, or audit a residential property listing across 33 European countries and 52 portals via Peycheff Realty MCP.",
       "url": "https://raw.githubusercontent.com/peycheff-com/realty-agent-kit/main/skills/peycheff-realty-principal/SKILL.md",
-      "digest": "sha256:7641613f0a2c58b669306acc8707cb023e0227e3a2c478fdc07c4abc390fb612"
+      "digest": "sha256:012b458a67d9aeea1ec8389977742d107a9b02d5c4fd31e18568ba6d9bf90edf"
     }
   ]
 }

@@ -18,7 +18,7 @@ import {
   handleUpdate,
   planUpdateActions,
 } from '../telegram-bot/src/handler.js';
-import { buttons } from '../telegram-bot/src/replies.js';
+import { buttons, formatStartHtml, message } from '../telegram-bot/src/replies.js';
 import {
   buildingLedgerUrl,
   priceCardUrl,
@@ -36,9 +36,9 @@ function manifestPortals() {
   );
 }
 
-test('Telegram 35-portal routing matches every portal in extension/manifest.json and blocks unsafe URLs', () => {
+test('Telegram 52-portal routing matches every portal in extension/manifest.json and blocks unsafe URLs', () => {
   const portals = manifestPortals();
-  assert.equal(portals.length, 35, `Expected 35 manifest portals, got ${portals.length}`);
+  assert.equal(portals.length, 52, `Expected 52 manifest portals, got ${portals.length}`);
 
   for (const domain of portals) {
     const sampleUrl = `https://www.${domain}/listing/12345?utm_source=test`;
@@ -138,6 +138,31 @@ test('Telegram /principal command and natural-language off-market intake call /a
   // 4. Empty /principal prompts for parameters without network call
   const emptyBrief = extractPrincipalBrief('/principal', 'en');
   assert.equal(emptyBrief.empty, true);
+
+  // 5. Zero-slash natural EN/RU chat across EU-33 without /principal or "off-market" keywords
+  const enStart = formatStartHtml('en');
+  const ruStart = formatStartHtml('ru');
+  assert.equal(enStart.split('\n').length, 2, 'EN /start must be 2 clean human lines');
+  assert.equal(ruStart.split('\n').length, 2, 'RU /start must be 2 clean human lines');
+  assert.equal(enStart.includes('/principal'), false, 'EN /start must not dump /principal syntax');
+  assert.equal(ruStart.includes('/principal'), false, 'RU /start must not dump /principal syntax');
+
+  const pragueBrief = extractPrincipalBrief('I want to buy 75 m² in Prague up to €290k', 'en');
+  assert.equal(pragueBrief.side, 'buyer');
+  assert.equal(pragueBrief.countryCode, 'CZ');
+  assert.equal(pragueBrief.corridorId, 'cz-prague');
+  assert.equal(pragueBrief.areaSqm, 75);
+  assert.equal(pragueBrief.budgetEur, 290000);
+
+  const viennaRuBrief = extractPrincipalBrief('Куплю квартиру в Вене 80 м² до 420 тыс.', 'ru');
+  assert.equal(viennaRuBrief.side, 'buyer');
+  assert.equal(viennaRuBrief.countryCode, 'AT');
+  assert.equal(viennaRuBrief.corridorId, 'at-vienna');
+  assert.equal(viennaRuBrief.budgetEur, 420000);
+
+  // Plain price check must NOT be hijacked into principal intake
+  assert.equal(extractPrincipalBrief('Ljubljana 60 m² €330000', 'en'), null);
+  assert.equal(extractPrincipalBrief('By the sea, 60 m² up to €180k', 'en'), null);
 });
 
 test('Telegram X-Ray inline buttons include Negotiation Replay Card, Building Ledger, and Private Broker/Owner Invitation', () => {
@@ -161,6 +186,14 @@ test('Telegram X-Ray inline buttons include Negotiation Replay Card, Building Le
   const inviteBtn = flat.find((b) => b.text === 'Private Broker/Owner Invitation');
   assert.ok(inviteBtn, 'Missing Private Broker/Owner Invitation button');
   assert.equal(inviteBtn.callback_data, 'invite/bg-sofia/195000/82');
+  // verify-kit.mjs contract: callback_data on inline_keyboard[1][0], copy_text on inline_keyboard.at(-1)[0]
+  assert.equal(kb[1][0].callback_data, 'invite/bg-sofia/195000/82');
+  assert.equal(kb.at(-1)[0].copy_text.text, priceCardUrl(quote.input, 'en'));
+
+  // Large visual card preview supports both /x/ and /og/...png
+  const ogMsg = message(123, 'Preview', null, false, 'https://realty.peycheff.com/og/bg-sofia.png');
+  assert.equal(ogMsg.payload.link_preview_options.prefer_large_media, true);
+  assert.equal(ogMsg.payload.link_preview_options.url, 'https://realty.peycheff.com/og/bg-sofia.png');
 });
 
 test('Telegram checkOutboundPolicy strictly enforces private_reply_only and zero unsolicited outbound', async () => {
@@ -197,10 +230,10 @@ test('Telegram checkOutboundPolicy strictly enforces private_reply_only and zero
   assert.equal(res.handled, false);
 });
 
-test('MV3 extension manifest v2.3.0, CSP, zero unsafe DOM sinks, and HUD URL builders', async () => {
+test('MV3 extension manifest v3.0.0, 52 portals, CSP, zero unsafe DOM sinks, and HUD URL builders', async () => {
   assert.equal(MANIFEST.manifest_version, 3);
-  assert.equal(MANIFEST.version, '2.3.0');
-  assert.equal(MANIFEST.content_scripts[0].matches.length, 35);
+  assert.equal(MANIFEST.version, '3.0.0');
+  assert.equal(MANIFEST.content_scripts[0].matches.length, 52);
   assert.equal(MANIFEST.content_scripts[0].matches.includes('<all_urls>'), false);
   assert.match(MANIFEST.content_security_policy.extension_pages, /default-src 'self'/);
   assert.match(MANIFEST.content_security_policy.extension_pages, /object-src 'none'/);

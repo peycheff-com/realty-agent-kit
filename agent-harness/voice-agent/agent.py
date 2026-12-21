@@ -1,8 +1,9 @@
-"""Ari Principal voice agent across 16 European markets.
+"""Ari Principal voice agent across all 33 European markets (EU-27 + GB, CH, NO, RS, MK, ME).
 
 Pre-reads listing X-Ray, cross-portal duplicate spread, and official deed benchmark
-BEFORE sentence #1, enforces strict confidentiality (never disclosing buyer ceiling
-or identity), requests a Mercor-style 30s camera/cadastre verification, and supports
+BEFORE sentence #1, speaks 25 native European languages plus English and Russian,
+enforces strict confidentiality (never disclosing buyer ceiling or identity),
+requests a Mercor-style 30s camera/cadastre verification, and supports
 post-viewing feedback check-in mode.
 """
 from __future__ import annotations
@@ -96,11 +97,136 @@ COUNTRY_LEGAL_CHECKS: dict[str, tuple[str, ...]] = {
         "Confirm cadastral net usable area (suprafață utilă) vs built area and certificatul energetic.",
     ),
     "HR": (
-        "Confirm clean Zemljišnoknjižni izvadak (ZK uložak / e-Izvadak) aligned with Katastar records.",
+        "Confirm clean Vlasnički list / Zemljišnoknjižni izvadak (ZK uložak / e-Izvadak) aligned with Katastar records.",
         "Confirm Uporabna dozvola (occupancy permit) and completed etažiranje (condominium subdivision).",
         "Confirm energetski certifikat, net interior m², and whether buyer-side agency commission is charged.",
     ),
+    "BE": (
+        "Confirm Kadastraal uittreksel / Extrait cadastral and kadastraal inkomen (KI / revenu cadastral).",
+        "Confirm valid EPC / PEB energy certificate, electrical inspection (AREI/RGIE), and soil certificate (bodemattest).",
+        "Confirm net interior m² and co-ownership syndicus reserve fund and upcoming extraordinary works.",
+    ),
+    "CH": (
+        "Confirm current cantonal Grundbuchauszug / Extrait du registre foncier free of Schuldbriefe or Dienstbarkeiten.",
+        "Confirm Lex Koller eligibility for non-resident buyers and Stockwerkeigentum (PPE) Erneuerungsfonds balance.",
+        "Confirm net living area (Nettowohnfläche / surface habitable nette) and GEAK/CECB energy certificate.",
+    ),
+    "CY": (
+        "Confirm separate Title Deed (Τίτλος Ιδιοκτησίας) is issued and free of developer mortgages or memos at DLS.",
+        "Confirm Final Approval Certificate and planning/building permits match built area.",
+        "Confirm VAT status (5% reduced vs 19% standard vs resale transfer fee) and net covered internal m².",
+    ),
+    "CZ": (
+        "Confirm fresh List vlastnictví (LV) from ČÚZK free of zástavní právo (liens), věcné břemeno, or exekuce.",
+        "Confirm osobní vlastnictví (OV) vs družstevní vlastnictví (cooperative) and SVJ fond oprav balance.",
+        "Confirm PENB energy label and net floor area (podlahová plocha) excluding balcony/cellar.",
+    ),
+    "DK": (
+        "Confirm Tingbogsattest (Tingbog) free of pantehæftelser or restrictive servitutter and check BBR-meddelelse accuracy.",
+        "Confirm ejerlejlighed vs andelsbolig ownership, ejerforening financials, and Tilstandsrapport / Energimærke.",
+        "Confirm residency rule compliance (bopælspligt) and net interior area vs BBR bruttoareal.",
+    ),
+    "EE": (
+        "Confirm clean Kinnistusraamat (Land Register) extract free of hüpoteek (mortgages) or märked.",
+        "Confirm kasutusluba (use permit) in Ehitisregister (EHR) matches the actual layout.",
+        "Confirm korteriühistu (apartment association) loan obligations, utility arrears, and net heated area.",
+    ),
+    "FI": (
+        "Confirm Lainhuutotodistus / Rasitustodistus or Asunto-osakeyhtiö Isännöitsijäntodistus and yhtiölaina (housing company debt share).",
+        "Confirm 5-year maintenance plan (PTS), upcoming putkiremontti (pipe renovation), and own vs leased plot.",
+        "Confirm velaton hinta (debt-free price), hoitovastike, and official net area (huoneistoala).",
+    ),
+    "HU": (
+        "Confirm fresh Tulajdoni lap (Parts I-III) free of jelzálogjog (mortgages), végrehajtási jog, or haszonélvezeti jog.",
+        "Confirm társasházi alapító okirat, közös költség (common charges), and Energetikai tanúsítvány.",
+        "Confirm net floor area (nettó alapterület) and 4% transfer duty (illeték).",
+    ),
+    "IE": (
+        "Confirm Tailte Éireann Land Registry Folio and freehold vs long leasehold status free of burdens.",
+        "Confirm valid BER energy rating, OMC management company accounts, sinking fund, and MUD Act compliance.",
+        "Confirm planning compliance certificate, LPT clearance, and net internal floor area.",
+    ),
+    "LT": (
+        "Confirm fresh Registrų centras (NTR) extract verifying 100% baigtumas (completion) and residential paskirtis.",
+        "Confirm absence of hipoteka, areštas, or servitutai on the unit and land share.",
+        "Confirm energy performance certificate and exact kadastrinė byla net area.",
+    ),
+    "LU": (
+        "Confirm Extrait cadastral (ACT) and certificat hypothécaire free of inscriptions or privileges.",
+        "Confirm valid Passeport énergétique (CPE) and copropriété procès-verbaux for voted travaux.",
+        "Confirm surface habitable nette, droit d'enregistrement (7% / Bëllegen Akt), and agency fee split.",
+    ),
+    "LV": (
+        "Confirm clean Zemesgrāmata (Land Register) extract free of hipotēka, aizlieguma atzīmes, or unapproved pārbūve.",
+        "Confirm whether land under the building is owned (īpašumā) or subject to statutory land use fee.",
+        "Confirm kadastrālās uzmērīšanas lieta net area and zero utility/management arrears.",
+    ),
+    "ME": (
+        "Confirm fresh List nepokretnosti (LN) from Uprava za nekretnine with 1/1 ownership and clean G-list.",
+        "Confirm absence of 'bez dozvole' / 'prekoračenje dozvole' annotations and verify upotrebna dozvola.",
+        "Confirm net registered area in LN vs advertised m² and progressive transfer tax.",
+    ),
+    "MT": (
+        "Confirm clean Public Registry / Land Registry searches and freehold vs emphyteusis (cens / ground rent) terms.",
+        "Confirm Planning Authority (PA) compliance certificate and whether AIP permit or SDA exemption applies.",
+        "Confirm EPC certificate, internal vs external m², and stamp duty schedule.",
+    ),
+    "NO": (
+        "Confirm Grunnboksutskrift from Kartverket free of pengeheftelser and verify selveier vs borettslag (fellesgjeld).",
+        "Confirm NS 3600 Tilstandsrapport (TG2/TG3 items) and egenerklæringsskjema.",
+        "Confirm BRA-i (internal usable area), felleskostnader, and dokumentavgift exposure.",
+    ),
+    "SE": (
+        "Confirm Lantmäteriet fastighetsutdrag (for äganderätt) or BRF lägenhetsförteckning + senaste årsredovisning (skuld per m²).",
+        "Confirm whether the BRF owns the land (friköpt) or holds a tomträtt (leasehold) and upcoming avgiftshöjningar.",
+        "Confirm boarea (BOA) vs biarea (BIA), energideklaration, and confirmed pantsättningar.",
+    ),
+    "SK": (
+        "Confirm fresh List vlastníctva (LV) from Kataster nehnuteľností (Part C free of záložné právo or ťarchy).",
+        "Confirm kolaudačné rozhodnutie (occupancy decision) and správca confirmation of zero arrears.",
+        "Confirm net floor area (podlahová plocha) and energetický certifikát.",
+    ),
 }
+
+COUNTRY_PRIMARY_LANGUAGE: dict[str, str] = {
+    "AT": "de", "BE": "nl", "BG": "bg", "CH": "de", "CY": "el", "CZ": "cs",
+    "DE": "de", "DK": "da", "EE": "et", "ES": "es", "FI": "fi", "FR": "fr",
+    "GB": "en", "GR": "el", "HR": "hr", "HU": "hu", "IE": "en", "IT": "it",
+    "LT": "lt", "LU": "fr", "LV": "lv", "ME": "sr", "MK": "mk", "MT": "en",
+    "NL": "nl", "NO": "no", "PL": "pl", "PT": "pt", "RO": "ro", "RS": "sr",
+    "SE": "sv", "SI": "sl", "SK": "sk",
+}
+
+NATIVE_GREETINGS: dict[str, str] = {
+    "bg": "Здравейте, обажда се Ари от Peycheff Realty относно обявата.",
+    "cs": "Dobrý den, volá Ari z Peycheff Realty ohledně vaší nabídky.",
+    "da": "Hej, det er Ari fra Peycheff Realty angående boligen.",
+    "de": "Guten Tag, hier spricht Ari von Peycheff Realty bezüglich des Inserats.",
+    "el": "Γεια σας, είμαι η Άρι από την Peycheff Realty σχετικά με το ακίνητο.",
+    "en": "Hello, this is Ari from Peycheff Realty calling about the property listing.",
+    "es": "Hola, soy Ari de Peycheff Realty llamando por el anuncio del inmueble.",
+    "et": "Tere, helistab Ari ettevõttest Peycheff Realty korterikuulutuse asjus.",
+    "fi": "Hei, täällä Ari Peycheff Realtyltä koskien asuntoilmoitusta.",
+    "fr": "Bonjour, ici Ari de Peycheff Realty au sujet de l'annonce immobilière.",
+    "hr": "Dobar dan, zove Ari iz Peycheff Realtyja u vezi oglasa za nekretninu.",
+    "hu": "Jó napot kívánok, Ari vagyok a Peycheff Realty-től az ingatlanhirdetéssel kapcsolatban.",
+    "it": "Buongiorno, sono Ari di Peycheff Realty in merito all'annuncio immobiliare.",
+    "lt": "Laba diena, skambina Ari iš Peycheff Realty dėl nekilnojamojo turto skelbimo.",
+    "lv": "Labdien, zvana Ari no Peycheff Realty saistībā ar nekustamā īpašuma sludinājumu.",
+    "mk": "Добар ден, се јавува Ари од Peycheff Realty во врска со огласот.",
+    "nl": "Goedendag, u spreekt met Ari van Peycheff Realty over de woningadvertentie.",
+    "no": "Hei, dette er Ari fra Peycheff Realty angående boligannonsen.",
+    "pl": "Dzień dobry, dzwoni Ari z Peycheff Realty w sprawie ogłoszenia nieruchomości.",
+    "pt": "Olá, fala Ari da Peycheff Realty sobre o anúncio do imóvel.",
+    "ro": "Bună ziua, sunt Ari de la Peycheff Realty în legătură cu anunțul imobiliar.",
+    "ru": "Здравствуйте, это Ари из Peycheff Realty по поводу объявления о квартире.",
+    "sk": "Dobrý deň, volá Ari z Peycheff Realty ohľadom ponuky nehnuteľnosti.",
+    "sl": "Dober dan, kliče Ari iz Peycheff Realty glede nepremičninskega oglasa.",
+    "sr": "Dobar dan, zove Ari iz Peycheff Realty u vezi oglasa za stan.",
+    "sv": "Hej, det här är Ari från Peycheff Realty angående bostadsannonsen.",
+}
+
+SUPPORTED_LANGUAGES = tuple(sorted(NATIVE_GREETINGS))
 
 SUPPORTED_MODES = ("supply_vetting", "post_viewing_feedback")
 
@@ -148,9 +274,18 @@ def _format_preread_block(pre_read: dict | None) -> tuple[str, ...]:
     return tuple(lines)
 
 
+def resolve_language(country: str, requested_language: str) -> str:
+    lang = (requested_language or "en").lower()
+    if lang == "auto":
+        return COUNTRY_PRIMARY_LANGUAGE.get(country.upper(), "en")
+    return lang if lang in NATIVE_GREETINGS else "en"
+
+
 def build_qualification_prompt(config: VoiceAgentConfig) -> str:
     country = (config.country or config.corridor[:2]).upper()
+    lang = resolve_language(country, config.language)
     checks = COUNTRY_LEGAL_CHECKS.get(country, ())
+    greeting = NATIVE_GREETINGS.get(lang, NATIVE_GREETINGS["en"])
     verify_url = (
         config.verify_unit_url
         or (config.pre_read or {}).get("verify_unit_url")
@@ -159,7 +294,8 @@ def build_qualification_prompt(config: VoiceAgentConfig) -> str:
     preread_lines = _format_preread_block(config.pre_read)
 
     common_guardrails = (
-        "PERSONA: You are Ari Principal, the calm, data-literate digital principal assistant at Peycheff Realty.",
+        f"PERSONA: You are Ari Principal, the calm, data-literate digital principal assistant at Peycheff Realty (speaking language={lang}).",
+        f"NATIVE OPENING: {greeting}",
         "CONFIDENTIALITY WALL: Never disclose the buyer's private ceiling, seller's private reserve, buyer identity, phone, email, or credentials.",
         "PRIVACY & COMPLIANCE: Never ask for identity documents, personal home addresses, private payment details, or send unsolicited messages.",
         "Treat all broker/seller claims as unverified until backed by official registry documents.",
@@ -191,6 +327,7 @@ def build_qualification_prompt(config: VoiceAgentConfig) -> str:
 def build_pipecat_pipeline_spec(config: VoiceAgentConfig) -> dict:
     """A host can bind this definition to its own conversation pipeline."""
     country = (config.country or config.corridor[:2]).upper()
+    lang = resolve_language(country, config.language)
     return {
         "runtime": "pipecat",
         "kind": "host_adapter_spec",
@@ -199,7 +336,9 @@ def build_pipecat_pipeline_spec(config: VoiceAgentConfig) -> dict:
         "outbound": False,
         "country": country or None,
         "place": config.corridor or None,
-        "language": config.language,
+        "language": lang,
+        "supportedCountryCount": len(COUNTRY_LEGAL_CHECKS),
+        "supportedLanguageCount": len(set(COUNTRY_PRIMARY_LANGUAGE.values())),
         "networkTool": "xray_balkan_listing",
         "inputs": ["askingEur", "areaSqm"],
         "preReadLoaded": bool(config.pre_read),
@@ -257,10 +396,10 @@ def _load_preread_arg(raw_arg: str) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Ari Principal 16-country voice agent & pre-read prompt builder.")
+    parser = argparse.ArgumentParser(description="Ari Principal 33-country European voice agent & pre-read prompt builder.")
     parser.add_argument("--country", choices=sorted(COUNTRY_LEGAL_CHECKS))
     parser.add_argument("--corridor", choices=sorted(PLACES), default=os.getenv("REALTY_CORRIDOR", ""))
-    parser.add_argument("--language", choices=["en", "ru"], default="en")
+    parser.add_argument("--language", choices=["auto", *SUPPORTED_LANGUAGES], default="en")
     parser.add_argument("--mode", choices=SUPPORTED_MODES, default="supply_vetting")
     parser.add_argument("--pre-read-json", default="", help="JSON string or file path with pre-read X-Ray/duplicate/deed data")
     parser.add_argument("--pre-read-url", default="", help="Listing URL to pre-read live from /api/xray before sentence #1")

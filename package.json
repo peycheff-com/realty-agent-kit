@@ -1,7 +1,7 @@
 {
   "name": "realty-agent-kit",
-  "version": "2.3.0",
-  "description": "Balkan apartment price checks, cost estimates, EFEHR area data and private broker invitations. Includes an MCP App and sixteen market research packs.",
+  "version": "3.0.0",
+  "description": "Pan-European 33-country apartment price checks, 52-portal HUD, 25-language autonomous cadastre verification, visual HTML deal cards, and zero-slash Principal chat.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://realty.peycheff.com",

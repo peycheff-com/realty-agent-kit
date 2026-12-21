@@ -5,7 +5,7 @@ import { once } from "node:events";
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 const execFileAsync = promisify(execFile);
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -13,8 +13,13 @@ import { randomUUID } from "node:crypto";
 import {
   BiTemporalGraphStore,
   CONTROL_PLANE_VERSION,
+  OutboundEmailClient,
+  OutboundPolicyGate,
+  buildVisualDealEmailHtml,
   createControlPlaneHandler,
+  loadOutboundPolicyConfig,
 } from "../control-plane/server.mjs";
+import { extractLegalSignals } from "../deal-inbox-worker/worker.js";
 import {
   PALETTE,
   SUPPORTED_TEMPLATES,
@@ -27,7 +32,7 @@ import {
 
 const VOICE_AGENT_PATH = resolve(import.meta.dirname, "../voice-agent/agent.py");
 
-test("control-plane v2.3.0: Ari Principal double-opt-in, deed-anchored back-channel math, persistence & zero private leak", async (t) => {
+test("control-plane v3.0.0: Ari Principal double-opt-in, deed-anchored back-channel math, persistence & zero private leak", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "realty-principal-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const statePath = join(dir, "principal-state.json");
@@ -52,11 +57,12 @@ test("control-plane v2.3.0: Ari Principal double-opt-in, deed-anchored back-chan
   t.after(() => server.close());
   const origin = `http://127.0.0.1:${server.address().port}`;
 
-  // 1. Version check on /healthz
+  // 1. Version & EU-33 metadata check on /healthz
   const health = await (await fetch(`${origin}/healthz`)).json();
   assert.equal(health.ok, true);
-  assert.equal(health.version, "2.3.0");
-  assert.equal(CONTROL_PLANE_VERSION, "2.3.0");
+  assert.equal(health.version, "3.0.0");
+  assert.equal(CONTROL_PLANE_VERSION, "3.0.0");
+  assert.deepEqual(health.europe_markets, { countries: 33, languages: 25, portals: 52 });
 
   // 2. Auth boundary: unauthenticated /principal/intent rejected
   const unauth = await fetch(`${origin}/principal/intent`, {
@@ -223,7 +229,7 @@ test("control-plane v2.3.0: Ari Principal double-opt-in, deed-anchored back-chan
   assert.equal(health2.principal.matches, 2);
 });
 
-test("control-plane v2.3.0: POST /principal/vet-listing generates pre-read scripts & signed 30s verify-unit link", async (t) => {
+test("control-plane v3.0.0: POST /principal/vet-listing & OutboundEmailClient send multipart visual HTML email cards", async (t) => {
   const secret = randomUUID();
   const auth = { "content-type": "application/json", authorization: `Bearer ${secret}` };
   const handler = createControlPlaneHandler({
@@ -281,35 +287,129 @@ test("control-plane v2.3.0: POST /principal/vet-listing generates pre-read scrip
   assert.match(vet.pre_read_scripts.agentphone_voice.opening_sentence, /EUR 210,000/);
   assert.match(vet.pre_read_scripts.agentphone_voice.opening_sentence, /14,000/);
   assert.match(vet.pre_read_scripts.deals_email.from, /deals@peycheff\.com/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /https:\/\/realty\.peycheff\.com\/og\/bg-sofia\.png/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /Confirm availability in 1 tap →/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /Asking/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /Official Benchmark/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /All-In Cash/);
   assert.match(vet.verify_unit.url, /^https:\/\/realty\.peycheff\.com\/verify-unit\?vet_id=vet_/);
   assert.match(vet.verify_unit.url, /duration=30s&mode=3d_cadastre/);
   assert.equal(vet.verify_unit.duration_seconds, 30);
   assert.equal(vet.verify_unit.checklist.length, 3);
   assert.equal(vet.outbound_policy_preview.allowed, true);
+
+  // Verify OutboundEmailClient sends multipart html + text via Resend
+  const sentPayloads = [];
+  const gate = new OutboundPolicyGate(loadOutboundPolicyConfig({
+    OUTBOUND_MODE: "autopilot",
+    OUTBOUND_AUTOPILOT_ENABLED: "true",
+    OUTBOUND_MAX_DAILY_CAP: "5",
+  }));
+  const emailClient = new OutboundEmailClient({
+    resendApiKey: "re_test_key_only",
+    fromAddress: "deals@peycheff.com",
+    policyGate: gate,
+    fetchImpl: async (_url, init) => {
+      sentPayloads.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ id: "email_visual_1" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    },
+  });
+  const sendRes = await emailClient.sendEmail({
+    toEmail: "broker@example.org",
+    subject: "Sofia Lozenets 84 m² — Confirm availability",
+    body: "Asking €210,000 · Official Benchmark €2,150/m² · All-In Cash €223,650.",
+    card: {
+      title: "Sofia Lozenets 2-Bed",
+      corridor: "bg-sofia",
+      country: "BG",
+      askingEur: 210000,
+      benchmarkPerSqmEur: 2150,
+      allInEur: 223650,
+      areaSqm: 84,
+      spreadPct: 16.3,
+    },
+    dealId: "vet-bg-001",
+    listingRef: "https://imot.bg/obiava-vet-1",
+    templateId: "principal_supply_vetting",
+  });
+  assert.equal(sendRes.dispatched, true);
+  assert.equal(sentPayloads.length, 1);
+  assert.equal(sentPayloads[0].from, "deals@peycheff.com");
+  assert.ok(typeof sentPayloads[0].text === "string" && sentPayloads[0].text.length > 10);
+  assert.ok(typeof sentPayloads[0].html === "string" && sentPayloads[0].html.includes("<!doctype html>"));
+  assert.match(sentPayloads[0].html, /https:\/\/realty\.peycheff\.com\/og\/bg-sofia\.png/);
+  assert.match(sentPayloads[0].html, /Confirm availability in 1 tap →/);
+  assert.equal(buildVisualDealEmailHtml({ title: "Smoke" }).includes("<ul>"), false, "Visual email must not have geek bullet lists");
 });
 
-test("voice-agent: covers all 16 European markets with Ari Principal pre-read before sentence #1 & post-viewing mode", async (t) => {
-  const expected16 = [
-    "BG", "GR", "SI", "RS", "MK",
-    "ES", "PT", "IT", "FR", "DE",
-    "AT", "NL", "GB", "PL", "RO", "HR",
+test("voice-agent & EU-33 markets: covers all 33 European countries, 25 native languages & EU-33 cadastre MIME inbox", async (t) => {
+  const expected33 = [
+    "AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI",
+    "FR", "GB", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "ME",
+    "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK",
   ];
 
-  // 1. Verify all 16 countries exist in COUNTRY_LEGAL_CHECKS and produce valid prompts
+  // 0. Verify datasets/europe-markets.json covers all 33 countries & 25 unique primary languages
+  const euMarkets = JSON.parse(readFileSync(resolve(import.meta.dirname, "../../datasets/europe-markets.json"), "utf8"));
+  assert.equal(euMarkets.countryCount, 33);
+  assert.equal(euMarkets.languageCount, 25);
+  assert.equal(euMarkets.portalCount, 52);
+  assert.deepEqual(euMarkets.markets.map((m) => m.iso2).sort(), expected33);
+  assert.equal(new Set(euMarkets.markets.map((m) => m.primaryLanguage)).size, 25);
+
+  // 1. Verify all 33 countries exist in COUNTRY_LEGAL_CHECKS and produce valid prompts
   const pyCheck = execFileSync(
     "python3",
     [
       "-c",
       `import json, sys; sys.path.insert(0, ${JSON.stringify(resolve(import.meta.dirname, "../voice-agent"))}); ` +
-        `import agent; print(json.dumps({k: len(v) for k, v in agent.COUNTRY_LEGAL_CHECKS.items()}))`,
+        `import agent; print(json.dumps({"counts": {k: len(v) for k, v in agent.COUNTRY_LEGAL_CHECKS.items()}, "langs": len(set(agent.COUNTRY_PRIMARY_LANGUAGE.values()))}))`,
     ],
     { encoding: "utf8" }
   );
-  const counts = JSON.parse(pyCheck);
-  for (const code of expected16) {
+  const { counts, langs } = JSON.parse(pyCheck);
+  for (const code of expected33) {
     assert.ok(counts[code] >= 3, `expected >=3 legal checks for ${code}, got ${counts[code]}`);
   }
-  assert.equal(Object.keys(counts).length, 16);
+  assert.equal(Object.keys(counts).length, 33);
+  assert.equal(langs, 25);
+
+  // 1b. Verify --language auto selects native language greeting (CZ -> cs, List vlastnictvi)
+  const czOut = execFileSync(
+    "python3",
+    [VOICE_AGENT_PATH, "--country", "CZ", "--corridor", "cz-prague", "--language", "auto", "--dry-run"],
+    { encoding: "utf8" }
+  );
+  const czSpec = JSON.parse(czOut);
+  assert.equal(czSpec.language, "cs");
+  assert.equal(czSpec.supportedCountryCount, 33);
+  assert.equal(czSpec.supportedLanguageCount, 25);
+  assert.match(czSpec.instructions, /Dobrý den/);
+  assert.match(czSpec.instructions, /List vlastnictví/);
+
+  // 1c. Verify deal-inbox-worker detects EU-33 cadastre documents across languages
+  const euCorpus = [
+    "Caderneta Predial", "Visura Catastale", "Kadaster", "Grundbuchauszug",
+    "Nota Simple", "DPE B", "Księga Wieczysta", "List vlastnictví",
+    "List vlastníctva", "Tulajdoni lap", "Extras de Carte Funciară",
+    "Vlasnički list", "Lantmäteriet", "Tingbogsattest", "Tailte Éireann Folio",
+    "HTK", "Act 16", "Zemljiška knjiga", "Kinnistusraamat", "Lainhuutotodistus",
+    "Registrų centras", "Zemesgrāmata", "Grunnboksutskrift", "HM Land Registry",
+  ].join(" | ");
+  const euSignals = extractLegalSignals(euCorpus, []);
+  for (const sig of [
+    "caderneta_predial", "visura_catastale", "kadaster", "grundbuch",
+    "nota_simple", "dpe", "ksiega_wieczysta", "list_vlastnictvi",
+    "list_vlastnictva", "tulajdoni_lap", "carte_funciara", "vlasnicki_list",
+    "lantmateriet", "tingbog", "ie_folio_ber", "htk", "act_16",
+    "zemljiska_knjiga", "kinnistusraamat", "lainhuutotodistus",
+    "registru_centras", "zemesgramata", "grunnboksutskrift", "hm_land_registry",
+  ]) {
+    assert.ok(euSignals.positive.includes(sig), `Expected EU-33 signal ${sig} to be detected`);
+  }
 
   // 2. CLI --pre-read-json injects X-Ray + duplicate + deed benchmark BEFORE sentence #1 & 30s verify-unit link
   const preReadPayload = JSON.stringify({
