@@ -1,5 +1,6 @@
 body { margin: 0; width: 342px; min-height: 120px; background: #121214; color: #fbf9f4; font: 15px/1.45 system-ui, sans-serif; color-scheme: dark }
 .message { padding: 22px; display: flex; flex-direction: column; gap: 4px }
 a { display: flex; min-height: 44px; align-items: center; color: #efd6a8; text-decoration: none; font-weight: 550 }
-a:hover { text-decoration: underline }
+a:focus-visible { outline: 3px solid #86caff; outline-offset: 2px; border-radius: 6px }
+@media (hover: hover) { a:hover { text-decoration: underline } }
 a.secondary { color: #c6c5c3; font-weight: 450 }

@@ -547,7 +547,7 @@ for idx in range(TOTAL):
     img = base_bg.copy()
     d = ImageDraw.Draw(img)
 
-    # Periodic seamless loop ring in top-right safe corner (u=0 and u=1 both at -90 deg)
+    # Periodic continuous loop ring in top-right safe corner (u=0 and u=1 both at -90 deg)
     cx, cy, r = W - 102, 214, 22
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=BORDER, width=3)
     sweep_deg = (u * 360.0) % 360.0
