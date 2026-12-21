@@ -72,7 +72,7 @@
     .realty button { border:0; background:none; cursor:pointer; padding:0 12px; min-height:44px;
       display:flex; gap:9px; align-items:center; justify-content:center; border-radius:28px; font-weight:550 }
     .realty input[readonly] { width:100%; min-height:44px; margin-top:8px; background:#09090b; color:#fbf9f4; border:1px solid #939395; padding:6px; border-radius:12px }
-    .realty button:hover { background:#ffffff19 }
+    @media (hover: hover) { .realty button:hover { background:#ffffff19 } }
     .realty button:disabled { opacity:.78; cursor:progress }
     .realty button:focus-visible { outline:3px solid #86caff; outline-offset:2px }
     .realty .chip, .realty section { background:#121214; color:#fbf9f4; border:1px solid #545250;
@@ -89,12 +89,12 @@
     .realty p { color:#c6c5c3; margin:6px 0; font-size:14px }
     .realty b { display:block; font-weight:570; margin-top:12px }
     .realty .primary { width:100%; background:#efd6a8; color:#231a0c; margin-top:16px; min-height:48px }
-    .realty .primary:hover { background:#ffeac4 }
+    @media (hover: hover) { .realty .primary:hover { background:#ffeac4 } }
     .realty .edit { width:100%; margin-top:4px; color:#efd6a8 }
     .realty .alert { margin-top:10px; padding:10px 12px; border-radius:14px; background:#2a2013; border:1px solid #6b5230; color:#f7e2bc; font-size:13px }
     .realty .tools { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px }
     .realty .tool { width:100%; background:#1d1d21; border:1px solid #3c3b3a; color:#fbf9f4; font-size:13px; border-radius:14px; padding:0 10px }
-    .realty .tool:hover { background:#29292f }
+    @media (hover: hover) { .realty .tool:hover { background:#29292f } }
     .realty .evidence { border-top:1px solid #494949; margin-top:15px; padding-top:11px }
     .realty .hint { margin-top:15px; color:#b6b5b3; font-size:13px }
   `;

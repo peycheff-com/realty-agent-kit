@@ -84,16 +84,16 @@ export function formatPrincipalHtml(data, lang = 'en') {
   const receiptUrl = data?.receiptUrl;
   const status = data?.dealStatus || 'Qualified Active Dealmaking';
   const sideLabel = data?.side === 'seller'
-    ? (ru ? 'Продавец (off-market)' : 'Seller (off-market)')
-    : (ru ? 'Покупатель (off-market)' : 'Buyer (off-market)');
+    ? (ru ? 'Собственник (off-market)' : 'Quiet owner (off-market)')
+    : (ru ? 'Покупатель (off-market)' : 'Private buyer (off-market)');
   return [
-    ru ? '<b>Личный кабинет Ари</b>' : '<b>Ari Principal Receipt</b>',
+    ru ? '<b>Приватный пропуск сделки Ari</b>' : '<b>Ari Private Deal Pass</b>',
     `${ru ? 'Роль' : 'Role'}: ${escapeHtml(sideLabel)}`,
     `${ru ? 'Статус' : 'Status'}: <b>${escapeHtml(status)}</b>`,
     ru
       ? 'Эту ссылку никому не пересылайте. Раскрытие контактов происходит только при взаимном согласии сторон.'
-      : 'Keep this receipt private. Counterparties connect only after mutual opt-in.',
-    ...(receiptUrl ? [`<a href="${escapeHtml(receiptUrl)}">${ru ? 'Открыть личный бриф' : 'Open private receipt'}</a>`] : []),
+      : 'Keep this Deal Pass private. Counterparties connect only after mutual opt-in.',
+    ...(receiptUrl ? [`<a href="${escapeHtml(receiptUrl)}">${ru ? 'Открыть приватный пропуск' : 'Open Private Deal Pass'}</a>`] : []),
   ].join('\n');
 }
 
@@ -101,7 +101,7 @@ export function principalButtons(data, lang = 'en') {
   const ru = lang === 'ru';
   const rows = [];
   if (data?.receiptUrl) {
-    rows.push([{ text: ru ? 'Открыть личный кабинет (/p/)' : 'Open Private Receipt (/p/)', url: data.receiptUrl }]);
+    rows.push([{ text: ru ? 'Открыть приватный пропуск' : 'Open Private Deal Pass', url: data.receiptUrl }]);
   }
   return rows.length ? { inline_keyboard: rows } : undefined;
 }
