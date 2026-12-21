@@ -1,71 +1,42 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>Peycheff Realty</title>
-  <style>
-    *{box-sizing:border-box;margin:0}
-    body{color:#faf8f3;background:#101012;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-    main{max-width:780px;padding:clamp(16px,5vw,36px);margin:auto}
-    header,footer,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
-    header{margin-bottom:20px}
-    .name{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.02em}
-    svg{width:24px;color:#efd6a8}
-    h1{font-size:clamp(26px,5.7vw,41px);line-height:1.13;font-weight:550;letter-spacing:-.042em;overflow-wrap:anywhere}
-    h1 b{display:block;color:#efd6a8;font-weight:inherit}
-    #source{margin:10px 0 24px}p,label{color:#c6c5c6}
-    .line{min-height:44px}
-    strong{font-size:18px;font-weight:540}
-    .track{position:relative;margin:8px 0 14px;min-height:48px}
-    .track::before{content:"";position:absolute;inset:10px 13px;background:repeating-linear-gradient(90deg,#7f7e79 0 1px,transparent 1px 9px)}
-    #tick{position:absolute;inset-block:4px;width:2px;background:#faf8f3}
-    input{position:relative;display:block;width:100%;height:48px;border:0;background:transparent;appearance:none;cursor:ew-resize}
-    input::-webkit-slider-thumb{height:44px;width:26px;border-radius:12px;background:#efd6a8;appearance:none;border:2px solid #342711}
-    input::-moz-range-thumb{height:40px;width:22px;border-radius:12px;background:#efd6a8;border:2px solid #342711}
-    #total{border-top:1px solid #49484c;padding-top:8px}
-    #pay{color:#efd6a8;font-size:23px}
-    #bound{margin-top:16px;border-top:1px solid #49484c;padding-top:12px}
-    #to-limit{color:#efd6a8;padding:0;text-align:left;font-weight:550;font-size:17px}
-    #crossing{font-size:14px}
-    footer{margin-top:16px}
-    button{min-height:44px;padding:0 10px;background:transparent;color:inherit;font:inherit;border:0;cursor:pointer;border-radius:24px}
-    button:disabled{color:#c6c5c6;cursor:default}
-    #open{color:#241906;background:#efd6a8;padding:0 18px;font-weight:520}
-    :focus-visible{outline:2px solid #87ceff;outline-offset:3px}
-    #notice{color:#c6c5c6}
-    [hidden]{display:none}
-    @media(forced-colors:active){input{appearance:auto}button{border:1px solid ButtonText}}
-  </style>
-</head>
-<body>
-<main id="xray-card">
-  <header>
-    <div class="name">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V7l10-5 10 5v10l-10 5V12l10-5M2 7l10 5M7 20V9.5"/></svg>
-      Peycheff Realty
-    </div>
-    <span id="place"></span>
-  </header>
-  <h1 id="heading"><b id="delta"></b><span id="relation">Apartment price</span></h1>
-  <p id="notice" role="status">Waiting for the price check.</p>
-  <section id="report" hidden aria-labelledby="heading">
-    <p id="source"></p>
-    <div class="line"><label id="basis" for="bid">Offer</label><strong id="amount"></strong></div>
-    <div class="track"><span id="tick" aria-hidden="true"></span><input id="bid" type="range" step="1"></div>
-    <div class="line" id="total"><p id="fees"></p><strong id="pay"></strong></div>
-    <div id="bound" hidden>
-      <button type="button" id="to-limit"></button>
-      <p id="crossing"></p>
-    </div>
-    <footer><button id="reset" type="button">Reset</button><button type="button" id="open" hidden>Review on Realty</button></footer>
-  </section>
-</main>
-<script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Peycheff Realty</title><style>
+*{box-sizing:border-box;margin:0}
+body{color:#faf8f3;background:#101012;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:780px;padding:clamp(16px,5vw,36px);margin:auto}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+header{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #2b2a2f}
+.name{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.02em}
+.eu-pill{font-size:12px;letter-spacing:.03em;color:#efd6a8;background:#1c1a16;border:1px solid #493f2b;padding:3px 10px;border-radius:999px;font-weight:500}
+svg{width:24px;color:#efd6a8}
+h1{font-size:clamp(26px,5.7vw,41px);line-height:1.13;font-weight:550;letter-spacing:-.042em;overflow-wrap:anywhere}
+h1 b{display:block;color:#efd6a8;font-weight:inherit}
+#source{margin:10px 0 24px}p,label{color:#c6c5c6}
+.line{min-height:44px}
+strong{font-size:18px;font-weight:540}
+.track{position:relative;margin:8px 0 14px;min-height:48px}
+.track::before{content:"";position:absolute;inset:10px 13px;background:repeating-linear-gradient(90deg,#7f7e79 0 1px,transparent 1px 9px)}
+#tick{position:absolute;inset-block:4px;width:2px;background:#faf8f3}
+input{position:relative;display:block;width:100%;height:48px;border:0;background:transparent;appearance:none;cursor:ew-resize}
+input::-webkit-slider-thumb{height:44px;width:26px;border-radius:12px;background:#efd6a8;appearance:none;border:2px solid #342711}
+input::-moz-range-thumb{height:40px;width:22px;border-radius:12px;background:#efd6a8;border:2px solid #342711}
+#total{border-top:1px solid #49484c;padding-top:8px}
+#pay{color:#efd6a8;font-size:23px}
+#bound{margin-top:16px;border-top:1px solid #49484c;padding-top:12px}
+#to-limit{color:#efd6a8;padding:0;text-align:left;font-weight:550;font-size:17px}
+#crossing{font-size:14px}
+footer{margin-top:16px}
+button{min-height:44px;padding:0 10px;background:transparent;color:inherit;font:inherit;border:0;cursor:pointer;border-radius:24px}
+button:disabled{color:#c6c5c6;cursor:default}
+#open{color:#241906;background:#efd6a8;padding:0 18px;font-weight:520}
+:focus-visible{outline:2px solid #87ceff;outline-offset:3px}
+#notice{color:#c6c5c6}
+[hidden]{display:none}
+@media(forced-colors:active){input{appearance:auto}button{border:1px solid ButtonText}}
+</style></head><body><main id="xray-card"><header><div class="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V7l10-5 10 5v10l-10 5V12l10-5M2 7l10 5M7 20V9.5"/></svg>
+Peycheff Realty
+<span class="eu-pill">33 EU Markets</span></div><span id="place"></span></header><h1 id="heading"><b id="delta"></b><span id="relation">Apartment price</span></h1><p id="notice" role="status">Waiting for the price check.</p><section id="report" hidden aria-labelledby="heading"><p id="source"></p><div class="line"><label id="basis" for="bid">Offer</label><strong id="amount"></strong></div><div class="track"><span id="tick" aria-hidden="true"></span><input id="bid" type="range" step="1"></div><div class="line" id="total"><p id="fees"></p><strong id="pay"></strong></div><div id="bound" hidden><button type="button" id="to-limit"></button><p id="crossing"></p></div><footer><button id="reset" type="button">Reset</button><button type="button" id="open" hidden>Review on Realty</button></footer></section></main><script>
 (() => {
-  'use strict';
-  // Independent arithmetic checker for the public cash resale schedule.
+'use strict';
+// Independent arithmetic checker for the public cash resale schedule.
 // Bounds make every product exact in IEEE 754. A positive residual of
 // half a euro is allowed. A negative one would round a tie downward.
 // Keep this function self-contained. It also runs inside the offline app.
@@ -120,141 +91,139 @@ function certifyQuote(quote) {
   return null;
 }
 
-  const get = id => document.getElementById(id);
-  const version = '2026-01-26';
-  const card = get('xray-card');
-  let ready = false, locale = 'en', canOpen = false, data, host = '*', sequence = 1;
-  const say = (en, ru) => locale === 'ru' ? ru : en;
-  const eur = n => n.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  const put = (id, value) => { get(id).textContent = value; };
-  const emit = packet => parent.postMessage({ jsonrpc:'2.0', ...packet },host);
-  const size = () => { if (ready) emit({ method:'ui/notifications/size-changed', params:{ height:Math.ceil(card.getBoundingClientRect().height) } }); };
-  const integer = (n,low,high) => Number.isSafeInteger(n) && low <= n && n <= high;
-  const charge = (base,bps) => Math.floor((base*bps+5000)/10000);
-  const short = s => typeof s === 'string' && s.length > 0 && s.length <= 165 && !/[<>@]|https?:|\/[rb]\//i.test(s);
-  function message(text) {
-    get('report').hidden = true;
-    get('notice').hidden = false;
-    put('place','');
-    put('delta','');
-    put('relation',say('Apartment price','Цена квартиры'));
-    put('notice',text);
-  }
-  function show() {
-    if (data?.status === 'unverified') {
-      return message(say('I could not confirm a new price. Keep the last reading.',
-        'Не удалось проверить цену. Оставьте прежнее значение.'));
-    }
-    const quote = data?.xray || data;
-    const input = quote?.input, ref = quote?.reference, fees = quote?.closing;
-    const ask = input?.askingEur, area = input?.areaSqm;
-    const name = quote?.corridor?.name?.[locale];
-    const tax = fees?.calculation?.transferBps, registry = fees?.calculation?.notaryBps;
-    const fixed = [fees?.legalAndTechnicalEur,fees?.agencyEur,fees?.otherEur];
-    if (!quote?.complete || !integer(ask,15000,12000000) || !Number.isFinite(area) || area < 14 || area > 900 ||
-        !integer(ref?.value,1,100000) || !short(name) || !short(ref.method?.[locale]) || !short(ref.publisher) ||
-        !/^(?:bg|gr|si|rs|mk)-[a-z]{2,20}$/.test(input.corridorId) || !integer(tax,0,400) ||
-        !integer(registry,0,400) || !fixed.every(n => integer(n,0,12000000))) {
-      return message(say('Check the location, price in euros and area. I need all three to compare.',
-        'Сверьте город, цену в евро и площадь. Для сравнения нужны все три значения.'));
-    }
-    const allIn = price => price + charge(price,tax) + charge(price,registry) + fixed.reduce((a,b) => a+b,0);
-    if (certifyQuote(quote)) {
-      return message(say('The cost lines do not add up. Review the source.', 'Расходы не сходятся с итогом. Сверьте данные.'));
-    }
-    const local = ref.value * area, base = Math.round(local);
-    const limit = quote.ceiling;
-    const edge = limit?.maxOfferEur ?? ask;
-    const min = Math.max(15000, Math.round(Math.min(ask,base,edge)*.8));
-    const max = Math.min(12000000, Math.round(Math.max(ask,base,edge)*1.15));
-    get('notice').hidden = true;
-    get('report').hidden = false;
-    put('place',name + ', ' + area.toLocaleString(locale) + say(' m²',' м²'));
-    put('source',ref.method[locale] + '. ' + eur(ref.value) + say('/m²','/м²') + ', ' + ref.publisher);
-    const field = get('bid');
-    field.min = min;
-    field.max = max;
-    const ratio = (base - min)/(max - min);
-    get('tick').hidden = ratio < 0 || ratio > 1;
-    get('tick').style.left = 'calc(' + ratio*100 + '% + ' + (13-26*ratio) + 'px)';
-    put('fees',say('Est. total with costs','Итого с расходами'));
-    put('reset',say('Reset to ','Вернуть ') + eur(ask));
-    put('open',say('Review on Realty','Проверить на Realty'));
-    get('open').hidden = !canOpen;
-    get('open').onclick = e => {
-      if (!e.isTrusted || !canOpen) return;
-      const hash = new URLSearchParams({review:input.corridorId,area:String(area),eur:String(ask)});
-      emit({ id:++sequence, method:'ui/open-link', params:{url:'https://realty.peycheff.com/'+locale+'/#'+hash} });
-    };
-    function update() {
-      const offer = field.valueAsNumber;
-      const delta = Number((100*(offer/local-1)).toFixed(1));
-      put('delta',Math.abs(delta).toLocaleString(locale)+'%');
-      put('relation',delta > 0 ? say('above the reference','выше ориентира') : delta < 0 ?
-        say('below the reference','ниже ориентира') : say('at the reference','на уровне ориентира'));
-      put('basis',offer === ask ? say('Asking price','Цена продавца') : say('Trial offer','Ваша цена'));
-      put('amount',eur(offer));
-      put('pay',eur(allIn(offer)));
-      field.setAttribute('aria-valuetext',eur(offer)+', '+get('fees').textContent+' '+eur(allIn(offer)));
-      get('reset').disabled = offer === ask;
-    }
-    get('bound').hidden = !limit;
-    if (limit) {
-      get('to-limit').hidden = !limit.maxOfferEur;
-      if (limit.maxOfferEur) {
-        put('to-limit',say('Try the limit of ', 'Проверить предел в ') + eur(edge));
-        put('crossing',say('Budget ', 'Бюджет ') + eur(limit.budgetEur) +
-          say('. Offer one euro more and the total reaches ', '. Если прибавить евро, с расходами выйдет ') +
-          eur(limit.nextTotalEur) + '.');
-        get('to-limit').onclick = () => { field.value = edge; update(); field.focus(); };
-      } else {
-        put('crossing',say('The lowest price I check comes to ', 'Минимальная цена с расходами ') +
-          eur(limit.minimumTotalEur) + say(', over budget.', '. Это больше бюджета.'));
-      }
-    }
-    const reset = () => { field.value = ask; update(); };
-    get('reset').onclick = reset;
-    field.oninput = update;
-    reset();
-  }
-  function setLocale(context) {
-    locale = /^ru\b/i.test(context?.locale || navigator.language) ? 'ru' : 'en';
-    document.documentElement.lang = locale;
-    if (data) show();
-    else message(say('Waiting for the price check.', 'Жду данные о квартире.'));
-  }
-  addEventListener('message', e => {
-    const m = e.data;
-    if (e.source !== parent || parent === window || !m || m.jsonrpc !== '2.0' || (host !== '*' && host !== e.origin)) return;
-    if (!ready) {
-      if (m.id !== 1 || m.result?.protocolVersion !== version) return;
-      if (e.origin !== 'null') host = e.origin;
-      canOpen = Boolean(m.result.hostCapabilities?.openLinks);
-      ready = true;
-      setLocale(m.result.hostContext);
-      emit({ method:'ui/notifications/initialized', params:{} });
-      new ResizeObserver(size).observe(card);
-      return;
-    }
-    if (m.method === 'ui/notifications/host-context-changed' && m.params?.locale) setLocale(m.params);
-    if (m.method === 'ui/notifications/tool-result') {
-      data = m.params?.isError ? null : m.params?.structuredContent;
-      show();
-    }
-    if (m.method === 'ui/notifications/tool-cancelled') {
-      data = null;
-      message(say('Price check cancelled.', 'Проверка отменена.'));
-    }
-    if (m.method === 'ui/resource-teardown' && m.id != null) {
-      ready = false;
-      data = null;
-      emit({ id:m.id, result:{} });
-    }
-  });
-  setLocale();
-  if (parent !== window) emit({ id:1, method:'ui/initialize',
-    params:{ protocolVersion:version, appInfo:{ name:'peycheff-realty',version:'2.0.0' }, appCapabilities:{} } });
+const get = id => document.getElementById(id);
+const version = '2026-01-26';
+const card = get('xray-card');
+let ready = false, locale = 'en', canOpen = false, data, host = '*', sequence = 1;
+const say = (en, ru) => locale === 'ru' ? ru : en;
+const eur = n => n.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const put = (id, value) => { get(id).textContent = value; };
+const emit = packet => parent.postMessage({ jsonrpc:'2.0', ...packet },host);
+const size = () => { if (ready) emit({ method:'ui/notifications/size-changed', params:{ height:Math.ceil(card.getBoundingClientRect().height) } }); };
+const integer = (n,low,high) => Number.isSafeInteger(n) && low <= n && n <= high;
+const charge = (base,bps) => Math.floor((base*bps+5000)/10000);
+const short = s => typeof s === 'string' && s.length > 0 && s.length <= 165 && !/[<>@]|https?:|\/[rb]\//i.test(s);
+function message(text) {
+get('report').hidden = true;
+get('notice').hidden = false;
+put('place','');
+put('delta','');
+put('relation',say('Apartment price','Цена квартиры'));
+put('notice',text);
+}
+function show() {
+if (data?.status === 'unverified') {
+return message(say('I could not confirm a new price. Keep the last reading.',
+'Не удалось проверить цену. Оставьте прежнее значение.'));
+}
+const quote = data?.xray || data;
+const input = quote?.input, ref = quote?.reference, fees = quote?.closing;
+const ask = input?.askingEur, area = input?.areaSqm;
+const name = quote?.corridor?.name?.[locale];
+const tax = fees?.calculation?.transferBps, registry = fees?.calculation?.notaryBps;
+const fixed = [fees?.legalAndTechnicalEur,fees?.agencyEur,fees?.otherEur];
+if (!quote?.complete || !integer(ask,15000,12000000) || !Number.isFinite(area) || area < 14 || area > 900 ||
+!integer(ref?.value,1,100000) || !short(name) || !short(ref.method?.[locale]) || !short(ref.publisher) ||
+!/^(?:bg|gr|si|rs|mk)-[a-z]{2,20}$/.test(input.corridorId) || !integer(tax,0,400) ||
+!integer(registry,0,400) || !fixed.every(n => integer(n,0,12000000))) {
+return message(say('Check the location, price in euros and area. I need all three to compare.',
+'Сверьте город, цену в евро и площадь. Для сравнения нужны все три значения.'));
+}
+const allIn = price => price + charge(price,tax) + charge(price,registry) + fixed.reduce((a,b) => a+b,0);
+if (certifyQuote(quote)) {
+return message(say('The cost lines do not add up. Review the source.', 'Расходы не сходятся с итогом. Сверьте данные.'));
+}
+const local = ref.value * area, base = Math.round(local);
+const limit = quote.ceiling;
+const edge = limit?.maxOfferEur ?? ask;
+const min = Math.max(15000, Math.round(Math.min(ask,base,edge)*.8));
+const max = Math.min(12000000, Math.round(Math.max(ask,base,edge)*1.15));
+get('notice').hidden = true;
+get('report').hidden = false;
+put('place',name + ', ' + area.toLocaleString(locale) + say(' m²',' м²'));
+put('source',ref.method[locale] + '. ' + eur(ref.value) + say('/m²','/м²') + ', ' + ref.publisher);
+const field = get('bid');
+field.min = min;
+field.max = max;
+const ratio = (base - min)/(max - min);
+get('tick').hidden = ratio < 0 || ratio > 1;
+get('tick').style.left = 'calc(' + ratio*100 + '% + ' + (13-26*ratio) + 'px)';
+put('fees',say('Est. total with costs','Итого с расходами'));
+put('reset',say('Reset to ','Вернуть ') + eur(ask));
+put('open',say('Review on Realty','Проверить на Realty'));
+get('open').hidden = !canOpen;
+get('open').onclick = e => {
+if (!e.isTrusted || !canOpen) return;
+const hash = new URLSearchParams({review:input.corridorId,area:String(area),eur:String(ask)});
+emit({ id:++sequence, method:'ui/open-link', params:{url:'https://realty.peycheff.com/'+locale+'/#'+hash} });
+};
+function update() {
+const offer = field.valueAsNumber;
+const delta = Number((100*(offer/local-1)).toFixed(1));
+put('delta',Math.abs(delta).toLocaleString(locale)+'%');
+put('relation',delta > 0 ? say('above the reference','выше ориентира') : delta < 0 ?
+say('below the reference','ниже ориентира') : say('at the reference','на уровне ориентира'));
+put('basis',offer === ask ? say('Asking price','Цена продавца') : say('Trial offer','Ваша цена'));
+put('amount',eur(offer));
+put('pay',eur(allIn(offer)));
+field.setAttribute('aria-valuetext',eur(offer)+', '+get('fees').textContent+' '+eur(allIn(offer)));
+get('reset').disabled = offer === ask;
+}
+get('bound').hidden = !limit;
+if (limit) {
+get('to-limit').hidden = !limit.maxOfferEur;
+if (limit.maxOfferEur) {
+put('to-limit',say('Try the limit of ', 'Проверить предел в ') + eur(edge));
+put('crossing',say('Budget ', 'Бюджет ') + eur(limit.budgetEur) +
+say('. Offer one euro more and the total reaches ', '. Если прибавить евро, с расходами выйдет ') +
+eur(limit.nextTotalEur) + '.');
+get('to-limit').onclick = () => { field.value = edge; update(); field.focus(); };
+} else {
+put('crossing',say('The lowest price I check comes to ', 'Минимальная цена с расходами ') +
+eur(limit.minimumTotalEur) + say(', over budget.', '. Это больше бюджета.'));
+}
+}
+const reset = () => { field.value = ask; update(); };
+get('reset').onclick = reset;
+field.oninput = update;
+reset();
+}
+function setLocale(context) {
+locale = /^ru\b/i.test(context?.locale || navigator.language) ? 'ru' : 'en';
+document.documentElement.lang = locale;
+if (data) show();
+else message(say('Waiting for the price check.', 'Жду данные о квартире.'));
+}
+addEventListener('message', e => {
+const m = e.data;
+if (e.source !== parent || parent === window || !m || m.jsonrpc !== '2.0' || (host !== '*' && host !== e.origin)) return;
+if (!ready) {
+if (m.id !== 1 || m.result?.protocolVersion !== version) return;
+if (e.origin !== 'null') host = e.origin;
+canOpen = Boolean(m.result.hostCapabilities?.openLinks);
+ready = true;
+setLocale(m.result.hostContext);
+emit({ method:'ui/notifications/initialized', params:{} });
+new ResizeObserver(size).observe(card);
+return;
+}
+if (m.method === 'ui/notifications/host-context-changed' && m.params?.locale) setLocale(m.params);
+if (m.method === 'ui/notifications/tool-result') {
+data = m.params?.isError ? null : m.params?.structuredContent;
+show();
+}
+if (m.method === 'ui/notifications/tool-cancelled') {
+data = null;
+message(say('Price check cancelled.', 'Проверка отменена.'));
+}
+if (m.method === 'ui/resource-teardown' && m.id != null) {
+ready = false;
+data = null;
+emit({ id:m.id, result:{} });
+}
+});
+setLocale();
+if (parent !== window) emit({ id:1, method:'ui/initialize',
+params:{ protocolVersion:version, appInfo:{ name:'peycheff-realty',version:'2.0.0' }, appCapabilities:{} } });
 })();
-</script>
-</body>
-</html>
+</script></body></html>

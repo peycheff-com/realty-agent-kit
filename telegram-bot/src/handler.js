@@ -194,7 +194,7 @@ export async function planUpdateActions(update,opts={}) {
   }
   if (Array.isArray(data?.corridors)) return reply(formatCompareHtml(data,lang));
   if (data?.complete) return reply(formatXrayHtml(data,lang),data);
-  if (opts.useAriAgent !== false && text.length >= 6 && !/^\/(?:xray|compare)\b/i.test(text)) {
+  if (opts.useAriAgent !== false && !data?.error && !/[\w.+-]+@[\w-]+\.[\w.-]+/.test(text) && text.length >= 6 && !/^\/(?:xray|compare)\b/i.test(text)) {
     try {
       const sessionToken = await tgSessionToken(id);
       const ariRes = await callRealtyApi('/api/ari/agent', {
