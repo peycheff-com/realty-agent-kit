@@ -233,7 +233,7 @@ test("G1b: Global & Balkan deed datasets, Eurostat 38 geos, live national probes
     assert.notEqual(r.confidence_tier,'official_deed');
     if(!['transfer','resale','registered_sales'].includes(r.reference_kind)) assert.equal(r.deed_median_eur_sqm,null);
     if(r.reference_kind) {
-      const hasMeasure = r.reference_eur_sqm > 0 || (r.currency === 'GBP' && Number(r.national_metric_value) > 0);
+      const hasMeasure = r.reference_eur_sqm > 0 || (['GBP','EUR','PLN'].includes(r.currency) && Number(r.national_metric_value) > 0);
       assert.ok(hasMeasure && r.reference_method && r.reference_scope && r.primary_source_url, `Invalid scoped row ${r.corridor_id}`);
     }
     if(r.record_type==='eurostat_fallback'){

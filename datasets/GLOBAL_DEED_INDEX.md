@@ -34,6 +34,8 @@ The [Eurostat series](https://ec.europa.eu/eurostat/api/dissemination/statistics
 | [DGFiP Geo-DVF Open Deed CSV Index](https://files.data.gouv.fr/geo-dvf/latest/csv/) | Release directory, 2025 | Received |
 | [HM Land Registry Price Paid Data (PPD)](https://landregistry.data.gov.uk/app/root/doc/ppd) | Availability only | Received |
 | [INE Spain House Price Index (IPV, table 25171)](https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2) | Price index, 2025 | Received |
+| [Spain MIVAU Appraised Housing Value (Valor Tasado Libre, VDP006_01)](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv) | Availability only, 2026-Q2 | Received |
+| [Statistics Netherlands CBS StatLine (83625ENG, Existing Own Homes)](https://opendata.cbs.nl/ODataApi/odata/83625ENG/TypedDataSet) | Availability only, 2025 | Received |
 | [INE Portugal Bank Valuation Survey (0010042)](https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN) | Bank appraisals, November 2023 | Received |
 | [FHFA House Price Index (Purchase-Only, Quarterly)](https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv) | Availability only | Unavailable |
 | [undefined](undefined) | Availability only | Unavailable |
@@ -58,4 +60,4 @@ A response to an HTTP HEAD request only describes access to the named endpoint.
 | [RGZ Republic Geodetic Authority](https://www.rgz.gov.rs/) | 200 |
 | [AKN Cadastre OSSP](https://ossp.katastar.gov.mk/) | No response |
 
-Core SHA-256 `4289169645eabea48e2ec33cc8055eec4f48254b2ecc5a22a6587806e3b67760`. See the JSON for coverage and provenance.
+Core SHA-256 `024a6353faf1626961d7d9a69590cf1e54aaefab7886219beabcd74b4fb9404c`. See the JSON for coverage and provenance.

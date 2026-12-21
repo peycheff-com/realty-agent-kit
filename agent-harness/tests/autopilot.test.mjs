@@ -184,3 +184,50 @@ test("control-plane autopilot endpoint, duplicate ingestion, and opt-out webhook
   assert.equal(recent.count, 1);
   assert.equal(recent.items[0].savings_eur, 14000);
 });
+
+test("duplicates survive control-plane restart via DUPLICATES_STATE_PATH", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "realty-dups-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dupPath = join(dir, "duplicates.json");
+  const secret = randomUUID();
+  const auth = { "content-type": "application/json", authorization: `Bearer ${secret}` };
+
+  const startOne = async () => {
+    const h = createControlPlaneHandler({
+      env: { WEBHOOK_SHARED_SECRET: secret, DUPLICATES_STATE_PATH: dupPath },
+      respClient: async () => "+OK",
+    });
+    const s = createServer(h);
+    s.listen(0, "127.0.0.1");
+    await once(s, "listening");
+    return s;
+  };
+
+  const s1 = await startOne();
+  const origin1 = `http://127.0.0.1:${s1.address().port}`;
+  const res = await fetch(`${origin1}/duplicates/ingest`, {
+    method: "POST",
+    headers: auth,
+    body: JSON.stringify({
+      country: "BG",
+      city: "Sofia",
+      listing_url: "https://imot.bg/a",
+      match_url: "https://alo.bg/b",
+      listing_price_eur: 205000,
+      match_price_eur: 190000,
+      savings_eur: 15000,
+      score: 0.96,
+      vector_mode: "visual_dhash_64",
+    }),
+  });
+  assert.equal(res.status, 201);
+  s1.close();
+
+  const s2 = await startOne();
+  t.after(() => s2.close());
+  const origin2 = `http://127.0.0.1:${s2.address().port}`;
+  const pub = await (await fetch(`${origin2}/duplicates/public`)).json();
+  assert.equal(pub.count, 1);
+  assert.equal(pub.items[0].savings_eur, 15000);
+  assert.equal(pub.items[0].vector_mode, "visual_dhash_64");
+});

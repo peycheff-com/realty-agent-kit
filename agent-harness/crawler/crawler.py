@@ -71,7 +71,16 @@ PRICE_RE = re.compile(
     re.IGNORECASE,
 )
 AREA_RE = re.compile(r"\b(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:m2|m²|sqm|кв\.?\s*м|τ\.μ\.?)\b", re.IGNORECASE)
-OG_IMAGE_RE = re.compile(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https://[^"\']+)["\']', re.IGNORECASE)
+OG_IMAGE_RE = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\'](https://[^"\']+)["\']', re.IGNORECASE)
+LOGO_IMAGE_RE = re.compile(r"(?:logo|social-img|share-fb|og-default|favicon|avatar|placeholder|sprite|icon)", re.IGNORECASE)
+CATEGORY_URL_RE = re.compile(r"/(?:obiavi/prodazhbi|property-for-sale/find|venta-viviendas|vendita-case|achat-immobilier|prodaja-stanova/?$|search|results)/?$", re.IGNORECASE)
+
+
+def is_listing_detail_url(url: str) -> bool:
+    if CATEGORY_URL_RE.search(url):
+        return False
+    # Prefer URLs with numeric listing IDs or concrete offer slugs
+    return bool(re.search(r"(?:\d{5,}|obiava-|property-|inmueble|annuncio|annonce|oglas|details)", url, re.IGNORECASE))
 
 
 def parse_price(text: str) -> int | None:
@@ -199,7 +208,7 @@ def run_cycle(
 
             for item in items:
                 url = str(item.get("url") or "").strip()
-                if not url.startswith("http"):
+                if not url.startswith("http") or not is_listing_detail_url(url):
                     continue
                 stats["results_seen"] += 1
                 title = str(item.get("title") or "")
@@ -227,7 +236,7 @@ def run_cycle(
                                 m = OG_IMAGE_RE.search(html)
                                 if m:
                                     img_url = m.group(1)
-                        if img_url.startswith("https://"):
+                        if img_url.startswith("https://") and not LOGO_IMAGE_RE.search(img_url):
                             img_res = client.get(img_url, timeout=6.0)
                             if img_res.status_code == 200 and len(img_res.content) < 1_500_000:
                                 vec = image_bytes_to_vec64(img_res.content)
@@ -269,14 +278,20 @@ def run_cycle(
                         for hit in search_res.json().get("result") or []:
                             hit_payload = hit.get("payload") or {}
                             hit_url = str(hit_payload.get("url") or "")
-                            if not hit_url or hit_url == url:
+                            if hit_url == url or not hit_url:
                                 continue
+                            # Only report genuine cross-listing duplicate signals (either visual_dhash_64 match >= 0.92 or concrete price gap)
                             hit_price = hit_payload.get("price_eur")
                             savings = (
                                 abs(price_eur - hit_price)
-                                if isinstance(price_eur, int) and isinstance(hit_price, int)
+                                if isinstance(price_eur, int) and isinstance(hit_price, int) and price_eur != hit_price
                                 else None
                             )
+                            score_val = round(float(hit.get("score") or 0.0), 4)
+                            if vector_mode != "visual_dhash_64" and savings is None:
+                                continue
+                            if vector_mode == "visual_dhash_64" and score_val < 0.92:
+                                continue
                             if control_plane_url and webhook_secret:
                                 client.post(
                                     f"{control_plane_url}/duplicates/ingest",

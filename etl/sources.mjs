@@ -24,6 +24,8 @@ const FRANCE_DVF_URL = "https://files.data.gouv.fr/geo-dvf/latest/csv/";
 const UK_HMLR_URL = "https://landregistry.data.gov.uk/app/root/doc/ppd";
 const UK_HMLR_SPARQL_ENDPOINT = "https://landregistry.data.gov.uk/landregistry/query";
 const SPAIN_INE_URL = "https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2";
+const SPAIN_MIVAU_URL = "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv";
+const NL_CBS_ODATA_BASE = "https://opendata.cbs.nl/ODataApi/odata/83625ENG";
 const PORTUGAL_INE_URL = "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN";
 const US_FHFA_URL = "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv";
 
@@ -430,6 +432,121 @@ async function loadRegionalHighlights() {
   }
 }
 
+async function fetchSpainMivauAppraised() {
+  const started = Date.now();
+  try {
+    const res = await fetchWithTimeout(SPAIN_MIVAU_URL, { headers: { Accept: "text/csv" } }, 30000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = (await res.text()).replace(/^\uFEFF/, "");
+    const lines = text.split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) throw new Error("empty_csv");
+    const parsed = [];
+    let bestYr = 0, bestQ = 0;
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(";");
+      const yr = Number(cols[0]), q = Number(cols[1]), val = Number(String(cols[2] || "").replace(",", "."));
+      const regimen = (cols[3] || "").trim();
+      const prov = (cols[5] || "").trim();
+      const ccaa = (cols[6] || "").trim();
+      if (regimen !== "Libre" || !Number.isFinite(yr) || !Number.isFinite(q) || !Number.isFinite(val) || val <= 0) continue;
+      if (yr > bestYr || (yr === bestYr && q > bestQ)) { bestYr = yr; bestQ = q; }
+      parsed.push({ yr, q, val, prov, ccaa });
+    }
+    const targetDefs = [
+      { id: "es-madrid", name: "Madrid", match: (r) => /^Madrid$/i.test(r.prov) || /Comunidad de Madrid/i.test(r.ccaa) },
+      { id: "es-barcelona", name: "Barcelona", match: (r) => /^Barcelona$/i.test(r.prov) },
+      { id: "es-malaga", name: "Málaga", match: (r) => /^Málaga$/i.test(r.prov) },
+      { id: "es-balears", name: "Balearic Islands", match: (r) => /Balears/i.test(r.prov) },
+      { id: "es-alicante", name: "Alicante", match: (r) => /Alicante/i.test(r.prov) },
+      { id: "es-valencia", name: "Valencia", match: (r) => /Valencia/i.test(r.prov) },
+    ];
+    const latestRows = parsed.filter((r) => r.yr === bestYr && r.q === bestQ);
+    const provinces = [];
+    for (const def of targetDefs) {
+      const hit = latestRows.find(def.match);
+      if (hit) provinces.push({ id: def.id, name: def.name, eurSqm: Math.round(hit.val) });
+    }
+    return {
+      country: "ES",
+      name: "Spain MIVAU Appraised Housing Value (Valor Tasado Libre, VDP006_01)",
+      url: SPAIN_MIVAU_URL,
+      httpStatus: res.status,
+      reachable: provinces.length > 0,
+      latencyMs: Date.now() - started,
+      latestPeriod: bestYr ? `${bestYr}-Q${bestQ}` : null,
+      provinces,
+      confidenceTier: "bank_valuation",
+    };
+  } catch (err) {
+    return {
+      country: "ES",
+      name: "Spain MIVAU Appraised Housing Value (Valor Tasado Libre, VDP006_01)",
+      url: SPAIN_MIVAU_URL,
+      httpStatus: null,
+      reachable: false,
+      latencyMs: Date.now() - started,
+      latestPeriod: null,
+      provinces: [],
+      confidenceTier: "bank_valuation",
+      error: err?.message || "fetch_failed",
+    };
+  }
+}
+
+async function fetchNetherlandsCbsOdata() {
+  const started = Date.now();
+  try {
+    const periodsJson = await fetchJson(`${NL_CBS_ODATA_BASE}/Periods?$format=json`, 25000);
+    const annual = (periodsJson?.value || []).map((p) => p.Key).filter((k) => typeof k === "string" && k.endsWith("JJ00")).sort();
+    const latestPeriod = annual.length ? annual[annual.length - 1] : null;
+    if (!latestPeriod) throw new Error("no_periods");
+    const dataJson = await fetchJson(
+      `${NL_CBS_ODATA_BASE}/TypedDataSet?$format=json&$filter=Periods%20eq%20'${encodeURIComponent(latestPeriod)}'`,
+      30000
+    );
+    const want = {
+      NL01: { id: "nl-netherlands", name: "Netherlands" },
+      GM0363: { id: "nl-amsterdam", name: "Amsterdam" },
+      GM0344: { id: "nl-utrecht", name: "Utrecht" },
+      GM0772: { id: "nl-eindhoven", name: "Eindhoven" },
+      GM0518: { id: "nl-the-hague", name: "The Hague" },
+      GM0599: { id: "nl-rotterdam", name: "Rotterdam" },
+    };
+    const regions = [];
+    for (const row of dataJson?.value || []) {
+      const code = String(row.Regions || "").trim();
+      const val = Number(row.AveragePurchasePrice_1);
+      if (want[code] && Number.isFinite(val) && val > 0) {
+        regions.push({ code, id: want[code].id, name: want[code].name, meanHomeEur: Math.round(val) });
+      }
+    }
+    return {
+      country: "NL",
+      name: "Statistics Netherlands CBS StatLine (83625ENG, Existing Own Homes)",
+      url: `${NL_CBS_ODATA_BASE}/TypedDataSet`,
+      httpStatus: 200,
+      reachable: regions.length > 0,
+      latencyMs: Date.now() - started,
+      latestPeriod: latestPeriod.slice(0, 4),
+      regions,
+      confidenceTier: "registered_sales",
+    };
+  } catch (err) {
+    return {
+      country: "NL",
+      name: "Statistics Netherlands CBS StatLine (83625ENG, Existing Own Homes)",
+      url: `${NL_CBS_ODATA_BASE}/TypedDataSet`,
+      httpStatus: null,
+      reachable: false,
+      latencyMs: Date.now() - started,
+      latestPeriod: null,
+      regions: [],
+      confidenceTier: "registered_sales",
+      error: err?.message || "fetch_failed",
+    };
+  }
+}
+
 export async function collect(inputUrl = BENCHMARKS_URL) {
   const [
     benchmarksResp,
@@ -439,6 +556,8 @@ export async function collect(inputUrl = BENCHMARKS_URL) {
     globalExtraProbes,
     franceDvf,
     spainIne,
+    spainMivau,
+    netherlandsCbs,
     portugalIne,
     usFhfa,
     regionalHighlights,
@@ -451,6 +570,8 @@ export async function collect(inputUrl = BENCHMARKS_URL) {
     Promise.all(GLOBAL_EXTRA_PORTALS.map((p) => probePortal(p))),
     fetchFranceDvfIndex(),
     fetchSpainIneHpi(),
+    fetchSpainMivauAppraised(),
+    fetchNetherlandsCbsOdata(),
     fetchPortugalIneValuation(),
     fetchUsFhfaHpi(),
     loadRegionalHighlights(),
@@ -472,6 +593,8 @@ export async function collect(inputUrl = BENCHMARKS_URL) {
       sparqlTemplate: UK_HMLR_SPARQL_TEMPLATE,
     },
     spainIne,
+    spainMivau,
+    netherlandsCbs,
     portugalIne,
     usFhfa,
     regionalHighlights,

@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import {
   AUTOPILOT_DOC_TEMPLATES,
   OPT_OUT_RE,
@@ -519,7 +521,23 @@ export function createControlPlaneHandler(options = {}) {
     });
   const qdrantUrl = (options.qdrantUrl || env.QDRANT_URL || "http://qdrant:6333").replace(/\/$/, "");
   const qdrantCollection = env.QDRANT_COLLECTION || "realty_listing_photos";
+  const duplicatesStatePath = String(options.duplicatesStatePath ?? env.DUPLICATES_STATE_PATH ?? "").trim();
   const recentDuplicates = [];
+  if (duplicatesStatePath) {
+    try {
+      const saved = JSON.parse(readFileSync(duplicatesStatePath, "utf8"));
+      if (Array.isArray(saved)) recentDuplicates.push(...saved.slice(-200));
+    } catch {}
+  }
+  const persistDuplicates = () => {
+    if (!duplicatesStatePath) return;
+    try {
+      mkdirSync(dirname(duplicatesStatePath), { recursive: true });
+      const tmp = `${duplicatesStatePath}.${process.pid}.tmp`;
+      writeFileSync(tmp, JSON.stringify(recentDuplicates.slice(-200), null, 2) + "\n", { mode: 0o600 });
+      renameSync(tmp, duplicatesStatePath);
+    } catch {}
+  };
 
   return async function handleRequest(req, res) {
     const method = (req.method || "GET").toUpperCase();
@@ -555,6 +573,22 @@ export function createControlPlaneHandler(options = {}) {
         states: Object.keys(DEAL_TRANSITIONS),
         transitions: DEAL_TRANSITIONS,
       });
+    }
+
+    if (method === "GET" && pathname === "/duplicates/public") {
+      const limit = Math.max(1, Math.min(25, Number(url.searchParams.get("limit") || 10)));
+      const items = recentDuplicates.slice(-limit).reverse().map((r) => ({
+        id: r.id,
+        country: r.country,
+        city: r.city,
+        listing_price_eur: r.listing_price_eur,
+        match_price_eur: r.match_price_eur,
+        savings_eur: r.savings_eur,
+        score: r.score,
+        vector_mode: r.vector_mode,
+        observed_at: r.observed_at,
+      }));
+      return sendJson(res, 200, { ok: true, count: recentDuplicates.length, items });
     }
 
     if (method === "POST" && pathname === "/outbound/approve") {
@@ -730,6 +764,7 @@ export function createControlPlaneHandler(options = {}) {
       };
       recentDuplicates.push(record);
       if (recentDuplicates.length > 200) recentDuplicates.shift();
+      persistDuplicates();
       const edgeRes = await graphStore.upsertEdge({
         sourceId: `listing:${hashTarget(record.listing_url)}`,
         targetId: `listing:${hashTarget(record.match_url)}`,

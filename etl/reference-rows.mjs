@@ -172,6 +172,60 @@ export function records(markets,places,eurostat,feeds) {
       });
     }
   }
+  const esBase = rows.find((row) => row.iso2 === 'ES' && row.record_type === 'priority_market');
+  const esMivau = feeds.spainMivau;
+  if (esBase && esMivau?.provinces?.length) {
+    for (const item of esMivau.provinces) {
+      rows.push({
+        ...esBase,
+        record_type: 'corridor_benchmark',
+        corridor_id: item.id,
+        corridor: item.name,
+        deed_p25_eur_sqm: null,
+        deed_median_eur_sqm: null,
+        deed_p75_eur_sqm: null,
+        reference_kind: 'bank_valuation',
+        reference_eur_sqm: item.eurSqm,
+        reference_method: 'Official appraised free-market housing value (Valor Tasado Libre, EUR/m²)',
+        reference_scope: `${item.name} province`,
+        sample_size: null,
+        confidence_tier: 'bank_valuation',
+        authority: esMivau.name,
+        primary_source_url: esMivau.url,
+        series_period: esMivau.latestPeriod,
+        national_metric_label: null,
+        national_metric_value: null,
+      });
+    }
+  }
+  const nlBase = rows.find((row) => row.iso2 === 'NL' && row.record_type === 'priority_market');
+  const nlCbs = feeds.netherlandsCbs;
+  if (nlBase && nlCbs?.regions?.length) {
+    for (const item of nlCbs.regions) {
+      if (item.code === 'NL01') continue;
+      rows.push({
+        ...nlBase,
+        record_type: 'corridor_benchmark',
+        corridor_id: item.id,
+        corridor: item.name,
+        currency: 'EUR',
+        deed_p25_eur_sqm: null,
+        deed_median_eur_sqm: null,
+        deed_p75_eur_sqm: null,
+        reference_kind: 'registered_sales',
+        reference_eur_sqm: null,
+        reference_method: 'Official mean purchase price of existing own homes (whole home EUR)',
+        reference_scope: `${item.name} (whole home mean EUR, not per m²)`,
+        sample_size: null,
+        confidence_tier: 'registered_sales',
+        authority: nlCbs.name,
+        primary_source_url: nlCbs.url,
+        series_period: nlCbs.latestPeriod,
+        national_metric_label: 'cbs_avg_purchase_price_eur',
+        national_metric_value: String(item.meanHomeEur),
+      });
+    }
+  }
   for (const place of places) {
     const row = rows.find(q=>q.iso2===place.country && q.record_type==='priority_market');
     const { country,walkable,...facts } = place;
