@@ -34,7 +34,7 @@ const DEFAULT_PORT = 8787;
 const DEFAULT_HOST = "0.0.0.0";
 const DEFAULT_XRAY_URL = "https://realty.peycheff.com/api/xray";
 const DEFAULT_VERIFY_UNIT_BASE_URL = "https://realty.peycheff.com/verify-unit";
-const DEFAULT_OG_BASE_URL = "https://realty.peycheff.com/og";
+const DEFAULT_OG_BASE_URL = "https://realty.peycheff.com/og/eu";
 const DEFAULT_USER_AGENT = "realty-agent-kit-control-plane/3.0";
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_AGENTPHONE_BASE_URL = "https://api.agentphone.ai";
@@ -68,7 +68,7 @@ export function buildVisualDealEmailHtml({
   allInEur = null,
   areaSqm = null,
   spreadPct = null,
-  ctaLabel = "Confirm availability in 1 tap →",
+  ctaLabel = "Confirm availability in 1 tap",
   ctaUrl = DEFAULT_VERIFY_UNIT_BASE_URL,
   dealId = "",
   replyTo = "deals@peycheff.com",
@@ -92,27 +92,30 @@ export function buildVisualDealEmailHtml({
     ? formatCompactEur(benchmarkEur)
     : Number.isFinite(Number(benchmarkPerSqmEur)) && Number(benchmarkPerSqmEur) > 0
       ? `${formatCompactEur(benchmarkPerSqmEur)}/m²`
-      : "Registry Ref";
+      : "Registry ref";
   const allInDisplay = formatCompactEur(allInEur);
 
-  const spreadBadge = Number.isFinite(Number(spreadPct))
-    ? `${Number(spreadPct) >= 0 ? "+" : ""}${Number(spreadPct).toFixed(1)}% vs official benchmark`
+  const numericSpread = Number(spreadPct);
+  const verdictLabel = Number.isFinite(numericSpread) && spreadPct !== null && spreadPct !== ""
+    ? numericSpread <= -2
+      ? `Fair price (${numericSpread.toFixed(1)}% vs deeds)`
+      : `${numericSpread >= 0 ? "+" : ""}${numericSpread.toFixed(1)}% vs official deeds`
     : areaSqm
       ? `${areaSqm} m² verified inquiry`
       : "Sealed principal inquiry";
 
-  // Keep editorial prose concise and free of geek bullet lists.
+  const contextTag = [String(country || "EU").toUpperCase(), areaSqm ? `${areaSqm} m²` : null]
+    .filter(Boolean)
+    .join(", ");
+
+  // Keep editorial prose concise and free of bullet lists or em-dash clutter.
   const firstCleanLine = String(subtitle || body || "")
     .split(/\r?\n/)
     .map((line) => line.replace(/^[\s•*-]+/, "").trim())
     .find((line) => line.length > 18 && !/^hello,?$|^to qualify/i.test(line) && !/^https?:\/\//i.test(line));
   const summaryLine =
     firstCleanLine ||
-    "A verified principal is reviewing this unit. Confirm availability and net floor area in one tap — buyer identity and budget remain sealed.";
-
-  const metaEyebrow = [String(country || "EU").toUpperCase(), areaSqm ? `${areaSqm} m²` : null, spreadBadge]
-    .filter(Boolean)
-    .join(" · ");
+    "A verified principal is reviewing this apartment. Confirm availability and true net area in one tap. Buyer identity and ceiling stay sealed.";
 
   return `<!doctype html>
 <html lang="en">
@@ -138,37 +141,40 @@ export function buildVisualDealEmailHtml({
       <td align="center" class="outer-pad" style="padding:28px 16px;">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#FCFBF8;border:1px solid #DFD8CC;border-radius:16px;overflow:hidden;">
           <tr>
-            <td style="background-color:#111113;padding:16px 24px;border-bottom:1px solid #242321;">
+            <td style="background-color:#111113;padding:15px 24px;border-bottom:1px solid #242321;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#F3EEE6;">PEYCHEFF REALTY</td>
-                  <td align="right" style="font-size:12px;color:#B5ACA0;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(dealId || "ARI PRINCIPAL")}</td>
+                  <td style="font-size:15px;font-weight:600;letter-spacing:-0.015em;color:#F5F2EC;">Peycheff <span style="font-weight:400;color:#B5ACA0;">Realty</span></td>
+                  <td align="right" style="font-size:12px;color:#B5ACA0;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(dealId || "Private Deal Pass")}</td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td style="background-color:#17171A;padding:0;line-height:0;">
-              <img src="${escapeHtmlAttr(resolvedOg)}" alt="${escapeHtmlAttr(title)}" width="600" height="315" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:#17171A;color:#F3EEE6;font-size:14px;">
+            <td style="background-color:#09090B;padding:0;line-height:0;">
+              <img src="${escapeHtmlAttr(resolvedOg)}" alt="${escapeHtmlAttr(title)}" width="600" height="315" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:#09090B;color:#F3EEE6;font-size:14px;">
             </td>
           </tr>
           <tr>
-            <td class="card-pad" style="padding:26px 28px 28px;">
-              <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6E665C;margin-bottom:8px;">${escapeHtmlAttr(metaEyebrow)}</div>
-              <h1 class="hero-title" style="margin:0 0 10px;font-size:24px;line-height:1.22;font-weight:600;letter-spacing:-0.02em;color:#141413;">${escapeHtmlAttr(title)}</h1>
-              <p style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#4A4640;">${escapeHtmlAttr(summaryLine)}</p>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E6E0D6;border-bottom:1px solid #E6E0D6;margin-bottom:24px;">
+            <td class="card-pad" style="padding:24px 28px 26px;">
+              <div style="margin-bottom:12px;">
+                <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#F4E8CF;border:1px solid #E3CFA5;font-size:12.5px;font-weight:600;color:#3A2C16;letter-spacing:-0.01em;">${escapeHtmlAttr(verdictLabel)}</span>
+                ${contextTag ? `<span style="display:inline-block;margin-left:8px;font-size:12.5px;color:#6E665C;">${escapeHtmlAttr(contextTag)}</span>` : ""}
+              </div>
+              <h1 class="hero-title" style="margin:0 0 10px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.025em;color:#141413;">${escapeHtmlAttr(title)}</h1>
+              <p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#4A4640;">${escapeHtmlAttr(summaryLine)}</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #E6E0D6;border-bottom:1px solid #E6E0D6;margin-bottom:22px;">
                 <tr>
-                  <td class="metric-cell" width="33.33%" valign="top" style="padding:16px 12px 16px 0;border-right:1px solid #E6E0D6;">
-                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#787066;margin-bottom:6px;">Asking</div>
+                  <td class="metric-cell" width="33.33%" valign="top" style="padding:14px 12px 14px 0;border-right:1px solid #E6E0D6;">
+                    <div style="font-size:12.5px;font-weight:500;color:#6E665C;margin-bottom:4px;">Asking</div>
                     <div style="font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#141413;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(askingDisplay)}</div>
                   </td>
-                  <td class="metric-cell" width="33.33%" valign="top" style="padding:16px 12px;border-right:1px solid #E6E0D6;">
-                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#787066;margin-bottom:6px;">Official Benchmark</div>
+                  <td class="metric-cell" width="33.33%" valign="top" style="padding:14px 12px;border-right:1px solid #E6E0D6;">
+                    <div style="font-size:12.5px;font-weight:500;color:#6E665C;margin-bottom:4px;">Official Benchmark</div>
                     <div style="font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#141413;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(benchmarkDisplay)}</div>
                   </td>
-                  <td class="metric-cell metric-cell-last" width="33.33%" valign="top" style="padding:16px 0 16px 12px;">
-                    <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#787066;margin-bottom:6px;">All-In Cash</div>
+                  <td class="metric-cell metric-cell-last" width="33.33%" valign="top" style="padding:14px 0 14px 12px;">
+                    <div style="font-size:12.5px;font-weight:500;color:#6E665C;margin-bottom:4px;">All-In Cash</div>
                     <div style="font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#141413;font-variant-numeric:tabular-nums;">${escapeHtmlAttr(allInDisplay)}</div>
                   </td>
                 </tr>
@@ -176,15 +182,15 @@ export function buildVisualDealEmailHtml({
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td align="left">
-                    <a href="${escapeHtmlAttr(resolvedCta)}" class="cta-btn" style="display:inline-block;background-color:#141413;color:#FAF8F4;text-decoration:none;font-size:15px;font-weight:600;line-height:1.2;padding:15px 24px;border-radius:10px;letter-spacing:-0.01em;">${escapeHtmlAttr(ctaLabel)}</a>
+                    <a href="${escapeHtmlAttr(resolvedCta)}" class="cta-btn" style="display:inline-block;background-color:#141413;color:#FAF8F4;text-decoration:none;font-size:15px;font-weight:600;line-height:1.2;padding:15px 24px;border-radius:999px;letter-spacing:-0.01em;">${escapeHtmlAttr(ctaLabel)}</a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td style="background-color:#F7F3EC;padding:14px 28px;border-top:1px solid #E6E0D6;font-size:12px;line-height:1.5;color:#787066;">
-              Reply directly to <span style="color:#141413;font-weight:500;">${escapeHtmlAttr(replyTo)}</span> · Private buyer ceiling &amp; identity stay sealed until mutual opt-in.
+            <td style="background-color:#F7F3EC;padding:14px 28px;border-top:1px solid #E6E0D6;font-size:12.5px;line-height:1.5;color:#6E665C;">
+              Reply directly to <span style="color:#141413;font-weight:500;">${escapeHtmlAttr(replyTo)}</span>. Private buyer ceiling and identity stay sealed until mutual opt-in.
             </td>
           </tr>
         </table>
@@ -581,7 +587,7 @@ export class OutboundEmailClient {
             allInEur: card?.allInEur ?? null,
             areaSqm: card?.areaSqm ?? null,
             spreadPct: card?.spreadPct ?? null,
-            ctaLabel: card?.ctaLabel || "Confirm availability in 1 tap →",
+            ctaLabel: card?.ctaLabel || "Confirm availability in 1 tap",
             ctaUrl: card?.ctaUrl || DEFAULT_VERIFY_UNIT_BASE_URL,
             dealId: dealId || "",
             replyTo: dealId ? `deals+${dealId}@peycheff.com` : this.fromAddress,
@@ -1027,7 +1033,7 @@ export class PrincipalCoordinator {
             benchmarkEur: deedBenchmarkEur,
             allInEur: Math.round(clearingPriceEur * 1.06),
             spreadPct: deedDeltaPct,
-            ctaLabel: "Confirm availability in 1 tap →",
+            ctaLabel: "Confirm availability in 1 tap",
             ctaUrl: `${this.verifyUnitBaseUrl}?deal_id=${encodeURIComponent(dealId)}`,
           },
           dealId,
@@ -1196,7 +1202,7 @@ export class PrincipalCoordinator {
         template_id: "principal_supply_vetting",
         subject: `${titleLabel} — Confirm availability in 1 tap`,
         og_image_url: `${DEFAULT_OG_BASE_URL}/${encodeURIComponent(corridor)}.png`,
-        cta_label: "Confirm availability in 1 tap →",
+        cta_label: "Confirm availability in 1 tap",
         body: [
           `${titleLabel} (${listingUrl})`,
           `Asking ${formatCompactEur(askingEur)} · Official Benchmark ${formatCompactEur(deedBenchmarkEurSqm)}/m² (${spreadPct >= 0 ? "+" : ""}${spreadPct}%) · All-In Cash ${formatCompactEur(landedTotalEur)}.`,
@@ -1213,7 +1219,7 @@ export class PrincipalCoordinator {
           allInEur: landedTotalEur,
           areaSqm,
           spreadPct,
-          ctaLabel: "Confirm availability in 1 tap →",
+          ctaLabel: "Confirm availability in 1 tap",
           ctaUrl: verifyUnitUrl,
           dealId,
           replyTo: `deals+${dealId}@peycheff.com`,

@@ -287,8 +287,8 @@ test("control-plane v3.0.0: POST /principal/vet-listing & OutboundEmailClient se
   assert.match(vet.pre_read_scripts.agentphone_voice.opening_sentence, /EUR 210,000/);
   assert.match(vet.pre_read_scripts.agentphone_voice.opening_sentence, /14,000/);
   assert.match(vet.pre_read_scripts.deals_email.from, /deals@peycheff\.com/);
-  assert.match(vet.pre_read_scripts.deals_email.html, /https:\/\/realty\.peycheff\.com\/og\/bg-sofia\.png/);
-  assert.match(vet.pre_read_scripts.deals_email.html, /Confirm availability in 1 tap →/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /https:\/\/realty\.peycheff\.com\/og\/eu\/bg-sofia\.png/);
+  assert.match(vet.pre_read_scripts.deals_email.html, /Confirm availability in 1 tap/);
   assert.match(vet.pre_read_scripts.deals_email.html, /Asking/);
   assert.match(vet.pre_read_scripts.deals_email.html, /Official Benchmark/);
   assert.match(vet.pre_read_scripts.deals_email.html, /All-In Cash/);
@@ -340,8 +340,8 @@ test("control-plane v3.0.0: POST /principal/vet-listing & OutboundEmailClient se
   assert.equal(sentPayloads[0].from, "deals@peycheff.com");
   assert.ok(typeof sentPayloads[0].text === "string" && sentPayloads[0].text.length > 10);
   assert.ok(typeof sentPayloads[0].html === "string" && sentPayloads[0].html.includes("<!doctype html>"));
-  assert.match(sentPayloads[0].html, /https:\/\/realty\.peycheff\.com\/og\/bg-sofia\.png/);
-  assert.match(sentPayloads[0].html, /Confirm availability in 1 tap →/);
+  assert.match(sentPayloads[0].html, /https:\/\/realty\.peycheff\.com\/og\/eu\/bg-sofia\.png/);
+  assert.match(sentPayloads[0].html, /Confirm availability in 1 tap/);
   assert.equal(buildVisualDealEmailHtml({ title: "Smoke" }).includes("<ul>"), false, "Visual email must not have geek bullet lists");
 });
 
