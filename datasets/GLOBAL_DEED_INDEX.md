@@ -32,7 +32,7 @@ The [Eurostat series](https://ec.europa.eu/eurostat/api/dissemination/statistics
 | Source | Observation | Read |
 |---|---|---|
 | [DGFiP Geo-DVF Open Deed CSV Index](https://files.data.gouv.fr/geo-dvf/latest/csv/) | Release directory, 2025 | Received |
-| [HM Land Registry Price Paid Data (PPD)](https://landregistry.data.gov.uk/app/root/doc/ppd) | Availability only | Unavailable |
+| [HM Land Registry Price Paid Data (PPD)](https://landregistry.data.gov.uk/app/root/doc/ppd) | Availability only | Received |
 | [INE Spain House Price Index (IPV, table 25171)](https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/25171?nult=2) | Price index, 2025 | Received |
 | [Spain MIVAU Appraised Housing Value (Valor Tasado Libre, VDP006_01)](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv) | Bank appraisals, 2026-Q2 | Received |
 | [Statistics Netherlands CBS StatLine (83625ENG, Existing Own Homes)](https://opendata.cbs.nl/ODataApi/odata/83625ENG/TypedDataSet) | Registered mean home prices, 2025 | Received |
@@ -60,16 +60,16 @@ A response to an HTTP HEAD request only describes access to the named endpoint.
 
 | Source | Result |
 |---|---|
-| [Agenzia delle Entrate OMI Quotazioni](https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari) | No response |
-| [Dubai Land Department (DLD) Open Data](https://dubailand.gov.ae/en/open-data/real-estate-data/) | No response |
-| [FHFA House Price Index Master CSV](https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv) | No response |
-| [HM Land Registry Price Paid Data (PPD)](https://landregistry.data.gov.uk/app/root/doc/ppd) | No response |
-| [Croatia OSS Land Registry (Uredjena Zemlja)](https://oss.uredjenazemlja.hr/) | No response |
-| [NSI Housing Price Index](https://www.nsi.bg/en/statistical-data/99) | No response |
-| [AGKK Cadastre (KAIS)](https://kais.cadastre.bg/) | No response |
-| [Bank of Greece Residential Index](https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices) | No response |
-| [GURS ETN / e-Prostor](https://www.e-prostor.gov.si/) | No response |
-| [RGZ Republic Geodetic Authority](https://www.rgz.gov.rs/) | No response |
+| [Agenzia delle Entrate OMI Quotazioni](https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari) | 200 |
+| [Dubai Land Department (DLD) Open Data](https://dubailand.gov.ae/en/open-data/real-estate-data/) | 200 |
+| [FHFA House Price Index Master CSV](https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv) | 200 |
+| [HM Land Registry Price Paid Data (PPD)](https://landregistry.data.gov.uk/app/root/doc/ppd) | 200 |
+| [Croatia OSS Land Registry (Uredjena Zemlja)](https://oss.uredjenazemlja.hr/) | 200 |
+| [NSI Housing Price Index](https://www.nsi.bg/en/statistical-data/99) | 429 |
+| [AGKK Cadastre (KAIS)](https://kais.cadastre.bg/) | 200 |
+| [Bank of Greece Residential Index](https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices) | 403 |
+| [GURS ETN / e-Prostor](https://www.e-prostor.gov.si/) | 200 |
+| [RGZ Republic Geodetic Authority](https://www.rgz.gov.rs/) | 200 |
 | [AKN Cadastre OSSP](https://ossp.katastar.gov.mk/) | No response |
 
 Core SHA-256 `024a6353faf1626961d7d9a69590cf1e54aaefab7886219beabcd74b4fb9404c`. See the JSON for coverage and provenance.
