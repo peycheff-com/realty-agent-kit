@@ -11,6 +11,8 @@
  * and gates any outbound Cloudflare Email Service behind `OUTBOUND_ENABLED=false`.
  */
 
+import { OPT_OUT_RE } from "../control-plane/opt-out.mjs";
+
 const MAX_RAW_EMAIL_BYTES = 2 * 1024 * 1024;
 const MAX_MIME_DEPTH = 4;
 const USER_AGENT = "realty-agent-kit-deal-inbox/3.0";
@@ -181,6 +183,8 @@ export function parseBrokerEmail(rawMime, metadata = {}) {
   return {
     briefSlug: extractBriefSlug(toHeader),
     from: decodeMimeWords(fromHeader),
+    // `from` prefers the envelope, which can be a bounce address; a reply names its author here.
+    headerFrom: decodeMimeWords(topHeaders.from || ""),
     to: decodeMimeWords(toHeader),
     subject,
     date: topHeaders.date || null,
@@ -575,6 +579,15 @@ export async function signBrokerReceipt(receiptBody, hmacSecret) {
   };
 }
 
+// The same fingerprint the outbound gate compares, so the address itself never leaves the worker.
+async function addressFingerprints(...headers) {
+  const addresses = headers.flatMap((value) => String(value || "").match(/[^\s<>,;"()]+@[^\s<>,;"()]+\.[a-z]{2,}/gi) || []);
+  const digests = await Promise.all(
+    addresses.map((address) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(address.toLowerCase())))
+  );
+  return [...new Set(digests.map((digest) => toHex(digest).slice(0, 16)))];
+}
+
 export function canSendOutboundEmail(env) {
   return String(env?.OUTBOUND_ENABLED || "false").trim().toLowerCase() === "true" && Boolean(env?.SEND_EMAIL);
 }
@@ -647,6 +660,9 @@ export default {
       receipt: signedReceipt,
       outbound_enabled: canSendOutboundEmail(env),
     };
+    if (OPT_OUT_RE.test(`${parsed.subject}\n${parsed.textBody}`)) {
+      payload.opt_out_hashes = await addressFingerprints(parsed.headerFrom, message.from);
+    }
 
     const tasks = [];
 
@@ -681,6 +697,11 @@ export default {
           method: "POST",
           headers,
           body: JSON.stringify(payload),
+        }).then((response) => {
+          // There is no retry queue: the archived copy is how an unrecorded stop gets replayed.
+          if (!response.ok && payload.opt_out_hashes) {
+            console.error(JSON.stringify({ event: "opt_out_not_recorded", receipt_id: receiptId, status: response.status }));
+          }
         })
       );
     }

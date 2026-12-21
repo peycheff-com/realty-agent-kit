@@ -191,11 +191,14 @@ services:
       OUTBOUND_ALLOWED_RECIPIENTS: "${OUTBOUND_ALLOWED_RECIPIENTS:-}"
       OUTBOUND_APPROVAL_SECRET: "${OUTBOUND_APPROVAL_SECRET:-}"
       OUTBOUND_AUDIT_LOG_PATH: "/tmp/outbound-audit.jsonl"
+      OUTBOUND_STATE_PATH: "/app/state/outbound-state.json"
       AGENTPHONE_API_KEY: "${AGENTPHONE_API_KEY:-}"
       AGENTPHONE_ACCOUNT_ID: "${AGENTPHONE_ACCOUNT_ID:-}"
       AGENTPHONE_AGENT_ID: "${AGENTPHONE_AGENT_ID:-}"
       AGENTPHONE_NUMBER_ID: "${AGENTPHONE_NUMBER_ID:-}"
       AGENTPHONE_PHONE_NUMBER: "${AGENTPHONE_PHONE_NUMBER:-}"
+    volumes:
+      - control-plane-state:/app/state
     read_only: true
     tmpfs:
       - /tmp:size=32m
@@ -397,3 +400,4 @@ volumes:
   qdrant-data:
   searxng-cache:
   changedetection-data:
+  control-plane-state:
