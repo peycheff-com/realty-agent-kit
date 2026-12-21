@@ -81,7 +81,7 @@ node mcp-bridge/bin/balkan-realty-mcp.mjs
 ### 3. Install the agent skill
 
 ```bash
-npx skills add peycheff-com/balkan-realty-agent-kit
+npx skills add peycheff-com/realty-agent-kit
 ```
 
 ### 4. Load the Chrome MV3 extension
