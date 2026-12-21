@@ -1446,6 +1446,9 @@ export function createControlPlaneHandler(options = {}) {
     const pathname = url.pathname;
 
     if (method === "GET" && pathname === "/healthz") {
+      if (!verifySecret(req.headers, sharedSecret)) {
+        return sendJson(res, 200, { ok: true, service: "realty-control-plane", version: CONTROL_PLANE_VERSION });
+      }
       const deep = url.searchParams.get("deep") === "1";
       const deps = {};
       if (deep) {
@@ -1480,6 +1483,9 @@ export function createControlPlaneHandler(options = {}) {
     }
 
     if (method === "GET" && pathname === "/duplicates/public") {
+      if (!verifySecret(req.headers, sharedSecret)) {
+        return sendJson(res, 401, { ok: false, error: "Unauthorized" });
+      }
       const limit = Math.max(1, Math.min(25, Number(url.searchParams.get("limit") || 10)));
       const items = recentDuplicates.slice(-limit).reverse().map((r) => ({
         id: r.id,

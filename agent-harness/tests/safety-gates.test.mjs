@@ -152,3 +152,21 @@ test("AgentPhone webhooks are refused until a signing secret is set, and must ca
   assert.equal(res.status, 200);
   assert.equal((await decisionFor(signed, secret, sms)).reason, "recipient_opted_out");
 });
+
+test("anonymous callers learn only that the control plane is up", async (t) => {
+  const secret = randomUUID();
+  const origin = await controlPlane(t, autopilotEnv(secret, stateFile(t)));
+  for (const path of ["/healthz", "/healthz?deep=1"]) {
+    const res = await fetch(origin + path);
+    assert.equal(res.status, 200);
+    assert.deepEqual(Object.keys(await res.json()).sort(), ["ok", "service", "version"]);
+  }
+  const wrong = await fetch(`${origin}/healthz`, { headers: { authorization: "Bearer wrong" } });
+  assert.deepEqual(Object.keys(await wrong.json()).sort(), ["ok", "service", "version"]);
+  assert.equal((await fetch(`${origin}/duplicates/public`)).status, 401);
+
+  const auth = { headers: { authorization: `Bearer ${secret}` } };
+  const detail = await (await fetch(`${origin}/healthz`, auth)).json();
+  assert.equal(detail.outbound_policy.mode, "autopilot");
+  assert.equal((await fetch(`${origin}/duplicates/public`, auth)).status, 200);
+});
