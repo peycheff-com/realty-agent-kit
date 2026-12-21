@@ -1,6 +1,6 @@
 ---
 name: peycheff-realty-principal
-description: Use when a buyer, seller, or real estate operator asks to submit an off-market Principal brief to Ari, inspect a Building Ledger, generate a shareable Negotiation Action Replay card, or audit a residential property listing across European and global portals via Peycheff Realty MCP.
+description: Use when a buyer, seller, or real estate operator asks to submit an off-market Principal brief to Ari, inspect a Building Ledger, generate a shareable Negotiation Action Replay card, or audit a residential property listing across 33 European countries and 52 portals via Peycheff Realty MCP.
 ---
 
 # Peycheff Realty Principal & Property Audit
@@ -40,7 +40,7 @@ npx -y @peycheff/realty-mcp
 | `submit_principal_brief` | Register a blind off-market buyer or seller brief with Ari and receive a private `/p/<token>` receipt. | Requires explicit user confirmation (`principalRequested: true`). Keep `/p/<token>` private. |
 | `mint_verified_broker_brief` | Mint an expiring 168-hour broker verification invitation (`/b/<token>`) and private buyer receipt (`/r/<token>`). | Requires explicit buyer confirmation (`buyerRequested: true`). Share only `portalInquiryMessage`. |
 | `execute_realty_audit` | Compare corridors by budget, read notary benchmarks, audit closing costs, or run local listing text checks. | Read-only public facts. |
-| `search_realty_capabilities` | List supported countries (16 packs), portals (35+), registries, and closing-cost rules. | Local read-only lookup. |
+| `search_realty_capabilities` | List supported countries (33 European countries + global packs), portals (52+), 25 native cadastre registries, and closing-cost rules. | Local read-only lookup. |
 | `audit_physical_risk` | Read EFEHR reference-rock ground motion at a public city anchor. | Local read-only lookup; does not replace a site engineer. |
 
 ## Workflow
@@ -56,6 +56,12 @@ npx -y @peycheff/realty-mcp
    - Strip personal emails, phone numbers, and identity numbers from `notes`.
    - Call `submit_principal_brief` with `principalRequested: true`.
    - Return the private `/p/<token>` receipt URL directly to the user and note that counterparty contact happens only after mutual opt-in.
+
+## Pan-European Coverage (v3.0.0)
+
+- **33 European Countries**: EU-27 (`AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK`) plus `GB, CH, NO, RS, MK, ME`.
+- **52 Portals**: Full browser HUD and zero-slash natural chat intake across 52 European & global listing portals.
+- **25 Native Languages & Cadastre Registries**: Automated verification across `Act 16`, `HTK`, `Nota Simple`, `DPE`, `Grundbuch`, `Caderneta Predial`, `Visura Catastale`, `Kadaster`, `Księga Wieczysta`, `List vlastnictví`, `List vlastníctva`, `Tulajdoni lap`, `Extras de Carte Funciară`, `Vlasnički list`, `Lantmäteriet`, `Tingbog`, `Folio/BER`, `Kinnistusraamat`, `Lainhuutotodistus`, `Registrų centras`, `Zemesgrāmata`, `Grunnboksutskrift`, `HM Land Registry`, `Zemljiška knjiga`, `uknjiženo`, `Imoten list`, and `List nepokretnosti`.
 
 ## Safety Boundaries
 

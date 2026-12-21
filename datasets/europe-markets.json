@@ -1,0 +1,702 @@
+{
+  "version": "3.0.0",
+  "scope": "EU-27 + GB, CH, NO, RS, MK, ME",
+  "countryCount": 33,
+  "languageCount": 25,
+  "portalCount": 52,
+  "markets": [
+    {
+      "iso2": "AT",
+      "name": "Austria",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "de",
+      "languages": ["de"],
+      "phonePrefix": "+43",
+      "corridors": ["at-vienna", "at-graz", "at-salzburg"],
+      "portals": ["immobilienscout24.at", "willhaben.at"],
+      "cadastre": {
+        "registry": "Grundbuch (Justiz)",
+        "primaryDocument": "Grundbuchauszug",
+        "signalId": "grundbuch",
+        "legalChecks": [
+          "Confirm clean Grundbuchauszug (A/B/C-Blatt) free of Pfandrechte or Vorkaufsrechte.",
+          "Confirm Nutzwertgutachten, WEG Reparaturrücklage balance, and monthly Betriebskosten.",
+          "Confirm net usable m² (Nutzfläche) and Maklerprovision compliance under Bestellerprinzip."
+        ]
+      }
+    },
+    {
+      "iso2": "BE",
+      "name": "Belgium",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "nl",
+      "languages": ["nl", "fr", "de"],
+      "phonePrefix": "+32",
+      "corridors": ["be-brussels", "be-antwerp", "be-ghent"],
+      "portals": ["immoweb.be"],
+      "cadastre": {
+        "registry": "Algemene Administratie van de Patrimoniumdocumentatie (CadGIS)",
+        "primaryDocument": "Kadastraal uittreksel / Extrait cadastral",
+        "signalId": "kadastraal_uittreksel",
+        "legalChecks": [
+          "Confirm Kadastraal uittreksel / Extrait cadastral and kadastraal inkomen (KI / revenu cadastral).",
+          "Confirm valid EPC / PEB energy certificate, electrical inspection (AREI/RGIE), and soil certificate (bodemattest).",
+          "Confirm net interior m² and co-ownership syndicus reserve fund and upcoming extraordinary works."
+        ]
+      }
+    },
+    {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "bg",
+      "languages": ["bg"],
+      "phonePrefix": "+359",
+      "corridors": ["bg-sofia", "bg-sandanski", "bg-plovdiv", "bg-varna", "bg-burgas", "bg-bansko"],
+      "portals": ["imot.bg", "alo.bg", "homes.bg"],
+      "cadastre": {
+        "registry": "Агенция по вписванията / АГКК (Кадастър)",
+        "primaryDocument": "Act 16 (Разрешение за ползване)",
+        "signalId": "act_16",
+        "legalChecks": [
+          "Confirm Act 16 (Разрешение за ползване) is issued. If Act 14 or Act 15 only, record exact completion stage.",
+          "Confirm net built-up area vs gross area with common parts (общи части).",
+          "Confirm whether buyer-side commission is charged and whether the seller has a clean encumbrance certificate (Удостоверение за тежести)."
+        ]
+      }
+    },
+    {
+      "iso2": "CH",
+      "name": "Switzerland",
+      "euMember": false,
+      "currency": "CHF",
+      "primaryLanguage": "de",
+      "languages": ["de", "fr", "it"],
+      "phonePrefix": "+41",
+      "corridors": ["ch-zurich", "ch-geneva", "ch-basel"],
+      "portals": ["homegate.ch"],
+      "cadastre": {
+        "registry": "Grundbuchamt / Registre foncier",
+        "primaryDocument": "Grundbuchauszug / Extrait du registre foncier",
+        "signalId": "grundbuch",
+        "legalChecks": [
+          "Confirm current cantonal Grundbuchauszug / Extrait du registre foncier free of Schuldbriefe or Dienstbarkeiten.",
+          "Confirm Lex Koller eligibility for non-resident buyers and Stockwerkeigentum (PPE) Erneuerungsfonds balance.",
+          "Confirm net living area (Nettowohnfläche / surface habitable nette) and GEAK/CECB energy certificate."
+        ]
+      }
+    },
+    {
+      "iso2": "CY",
+      "name": "Cyprus",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "el",
+      "languages": ["el", "en"],
+      "phonePrefix": "+357",
+      "corridors": ["cy-limassol", "cy-nicosia", "cy-paphos"],
+      "portals": ["bazaraki.com"],
+      "cadastre": {
+        "registry": "Department of Lands and Surveys (DLS)",
+        "primaryDocument": "Title Deed (Τίτλος Ιδιοκτησίας)",
+        "signalId": "cy_title_deed",
+        "legalChecks": [
+          "Confirm separate Title Deed (Τίτλος Ιδιοκτησίας) is issued and free of developer mortgages or memos at DLS.",
+          "Confirm Final Approval Certificate and planning/building permits match built area.",
+          "Confirm VAT status (5% reduced vs 19% standard vs resale transfer fee) and net covered internal m²."
+        ]
+      }
+    },
+    {
+      "iso2": "CZ",
+      "name": "Czechia",
+      "euMember": true,
+      "currency": "CZK",
+      "primaryLanguage": "cs",
+      "languages": ["cs"],
+      "phonePrefix": "+420",
+      "corridors": ["cz-prague", "cz-brno"],
+      "portals": ["sreality.cz"],
+      "cadastre": {
+        "registry": "Katastr nemovitostí (ČÚZK)",
+        "primaryDocument": "List vlastnictví (LV)",
+        "signalId": "list_vlastnictvi",
+        "legalChecks": [
+          "Confirm fresh List vlastnictví (LV) from ČÚZK free of zástavní právo (liens), věcné břemeno, or exekuce.",
+          "Confirm osobní vlastnictví (OV) vs družstevní vlastnictví (cooperative) and SVJ fond oprav balance.",
+          "Confirm PENB energy label and net floor area (podlahová plocha) excluding balcony/cellar."
+        ]
+      }
+    },
+    {
+      "iso2": "DE",
+      "name": "Germany",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "de",
+      "languages": ["de"],
+      "phonePrefix": "+49",
+      "corridors": ["de-berlin", "de-munich", "de-frankfurt"],
+      "portals": ["immobilienscout24.de", "immowelt.de"],
+      "cadastre": {
+        "registry": "Grundbuchamt",
+        "primaryDocument": "Grundbuchauszug",
+        "signalId": "grundbuch",
+        "legalChecks": [
+          "Confirm current Grundbuchauszug (Abteilung II easements & Abteilung III mortgages) is clean.",
+          "Confirm Teilungserklärung, last three WEG Eigentümerversammlung Protokolle, Hausgeld, and Instandhaltungsrücklage.",
+          "Confirm WoFlV net living area, Energieausweis, and Maklerprovision split under the 50/50 statutory cap."
+        ]
+      }
+    },
+    {
+      "iso2": "DK",
+      "name": "Denmark",
+      "euMember": true,
+      "currency": "DKK",
+      "primaryLanguage": "da",
+      "languages": ["da"],
+      "phonePrefix": "+45",
+      "corridors": ["dk-copenhagen", "dk-aarhus"],
+      "portals": ["boligsiden.dk"],
+      "cadastre": {
+        "registry": "Tinglysningsretten (Tingbogen)",
+        "primaryDocument": "Tingbogsattest (Tingbog)",
+        "signalId": "tingbog",
+        "legalChecks": [
+          "Confirm Tingbogsattest (Tingbog) free of pantehæftelser or restrictive servitutter and check BBR-meddelelse accuracy.",
+          "Confirm ejerlejlighed vs andelsbolig ownership, ejerforening financials, and Tilstandsrapport / Energimærke.",
+          "Confirm residency rule compliance (bopælspligt) and net interior area vs BBR bruttoareal."
+        ]
+      }
+    },
+    {
+      "iso2": "EE",
+      "name": "Estonia",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "et",
+      "languages": ["et"],
+      "phonePrefix": "+372",
+      "corridors": ["ee-tallinn", "ee-tartu"],
+      "portals": ["kv.ee"],
+      "cadastre": {
+        "registry": "Kinnistusraamat (Centre of Registers and Information Systems)",
+        "primaryDocument": "Kinnistusraamat extract",
+        "signalId": "kinnistusraamat",
+        "legalChecks": [
+          "Confirm clean Kinnistusraamat (Land Register) extract free of hüpoteek (mortgages) or märked.",
+          "Confirm kasutusluba (use permit) in Ehitisregister (EHR) matches the actual layout.",
+          "Confirm korteriühistu (apartment association) loan obligations, utility arrears, and net heated area."
+        ]
+      }
+    },
+    {
+      "iso2": "ES",
+      "name": "Spain",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "es",
+      "languages": ["es"],
+      "phonePrefix": "+34",
+      "corridors": ["es-madrid", "es-barcelona", "es-valencia", "es-malaga"],
+      "portals": ["idealista.com", "fotocasa.es"],
+      "cadastre": {
+        "registry": "Registro de la Propiedad / Catastro",
+        "primaryDocument": "Nota Simple Informativa",
+        "signalId": "nota_simple",
+        "legalChecks": [
+          "Confirm a fresh Nota Simple Informativa from Registro de la Propiedad free of cargas or embargos.",
+          "Confirm Cédula de Habitabilidad / ITE inspection status and zero comunidad de propietarios arrears.",
+          "Confirm registered escritura m² vs Catastro m² and exact ITP/AJD transfer tax exposure."
+        ]
+      }
+    },
+    {
+      "iso2": "FI",
+      "name": "Finland",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "fi",
+      "languages": ["fi", "sv"],
+      "phonePrefix": "+358",
+      "corridors": ["fi-helsinki", "fi-tampere"],
+      "portals": ["etuovi.com"],
+      "cadastre": {
+        "registry": "Maanmittauslaitos (National Land Survey)",
+        "primaryDocument": "Lainhuutotodistus / Isännöitsijäntodistus",
+        "signalId": "lainhuutotodistus",
+        "legalChecks": [
+          "Confirm Lainhuutotodistus / Rasitustodistus or Asunto-osakeyhtiö Isännöitsijäntodistus and yhtiölaina (housing company debt share).",
+          "Confirm 5-year maintenance plan (PTS), upcoming putkiremontti (pipe renovation), and own vs leased plot (omalla tontilla vs vuokratontti).",
+          "Confirm velaton hinta (debt-free price), hoitovastike, and official net area (huoneistoala)."
+        ]
+      }
+    },
+    {
+      "iso2": "FR",
+      "name": "France",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "fr",
+      "languages": ["fr"],
+      "phonePrefix": "+33",
+      "corridors": ["fr-paris", "fr-lyon", "fr-nice"],
+      "portals": ["seloger.com", "leboncoin.fr", "bienici.com"],
+      "cadastre": {
+        "registry": "Service de la Publicité Foncière / DVF",
+        "primaryDocument": "DPE / DDT / Loi Carrez",
+        "signalId": "dpe",
+        "legalChecks": [
+          "Confirm complete DDT (Dossier de Diagnostic Technique) including DPE class — flag class F or G passoire thermique.",
+          "Confirm certified Loi Carrez net floor area and Loi ALUR copropriété pre-état daté.",
+          "Confirm whether agency fees (honoraires) are charge vendeur or charge acquéreur and recent PV d'assemblée générale."
+        ]
+      }
+    },
+    {
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "euMember": false,
+      "currency": "GBP",
+      "primaryLanguage": "en",
+      "languages": ["en"],
+      "phonePrefix": "+44",
+      "corridors": ["gb-london", "gb-manchester", "gb-edinburgh"],
+      "portals": ["rightmove.co.uk", "zoopla.co.uk", "onthemarket.com"],
+      "cadastre": {
+        "registry": "HM Land Registry",
+        "primaryDocument": "HM Land Registry Title Register",
+        "signalId": "hm_land_registry",
+        "legalChecks": [
+          "Confirm HM Land Registry title register and freehold vs leasehold status (remaining lease years, ground rent, service charge).",
+          "Confirm Section 20 major works notices, EPC rating, and EWS1 cladding certificate where applicable.",
+          "Confirm RICS GIA/NIA floor area and whether chain-free completion is available."
+        ]
+      }
+    },
+    {
+      "iso2": "GR",
+      "name": "Greece",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "el",
+      "languages": ["el"],
+      "phonePrefix": "+30",
+      "corridors": ["gr-thessaloniki", "gr-kavala", "gr-halkidiki", "gr-athens"],
+      "portals": ["spitogatos.gr", "xe.gr"],
+      "cadastre": {
+        "registry": "Ελληνικό Κτηματολόγιο (Hellenic Cadastre)",
+        "primaryDocument": "HTK (ΗΤΚ / Electronic Building ID)",
+        "signalId": "htk",
+        "legalChecks": [
+          "Confirm Electronic Building ID (HTK / ΗΤΚ) is ready for deed transfer.",
+          "Confirm whether any arbitrary square meters (αυθαίρετα) remain unregularized.",
+          "Confirm exact net interior m² and municipal/transfer tax readiness."
+        ]
+      }
+    },
+    {
+      "iso2": "HR",
+      "name": "Croatia",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "hr",
+      "languages": ["hr"],
+      "phonePrefix": "+385",
+      "corridors": ["hr-zagreb", "hr-split", "hr-dubrovnik"],
+      "portals": ["njuskalo.hr"],
+      "cadastre": {
+        "registry": "Zemljišne knjige & Katastar (OSS)",
+        "primaryDocument": "Vlasnički list (Zemljišnoknjižni izvadak)",
+        "signalId": "vlasnicki_list",
+        "legalChecks": [
+          "Confirm clean Vlasnički list / Zemljišnoknjižni izvadak (ZK uložak / e-Izvadak) aligned with Katastar records.",
+          "Confirm Uporabna dozvola (occupancy permit) and completed etažiranje (condominium subdivision).",
+          "Confirm energetski certifikat, net interior m², and whether buyer-side agency commission is charged."
+        ]
+      }
+    },
+    {
+      "iso2": "HU",
+      "name": "Hungary",
+      "euMember": true,
+      "currency": "HUF",
+      "primaryLanguage": "hu",
+      "languages": ["hu"],
+      "phonePrefix": "+36",
+      "corridors": ["hu-budapest", "hu-debrecen"],
+      "portals": ["ingatlan.com"],
+      "cadastre": {
+        "registry": "Földhivatal (TakarNet)",
+        "primaryDocument": "Tulajdoni lap",
+        "signalId": "tulajdoni_lap",
+        "legalChecks": [
+          "Confirm fresh Tulajdoni lap (Parts I–III) free of jelzálogjog (mortgages), végrehajtási jog, or haszonélvezeti jog.",
+          "Confirm társasházi alapító okirat, közös költség (common charges), and Energetikai tanúsítvány.",
+          "Confirm net floor area (nettó alapterület) and 4% visszterhes vagyonátruházási illeték (transfer duty)."
+        ]
+      }
+    },
+    {
+      "iso2": "IE",
+      "name": "Ireland",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "en",
+      "languages": ["en"],
+      "phonePrefix": "+353",
+      "corridors": ["ie-dublin", "ie-cork"],
+      "portals": ["daft.ie"],
+      "cadastre": {
+        "registry": "Tailte Éireann (Land Registry)",
+        "primaryDocument": "Land Registry Folio / BER",
+        "signalId": "ie_folio_ber",
+        "legalChecks": [
+          "Confirm Tailte Éireann Land Registry Folio and freehold vs long leasehold status free of burdens.",
+          "Confirm valid BER energy rating, OMC management company accounts, sinking fund, and MUD Act compliance.",
+          "Confirm planning compliance certificate, LPT clearance, and net internal floor area."
+        ]
+      }
+    },
+    {
+      "iso2": "IT",
+      "name": "Italy",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "it",
+      "languages": ["it"],
+      "phonePrefix": "+39",
+      "corridors": ["it-milan", "it-rome", "it-florence"],
+      "portals": ["idealista.it", "immobiliare.it", "casa.it"],
+      "cadastre": {
+        "registry": "Agenzia delle Entrate (Catasto / Conservatoria)",
+        "primaryDocument": "Visura Catastale",
+        "signalId": "visura_catastale",
+        "legalChecks": [
+          "Confirm Visura Catastale, Atto di Provenienza, and full conformità urbanistica e catastale (no abusivismo edilizio).",
+          "Confirm valid APE energy certificate and recent assemblea condominiale minutes for extraordinary works.",
+          "Confirm net walkable area (superficie calpestabile) vs commercial m² and imposta di registro basis."
+        ]
+      }
+    },
+    {
+      "iso2": "LT",
+      "name": "Lithuania",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "lt",
+      "languages": ["lt"],
+      "phonePrefix": "+370",
+      "corridors": ["lt-vilnius", "lt-kaunas"],
+      "portals": ["aruodas.lt"],
+      "cadastre": {
+        "registry": "Registrų centras (Nekilnojamojo turto registras)",
+        "primaryDocument": "Registrų centras extract (NTR išrašas)",
+        "signalId": "registru_centras",
+        "legalChecks": [
+          "Confirm fresh Registrų centras (NTR) extract verifying 100% baigtumas (completion) and residential paskirtis (not poilsio/komercinė).",
+          "Confirm absence of hipoteka, areštas, or servitutai on the unit and land share.",
+          "Confirm energy performance certificate and exact kadastrinė byla net area."
+        ]
+      }
+    },
+    {
+      "iso2": "LU",
+      "name": "Luxembourg",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "fr",
+      "languages": ["fr", "de"],
+      "phonePrefix": "+352",
+      "corridors": ["lu-luxembourg"],
+      "portals": ["athome.lu"],
+      "cadastre": {
+        "registry": "Administration du Cadastre et de la Topographie (ACT)",
+        "primaryDocument": "Extrait cadastral (ACT)",
+        "signalId": "extrait_cadastral_lu",
+        "legalChecks": [
+          "Confirm Extrait cadastral (ACT) and certificat hypothécaire free of inscriptions or privileges.",
+          "Confirm valid Passeport énergétique (CPE) and copropriété procès-verbaux for voted travaux.",
+          "Confirm surface habitable nette, droit d'enregistrement (7% / Bëllegen Akt), and agency fee split."
+        ]
+      }
+    },
+    {
+      "iso2": "LV",
+      "name": "Latvia",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "lv",
+      "languages": ["lv"],
+      "phonePrefix": "+371",
+      "corridors": ["lv-riga", "lv-jurmala"],
+      "portals": ["ss.lv"],
+      "cadastre": {
+        "registry": "Valsts vienotā datorizētā zemesgrāmata",
+        "primaryDocument": "Zemesgrāmatas apliecība (Zemesgrāmata)",
+        "signalId": "zemesgramata",
+        "legalChecks": [
+          "Confirm clean Zemesgrāmata (Land Register) extract free of hipotēka, aizlieguma atzīmes, or unapproved pārbūve.",
+          "Confirm whether land under the building is owned (īpašumā) or subject to statutory land use fee (likumiskā lietošanas maksa).",
+          "Confirm kadastrālās uzmērīšanas lieta net area and zero utility/management arrears."
+        ]
+      }
+    },
+    {
+      "iso2": "ME",
+      "name": "Montenegro",
+      "euMember": false,
+      "currency": "EUR",
+      "primaryLanguage": "sr",
+      "languages": ["sr"],
+      "phonePrefix": "+382",
+      "corridors": ["me-podgorica", "me-budva", "me-kotor"],
+      "portals": ["realitica.com"],
+      "cadastre": {
+        "registry": "Uprava za nekretnine / eKatastar CG",
+        "primaryDocument": "List nepokretnosti (LN)",
+        "signalId": "list_nepokretnosti",
+        "legalChecks": [
+          "Confirm fresh List nepokretnosti (LN) from Uprava za nekretnine with 1/1 ownership and clean G-list (no tereti i ograničenja).",
+          "Confirm absence of 'bez dozvole' / 'prekoračenje dozvole' annotations and verify upotrebna dozvola.",
+          "Confirm net registered area in LN vs advertised m² and progressive transfer tax (porez na promet nepokretnosti)."
+        ]
+      }
+    },
+    {
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "euMember": false,
+      "currency": "MKD",
+      "primaryLanguage": "mk",
+      "languages": ["mk"],
+      "phonePrefix": "+389",
+      "corridors": ["mk-skopje", "mk-ohrid"],
+      "portals": ["pazar3.mk", "reklama5.mk"],
+      "cadastre": {
+        "registry": "Агенција за катастар на недвижности (АКН)",
+        "primaryDocument": "Imoten list (Имотен лист)",
+        "signalId": "imoten_list",
+        "legalChecks": [
+          "Confirm fresh AKN Imoten list (Имотен лист) matching the seller and exact m².",
+          "Confirm absence of mortgages or encumbrances (товарен лист).",
+          "Confirm total closing fees and whether the unit is immediately transferable."
+        ]
+      }
+    },
+    {
+      "iso2": "MT",
+      "name": "Malta",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "en",
+      "languages": ["en", "mt"],
+      "phonePrefix": "+356",
+      "corridors": ["mt-valletta", "mt-sliema"],
+      "portals": ["propertymarket.com.mt"],
+      "cadastre": {
+        "registry": "Public Registry & Land Registry Malta",
+        "primaryDocument": "Land Registry Certificate / Public Registry Search",
+        "signalId": "mt_land_registry",
+        "legalChecks": [
+          "Confirm clean Public Registry / Land Registry searches and freehold vs emphyteusis (cens / ground rent) terms.",
+          "Confirm Planning Authority (PA) compliance certificate and whether AIP permit or SDA exemption applies.",
+          "Confirm EPC certificate, internal vs external m², and stamp duty (5%) schedule."
+        ]
+      }
+    },
+    {
+      "iso2": "NL",
+      "name": "Netherlands",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "nl",
+      "languages": ["nl"],
+      "phonePrefix": "+31",
+      "corridors": ["nl-amsterdam", "nl-rotterdam", "nl-utrecht"],
+      "portals": ["funda.nl"],
+      "cadastre": {
+        "registry": "Kadaster",
+        "primaryDocument": "Kadaster eigendomsinformatie",
+        "signalId": "kadaster",
+        "legalChecks": [
+          "Confirm Kadaster eigendomsinformatie and whether the property is eigen grond or erfpacht (ground lease canon/afkoop).",
+          "Confirm active VvE status, MJOP (multi-year maintenance plan), and reserve fund adequacy.",
+          "Confirm NEN 2580 measured usable floor area, official energielabel, and foundation/asbestos disclosures."
+        ]
+      }
+    },
+    {
+      "iso2": "NO",
+      "name": "Norway",
+      "euMember": false,
+      "currency": "NOK",
+      "primaryLanguage": "no",
+      "languages": ["no"],
+      "phonePrefix": "+47",
+      "corridors": ["no-oslo", "no-bergen"],
+      "portals": ["finn.no"],
+      "cadastre": {
+        "registry": "Kartverket (Grunnboken)",
+        "primaryDocument": "Grunnboksutskrift",
+        "signalId": "grunnboksutskrift",
+        "legalChecks": [
+          "Confirm Grunnboksutskrift from Kartverket free of pengeheftelser and verify selveier vs borettslag (fellesgjeld).",
+          "Confirm NS 3600 Tilstandsrapport (TG2/TG3 items) and egenerklæringsskjema.",
+          "Confirm BRA-i (internal usable area), felleskostnader, and 2.5% dokumentavgift (selveier) vs exempt (borettslag)."
+        ]
+      }
+    },
+    {
+      "iso2": "PL",
+      "name": "Poland",
+      "euMember": true,
+      "currency": "PLN",
+      "primaryLanguage": "pl",
+      "languages": ["pl"],
+      "phonePrefix": "+48",
+      "corridors": ["pl-warsaw", "pl-krakow", "pl-gdansk"],
+      "portals": ["otodom.pl"],
+      "cadastre": {
+        "registry": "Elektroniczne Księgi Wieczyste (EKW)",
+        "primaryDocument": "Księga Wieczysta (KW)",
+        "signalId": "ksiega_wieczysta",
+        "legalChecks": [
+          "Confirm Księga Wieczysta (KW sections II-IV) for clean ownership, claims, and absence of hipoteka.",
+          "Confirm pełna własność vs spółdzielcze własnościowe status, monthly czynsz, and fundusz remontowy.",
+          "Confirm net usable area (powierzchnia użytkowa) vs advertised m² and świadectwo charakterystyki energetycznej."
+        ]
+      }
+    },
+    {
+      "iso2": "PT",
+      "name": "Portugal",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "pt",
+      "languages": ["pt"],
+      "phonePrefix": "+351",
+      "corridors": ["pt-lisbon", "pt-porto", "pt-faro"],
+      "portals": ["idealista.pt"],
+      "cadastre": {
+        "registry": "Autoridade Tributária / Registo Predial",
+        "primaryDocument": "Caderneta Predial",
+        "signalId": "caderneta_predial",
+        "legalChecks": [
+          "Confirm updated Caderneta Predial and Certidão Permanente do Registo Predial with clean title.",
+          "Confirm Licença de Utilização (occupancy license) and valid Certificado Energético.",
+          "Confirm IMT/stamp duty basis, condominium reserve arrears, and net private area (área bruta privativa)."
+        ]
+      }
+    },
+    {
+      "iso2": "RO",
+      "name": "Romania",
+      "euMember": true,
+      "currency": "RON",
+      "primaryLanguage": "ro",
+      "languages": ["ro"],
+      "phonePrefix": "+40",
+      "corridors": ["ro-bucharest", "ro-cluj", "ro-brasov"],
+      "portals": ["imobiliare.ro", "storia.ro"],
+      "cadastre": {
+        "registry": "ANCPI (eTerra / Carte Funciară)",
+        "primaryDocument": "Extras de Carte Funciară",
+        "signalId": "carte_funciara",
+        "legalChecks": [
+          "Confirm fresh Extras de Carte Funciară pentru Informare (ANCPI) free of sarcini or litigii.",
+          "Confirm Autorizație de Construire, Proces-Verbal de Recepție, and building seismic risk class (clasa de risc seismic).",
+          "Confirm cadastral net usable area (suprafață utilă) vs built area and certificatul energetic."
+        ]
+      }
+    },
+    {
+      "iso2": "RS",
+      "name": "Serbia",
+      "euMember": false,
+      "currency": "RSD",
+      "primaryLanguage": "sr",
+      "languages": ["sr"],
+      "phonePrefix": "+381",
+      "corridors": ["rs-belgrade", "rs-novisad", "rs-nis"],
+      "portals": ["4zida.rs", "halooglasi.com"],
+      "cadastre": {
+        "registry": "Republički geodetski zavod (RGZ eKatastar)",
+        "primaryDocument": "RGZ List nepokretnosti (uknjiženo)",
+        "signalId": "uknjizeno",
+        "legalChecks": [
+          "Confirm RGZ cadastre status: uknjiženo (registered) vs neuknjiženo / u procesu legalizacije.",
+          "Confirm 1/1 ownership share and absence of active liens or restitution claims.",
+          "Confirm net registered m² in the cadastre extract vs portal advertised m²."
+        ]
+      }
+    },
+    {
+      "iso2": "SE",
+      "name": "Sweden",
+      "euMember": true,
+      "currency": "SEK",
+      "primaryLanguage": "sv",
+      "languages": ["sv"],
+      "phonePrefix": "+46",
+      "corridors": ["se-stockholm", "se-gothenburg", "se-malmo"],
+      "portals": ["hemnet.se"],
+      "cadastre": {
+        "registry": "Lantmäteriet / BRF Lägenhetsförteckning",
+        "primaryDocument": "Lantmäteriet Fastighetsutdrag / BRF Årsredovisning",
+        "signalId": "lantmateriet",
+        "legalChecks": [
+          "Confirm Lantmäteriet fastighetsutdrag (for äganderätt) or BRF lägenhetsförteckning + senaste årsredovisning (skuld per m²).",
+          "Confirm whether the BRF owns the land (friköpt) or holds a tomträtt (leasehold) and upcoming avgiftshöjningar.",
+          "Confirm boarea (BOA) vs biarea (BIA), energideklaration, and confirmed pantsättningar."
+        ]
+      }
+    },
+    {
+      "iso2": "SI",
+      "name": "Slovenia",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "sl",
+      "languages": ["sl"],
+      "phonePrefix": "+386",
+      "corridors": ["si-ljubljana", "si-koper", "si-maribor"],
+      "portals": ["nepremicnine.net"],
+      "cadastre": {
+        "registry": "e-Sodstvo (Zemljiška knjiga) & GURS",
+        "primaryDocument": "Zemljiška knjiga (ZK izpisek)",
+        "signalId": "zemljiska_knjiga",
+        "legalChecks": [
+          "Confirm clean Land Register extract (Zemljiška knjiga / ZK izpisek) free of mortgages.",
+          "Confirm occupancy permit (uporabno dovoljenje) and building permit (gradbeno dovoljenje).",
+          "Ask who pays the brokerage fee and request the written quote."
+        ]
+      }
+    },
+    {
+      "iso2": "SK",
+      "name": "Slovakia",
+      "euMember": true,
+      "currency": "EUR",
+      "primaryLanguage": "sk",
+      "languages": ["sk"],
+      "phonePrefix": "+421",
+      "corridors": ["sk-bratislava", "sk-kosice"],
+      "portals": ["nehnutelnosti.sk"],
+      "cadastre": {
+        "registry": "Kataster nehnuteľností (ÚGKK SR)",
+        "primaryDocument": "List vlastníctva (LV)",
+        "signalId": "list_vlastnictva",
+        "legalChecks": [
+          "Confirm fresh List vlastníctva (LV) from Kataster nehnuteľností (Part C free of záložné právo or ťarchy).",
+          "Confirm kolaudačné rozhodnutie (occupancy decision) and správca confirmation of zero arrears.",
+          "Confirm net floor area (podlahová plocha) and energetický certifikát."
+        ]
+      }
+    }
+  ]
+}

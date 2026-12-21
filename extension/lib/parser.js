@@ -12,12 +12,17 @@
     BGN: 1.95583,
     RSD: 117.1,
     MKD: 61.5,
-    RON: 4.97
+    RON: 4.97,
+    CZK: 25.2,
+    DKK: 7.46,
+    HUF: 398.0,
+    NOK: 11.6,
+    SEK: 11.4
   });
 
   const SQFT_TO_SQM = 0.09290304;
 
-  // 35 global EU / UK / UAE / US / Balkan property portals
+  // 52 global & pan-European property portals across all 33 European countries + UAE/US
   const PORTALS = Object.freeze([
     // 10 Balkan portals
     { domain: 'imot.bg', countryCode: 'BG', currency: 'EUR' },
@@ -30,32 +35,51 @@
     { domain: 'halooglasi.com', countryCode: 'RS', currency: 'EUR' },
     { domain: 'pazar3.mk', countryCode: 'MK', currency: 'EUR' },
     { domain: 'reklama5.mk', countryCode: 'MK', currency: 'EUR' },
-    // Southern Europe (ES / PT / IT)
+    // Southern Europe (ES / PT / IT / CY / MT)
     { domain: 'idealista.com', countryCode: 'ES', currency: 'EUR' },
     { domain: 'fotocasa.es', countryCode: 'ES', currency: 'EUR' },
     { domain: 'idealista.pt', countryCode: 'PT', currency: 'EUR' },
     { domain: 'idealista.it', countryCode: 'IT', currency: 'EUR' },
     { domain: 'immobiliare.it', countryCode: 'IT', currency: 'EUR' },
     { domain: 'casa.it', countryCode: 'IT', currency: 'EUR' },
+    { domain: 'bazaraki.com', countryCode: 'CY', currency: 'EUR' },
+    { domain: 'propertymarket.com.mt', countryCode: 'MT', currency: 'EUR' },
     // France
     { domain: 'seloger.com', countryCode: 'FR', currency: 'EUR' },
     { domain: 'leboncoin.fr', countryCode: 'FR', currency: 'EUR' },
     { domain: 'bienici.com', countryCode: 'FR', currency: 'EUR' },
     // DACH (DE / AT / CH)
     { domain: 'immobilienscout24.de', countryCode: 'DE', currency: 'EUR' },
+    { domain: 'immowelt.de', countryCode: 'DE', currency: 'EUR' },
     { domain: 'immobilienscout24.at', countryCode: 'AT', currency: 'EUR' },
     { domain: 'willhaben.at', countryCode: 'AT', currency: 'EUR' },
     { domain: 'homegate.ch', countryCode: 'CH', currency: 'CHF' },
-    // UK
+    // UK & Ireland
     { domain: 'rightmove.co.uk', countryCode: 'GB', currency: 'GBP' },
     { domain: 'zoopla.co.uk', countryCode: 'GB', currency: 'GBP' },
-    // Benelux & Central/Eastern Europe
+    { domain: 'onthemarket.com', countryCode: 'GB', currency: 'GBP' },
+    { domain: 'daft.ie', countryCode: 'IE', currency: 'EUR' },
+    // Benelux (NL / BE / LU)
     { domain: 'funda.nl', countryCode: 'NL', currency: 'EUR' },
+    { domain: 'immoweb.be', countryCode: 'BE', currency: 'EUR' },
+    { domain: 'athome.lu', countryCode: 'LU', currency: 'EUR' },
+    // Central, Eastern & Adriatic Europe (PL / CZ / SK / HU / HR / ME / RO)
     { domain: 'otodom.pl', countryCode: 'PL', currency: 'PLN' },
+    { domain: 'sreality.cz', countryCode: 'CZ', currency: 'CZK' },
+    { domain: 'nehnutelnosti.sk', countryCode: 'SK', currency: 'EUR' },
+    { domain: 'ingatlan.com', countryCode: 'HU', currency: 'HUF' },
     { domain: 'njuskalo.hr', countryCode: 'HR', currency: 'EUR' },
     { domain: 'realitica.com', countryCode: 'ME', currency: 'EUR' },
     { domain: 'imobiliare.ro', countryCode: 'RO', currency: 'EUR' },
     { domain: 'storia.ro', countryCode: 'RO', currency: 'EUR' },
+    // Nordics & Baltics (DK / SE / NO / FI / EE / LV / LT)
+    { domain: 'boligsiden.dk', countryCode: 'DK', currency: 'DKK' },
+    { domain: 'hemnet.se', countryCode: 'SE', currency: 'SEK' },
+    { domain: 'finn.no', countryCode: 'NO', currency: 'NOK' },
+    { domain: 'etuovi.com', countryCode: 'FI', currency: 'EUR' },
+    { domain: 'kv.ee', countryCode: 'EE', currency: 'EUR' },
+    { domain: 'ss.lv', countryCode: 'LV', currency: 'EUR' },
+    { domain: 'aruodas.lt', countryCode: 'LT', currency: 'EUR' },
     // UAE
     { domain: 'propertyfinder.ae', countryCode: 'AE', currency: 'AED' },
     { domain: 'bayut.com', countryCode: 'AE', currency: 'AED' },
@@ -107,6 +131,22 @@
     { id: 'hr-split', country: 'HR', label: 'Split & Dalmatia', re: /\b(split|dubrovnik|zadar|šibenik|sibenik|trogir)\b/i },
     { id: 'me-podgorica', country: 'ME', label: 'Podgorica & Coast', re: /\b(podgorica|budva|kotor|tivat|herceg novi|bar)\b/i },
     { id: 'ro-bucharest', country: 'RO', label: 'Bucharest', re: /\b(bucharest|bucurești|bucuresti|floreasca|herăstrău|herastrau|pipera|aviatorilor|sector\s*[1-6])\b/i },
+    // Additional EU-33 capitals & hubs
+    { id: 'be-brussels', country: 'BE', label: 'Brussels', re: /\b(brussels|bruxelles|brussel|ixelles|uccle|antwerp)\b/i },
+    { id: 'cy-limassol', country: 'CY', label: 'Limassol', re: /\b(limassol|nicosia|paphos|larnaca)\b/i },
+    { id: 'cz-prague', country: 'CZ', label: 'Prague', re: /\b(prague|praha|vinohrady|karlín|karlin|smíchov|brno)\b/i },
+    { id: 'dk-copenhagen', country: 'DK', label: 'Copenhagen', re: /\b(copenhagen|københavn|kobenhavn|frederiksberg|østerbro|vesterbro|aarhus)\b/i },
+    { id: 'ee-tallinn', country: 'EE', label: 'Tallinn', re: /\b(tallinn|kalamaja|kadriorg|kesklinn|tartu)\b/i },
+    { id: 'fi-helsinki', country: 'FI', label: 'Helsinki', re: /\b(helsinki|kallio|punavuori|kamppi|espoo|tampere)\b/i },
+    { id: 'hu-budapest', country: 'HU', label: 'Budapest', re: /\b(budapest|belváros|újlipótváros|buda|pest|debrecen)\b/i },
+    { id: 'ie-dublin', country: 'IE', label: 'Dublin', re: /\b(dublin|ballsbridge|ranelagh|rathmines|cork)\b/i },
+    { id: 'lt-vilnius', country: 'LT', label: 'Vilnius', re: /\b(vilnius|senamiestis|žvėrynas|naujamiestis|kaunas)\b/i },
+    { id: 'lu-luxembourg', country: 'LU', label: 'Luxembourg', re: /\b(luxembourg|kirchberg|belair|limpertsberg|gasperich)\b/i },
+    { id: 'lv-riga', country: 'LV', label: 'Riga', re: /\b(riga|rīga|kluss centrs|centrs|āgenskalns|jurmala|jūrmala)\b/i },
+    { id: 'mt-valletta', country: 'MT', label: 'Valletta & Sliema', re: /\b(valletta|sliema|st\.?\s*julian'?s|gzira|swieqi)\b/i },
+    { id: 'no-oslo', country: 'NO', label: 'Oslo', re: /\b(oslo|frogner|grünerløkka|grunerlokka|majorstuen|bergen)\b/i },
+    { id: 'se-stockholm', country: 'SE', label: 'Stockholm', re: /\b(stockholm|östermalm|södermalm|vasastan|kungsholmen|gothenburg|göteborg|malmö)\b/i },
+    { id: 'sk-bratislava', country: 'SK', label: 'Bratislava', re: /\b(bratislava|staré mesto|ružinov|petržalka|košice)\b/i },
     // UAE & US
     { id: 'ae-dubai', country: 'AE', label: 'Dubai', re: /\b(dubai|downtown dubai|dubai marina|palm jumeirah|business bay|jvc|jlt|difc|creek harbour)\b/i },
     { id: 'ae-abudhabi', country: 'AE', label: 'Abu Dhabi', re: /\b(abu dhabi|saadiyat|yas island|al reem)\b/i },
@@ -438,7 +478,12 @@
       { currency: 'RON', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:RON|lei)${perAreaNeg}`, 'gi') },
       { currency: 'BGN', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:лв\\.?|BGN|лева)${perAreaNeg}`, 'gi') },
       { currency: 'RSD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:RSD|дин\\.?|din\\.?|dinara|динара)${perAreaNeg}`, 'gi') },
-      { currency: 'MKD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:MKD|ден\\.?|den\\.?|денари)${perAreaNeg}`, 'gi') }
+      { currency: 'MKD', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:MKD|ден\\.?|den\\.?|денари)${perAreaNeg}`, 'gi') },
+      { currency: 'CZK', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:Kč|Kc|CZK)${perAreaNeg}`, 'gi') },
+      { currency: 'DKK', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:DKK|kr\\.)${perAreaNeg}`, 'gi') },
+      { currency: 'HUF', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:Ft|HUF)${perAreaNeg}`, 'gi') },
+      { currency: 'NOK', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:NOK)${perAreaNeg}`, 'gi') },
+      { currency: 'SEK', re: new RegExp(`(?<![A-Za-z0-9])${numPattern}\\s*(?:SEK|kr)${perAreaNeg}`, 'gi') }
     ];
 
     for (const { currency, re } of patterns) {

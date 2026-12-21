@@ -13,7 +13,7 @@
 
 const MAX_RAW_EMAIL_BYTES = 2 * 1024 * 1024;
 const MAX_MIME_DEPTH = 4;
-const USER_AGENT = "realty-agent-kit-deal-inbox/2.0";
+const USER_AGENT = "realty-agent-kit-deal-inbox/3.0";
 const BRIEF_RECIPIENT_RX = /^brief-([a-z0-9][a-z0-9-]{1,62})@realty\.peycheff\.com$/i;
 const DEALS_RECIPIENT_RX = /^deals(?:\+([a-z0-9][a-z0-9-]{0,62}))?@peycheff\.com$/i;
 
@@ -322,12 +322,212 @@ export function extractLegalSignals(text, attachments = []) {
     recordAttachmentMatches(imotenListRx);
   }
 
-  // DE/AT: Grundbuch / Grundbuchauszug
-  const grundbuchRx = /(?:\bgrundbuch(?:auszug)?\b|\bteilungserklarung\b)/i;
+  // DE/AT/CH: Grundbuch / Grundbuchauszug
+  const grundbuchRx = /(?:\bgrundbuch(?:auszug)?\b|\bteilungserklarung\b|\bextrait\s+du\s+registre\s+foncier\b)/i;
   if (grundbuchRx.test(corpus)) {
     positive.add("grundbuch");
     countries.add("DE");
     recordAttachmentMatches(grundbuchRx);
+  }
+
+  // PT: Caderneta Predial / Certidao Permanente / Licenca de Utilizacao
+  const cadernetaRx = /(?:\bcaderneta\s+predial\b|\bcertidao\s+permanente\b|\blicenca\s+de\s+utilizacao\b)/i;
+  if (cadernetaRx.test(corpus)) {
+    positive.add("caderneta_predial");
+    countries.add("PT");
+    recordAttachmentMatches(cadernetaRx);
+  }
+
+  // IT: Visura Catastale / Conformita Urbanistica / APE
+  const visuraRx = /(?:\bvisura\s+catastale\b|\bconformita\s+urbanistica\b|\batto\s+di\s+provenienza\b)/i;
+  if (visuraRx.test(corpus)) {
+    positive.add("visura_catastale");
+    countries.add("IT");
+    recordAttachmentMatches(visuraRx);
+  }
+
+  // NL: Kadaster / Erfpacht
+  const kadasterRx = /(?:\bkadaster\b|\beigendomsinformatie\b|\bnen\s*2580\b)/i;
+  if (kadasterRx.test(corpus)) {
+    positive.add("kadaster");
+    countries.add("NL");
+    recordAttachmentMatches(kadasterRx);
+  }
+  if (/\berfpacht\b/i.test(corpus)) {
+    blockers.add("erfpacht_ground_lease");
+    countries.add("NL");
+  }
+
+  // PL: Ksiega Wieczysta
+  const kwRx = /(?:\bksiega\s+wieczysta\b|\bksiegi\s+wieczystej\b|\bekw\b)/i;
+  if (kwRx.test(corpus)) {
+    positive.add("ksiega_wieczysta");
+    countries.add("PL");
+    recordAttachmentMatches(kwRx);
+  }
+
+  // CZ: List vlastnictvi (CUZK)
+  const lvCzRx = /(?:\blist\s+vlastnictvi\b|\bcuzk\b|\bkatastr\s+nemovitosti\b)/i;
+  if (lvCzRx.test(corpus)) {
+    positive.add("list_vlastnictvi");
+    countries.add("CZ");
+    recordAttachmentMatches(lvCzRx);
+  }
+
+  // SK: List vlastnictva (Kataster nehnutelnosti)
+  const lvSkRx = /(?:\blist\s+vlastnictva\b|\bkataster\s+nehnutelnosti\b|\bkolaudacne\s+rozhodnutie\b)/i;
+  if (lvSkRx.test(corpus)) {
+    positive.add("list_vlastnictva");
+    countries.add("SK");
+    recordAttachmentMatches(lvSkRx);
+  }
+
+  // HU: Tulajdoni lap (TakarNet / Foldhivatal)
+  const tulajdoniRx = /(?:\btulajdoni\s+lap\b|\btakarnet\b|\bfoldhivatal\b)/i;
+  if (tulajdoniRx.test(corpus)) {
+    positive.add("tulajdoni_lap");
+    countries.add("HU");
+    recordAttachmentMatches(tulajdoniRx);
+  }
+
+  // RO: Extras de Carte Funciara (ANCPI) + seismic risk blocker
+  const cfRx = /(?:\bextras\s+de\s+carte\s+funciara\b|\bcarte\s+funciara\b|\bancpi\b)/i;
+  if (cfRx.test(corpus)) {
+    positive.add("carte_funciara");
+    countries.add("RO");
+    recordAttachmentMatches(cfRx);
+  }
+  if (/\brisc\s+seismic\s*(?:i|1|rs\s*i)\b|\bbulina\s+rosie\b/i.test(corpus)) {
+    blockers.add("seismic_risk_class_i");
+    countries.add("RO");
+  }
+
+  // HR: Vlasnicki list / Zemljisnoknjizni izvadak / Uporabna dozvola
+  const vlasnickiRx = /(?:\bvlasnicki\s+list\b|\bzemljisnoknjizni\s+izvadak\b|\be-?izvadak\b|\buporabna\s+dozvola\b)/i;
+  if (vlasnickiRx.test(corpus)) {
+    positive.add("vlasnicki_list");
+    countries.add("HR");
+    recordAttachmentMatches(vlasnickiRx);
+  }
+
+  // SE: Lantmateriet / Fastighetsutdrag / BRF Arsredovisning
+  const lantmaterietRx = /(?:\blantmateriet\b|\bfastighetsutdrag\b|\blagenhetsforteckning\b|\barsredovisning\b)/i;
+  if (lantmaterietRx.test(corpus)) {
+    positive.add("lantmateriet");
+    countries.add("SE");
+    recordAttachmentMatches(lantmaterietRx);
+  }
+
+  // DK: Tingbog / Tingbogsattest / BBR-meddelelse
+  const tingbogRx = /(?:\btingbog(?:sattest)?\b|\bbbr[\s-]?meddelelse\b|\btilstandsrapport\b)/i;
+  if (tingbogRx.test(corpus)) {
+    positive.add("tingbog");
+    countries.add("DK");
+    recordAttachmentMatches(tingbogRx);
+  }
+
+  // IE: Tailte Eireann Folio / BER
+  const ieFolioRx = /(?:\btailte\s+eireann\b|\bland\s+registry\s+folio\b|\bfolio\s+number\b|\bber\s+cert(?:ificate)?\b)/i;
+  if (ieFolioRx.test(corpus)) {
+    positive.add("ie_folio_ber");
+    countries.add("IE");
+    recordAttachmentMatches(ieFolioRx);
+  }
+
+  // GB: HM Land Registry / Leasehold blocker
+  const hmlrRx = /(?:\bhm\s+land\s+registry\b|\btitle\s+register\b|\bews1\b)/i;
+  if (hmlrRx.test(corpus)) {
+    positive.add("hm_land_registry");
+    countries.add("GB");
+    recordAttachmentMatches(hmlrRx);
+  }
+  if (/\bshort\s+lease(?:hold)?\b|\bsection\s*20\b/i.test(corpus)) {
+    blockers.add("leasehold_or_section20");
+    countries.add("GB");
+  }
+
+  // BE: Kadastraal uittreksel / Extrait cadastral / Bodemattest
+  const beCadRx = /(?:\bkadastraal\s+uittreksel\b|\bbodemattest\b|\brevenu\s+cadastral\b|\bextrait\s+cadastral\b)/i;
+  if (beCadRx.test(corpus)) {
+    positive.add("kadastraal_uittreksel");
+    countries.add("BE");
+    recordAttachmentMatches(beCadRx);
+  }
+
+  // LU: Extrait cadastral ACT / Passeport energetique
+  const luRx = /(?:\bpasseport\s+energetique\b|\badministration\s+du\s+cadastre\b|\bbellegen\s+akt\b)/i;
+  if (luRx.test(corpus)) {
+    positive.add("extrait_cadastral_lu");
+    countries.add("LU");
+    recordAttachmentMatches(luRx);
+  }
+
+  // EE: Kinnistusraamat / Kasutusluba
+  const eeRx = /(?:\bkinnistusraamat\b|\bkasutusluba\b|\behitisregister\b)/i;
+  if (eeRx.test(corpus)) {
+    positive.add("kinnistusraamat");
+    countries.add("EE");
+    recordAttachmentMatches(eeRx);
+  }
+
+  // FI: Lainhuutotodistus / Isannoitsijantodistus
+  const fiRx = /(?:\blainhuutotodistus\b|\brasitustodistus\b|\bisannoitsijantodistus\b)/i;
+  if (fiRx.test(corpus)) {
+    positive.add("lainhuutotodistus");
+    countries.add("FI");
+    recordAttachmentMatches(fiRx);
+  }
+
+  // LT: Registru centras / NTR israsas
+  const ltRx = /(?:\bregistru\s+centras\b|\bntr\s+israsas\b|\bnekilnojamojo\s+turto\s+registr)/i;
+  if (ltRx.test(corpus)) {
+    positive.add("registru_centras");
+    countries.add("LT");
+    recordAttachmentMatches(ltRx);
+  }
+
+  // LV: Zemesgramata
+  const lvRx = /(?:\bzemesgramat[au]\b|\bzemesgramatas\s+aplieciba\b)/i;
+  if (lvRx.test(corpus)) {
+    positive.add("zemesgramata");
+    countries.add("LV");
+    recordAttachmentMatches(lvRx);
+  }
+
+  // NO: Grunnboksutskrift / Kartverket
+  const noRx = /(?:\bgrunnboksutskrift\b|\bkartverket\b|\bgrunnboken\b)/i;
+  if (noRx.test(corpus)) {
+    positive.add("grunnboksutskrift");
+    countries.add("NO");
+    recordAttachmentMatches(noRx);
+  }
+
+  // CY: Cyprus Title Deed (DLS)
+  const cyRx = /(?:\btitle\s+deed\b|\bτιτλος\s+ιδιοκτησιας\b|\bdepartment\s+of\s+lands\s+and\s+surveys\b)/i;
+  if (cyRx.test(corpus)) {
+    positive.add("cy_title_deed");
+    countries.add("CY");
+    recordAttachmentMatches(cyRx);
+  }
+
+  // MT: Malta Public Registry / Land Registry / PA Compliance
+  const mtRx = /(?:\bpublic\s+registry\s+search(?:es)?\b|\bpa\s+compliance\s+certificate\b|\bspecial\s+designated\s+area\b)/i;
+  if (mtRx.test(corpus)) {
+    positive.add("mt_land_registry");
+    countries.add("MT");
+    recordAttachmentMatches(mtRx);
+  }
+
+  // ME: Montenegro List nepokretnosti (Uprava za nekretnine)
+  const meRx = /(?:\blist\s+nepokretnosti\b|\buprava\s+za\s+nekretnine\b|\bg-?list\b)/i;
+  if (meRx.test(corpus)) {
+    positive.add("list_nepokretnosti");
+    countries.add("ME");
+    recordAttachmentMatches(meRx);
+  }
+  if (/\bbez\s+dozvole\b|\bprekoracenje\s+dozvole\b/i.test(corpus)) {
+    blockers.add("unpermitted_construction");
+    countries.add("ME");
   }
 
   return {

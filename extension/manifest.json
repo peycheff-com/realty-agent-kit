@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Peycheff Realty X-Ray",
-  "version": "2.3.0",
-  "description": "Read listings privately across 35 portals. Compare prices, landed taxes, building ledgers, negotiation replays, and Ari Principal back-channel.",
+  "version": "3.0.0",
+  "description": "Read listings privately across 52 European & global portals (33 EU/Europe countries). Compare prices, landed taxes, building ledgers, negotiation replays, and Ari Principal back-channel.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -65,7 +65,24 @@
         "https://*.fotocasa.es/*",
         "https://*.willhaben.at/*",
         "https://*.homegate.ch/*",
-        "https://*.storia.ro/*"
+        "https://*.storia.ro/*",
+        "https://*.immoweb.be/*",
+        "https://*.bazaraki.com/*",
+        "https://*.sreality.cz/*",
+        "https://*.boligsiden.dk/*",
+        "https://*.kv.ee/*",
+        "https://*.etuovi.com/*",
+        "https://*.ingatlan.com/*",
+        "https://*.daft.ie/*",
+        "https://*.aruodas.lt/*",
+        "https://*.athome.lu/*",
+        "https://*.ss.lv/*",
+        "https://*.propertymarket.com.mt/*",
+        "https://*.finn.no/*",
+        "https://*.hemnet.se/*",
+        "https://*.nehnutelnosti.sk/*",
+        "https://*.immowelt.de/*",
+        "https://*.onthemarket.com/*"
       ],
       "js": [
         "lib/parser.js",

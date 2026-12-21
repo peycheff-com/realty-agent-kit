@@ -101,8 +101,8 @@ export async function planUpdateActions(update,opts={}) {
   if (principal) {
     if (principal.empty) {
       return reply(ru
-        ? 'Напишите параметры после /principal: роль (куплю/продам), город, площадь и бюджет.\nПример: <code>/principal куплю София Лозенец 80 м² до 220000 евро</code>'
-        : 'Add your brief after /principal: buy or sell, city, floor area and budget.\nExample: <code>/principal buy Sofia Lozenets 80 m² up to €220000</code>');
+        ? 'Напишите обычными словами: куплю или продам, город, площадь и бюджет — например, «куплю София Лозенец 80 м² до 220 тыс.».'
+        : 'Just write in plain English: buy or sell, city, floor area and budget — e.g. "buy Sofia Lozenets 80 m² up to €220k".');
     }
     const res = await callRealtyApi('/api/principal/intake', { ...opts, body: principal });
     const intent = res?.intent || res;
@@ -128,8 +128,8 @@ export async function planUpdateActions(update,opts={}) {
     return reply(formatXrayHtml(data,lang),data.xray);
   }
   if (url || /https?:|www\./i.test(text)) return reply(ru ?
-    'Эта ссылка не входит в 35 поддерживаемых порталов. Пришлите ссылку с поддерживаемого портала или напишите город, площадь и цену.' :
-    'This link is outside the 35 supported portals. Send a supported portal link or type the city, area and price.');
+    'Эта ссылка не входит в 52 поддерживаемых портала. Пришлите ссылку с поддерживаемого портала или напишите город, площадь и цену.' :
+    'This link is outside the 52 supported portals. Send a supported portal link or type the city, area and price.');
   if (!text || (/^\//.test(text) && !/^\/(?:xray|compare|principal)\b/i.test(text))) return silent();
   const {data,summary} = await question(text,lang,opts);
   if(data?.area || data?.report || data?.options){

@@ -8,8 +8,8 @@ export function formatEur(amount,lang='en') {
 }
 export function formatStartHtml(lang) {
   return lang === 'ru' ?
-    'Пришлите ссылку с любого из 35 порталов или цену и площадь.\n\n<code>Любляна 60 м² 330000 евро</code>\n<code>/principal куплю София Лозенец 80 м² до 220000 евро</code>\n\nКонтакты и документы оставьте у себя.' :
-    'Send a public listing from any of 35 portals, or a price and floor area.\n\n<code>Ljubljana 60 m² €330000</code>\n<code>/principal buy Sofia Lozenets 80 m² up to €220000</code>\n\nKeep contacts and documents private.';
+    'Пришлите ссылку с любого из 52 европейских порталов или напишите запрос обычными словами — например, Любляна 60 м² 330 000 евро.\nИщете закрытую сделку? Просто напишите «куплю София 80 м² до 220 тыс.» — контакты и бюджет остаются только у вас.' :
+    'Send a listing link from 52 European portals, or write in plain English — e.g. Ljubljana 60 m² €330,000.\nLooking off-market? Just say "buy Sofia 80 m² up to €220k" — your contacts and ceiling stay private.';
 }
 export function formatXrayHtml(data,lang='en') {
   const x = data?.xray || data;
@@ -27,13 +27,9 @@ export function formatXrayHtml(data,lang='en') {
   const delta = m.deltaPct.toLocaleString(lang,{signDisplay:'exceptZero'});
   const unit = ru ? 'м²' : 'm²';
   return [
-    `<b>${escapeHtml(corridor.name[lang])}, ${input.areaSqm.toLocaleString(lang)} ${unit}</b>`,
-    `${euros(input.askingEur)}, ${euros(m.askingPerSqm)}/${unit} (${delta}%)`,
-    `${escapeHtml(r.method[lang])} ${euros(r.value)}/${unit}`,
-    `<a href="${escapeHtml(r.url)}">${escapeHtml(r.publisher)}</a>, ${escapeHtml(r.scope[lang])}`,
-    '',
-    `${ru ? 'С расходами примерно' : 'Estimated total'} <b>${euros(c.allInEur)}</b>`,
-    ...(card ? [`<a href="${card}">${ru ? 'Карточка для отправки' : 'Shareable price check'}</a>`] : []),
+    `<b>${escapeHtml(corridor.name[lang])}, ${input.areaSqm.toLocaleString(lang)} ${unit}</b> · ${euros(input.askingEur)} (${delta}%)`,
+    `${escapeHtml(r.method[lang])} ${euros(r.value)}/${unit} · <a href="${escapeHtml(r.url)}">${escapeHtml(r.publisher)}</a>`,
+    `${ru ? 'С расходами' : 'All-in cash'} <b>${euros(c.allInEur)}</b>${card ? ` · <a href="${card}">${ru ? 'Карточка' : 'Price card'}</a>` : ''}`,
   ].join('\n');
 }
 export function formatCompareHtml(data,lang='en') {
@@ -48,7 +44,7 @@ export function formatCompareHtml(data,lang='en') {
 
 export function message(chat_id,text,reply_markup,protect_content=false,card=null) {
   return { method:'sendMessage', payload:{ chat_id, text, parse_mode:'HTML', protect_content,
-    link_preview_options:!protect_content && /^https:\/\/realty\.peycheff\.com\/x\/a[a-z0-9]{8,11}$/.test(card)
+    link_preview_options:!protect_content && /^https:\/\/realty\.peycheff\.com\/(?:x\/a[a-z0-9]{8,11}|og\/[\w./-]+\.png)$/.test(card)
       ? {url:card,prefer_large_media:true} : { is_disabled:true },...(reply_markup ? { reply_markup } : {}) } };
 }
 
@@ -58,16 +54,6 @@ export function buttons(q,lang) {
   const review = data ? new URLSearchParams({review:q.input.corridorId,area:String(q.input.areaSqm),eur:String(q.input.askingEur)}) : null;
   const url = DEFAULT_API_BASE + '/' + lang + '/' + (review ? '#'+review : '');
   const rows = [[{ text:ru ? 'Проверить на Realty' : 'Review on Realty',url }]];
-  const replay = q?.complete ? (q.replayUrl || replayCardUrl(q.input, lang)) : null;
-  const ledger = q?.complete ? (q.buildingLedgerUrl || buildingLedgerUrl({
-    countryCode: q.country?.code,
-    corridorId: q.input?.corridorId,
-    city: q.corridor?.name?.en,
-  }, lang)) : null;
-  const viralRow = [];
-  if (replay) viralRow.push({ text: ru ? 'Карта торга' : 'Negotiation Replay Card', url: replay });
-  if (ledger) viralRow.push({ text: ru ? 'История дома' : 'Building Ledger', url: ledger });
-  if (viralRow.length) rows.push(viralRow);
   if (data) {
     rows.push([{ text:ru ? 'Личное приглашение брокеру / собственнику' : 'Private Broker/Owner Invitation', callback_data:data }]);
   } else if (q?.country?.code || q?.input?.corridorId) {
@@ -78,6 +64,16 @@ export function buttons(q,lang) {
       areaSqm: q.input?.areaSqm,
     }, lang) }]);
   }
+  const replay = q?.complete ? (q.replayUrl || replayCardUrl(q.input, lang)) : null;
+  const ledger = q?.complete ? (q.buildingLedgerUrl || buildingLedgerUrl({
+    countryCode: q.country?.code,
+    corridorId: q.input?.corridorId,
+    city: q.corridor?.name?.en,
+  }, lang)) : null;
+  const viralRow = [];
+  if (replay) viralRow.push({ text: ru ? 'Карта торга' : 'Negotiation Replay Card', url: replay });
+  if (ledger) viralRow.push({ text: ru ? 'История дома' : 'Building Ledger', url: ledger });
+  if (viralRow.length) rows.push(viralRow);
   const link=q?.complete && priceCardUrl(q.input,lang);
   if(link) rows.push([{text:ru?'Скопировать ссылку на карточку':'Copy price card link',copy_text:{text:link}}]);
   return { inline_keyboard:rows };

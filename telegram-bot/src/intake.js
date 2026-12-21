@@ -2,11 +2,11 @@ import '../../extension/lib/area-names.js';
 import '../../extension/lib/areas.js';
 
 export const DEFAULT_API_BASE = "https://realty.peycheff.com";
-export const DEFAULT_USER_AGENT = "realty-agent-kit/2.3";
+export const DEFAULT_USER_AGENT = "realty-agent-kit/3.0";
 export const DEFAULT_TELEGRAM_API_BASE = "https://api.telegram.org";
 
 export const ALLOWED_PORTALS = Object.freeze([
-  // Balkans (14)
+  // First 10 Balkan portals (exact parity with peycheff-realty registries.js)
   "imot.bg",
   "alo.bg",
   "homes.bg",
@@ -17,11 +17,12 @@ export const ALLOWED_PORTALS = Object.freeze([
   "halooglasi.com",
   "pazar3.mk",
   "reklama5.mk",
+  // Rest of Balkans & SEE (4)
   "njuskalo.hr",
   "realitica.com",
   "imobiliare.ro",
   "storia.ro",
-  // Western, Central & Southern Europe (18)
+  // Western, Central, Southern, Northern & Baltic Europe (34 — 48 EU/Europe portals total)
   "idealista.com",
   "idealista.pt",
   "idealista.it",
@@ -40,6 +41,20 @@ export const ALLOWED_PORTALS = Object.freeze([
   "homegate.ch",
   "immoweb.be",
   "otodom.pl",
+  "bazaraki.com",
+  "sreality.cz",
+  "boligsiden.dk",
+  "kv.ee",
+  "etuovi.com",
+  "ingatlan.com",
+  "daft.ie",
+  "aruodas.lt",
+  "athome.lu",
+  "ss.lv",
+  "propertymarket.com.mt",
+  "finn.no",
+  "hemnet.se",
+  "nehnutelnosti.sk",
   // United Kingdom (3)
   "rightmove.co.uk",
   "zoopla.co.uk",
@@ -163,8 +178,9 @@ export function extractPrincipalBrief(text, lang = 'en') {
   if (typeof text !== 'string') return null;
   const trimmed = text.trim();
   const isCommand = /^\/principal(?:\s+|$)/i.test(trimmed);
-  const naturalTrigger = /\b(?:off[- ]?market|pocket listing|principal brief|private mandate|sell off[- ]?market|buy off[- ]?market|direct owner)\b|(?:без посредников|закрыт(?:ая|ой)\s+продаж|офф[- ]?маркет|прям(?:ой|ая)\s+сделк|принципал)/i.test(trimmed);
-  if (!isCommand && !naturalTrigger) return null;
+  const naturalOffMarket = /\b(?:off[- ]?market|pocket listing|principal brief|private mandate|sell off[- ]?market|buy off[- ]?market|direct owner)\b|(?:без посредников|закрыт(?:ая|ой)\s+продаж|офф[- ]?маркет|прям(?:ой|ая)\s+сделк|принципал)/i.test(trimmed);
+  const naturalBuySell = /(?:^|\s)(?:(?:i\s+)?(?:want\s+to|looking\s+to)\s+(?:buy|sell)|(?:buy|buying|sell|selling)\s+(?:a\s+|an\s+|my\s+|in\s+)?)(?=\S)|(?<!\p{L})(?:куплю|продам|продаю|хочу\s+купить|хочу\s+продать)(?!\p{L})/iu.test(trimmed);
+  if (!isCommand && !naturalOffMarket && !naturalBuySell) return null;
 
   const rawBody = isCommand ? trimmed.replace(/^\/principal\s*/i, '').trim() : trimmed;
   if (!rawBody) return { empty: true, lang };
@@ -190,27 +206,54 @@ export function extractPrincipalBrief(text, lang = 'en') {
   if (amountEur && (amountEur < 15000 || amountEur > 12000000)) amountEur = undefined;
 
   const cityPatterns = [
+    ['at-vienna', 'AT', /\b(?:vienna|wien)\b|вен[аеуы]/i],
+    ['be-brussels', 'BE', /\b(?:brussels|bruxelles|brussel|antwerp)\b|брюссел/i],
     ['bg-sofia', 'BG', /\b(?:sofia|lozenets|iztok|oborishte)\b|(?:софи[яи]|лозенец)/i],
     ['bg-varna', 'BG', /\bvarna\b|варн[аеу]/i],
     ['bg-plovdiv', 'BG', /\bplovdiv\b|пловдив/i],
     ['bg-burgas', 'BG', /\bburgas\b|бургас/i],
-    ['gr-athens', 'GR', /\b(?:athens|kolonaki|glyfada)\b|афин/i],
-    ['gr-thessaloniki', 'GR', /\bthessaloniki\b|салоник/i],
-    ['si-ljubljana', 'SI', /\bljubljana\b|люблян/i],
-    ['rs-belgrade', 'RS', /\b(?:belgrade|beograd)\b|белград/i],
-    ['mk-skopje', 'MK', /\bskopje\b|скопье/i],
-    ['it-milan', 'IT', /\b(?:milan|milano|brera)\b|милан/i],
-    ['fr-paris', 'FR', /\bparis\b|париж/i],
+    ['ch-zurich', 'CH', /\b(?:zurich|zürich|geneva|genève)\b|цюрих|женев/i],
+    ['cy-limassol', 'CY', /\b(?:limassol|nicosia|paphos|cyprus)\b|лимасол|никоси|пафос|кипр/i],
+    ['cz-prague', 'CZ', /\b(?:prague|praha|brno)\b|праг[аеу]/i],
+    ['de-berlin', 'DE', /\b(?:berlin|munich|münchen|frankfurt)\b|берлин|мюнхен/i],
+    ['dk-copenhagen', 'DK', /\b(?:copenhagen|københavn|aarhus)\b|копенгаген/i],
+    ['ee-tallinn', 'EE', /\b(?:tallinn|tartu)\b|таллин/i],
     ['es-madrid', 'ES', /\bmadrid\b|мадрид/i],
     ['es-barcelona', 'ES', /\bbarcelona\b|барселон/i],
-    ['pt-lisbon', 'PT', /\b(?:lisbon|lisboa)\b|лиссабон/i],
-    ['de-berlin', 'DE', /\bberlin\b|берлин/i],
-    ['gb-london', 'GB', /\blondon\b|лондон/i],
+    ['es-malaga', 'ES', /\b(?:malaga|málaga|marbella|valencia)\b|малаг|валенси/i],
+    ['fi-helsinki', 'FI', /\b(?:helsinki|tampere)\b|хельсинк/i],
+    ['fr-paris', 'FR', /\b(?:paris|lyon|nice)\b|париж|лион|ницц/i],
+    ['gb-london', 'GB', /\b(?:london|manchester|edinburgh)\b|лондон|манчестер|эдинбург/i],
+    ['gr-athens', 'GR', /\b(?:athens|kolonaki|glyfada)\b|афин/i],
+    ['gr-thessaloniki', 'GR', /\bthessaloniki\b|салоник/i],
+    ['hr-zagreb', 'HR', /\b(?:zagreb|split|dubrovnik)\b|загреб|сплит|дубровник/i],
+    ['hu-budapest', 'HU', /\b(?:budapest|debrecen)\b|будапешт/i],
+    ['ie-dublin', 'IE', /\b(?:dublin|cork)\b|дублин/i],
+    ['it-milan', 'IT', /\b(?:milan|milano|brera|rome|roma|florence)\b|милан|рим[аеу]?/i],
+    ['lt-vilnius', 'LT', /\b(?:vilnius|kaunas)\b|вильнюс/i],
+    ['lu-luxembourg', 'LU', /\bluxembourg\b|люксембург/i],
+    ['lv-riga', 'LV', /\b(?:riga|rīga|jurmala)\b|риг[аеу]|юрмал/i],
+    ['me-podgorica', 'ME', /\b(?:podgorica|budva|kotor|tivat)\b|подгориц|будв|котор|тиват/i],
+    ['mk-skopje', 'MK', /\b(?:skopje|ohrid)\b|скопье|охрид/i],
+    ['mt-valletta', 'MT', /\b(?:valletta|sliema|malta)\b|валетт|мальт/i],
+    ['nl-amsterdam', 'NL', /\b(?:amsterdam|rotterdam|utrecht)\b|амстердам|роттердам/i],
+    ['no-oslo', 'NO', /\b(?:oslo|bergen)\b|осло|берген/i],
+    ['pl-warsaw', 'PL', /\b(?:warsaw|warszawa|krakow|kraków|gdansk)\b|варшав|краков|гданьск/i],
+    ['pt-lisbon', 'PT', /\b(?:lisbon|lisboa|porto|faro)\b|лиссабон|порту/i],
+    ['ro-bucharest', 'RO', /\b(?:bucharest|bucurești|cluj|brasov)\b|бухарест|клуж/i],
+    ['rs-belgrade', 'RS', /\b(?:belgrade|beograd|novi sad)\b|белград|нови сад/i],
+    ['se-stockholm', 'SE', /\b(?:stockholm|gothenburg|malmö|malmo)\b|стокгольм/i],
+    ['si-ljubljana', 'SI', /\b(?:ljubljana|koper|maribor)\b|люблян|копер|марибор/i],
+    ['sk-bratislava', 'SK', /\b(?:bratislava|kosice|košice)\b|братислав/i],
     ['ae-dubai', 'AE', /\bdubai\b|дуба[йея]/i],
   ];
   const matched = cityPatterns.find(([, , re]) => re.test(sanitized));
   const corridorId = matched?.[0];
   const countryCode = matched?.[1];
+
+  // For natural buy/sell phrasing without explicit /principal or off-market keyword,
+  // require at least a recognized city/country or numeric area/budget so casual chatter is not hijacked.
+  if (!isCommand && !naturalOffMarket && !corridorId && !areaSqm && !amountEur) return null;
 
   return {
     side,
