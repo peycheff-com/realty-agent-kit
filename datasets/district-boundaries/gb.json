@@ -1,0 +1,4238 @@
+{
+  "country": "GB",
+  "source": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_DEC_2025_Boundaries_UK_BGC/FeatureServer/0/query?where=LAD25CD%20LIKE%20%27E%25%27%20OR%20LAD25CD%20LIKE%20%27W%25%27&outFields=LAD25CD%2CLAD25NM%2CLAD25NMW&returnGeometry=true&outSR=4326&geometryPrecision=6&orderByFields=LAD25CD&f=geojson",
+  "source_sha256": "855c046fa45364565582bc27b7f7ca68b93502765451ac979a3423cdc4ad50b3",
+  "publication": "https://geoportal.statistics.gov.uk/datasets/54b2a8f849f743aea669488cab415c8f_0/about",
+  "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2025.",
+  "method": "Simplified diagram in a square. North up. Not a parcel boundary.",
+  "districts": {
+    "adur": {
+      "id": "E07000223",
+      "name": "Adur",
+      "alternate": "",
+      "center": [
+        -0.29926,
+        50.84494
+      ],
+      "difference": 0.04765,
+      "contours": [
+        "JVAMNwE+CVEJeBaGFqcfqxuvI7s2vUDJm7HItsSpyavZp82sy7TOrdus/a/8od9z1lfIUcZAtz+7VnVRd0w0VQ==",
+        "wqiLqZWlhY+IgH13g3N7a4BffF6BYHxrhHOBeol/iY6cpbmk"
+      ]
+    },
+    "amber-valley": {
+      "id": "E07000032",
+      "name": "Amber Valley",
+      "alternate": "",
+      "center": [
+        -1.4666,
+        53.02928
+      ],
+      "difference": 0.02916,
+      "contours": [
+        "ZQFrDncSex2HJrsgxzbcQdJW5Zbtntyy273Cvr/DtbijvnG4dMxlzGPYXNpc7kL+NfIS6hnQJ9Iuyy7CF7QapCqgKJExkyqNMYckihp+J3AeaCJcO09GPVQ7WTNML1ER"
+      ]
+    },
+    "arun": {
+      "id": "E07000224",
+      "name": "Arun",
+      "alternate": "",
+      "center": [
+        -0.56756,
+        50.84155
+      ],
+      "difference": 0.05074,
+      "contours": [
+        "i0yBR4w9VjZKO0Y1SVw2YC9tMJIemRSVFKUHqAuxB68BuQe7CckotY2efo2BjI6d0JzKd9l22WPha/Ng/GL+RvRJ7ELfT+BI00LOUcQ+vku3SrQ8rEKuSqg7lU2KSg==",
+        "e4N+gYFsjmaOaYJrfoI=",
+        "kF2RW49RlViRVZNc"
+      ]
+    },
+    "ashfield": {
+      "id": "E07000170",
+      "name": "Ashfield",
+      "alternate": "",
+      "center": [
+        -1.25917,
+        53.09232
+      ],
+      "difference": 0.04258,
+      "contours": [
+        "eAh/G4wdjTLHWdNrv3GwhJqNmLaiv7C6w7/I1MHxqe+d/ZX8l+eBzXLOY8BSyk7AQ8E6tjO4LKk4jVOBTHVUaUpiS1NBQEc4Pw9UDFkB"
+      ]
+    },
+    "ashford": {
+      "id": "E07000105",
+      "name": "Ashford",
+      "alternate": "",
+      "center": [
+        0.81143,
+        51.12532
+      ],
+      "difference": 0.02433,
+      "contours": [
+        "0gHbAuoS4yDuOeVL7VLqYPVj8HL8ffKL6Ybgj+Od2a/avMzDxr2/xrTHr9OixaHNmM6Z2JDYi8hu/ln0Rfo08izlC+kFzw+7I6kZogejA5AOigt+JXItWjlTOEhHQUs2WzhwHXgfdyeGKpIfnCWeHb4SwAvODg=="
+      ]
+    },
+    "babergh": {
+      "id": "E07000200",
+      "name": "Babergh",
+      "alternate": "",
+      "center": [
+        0.90791,
+        52.05293
+      ],
+      "difference": 0.03862,
+      "contours": [
+        "JDgmQCw9NEU3Oz84TkJfQGhKekV/Y4dlhmyTaqB9pHesf7t7wYK+k82T5Kv5sP7D2sXRu8TGs8KryaTCmcaRv4bAg7dnuVjBTbw/wCyiLZUjlxyQJIoiexdyDHIBVwhEGkUbNw=="
+      ]
+    },
+    "barking-and-dagenham": {
+      "id": "E09000002",
+      "name": "Barking and Dagenham",
+      "alternate": "",
+      "center": [
+        0.13352,
+        51.5453
+      ],
+      "difference": 0.03617,
+      "contours": [
+        "IcobzBO4E6A=",
+        "qA2pHaFGplegWrxu0GTmY+Fw7ozA07b9fOhc+E73RPA+0zPWIsoVoyWhP5FBnGKIZHtxd2x1b2qBYIVRgUSJOX41fCaEI4IcoAE="
+      ]
+    },
+    "barnet": {
+      "id": "E09000003",
+      "name": "Barnet",
+      "alternate": "",
+      "center": [
+        -0.20997,
+        51.61603
+      ],
+      "difference": 0.02618,
+      "contours": [
+        "ow+wBKoR1SHZOPhU43nrheSI45vaodOQy6HSusbAut+13KXomPyF/mrZWNlV4U/aTcRVvgdQCUsyRjQ/QTlJP1IgcBdzHowRigeUBpMB"
+      ]
+    },
+    "barnsley": {
+      "id": "E08000038",
+      "name": "Barnsley",
+      "alternate": "",
+      "center": [
+        -1.53253,
+        53.53586
+      ],
+      "difference": 0.04473,
+      "contours": [
+        "rjzER85A1UTmZvhx9nf+fPl/+4fOiLiespqsn6upmZ6Jw3+9hLF/pGWZOZErmiilC6INkQeOC4sBhAl3IHcsby9lSGphYmpXbUB6QIVKmEOeSg=="
+      ]
+    },
+    "basildon": {
+      "id": "E07000066",
+      "name": "Basildon",
+      "alternate": "",
+      "center": [
+        0.46613,
+        51.59032
+      ],
+      "difference": 0.02853,
+      "contours": [
+        "WgolASYMHA8SHQ5DAkwQiQqLDLMXsBrEOsY50kXQRt9K1VbeXtJyzXnbjNeT4pnimemt7qvknd2d2qTen9es37b80vzd693c1cvcp/2G9YL5eeNz51ntWvZH3kfZQL9Fvje4Obc0qjmqP4w3ajhfNA==",
+        "ndmcz5bKnc6nwQ=="
+      ]
+    },
+    "basingstoke-and-deane": {
+      "id": "E07000084",
+      "name": "Basingstoke and Deane",
+      "alternate": "",
+      "center": [
+        -1.20096,
+        51.27346
+      ],
+      "difference": 0.02836,
+      "contours": [
+        "xx/XLfgp9Dr7PvlX8GL6aPxy9Iv+kPm2zLvKzrrPouaU55HfgtiB05DOjb2FwXq4VbM/vT+sNqYxrimkEpwBghhrEV0VPwk1GCE6JW4hlS2pLbUrtR++Gcob"
+      ]
+    },
+    "bassetlaw": {
+      "id": "E07000171",
+      "name": "Bassetlaw",
+      "alternate": "",
+      "center": [
+        -0.95935,
+        53.33285
+      ],
+      "difference": 0.02769,
+      "contours": [
+        "nySnGJYBjRB9G3g3b0BOQD1QPVgzXjVqLm8xeiZ6KIMxhhOfH6QdsyS7HMEfxRLJDdQS3g7tOec74VLZaMlz3Yvhj++q6LzxxezO+t/34v7h2eq/4rjrqfGu8qXxlemQ7Xzlc9105GjiZt1h5FjeStBAzzPaKLUf"
+      ]
+    },
+    "bath-and-north-east-somerset": {
+      "id": "E06000022",
+      "name": "Bath and North East Somerset",
+      "alternate": "",
+      "center": [
+        -2.4752,
+        51.35596
+      ],
+      "difference": 0.04081,
+      "contours": [
+        "2THjM+pB9Tv+R/dR/FnzW/V214rzjPGV+Jzerb66trCYzYvJiM54yH29WbIvxCq6CaQNmAGRC4YJaRJ8GHsTjR6OJm4vbjFiOWczYFJXWEtiT24+bDV3P4E7gEWHQo1H"
+      ]
+    },
+    "bedford": {
+      "id": "E06000055",
+      "name": "Bedford",
+      "alternate": "",
+      "center": [
+        -0.47708,
+        52.18923
+      ],
+      "difference": 0.02786,
+      "contours": [
+        "fgSKCYoakyWuKa8wqTKuVsFYwE3FTN1P4VPZYdxt72z7fvmF333VlciVvqi2qr/Eqtmo6oj2dt5m6mD+TeQy1jXPJ7MYrxShGp8chgR3FlsNNSUqMzA/Qk1AUzNNIF0JWgY="
+      ]
+    },
+    "bexley": {
+      "id": "E09000004",
+      "name": "Bexley",
+      "alternate": "",
+      "center": [
+        0.14037,
+        51.45881
+      ],
+      "difference": 0.03121,
+      "contours": [
+        "nhmvSsJU0VHOVeJL61DdZ+B7zIfVhtaPxpa5p6iqm82OyIfhjOaE9Iv3hP5l7kXwIcoUxSGqJ6olihqDIIIfcTdcRltMYlZUXllYBWYB"
+      ]
+    },
+    "birmingham": {
+      "id": "E08000025",
+      "name": "Birmingham",
+      "alternate": "",
+      "center": [
+        -1.87468,
+        52.48863
+      ],
+      "difference": 0.03462,
+      "contours": [
+        "pAG5DMUmzyvIMtQ82VfnX9Zi1mvMard01HrPiNSZz5/VqsWxtqiZ3Yndgelq4Vz3T/Av/SDpGOY51iXJJqQ/nkiOUIxZfEh0SldfV1xHcz2BLJEJ"
+      ]
+    },
+    "blaby": {
+      "id": "E07000129",
+      "name": "Blaby",
+      "alternate": "",
+      "center": [
+        -1.22195,
+        52.57154
+      ],
+      "difference": 0.03864,
+      "contours": [
+        "fwGMB40XhyR3InAtnk2Wa6VuonqpfbFyvpjEjtyT6qL5mPyi7rvbtde7xrG1tLLAmMGVy33Lc7NioiD+DvIV3grQAqMQkCOZPZJAhSh+JnU8XzdTPFI8SEtIRzZaL0cpYiRqHGUYcRM="
+      ]
+    },
+    "blackburn-with-darwen": {
+      "id": "E06000008",
+      "name": "Blackburn with Darwen",
+      "alternate": "",
+      "center": [
+        -2.46757,
+        53.69265
+      ],
+      "difference": 0.03196,
+      "contours": [
+        "fgKPGIoolTObYaltuYrQks+k28LS19Pnu+a48qbzltGM2I3nhPKI9n32d/5M6UG0TqFQijp7OmA1WCxYJDszJEcjVxRwDXMC"
+      ]
+    },
+    "blackpool": {
+      "id": "E06000009",
+      "name": "Blackpool",
+      "alternate": "",
+      "center": [
+        -3.02923,
+        53.81783
+      ],
+      "difference": 0.03387,
+      "contours": [
+        "gluGX4hXk2iScYp0jXymkLK2rrq3y5/KmdGV2aT7dP5v60v2TF1ZAXEDdxGCEn0jij+DSIhS"
+      ]
+    },
+    "blaenau-gwent": {
+      "id": "W06000019",
+      "name": "Blaenau Gwent",
+      "alternate": "Blaenau Gwent",
+      "center": [
+        -3.19386,
+        51.76675
+      ],
+      "difference": 0.02936,
+      "contours": [
+        "Xhi3Er4XwyW7J78wtzXQOsVG7nLkee6U6KDuuevZ2f3K+tTjw9nCzLjFrMyPmH2Fc458p26qb7VspVOKToxKd0B1OlUpTRowETgSIy4B"
+      ]
+    },
+    "bolsover": {
+      "id": "E07000033",
+      "name": "Bolsover",
+      "alternate": "",
+      "center": [
+        -1.27724,
+        53.21572
+      ],
+      "difference": 0.04687,
+      "contours": [
+        "fwSLDZsGrQuvA7cLvAjBFbwdxSe7ML81rTmmSK1VqGuxhLCPlJSLo3ObbKRepWTCX8ht52fta/ZZ/kj2PuU7wkW6S6k6mUiMYYxmWlk+bTdfHF4UZhFfBWoB"
+      ]
+    },
+    "bolton": {
+      "id": "E08000001",
+      "name": "Bolton",
+      "alternate": "",
+      "center": [
+        -2.46698,
+        53.57865
+      ],
+      "difference": 0.0318,
+      "contours": [
+        "piW1RsZFyTrZPNlL51rjb9tz3pTpl+2j7K3erPq4/cr2xPDI79XUzcfDp72e0mzCaMljx2LRU9lJyjvCPbc1tT2iNZw4lS2FHXkBdh1ZMHE1b2dBg1CYSpws"
+      ]
+    },
+    "boston": {
+      "id": "E07000136",
+      "name": "Boston",
+      "alternate": "",
+      "center": [
+        -0.03807,
+        52.97342
+      ],
+      "difference": 0.04207,
+      "contours": [
+        "m76ewJ27lLadtaC8nbuewKG+osCmvJ+2p7iksaWxoqyptqCpqauqtqurrbSzrq2suaixp7mmtqHDjb6MxITJh8eCzIPKf95o22TeaOBf8lTwTvNT9Uz7TfhH/knjMtsWviShJqZLiWdMXjA5HiYVJg1MIWsBqzS6PNRS3FflZed34JLNisqQxY7Kk8yexpLDosOTwp3CmLw=",
+        "p6eepoeHfod8eX+HiIeboQ==",
+        "pLGdtJ2v"
+      ]
+    },
+    "bournemouth-christchurch-and-poole": {
+      "id": "E06000058",
+      "name": "Bournemouth, Christchurch and Poole",
+      "alternate": "",
+      "center": [
+        -1.87891,
+        50.74956
+      ],
+      "difference": 0.06026,
+      "contours": [
+        "qkqTRIs5fTx9YXdsaFpaYVZVTVpJRTtPGk4eURdXFIoOigGeJqoWkCWJIZIpniOlMac7oT+qQqc/rkKrQK5MtE27QMJExluufaCfnNGj1ZjRosafvZK5kr+Rv5LEkMaZyZDTmd+N9Yr8gv550n7WbM9atWuzW6ZM",
+        "v5C6iL+G",
+        "s5Gvka6M"
+      ]
+    },
+    "bracknell-forest": {
+      "id": "E06000036",
+      "name": "Bracknell Forest",
+      "alternate": "",
+      "center": [
+        -0.73974,
+        51.40814
+      ],
+      "difference": 0.02589,
+      "contours": [
+        "YRNqDYoYlgSgA7QExhXPDdkO0y7cNPcy70z2VvZl7mXMR79Jq2zMnX7BZO5Q/jrtI+wd3wjXFMQkt0C0MncxbzxwNVwzLUIZRwFWA1YL"
+      ]
+    },
+    "bradford": {
+      "id": "E08000032",
+      "name": "Bradford",
+      "alternate": "",
+      "center": [
+        -1.85471,
+        53.84471
+      ],
+      "difference": 0.03376,
+      "contours": [
+        "eiWIJoEdmx6tML8vyjzHStBOy1W4VqZJnlS1a9Fp3XHTveW66sD+wPjM5djX0NHSxuK+4r/vtu+u+ZjQjdF94XLacsJSuTG6LrATowGSCo4KeRljMGYyRUJDQjo0KzwkOhJDDE8TXgtmDmsG"
+      ]
+    },
+    "braintree": {
+      "id": "E07000067",
+      "name": "Braintree",
+      "alternate": "",
+      "center": [
+        0.58991,
+        51.94195
+      ],
+      "difference": 0.03066,
+      "contours": [
+        "sQO9DbgRvh62HrUlvS7KK8g63V3OZMKKt4vBnr6jzaXOsMa0yLy8v8HCu8u1w6TUoOSY6p72fP1l1mrRZMhovWCoS547ezZ6OmUxWDhMMjo9ODolKSoiHS4RRQ9LB1oabhdyD4wGkQmYAg=="
+      ]
+    },
+    "breckland": {
+      "id": "E07000143",
+      "name": "Breckland",
+      "alternate": "",
+      "center": [
+        0.83729,
+        52.58817
+      ],
+      "difference": 0.02759,
+      "contours": [
+        "hwKYDaIFqQ6tBbYDvQq+G84Z0CTjONw/5EvgXdhk0VbHY8Vxy3HMgbJ9rIi1lNSe4Knar9/K2M3S4cbjyuTG6cn5vv2H7Gf2Y+9P7EvnXdBKyULPLc83nxuIJ3wsWyZaIkw7QERGRj5WQFw0SylSI1YPeBk="
+      ]
+    },
+    "brent": {
+      "id": "E09000005",
+      "name": "Brent",
+      "alternate": "",
+      "center": [
+        -0.26779,
+        51.55855
+      ],
+      "difference": 0.02661,
+      "contours": [
+        "mkaQTpNqmnOeaLFnwnr+zvXm6tfU3NPlitB34GLkUttk1l7HO9oy1zfEM7QgowGVDoQLdxlvEVY3Pl5EWzVQLHkZ"
+      ]
+    },
+    "brentwood": {
+      "id": "E07000068",
+      "name": "Brentwood",
+      "alternate": "",
+      "center": [
+        0.31078,
+        51.63863
+      ],
+      "difference": 0.02539,
+      "contours": [
+        "wSvVH+Qr7jrqP/FA+U3tXOlq73ffhNyi06re2tnc2vuz+Hz+addnxFbAYbVaqzeOH5oZfwZmGGsVYCdeLkdHSEA5SDpiHmMkdSeIPZMapAKoAbUn"
+      ]
+    },
+    "bridgend": {
+      "id": "W06000013",
+      "name": "Bridgend",
+      "alternate": "Pen-y-bont ar Ogwr",
+      "center": [
+        -3.59838,
+        51.55694
+      ],
+      "difference": 0.02364,
+      "contours": [
+        "jhObCr8K1i72RPNf6GnydPB//pPymum30srGzMjXvtrD57HYmOWB6Gr3UuhH8jfsNvMl6hrRDMkQxAGcCaERnDSpQJtbmWCIXHZJZztOPkJKRUYpVgk="
+      ]
+    },
+    "brighton-and-hove": {
+      "id": "E06000043",
+      "name": "Brighton and Hove",
+      "alternate": "",
+      "center": [
+        -0.13407,
+        50.84459
+      ],
+      "difference": 0.0403,
+      "contours": [
+        "WC5GNUBYNFUwSy1VI1QjTBVHAWAhn3mvmbmZu6i9qrvl0f61+anusd2p54fdgb+HwX+5cbJQpEecUYlPhkd6R3s4ZzpnRFZC",
+        "qL2av6TB"
+      ]
+    },
+    "broadland": {
+      "id": "E07000144",
+      "name": "Broadland",
+      "alternate": "",
+      "center": [
+        1.30978,
+        52.70137
+      ],
+      "difference": 0.05496,
+      "contours": [
+        "VS12On1TmmifgK54s4LBgr+Kw4PPh9ab0p/eoeSq7qT3qP6x8bXvw97RzNPDx7zJt7+su6Srk7WNqXyqgppwl3CEZYltlWCbW49VjFCUS4hEkDuNNp4omiyGJHorciJiF10VUQVTAj8lNSotPDc6MEIsTDU="
+      ]
+    },
+    "bromley": {
+      "id": "E09000006",
+      "name": "Bromley",
+      "alternate": "",
+      "center": [
+        0.05157,
+        51.37199
+      ],
+      "difference": 0.02558,
+      "contours": [
+        "lSOjFcQy2THuPPxW7VXxe+Klz6XOvMHArdKq47PyqfqS/or2gfmC6njgZfpRlz6CO2sxbzFcIFIgRxhLEEMDLQsfJyU3IEEnQS9MM3AaeyV9E3APdQE="
+      ]
+    },
+    "bromsgrove": {
+      "id": "E07000234",
+      "name": "Bromsgrove",
+      "alternate": "",
+      "center": [
+        -2.01601,
+        52.36177
+      ],
+      "difference": 0.038,
+      "contours": [
+        "NxRCJU8hVCtXGmcZaCttK3EhgSqHOJA5hkJvRGpKhmegWKVdqVe4X8hF0EreSOFO6Uj+Tuh73IDvpOq/4sHas8yxqLSTxJfKkM+R2YPehuR963LrY99V4z3dQr0jvCyfHZIgjBmPHoQnhBlWIkobQQhCATADJxos"
+      ]
+    },
+    "broxbourne": {
+      "id": "E07000095",
+      "name": "Broxbourne",
+      "alternate": "",
+      "center": [
+        -0.04735,
+        51.72513
+      ],
+      "difference": 0.03675,
+      "contours": [
+        "1wLSEuUt4jzRRNBbxGS5Yq/FtOe98rv+gPVs+UrnJ+IoqxqZM3JydXdhfl2CH5kSphalEawTsguuAw=="
+      ]
+    },
+    "broxtowe": {
+      "id": "E07000172",
+      "name": "Broxtowe",
+      "alternate": "",
+      "center": [
+        -1.26211,
+        52.97648
+      ],
+      "difference": 0.04717,
+      "contours": [
+        "PgFHDFMMVhVaDmsLdxmBFpMjnDOZRKZMqlqlY7RpqXCibJ9zi26ZiI+TjaWXsKazqb24wcjXuOOs4KT5kv6L7XLqauFnyW66aqJgm2WFWFdHRjsmNwU="
+      ]
+    },
+    "buckinghamshire": {
+      "id": "E06000060",
+      "name": "Buckinghamshire",
+      "alternate": "",
+      "center": [
+        -0.81211,
+        51.78534
+      ],
+      "difference": 0.04442,
+      "contours": [
+        "XAVmG3ATgSqMKpEwmSipMZtKu1vHa7t2pXKdYJBnpIfClMSqzqzGvdff0/rI+8r0v/O/6rnuruen7K37pPyb857gl9eE4nXlbd1n5F3aY85cy1q4YLhjr22waK1tq2ubXoxFikGQOIs3gS1+MHEoai1lOWxBaDtTNVE/Ojk8NDY/IyobKhYuEEYIQgQ="
+      ]
+    },
+    "burnley": {
+      "id": "E07000117",
+      "name": "Burnley",
+      "alternate": "",
+      "center": [
+        -2.22195,
+        53.77894
+      ],
+      "difference": 0.02425,
+      "contours": [
+        "qyXSI+Uy7Cr+RexR61/wZuR06oPrpN602sbOyLvfqs6azYrCesNlo1SwWLNSu0C4NakgsiCpEJgPdAhwCF8BWQhYD0MjNy0oLDQzNTQ/Q0JRM1pBgy6VOqMmoSA="
+      ]
+    },
+    "bury": {
+      "id": "E08000002",
+      "name": "Bury",
+      "alternate": "",
+      "center": [
+        -2.31256,
+        53.58786
+      ],
+      "difference": 0.04388,
+      "contours": [
+        "VA95FYkCjCuZTaNQq2K3Y71tsHulfKWAn3ydhpmEopCphrOKv527rcWxwLTF0rfJp9Wr6bzisvSR/n7lZt5gx0G6TLZQu1KvTaJBnz6MPnlGdUteN0VGNUIpSxNDAVIF"
+      ]
+    },
+    "caerphilly": {
+      "id": "W06000018",
+      "name": "Caerphilly",
+      "alternate": "Caerffili",
+      "center": [
+        -3.20497,
+        51.65332
+      ],
+      "difference": 0.03505,
+      "contours": [
+        "QAJxTXBHeEVzN3kyk1qaVqpnpnazbbx2x2/OfsyUu6bTwsHQusqu06/cw+ax/qH0nPiV7276YOZY6VTYRtA+sz+lOJtDiEqOSntRdUFAN0Q7PC8pLAo="
+      ]
+    },
+    "calderdale": {
+      "id": "E08000033",
+      "name": "Calderdale",
+      "alternate": "",
+      "center": [
+        -1.97345,
+        53.72119
+      ],
+      "difference": 0.03018,
+      "contours": [
+        "bkCNP6tIrF61ZcVWz1XkfO96+Yb3lP6k8pjGsLatvLSfx4nFb91W5FLQTMxPukWwRqMvsCCvF6ETqAF9GWIaNDMiQRtrNw=="
+      ]
+    },
+    "cambridge": {
+      "id": "E07000008",
+      "name": "Cambridge",
+      "alternate": "",
+      "center": [
+        0.13297,
+        52.1994
+      ],
+      "difference": 0.02848,
+      "contours": [
+        "uAHXDM4YwxW3I8s/4EHWZc9r4GbtfuuO8ZPqn+6f6tnG0LfpndRS/k71W91K00/ISLZVlkWRR4BCeiNqDkU4NVsWbh5wFIYGqRk="
+      ]
+    },
+    "camden": {
+      "id": "E09000007",
+      "name": "Camden",
+      "alternate": "",
+      "center": [
+        -0.1574,
+        51.54637
+      ],
+      "difference": 0.0265,
+      "contours": [
+        "lROnHao9y27Wldat5bDrxPrN/tvq3O/n1ejK8cLgnMKPk3OaaI9fk16MU4tGkTufAVEJSxNRIk0oPDU5OStNG1wcZBA="
+      ]
+    },
+    "cannock-chase": {
+      "id": "E07000192",
+      "name": "Cannock Chase",
+      "alternate": "",
+      "center": [
+        -1.98022,
+        52.71243
+      ],
+      "difference": 0.03336,
+      "contours": [
+        "qQHRHsom0SzPPrdZs27MebyDuZOllaahmqqbuJe2lryg05nUn+OZ5Jj4ff5+93TzastWwEPDM7cun0iDTUhYPFcebxWKGQ=="
+      ]
+    },
+    "canterbury": {
+      "id": "E07000106",
+      "name": "Canterbury",
+      "alternate": "",
+      "center": [
+        1.10481,
+        51.28093
+      ],
+      "difference": 0.03183,
+      "contours": [
+        "3UnkRuY99EDYHtcT5BTgBc8BSxMzKQssP1U3WTZ5I4EdjDCiJ7U21zTlKe4w90L7UfhS8lj0X9t574byjuaM8aX+qe2x9b7tyfXc3d/Yz8zCy9agzpjImsmL13vNb9hX3lrkUeFK",
+        "0EiuY41prWOxWc9I"
+      ]
+    },
+    "cardiff": {
+      "id": "W06000015",
+      "name": "Cardiff",
+      "alternate": "Caerdydd",
+      "center": [
+        -3.20358,
+        51.51005
+      ],
+      "difference": 0.0342,
+      "contours": [
+        "rw6kAW0QZAxRIEYOJxEbIw0kD0QmSjJUSYNchGJ8dHaPmqOeo5WqlbuBuHi/dsZnx2HoVOJG9DjRFMsXtAg=",
+        "y/7H98T7"
+      ]
+    },
+    "carmarthenshire": {
+      "id": "W06000010",
+      "name": "Carmarthenshire",
+      "alternate": "Sir Gaerfyrddin",
+      "center": [
+        -4.15771,
+        51.90506
+      ],
+      "difference": 0.04242,
+      "contours": [
+        "Qa5BsEy1VqZepV+ScI1hkV+kVapUu2a7X79kwlLBZNd50YLYg9KJ3JjZq6/GscOky6HYquCU7oTtb/5K9kL5Pew47SzkKN0xzCPBK7kkpzSdLYk1dEplRVhPOEYnSDhdN2gWeA5yAYEFlhqhFKYWvke8P7Q=",
+        "QawwoTefPalApA=="
+      ]
+    },
+    "castle-point": {
+      "id": "E07000069",
+      "name": "Castle Point",
+      "alternate": "",
+      "center": [
+        0.58124,
+        51.54564
+      ],
+      "difference": 0.05765,
+      "contours": [
+        "NqwtthewC7kg3TXWQ91R93f+hvqR7Zf0zend497X5dXi0OHW4dHQ183R3tHXwr/Br7m0t6e6pbGwtamwgKKQpIOhiJ95nH2iaJVlnWeVZZxTlkuSUo1PiVeLRII+iz2p",
+        "5dXs1Ova9NLvzvHS5tXmzg==",
+        "bgRrCkkjPDQ+QzJrOn4/hUWBa5S0oryp2aTUpNWf3aLgn9iX4XbebvFY7jzFKZsi",
+        "4LDbpL2p",
+        "w7S1q762",
+        "t7Suqaes",
+        "qqaQoaWr",
+        "V5JNkWGXX5hknGaVYZdklF2UY5NWkg=="
+      ]
+    },
+    "central-bedfordshire": {
+      "id": "E06000056",
+      "name": "Central Bedfordshire",
+      "alternate": "",
+      "center": [
+        -0.43597,
+        52.00671
+      ],
+      "difference": 0.04424,
+      "contours": [
+        "uQLFBcEL0xbLH+4g7kTlV9xV0mbZeMh/xoi9jLh9s32tipaJnZqToI6MhqWPtYG4gK96rmaxaLtev3PLgN6K05vRoOOT7oDgbd1X/j/TD7obmyaQH34ndydmHF47Njw+UEldWmFNbER5VYtQnzKZIKUSrxI="
+      ]
+    },
+    "ceredigion": {
+      "id": "W06000008",
+      "name": "Ceredigion",
+      "alternate": "Ceredigion",
+      "center": [
+        -4.07168,
+        52.25423
+      ],
+      "difference": 0.03726,
+      "contours": [
+        "C9QI3gTZ",
+        "0RnRKdg27CviRfFQ9GP+aul28ojnkeq94crNvMHFub6ozZzIh89y5mLgVeo04SLjGdwR3w3UBdMDwiC7LL9Pn1ugeIyIdJRTmlSUUJ41nSGhMqElqiGuJ6sgsyGuH7UY"
+      ]
+    },
+    "charnwood": {
+      "id": "E07000130",
+      "name": "Charnwood",
+      "alternate": "",
+      "center": [
+        -1.14614,
+        52.73704
+      ],
+      "difference": 0.03057,
+      "contours": [
+        "rCStL8QtvVPDWb5jyG3PjduQ0Z7Ypdau7rP+vP3B9MfovtPaw9bA3LXZt9Gry47Hh897tHC2Z8No0F7VUcVIyjy6M70ksiisIacimzqDLXcghRZ3A3EBZgxOJlAnPjEzNTpDPEhHUURaSXE3hjiOKQ=="
+      ]
+    },
+    "chelmsford": {
+      "id": "E07000070",
+      "name": "Chelmsford",
+      "alternate": "",
+      "center": [
+        0.48055,
+        51.72569
+      ],
+      "difference": 0.02608,
+      "contours": [
+        "WhxjH3EUlwqaJZUmnTKWOqxXtXDDbMGHz4/JmtCozbnUwNrm5unj7c3wyujE6MXcxOjJ6MzwwO++97f1rv2U/JDzifls9mT0Yd9D103FQK83qCyxIasakyOGH3AjWhlTHUYtQyw8O0BFMEo1Ty1IE04OTgJVBQ=="
+      ]
+    },
+    "cheltenham": {
+      "id": "E07000078",
+      "name": "Cheltenham",
+      "alternate": "",
+      "center": [
+        -2.074,
+        51.89702
+      ],
+      "difference": 0.01977,
+      "contours": [
+        "XAtnGYgbxTbETtNXyWvjdf5y9LPnxeHqzOrI9bb8oOmL543cgNt/z3nOeNVuzmLUYMdXyFi9T8Unrx66IaICqwGcJD9BSk0zRyhGA04L"
+      ]
+    },
+    "cherwell": {
+      "id": "E07000177",
+      "name": "Cherwell",
+      "alternate": "",
+      "center": [
+        -1.27583,
+        51.95891
+      ],
+      "difference": 0.04853,
+      "contours": [
+        "jjBxNno8dE2CZoB8kXijfrxxxGTdbcyL0pTckc+izbTWudO/2dXf2NPewdS628bmwPW09K/pp+qk9JHrjvqA9Hj+ePhw+mrNe8p5xX/BeqhpmWyVYZFhhFp8TYFCdix/IHQuMjItPi88JUciVzJiLV0iVCFfFmYXbQE="
+      ]
+    },
+    "cheshire-east": {
+      "id": "E06000049",
+      "name": "Cheshire East",
+      "alternate": "",
+      "center": [
+        -2.34937,
+        53.18042
+      ],
+      "difference": 0.03463,
+      "contours": [
+        "bAh+FY8XlCKiF7obtyPCKckT4BjsEfQf803+XvZx53LffdF/yHfIhcOEpqmOroW8er5622jhaetZ8UzoSfc/7TfyNOUo3BbhEt0cxRG9DMIBtQ+nEJocmyuINYw0hDyCRolTgV2HZYRhbHJ8e3x9cHBrb2N1W4BhhFN2SmtNYkBUPU8sVSBMHlgTZxM="
+      ]
+    },
+    "cheshire-west-and-chester": {
+      "id": "E06000050",
+      "name": "Cheshire West and Chester",
+      "alternate": "",
+      "center": [
+        -2.73274,
+        53.1978
+      ],
+      "difference": 0.04628,
+      "contours": [
+        "zh/IKs072z7kS+5I/VH4X+5Z6GHpafVu9Hrqetpq34DYhc1/voe0gK2Croqjh5SaiZiHpnqvhcGKu5XEid6C4l7aVsxSrEmnUJdJnDuWK4VBe0hwTnRIb0N1IVELSwZFDkUFQg9BBkEMPQE7CjkFNxEtITc9MFg9XDFuOHotnjOwJbcp"
+      ]
+    },
+    "chesterfield": {
+      "id": "E07000034",
+      "name": "Chesterfield",
+      "alternate": "",
+      "center": [
+        -1.4012,
+        53.25629
+      ],
+      "difference": 0.02786,
+      "contours": [
+        "xDrKMdEx4UTpRPZS/m3pcNV834flpdyt06zUoL+luZWZopGbfrJ0sXzMdOFl3FnkTd1C4jzRJtMgzhjTB80NxgTEAbUSsxKlCqQElQ+PCIcUfAZuHWMaTCFMJEE5QT9HVUFgNnZDgTeHOYkllRudH6My"
+      ]
+    },
+    "chichester": {
+      "id": "E07000225",
+      "name": "Chichester",
+      "alternate": "",
+      "center": [
+        -0.73741,
+        50.94203
+      ],
+      "difference": 0.03605,
+      "contours": [
+        "5jPiOtc82UjRSs1jx2G+aMx6woWZgZucjp6Kp4rBd8N3zm7Qa99j32HlZ+Js6nHnYv5T81juVPBR4kzrUe8r2SrRLtU6xEjKUMZYtUnGPsBFtkKuPa46wTS9M7ArrizKHr8lnhiMJnUeaDM/MjJFI0kUXBZvBocRpAWxC7sGywnNAtkF3wE="
+      ]
+    },
+    "chorley": {
+      "id": "E07000118",
+      "name": "Chorley",
+      "alternate": "",
+      "center": [
+        -2.64772,
+        53.66148
+      ],
+      "difference": 0.03735,
+      "contours": [
+        "B4AChQ2lDrsYzR/LGsMkwjbOSMJdymq+adyF3prXpOuq3rrUy+rX5N3Y/r73ue2K+Hn6ZOdX5j/bN9QXyRTAH60lnkKKSYdCfUp4Yodnh3Rfc1uBSn1NbUJrQGQFawF0",
+        "CIINjg2f",
+        "D44ajSp4J4IygiWCGo0qkA=="
+      ]
+    },
+    "city-of-bristol": {
+      "id": "E06000023",
+      "name": "Bristol",
+      "alternate": "",
+      "center": [
+        -2.60044,
+        51.46679
+      ],
+      "difference": 0.04701,
+      "contours": [
+        "SRhLDkABJDAQPxpROm5NYltuWnhshXmqnKuhqZyseKtrh2qGc6VktG+5Z9Fw3mvzevKX/qL4rvq55czt0+bY0eHN3L/vyN+/3KzQq+Kk7Y7oZ+5f6VjdWtJSzVm/Wr9UnEuYPaMvWDdYKg==",
+        "paempq6vwKKusA==",
+        "WnxXcFBrWHs="
+      ]
+    },
+    "city-of-derby": {
+      "id": "E06000015",
+      "name": "Derby",
+      "alternate": "",
+      "center": [
+        -1.46834,
+        52.91256
+      ],
+      "difference": 0.02685,
+      "contours": [
+        "cQNzCYMJgSqYMrMp1ivCScdX3lb7ZfJs9IfvkfSf36HTxsjHxszM27nowvWt/aH9nPCI417pUMZAxi+3JL4ZuxywBpQEfwx6CW0fZy5VSUpFNUwwSiJYHlsG"
+      ]
+    },
+    "city-of-kingston-upon-hull": {
+      "id": "E06000010",
+      "name": "Kingston upon Hull",
+      "alternate": "",
+      "center": [
+        -0.33485,
+        53.76409
+      ],
+      "difference": 0.02815,
+      "contours": [
+        "Z1pkV2lPWUArRTF5I30VjQeNA50BpR6mEa8C0QbuNuN/woSzfqKCoH+jh7OBwqK4v7jSvO/P/MH2uv6b7IbvXNxa2FPLW6c0lhFsF1EoVDppT2RX",
+        "g555kHqPhJ0=",
+        "dnV0dXFraWpqXWpeaWpyaw=="
+      ]
+    },
+    "city-of-london": {
+      "id": "E09000001",
+      "name": "City of London",
+      "alternate": "",
+      "center": [
+        -0.09214,
+        51.51486
+      ],
+      "difference": 0.02415,
+      "contours": [
+        "bDd1NXlFlkyUVKtfsVC+VctA20XVX91e5XX3iv607bnpsd+21cyIvXSxD64JnBKRAWUmamVMYzdqMw=="
+      ]
+    },
+    "city-of-nottingham": {
+      "id": "E06000018",
+      "name": "Nottingham",
+      "alternate": "",
+      "center": [
+        -1.17652,
+        52.96063
+      ],
+      "difference": 0.03844,
+      "contours": [
+        "bAVqCX4KfxKED5oZjyuYKaEwnECzRq9LtmTJbN6KzpfAkqiVnKqQoInpfe1z/kvjROdM0VnWbcdZrEamQ5kwlyGBKmkzZSFEOUo+QUZGVD9CNkgrOxRJDUwC"
+      ]
+    },
+    "city-of-peterborough": {
+      "id": "E06000031",
+      "name": "Peterborough",
+      "alternate": "",
+      "center": [
+        -0.25313,
+        52.60855
+      ],
+      "difference": 0.03186,
+      "contours": [
+        "5jj0P/58o5OdoqOpnKeTrYqohrh2vXDIV6VboE+WPJQ2hguOAYMPaANVGEkxTl03bjt8S5k9oEqnQ7tLzznXPg=="
+      ]
+    },
+    "city-of-plymouth": {
+      "id": "E06000026",
+      "name": "Plymouth",
+      "alternate": "",
+      "center": [
+        -4.11824,
+        50.39197
+      ],
+      "difference": 0.0467,
+      "contours": [
+        "MjcwNiE1HT0bNRMyBV4JYQFoEHgkbhJ8GoseiRqPIZgcrTO0Nq47tTW9Ob9DukatSbdhtmWve7mQiqCApoSicq96pnmohJGThq2OsYSvgL6JxH7Jerx1wWq7Yb5tw3bcitud5bfL1MHOq9SX9JT+gvx57nPvbeBs42S3Y7ZYrVOoM4gmfglyEG8bYCFRJUsZRBk4Jz8r"
+      ]
+    },
+    "city-of-westminster": {
+      "id": "E09000033",
+      "name": "Westminster",
+      "alternate": "",
+      "center": [
+        -0.16127,
+        51.51389
+      ],
+      "difference": 0.0269,
+      "contours": [
+        "ZhtxGnwlmh6nTrBQwGbObdZ+4nX9dP2F6ozjmNvQyuag55LXlMeMp3u0WbhXqk6oRYg7iTR1KncfXyZfJFcWSgJIAzYgMDBEPCNDKVgWZhY="
+      ]
+    },
+    "colchester": {
+      "id": "E07000071",
+      "name": "Colchester",
+      "alternate": "",
+      "center": [
+        0.857,
+        51.87594
+      ],
+      "difference": 0.04285,
+      "contours": [
+        "cO516YbuhemV85flodue1KPVq+Oe6Jr0nfqr+r745+Lm18zPvdG62b3RtdWs3anVrNm30qzVps/QyuDRzsK8vsOxyrHPs8611q7UoMWXxZjDltaX1oHDd8tqwGPGW7NPs0fFMtQu6zT7He8c5hHRE8oBvAmuApQGkQyCC3YVYgxYFUMNNR0qHBVTGlUVWwRbFnkRghuHIIIsjCeQKpgdniSpH6sdpg2vFLULwhXNDs8S3S3YQMtZ21biXOdT5mzycvA=",
+        "wZOmasGK",
+        "zrbNvtnE1LjPutO2",
+        "y7vDs8K7",
+        "pd6e4Jjv"
+      ]
+    },
+    "conwy": {
+      "id": "W06000003",
+      "name": "Conwy",
+      "alternate": "Conwy",
+      "center": [
+        -3.7345,
+        53.13801
+      ],
+      "difference": 0.03223,
+      "contours": [
+        "UgJMB1gQYSlqLmE8aEdlSWZGXztmMlkfHDsbQDVTKHYZgRWNHo0UjRCZJbEdxSDUQ9BE4WT+tNay4L3y5PHv3+HF7MDis+Kn2azXpMShuau2pMiZxZHQg+xz52zqT9A91jnVJ94d2xKzI40gcwpiDl0E",
+        "XVpdXF5mWmI="
+      ]
+    },
+    "cornwall": {
+      "id": "E06000052",
+      "name": "Cornwall",
+      "alternate": "",
+      "center": [
+        -4.82499,
+        50.40672
+      ],
+      "difference": 0.06837,
+      "contours": [
+        "X9he02nWcstoxXDGbr5mvHS7ca10snqpdraAs3O8dch6wnfMgLyGvo+0mbifnKqYraCzm66Is5K2jrOezZzOj9CX55T1ofug/ZXylPiO7JLljuWH64vsg+yR94vygfmC8Xr8cfhp7WjtXede6VDjTtwuyijRJNUWzwfAB78rnkeaWINchGaRaZh0kGqFaoNvgWB7Z3NlcoBkiG2MYYlgmEWyObMzxim4DcYG3gvmIOAh1CvPRtpR9Vv5Xu5o7m/iaNg="
+      ]
+    },
+    "cotswold": {
+      "id": "E07000079",
+      "name": "Cotswold",
+      "alternate": "",
+      "center": [
+        -1.8924,
+        51.81669
+      ],
+      "difference": 0.05292,
+      "contours": [
+        "wgvGB8UUzhTQJOYm1znZR+dU3lviZtpn0nbTlMmd0r7dzNDIy9G71qzDrNai2ZvMlM6b24fSgdiF4mbRSvg68iT+JuoY5CPNPtc8x0vJUsJPuWKyWK9ZpGGjT4xVilp6b3Z4XotjkGuhaZlnnWKNVYtKkUWbR5k+njmtPK81pjOoJJsVrRG5AQ=="
+      ]
+    },
+    "county-durham": {
+      "id": "E06000047",
+      "name": "County Durham",
+      "alternate": "",
+      "center": [
+        -1.83994,
+        54.69537
+      ],
+      "difference": 0.0318,
+      "contours": [
+        "jSScJ6EzriqxNL81ujnANcVT1VHVQ+Y78WD+ce9z7H3mfeeNzp3QpcehsKiwnZqamqaUq5a6hLyBznbFcs9f20jPK9kruw2iCJQPiAF9ClYSUyBZMkI/Q1E3ZUVvPnkp"
+      ]
+    },
+    "coventry": {
+      "id": "E08000026",
+      "name": "Coventry",
+      "alternate": "",
+      "center": [
+        -1.51978,
+        52.41689
+      ],
+      "difference": 0.02349,
+      "contours": [
+        "dySCI38qkjKhLKMfvSTJIM4q5DfgQv5V64n1o+K8ysvO1snZxdCz17HRk8+H4njMas9c4mHnU+1M41DWRtE/wDPENMAQtBKVDI8RfAVuDGcBYgVZC1sJShtIHBlIJlUjZBI="
+      ]
+    },
+    "crawley": {
+      "id": "E07000226",
+      "name": "Crawley",
+      "alternate": "",
+      "center": [
+        -0.18199,
+        51.12548
+      ],
+      "difference": 0.03344,
+      "contours": [
+        "wBj1GuV67azex73nhvV7/l35XuhS6E/RNtc3ty2yM6dJok93WnR0WCdLC1cKSFk7XSVsJXwQjhKODJ0C"
+      ]
+    },
+    "croydon": {
+      "id": "E09000008",
+      "name": "Croydon",
+      "alternate": "",
+      "center": [
+        -0.08713,
+        51.35535
+      ],
+      "difference": 0.03605,
+      "contours": [
+        "XQGAB34OhxWMJZUunimdNrFCsVe8UsBs1YTfqtuw0KfLrsKfr56rp6GpoLyRw4DBcuNL/jzkJ+Mp0iDBM7ovsDStNJdHjkiSVJFAPUwxQhs="
+      ]
+    },
+    "cumberland": {
+      "id": "E06000063",
+      "name": "Cumberland",
+      "alternate": "",
+      "center": [
+        -3.12285,
+        54.72719
+      ],
+      "difference": 0.05381,
+      "contours": [
+        "NYk0iTSdK6xJ10rOTdZL2EvlWv5m+mXceMVwu4avg5uHl3yTe4uAgnx+in6FcJxas1+7VcdWwk7LQ8M4xy3UJ9McyRy2AaIOjiSBI4A0hzd/NXZAgTyEP3dEaz1fQFtHbEduTGRHX1ZfUFNMSW4+eA=="
+      ]
+    },
+    "dacorum": {
+      "id": "E07000096",
+      "name": "Dacorum",
+      "alternate": "",
+      "center": [
+        -0.54088,
+        51.77819
+      ],
+      "difference": 0.04328,
+      "contours": [
+        "0R3ZG94h5RzvIvIe/ir1L/dD7FL5Wvhl42rxg/KY8aHctOTR0tisyqXoleqX2InEkreQqYijgad3lGSZYJNNkTqDKmMwXhxCEkUBKAgnFBcmFS0fJik7R0pKVUJkTHFJe1KNNZdIqVS2SK87ti69ML4nzSTHG84X"
+      ]
+    },
+    "darlington": {
+      "id": "E06000005",
+      "name": "Darlington",
+      "alternate": "",
+      "center": [
+        -1.55265,
+        54.54871
+      ],
+      "difference": 0.03959,
+      "contours": [
+        "VwlYHWoTYxxiKWsxaz6EPHw2fy29I9Uj2S/fMPEe/iv2RftV3WLgdNuD34vni/KW6MLSrMWy073P2Nfj0OnU+MjyzOnF2LHVuMaszKfWpcqYyJfVoNyK3ILIa7duq2StbaBbo1yaU5ZBnjuaQZdBji+PLIAMfgVrEGEBVwJHDjUaNhgI"
+      ]
+    },
+    "dartford": {
+      "id": "E07000107",
+      "name": "Dartford",
+      "alternate": "",
+      "center": [
+        0.25233,
+        51.42981
+      ],
+      "difference": 0.03196,
+      "contours": [
+        "Wh+jVbhTzj7TQNI62D3SVt5a3WPmbOOD74/yxv7S8dr04KfBpLV+tHTMTctMv1S6Q58mpBWtFLYGsgGqCJ4EmgeLCoQUiSBqKGs6WUNXUENXV08x"
+      ]
+    },
+    "denbighshire": {
+      "id": "W06000004",
+      "name": "Denbighshire",
+      "alternate": "Sir Ddinbych",
+      "center": [
+        -3.35332,
+        53.08995
+      ],
+      "difference": 0.04785,
+      "contours": [
+        "bxV1FHEcfR58JYUqezWMP4dGl2ayaLR7vYHDlL24zsmt1InScvdZ/lPtW+BT2WPBXb9To1ucVIxNkEuJPIYzjzCJP4A8eUVvXGJaRUY1Tx1fKE0WegE="
+      ]
+    },
+    "derbyshire-dales": {
+      "id": "E07000035",
+      "name": "Derbyshire Dales",
+      "alternate": "",
+      "center": [
+        -1.69364,
+        53.12848
+      ],
+      "difference": 0.05344,
+      "contours": [
+        "oRiVI54lpTSjP6tGqFO3W61jvX+1hLaVoKakqp+wqLiexafPn9Gb2ZDZju6I5HPpcv5r91z2VORdym+/aY1efWF1W2tCVVtfW1lPUVhFZ0NeLHAbeRt5JIEiihWNAYwN"
+      ]
+    },
+    "doncaster": {
+      "id": "E08000017",
+      "name": "Doncaster",
+      "alternate": "",
+      "center": [
+        -1.09576,
+        53.54428
+      ],
+      "difference": 0.0244,
+      "contours": [
+        "ikqmQ742vA94HHEoZh9UJUofRjA2NjBMFlsBVAxqHHAefSeCIoUkjhSRFJsgpRuyKqkyrjDEO9hf1mTgcOBr6n/wit+n2qvfutW/ttCr2ZvblNKR1YLwfOtz8WLrYO1U/iTTEb0RvzamRA=="
+      ]
+    },
+    "dorset": {
+      "id": "E06000059",
+      "name": "Dorset",
+      "alternate": "",
+      "center": [
+        -2.33586,
+        50.80788
+      ],
+      "difference": 0.04378,
+      "contours": [
+        "nSK7Tdg97Fb6U/Bp+mj+cvuA7nzsi9+F3n/Pgs6Ut6jKnserzqfYrtyn3LPhtNnGxcu0v3a2bcBzxGvJTbBtzXXNdtZu4XDQRq0lmgyVBJoDihGAAXkRbUxiTkJZQVo6ZDxuS3BFhkF+OIkshSI="
+      ]
+    },
+    "dover": {
+      "id": "E07000108",
+      "name": "Dover",
+      "alternate": "",
+      "center": [
+        1.28793,
+        51.21157
+      ],
+      "difference": 0.02992,
+      "contours": [
+        "ZQNcCmESXBpXGE0tVjZKRUlSVVdEfEx6XIdKoECaNaAumSexNL06t0fBU75VxDrgTOdK+FD+e/mS7aPvmOag7Jziq92u5K7Zxc/Yq9dqwhW5GLIisySwIqgtsCGsFnEI",
+        "pDKxP7Y8skCkMw==",
+        "sCu0Kbc7"
+      ]
+    },
+    "dudley": {
+      "id": "E08000027",
+      "name": "Dudley",
+      "alternate": "",
+      "center": [
+        -2.10875,
+        52.48287
+      ],
+      "difference": 0.03754,
+      "contours": [
+        "eByNE5sDoiOeL5otmUKzWaV7q4mhnIijha2dtaK8sbm6tsWj3JblqenG4vHZ7dP8yvnK4LLirfun7ZLxidl723TpX/JX/jb2KMczpyeZIX4aex9wFmomWk5QRT5YLlQUWglgCWEB"
+      ]
+    },
+    "ealing": {
+      "id": "E09000009",
+      "name": "Ealing",
+      "alternate": "",
+      "center": [
+        -0.33102,
+        51.52247
+      ],
+      "difference": 0.03422,
+      "contours": [
+        "hzqkUKRtqm/IYM9ovnDDdtx07Gf8bvOA/qr9r/Cw78bbyMqzrbyyxqbDnc2Yw3HDZbxG0D3CMcYTuyeqQIBAdwxrAVwkVx9KPTpAPmkv"
+      ]
+    },
+    "east-cambridgeshire": {
+      "id": "E07000009",
+      "name": "East Cambridgeshire",
+      "alternate": "",
+      "center": [
+        0.29473,
+        52.34301
+      ],
+      "difference": 0.03898,
+      "contours": [
+        "kQKoCq0ZwivBPKtLuW3IdsCEw43PjeOi4avAuK6dpJqcr6W8ncGpzL/DvL3BudnI38PnzN341PnM8sX8uv6U7mrJZLx0iEWKHHN4BQ==",
+        "H28YXCFTHEUhRy88Nz8/Nz5DcARzCg=="
+      ]
+    },
+    "east-devon": {
+      "id": "E07000040",
+      "name": "East Devon",
+      "alternate": "",
+      "center": [
+        -3.22271,
+        50.7655
+      ],
+      "difference": 0.04683,
+      "contours": [
+        "wyvBPclEyErfR+Ne/mnmeuyB6JbbnsKfwpLBn7egsql3sGfJZb9myUnWO88/yTChKqEthxt9AYcPdwZuF28dWB9oJ2gmbDlgQGVTYFBWWVhXTV5Hb0dvQYExiTuTPKct"
+      ]
+    },
+    "east-hampshire": {
+      "id": "E07000085",
+      "name": "East Hampshire",
+      "alternate": "",
+      "center": [
+        -0.95505,
+        51.07466
+      ],
+      "difference": 0.03689,
+      "contours": [
+        "owKzGK8xwC3NR9lPzVHUXshjwG6rbKd8ko2Um37HhtR37X/5dP5a303kU8BEp0aOQYVKej17MV1CTjhONzYmNDMlQSRBFUcRbxV6Cg=="
+      ]
+    },
+    "east-hertfordshire": {
+      "id": "E07000242",
+      "name": "East Hertfordshire",
+      "alternate": "",
+      "center": [
+        -0.00819,
+        51.8651
+      ],
+      "difference": 0.02496,
+      "contours": [
+        "fQ+RCKQStQ3CMcZt52Pkb+9473/hg+OP3o/cpuOu2rLUw8fDt8+gz4Thf9Jx0W/YX91Z/kH8RfVA9Cr7KNgZxiTAD7AYoRKXGZQVdiV7H3QibRxtIV8cSyY+NUM1Njo2PCtQGlUoWiZlHF8Sag5uAQ=="
+      ]
+    },
+    "east-lindsey": {
+      "id": "E07000137",
+      "name": "East Lindsey",
+      "alternate": "",
+      "center": [
+        0.02251,
+        53.25162
+      ],
+      "difference": 0.02679,
+      "contours": [
+        "kwiYF5gTnReYDaEWpBOxLKwttjewN7w824/eydrV0cnV07TvpeOh1YTdh/B4/ln6ROA5wyepI5orjh9wJW4hZSZeLGQ/TThAPzs9MkYsWC9iJ1seZwZ/A4YLjAmCAQ=="
+      ]
+    },
+    "east-riding-of-yorkshire": {
+      "id": "E06000011",
+      "name": "East Riding of Yorkshire",
+      "alternate": "",
+      "center": [
+        -0.49242,
+        53.87465
+      ],
+      "difference": 0.0456,
+      "contours": [
+        "GMgYyTXSUsNPuji8PLlTumGwcriLtIymmZWVka2fsrjL0efN+tb+3fbn/t35y8aAtVK4OdEsuh+yJ4wYgi9bP1ZRTFBMSi9OJVcmbyB5JnoghCSlG6oosjOxGrwJuQHGFsk=",
+        "J780tzS8Lb0=",
+        "k46PipCD"
+      ]
+    },
+    "east-staffordshire": {
+      "id": "E07000193",
+      "name": "East Staffordshire",
+      "alternate": "",
+      "center": [
+        -1.81227,
+        52.86336
+      ],
+      "difference": 0.0515,
+      "contours": [
+        "kAGaCJkmejh4UWxgd4CBhZGDq5a0kLeV2prureK47cTgz+LVx9Ky/pbtjvGL637qed+C037Lcslt1FvGVco9wDWyRJ9FjTmOMHsmfBFoNFVDXUlVUVZVUkpDajhgKl4Wawt4C4gbjhKJBg=="
+      ]
+    },
+    "east-suffolk": {
+      "id": "E07000244",
+      "name": "East Suffolk",
+      "alternate": "",
+      "center": [
+        1.46197,
+        52.24001
+      ],
+      "difference": 0.06616,
+      "contours": [
+        "g86Bz4POisWMxqGpkKKWnqKnqnO1YqxbpWGYWqVfqVm2YcohviDLHcYIswGqDLcasSOnJZ8emCeEIXwodSF4LGY1Yz1zTmZecW1lcl5oYXVKhUyVNq00vzzBRNY52VLlXP5u52HYXMNWw1+5ZbRcwW/o",
+        "txu9Ibcg",
+        "m7+evaGplMI="
+      ]
+    },
+    "eastbourne": {
+      "id": "E07000061",
+      "name": "Eastbourne",
+      "alternate": "",
+      "center": [
+        0.266,
+        50.77671
+      ],
+      "difference": 0.0263,
+      "contours": [
+        "sge2FdAU2hrgFuYf8iLxKP4x8VDrT+9H60XmTvRTt3uXqXjFYO88+QLsBd4N6AHEEbMHqRCjDJ8PfCViMTwlLDwoSB5RMmExZRxyDnoQhCCQCw=="
+      ]
+    },
+    "eastleigh": {
+      "id": "E07000086",
+      "name": "Eastleigh",
+      "alternate": "",
+      "center": [
+        -1.32648,
+        50.93782
+      ],
+      "difference": 0.05112,
+      "contours": [
+        "Zgs+AT8JOA1AJDo7SEhHT1FTS11ZX2VoYnl7ioepW8t88ZP+jPeT3Y/WnMyYx6S3obSnt7Gswq3Fp7uYwYC4ca1wpVzIK78otjOkMqckhhyBKHIhbSZxFw=="
+      ]
+    },
+    "elmbridge": {
+      "id": "E07000207",
+      "name": "Elmbridge",
+      "alternate": "",
+      "center": [
+        -0.39214,
+        51.35715
+      ],
+      "difference": 0.02257,
+      "contours": [
+        "yBTZLecp80/oVeRy1YralNO4uMqt2aTTnN+S1onefNeD4YD2cf5r7EHoOr9GuDq5MrAksiWjH5YNkQqIHXkRchJoHWUdUidDND4yNjs3QDFNPW0QhQaUCqwB"
+      ]
+    },
+    "enfield": {
+      "id": "E09000010",
+      "name": "Enfield",
+      "alternate": "",
+      "center": [
+        -0.08722,
+        51.651
+      ],
+      "difference": 0.0239,
+      "contours": [
+        "miOyMcQu+zX+ZfiU2NLa2tDjvdtE2DzMSb5SpjKHLnABXwdSITIhJTUrdBw="
+      ]
+    },
+    "epping-forest": {
+      "id": "E07000072",
+      "name": "Epping Forest",
+      "alternate": "",
+      "center": [
+        0.14877,
+        51.70888
+      ],
+      "difference": 0.0313,
+      "contours": [
+        "kAmWJK4ktSyyNtoq3T79Q/5u7X/fo8aPr6Gzq6OqnrqSu5TCiL+V0JnibONh7E7uTPhB+DDvNOkr7B7dHtAGygeeAYsFXw9cG0E3NTREPUo6VEloVGNVW3ROgjJzI3wQhQ2BBg=="
+      ]
+    },
+    "epsom-and-ewell": {
+      "id": "E07000208",
+      "name": "Epsom and Ewell",
+      "alternate": "",
+      "center": [
+        -0.2614,
+        51.33915
+      ],
+      "difference": 0.03164,
+      "contours": [
+        "ngGdJ7MqxkPQa7l/yZKxmqGqpbafx6XJn82a7nvpbf5RqzKJMXZXLIEC"
+      ]
+    },
+    "erewash": {
+      "id": "E07000036",
+      "name": "Erewash",
+      "alternate": "",
+      "center": [
+        -1.34673,
+        52.93551
+      ],
+      "difference": 0.03287,
+      "contours": [
+        "tg7KSMVh0WzUiMyU0K/ZufW89cT9y/bU/OTu5uHw1OzJ8bfptPCm8qjroe6e6Ivli9qS25TThNWByn3PfMhyy2vAXrpgmmaUUYpBizyES2oxaB1vDWkPVQZPC0UBNRYwJjk7NEs8ZDJjOHNCdzubOqA0nSqmJqQf"
+      ]
+    },
+    "exeter": {
+      "id": "E07000041",
+      "name": "Exeter",
+      "alternate": "",
+      "center": [
+        -3.51086,
+        50.7223
+      ],
+      "difference": 0.03272,
+      "contours": [
+        "sNC3z8Xa2fjk/u3n6OTk6d7h3MLSwsi42YPdQtI61DG3K6cajhOGA3wBdwhkCmMTUxE6KjYmMzETMRQ9HEAXRyNdEmMcehSKH6E/r0vJXcpiwmnKh8+Uxp7Kodax177ly+m+47PWt9M=",
+        "jbGTvKjNk8OQtn+xj7WGsQ=="
+      ]
+    },
+    "fareham": {
+      "id": "E07000087",
+      "name": "Fareham",
+      "alternate": "",
+      "center": [
+        -1.2223,
+        50.85307
+      ],
+      "difference": 0.03248,
+      "contours": [
+        "NSUoLRwrHDIJQxFMBVYBcgiLApYIoDq3UMpcyXvbp9Obv62Yp4u0iLaEuIerjLKcx5LKmtWe/aT2k/l31nbUZstezUu3N5w6nEKSQI9TeFRnckZYRjw="
+      ]
+    },
+    "fenland": {
+      "id": "E07000010",
+      "name": "Fenland",
+      "alternate": "",
+      "center": [
+        0.06081,
+        52.56284
+      ],
+      "difference": 0.0345,
+      "contours": [
+        "cmkmeyGIRrRYqFmgYqVmv3vNht9/6ob+kPWK54/qnd+m4q7ZreXep9Ge25jRlNSJ0IXVgdB+1nnKZtZVwUHHPcctvSzBAbEBng2TCowQjCuAN2o5",
+        "dWiSYLBHvDa8N7BHkmE="
+      ]
+    },
+    "flintshire": {
+      "id": "W06000005",
+      "name": "Flintshire",
+      "alternate": "Sir y Fflint",
+      "center": [
+        -3.15998,
+        53.20852
+      ],
+      "difference": 0.04513,
+      "contours": [
+        "NxgrAhQFEhUHIAUdASgLJgQzDjsZNxhCJksVXSRsNG8qejSFMo5DnUWxU7Zmr3S0d9aH4YTqjPuZ/MPnxurF4dXK58fYsvKr/pz4ncV//pvvgsZhmlmhYrVkrGiubatlpWWnaaJlsnWbaGo6TCdKHUQi"
+      ]
+    },
+    "folkestone-and-hythe": {
+      "id": "E07000112",
+      "name": "Folkestone and Hythe",
+      "alternate": "",
+      "center": [
+        0.99441,
+        51.0557
+      ],
+      "difference": 0.05792,
+      "contours": [
+        "uxHACL8Q0BnOI9Uo8CryL91G60zvXvhd5G3pcKF/fpxtzXb1c/0y8znrMtoq1hvjC8UHxwi6JYcpljGWMYw6izqER5JMhm97bm94XXVRfkiHTZA/hTWJJ38kghibEp8B"
+      ]
+    },
+    "forest-of-dean": {
+      "id": "E07000080",
+      "name": "Forest of Dean",
+      "alternate": "",
+      "center": [
+        -2.48742,
+        51.8369
+      ],
+      "difference": 0.05463,
+      "contours": [
+        "ggGFB48HjxGVE50SnwivA7kNuB7NIs8sxDjGULtUtVy8ZK9rq3yvi5yHln6NgoqSmpyBrHXATdc9/jPnOdwx3TzXMsY4wzC0OqYznDSIQ29IclFnWGtaY2tldFZ8WY5OhDyELXcoghN6Cg=="
+      ]
+    },
+    "fylde": {
+      "id": "E07000119",
+      "name": "Fylde",
+      "alternate": "",
+      "center": [
+        -2.91362,
+        53.78791
+      ],
+      "difference": 0.03048,
+      "contours": [
+        "fdpz12zhYORs5XDfbuV13XHifeBv5X3mfuGB5oLhhOaF4Yblh+GI5bjct8m53PLH9cDtqvyM3nDHTK1NuDqaNZwopyOfG4cahSBpL1oeSR1IKFUzUD5YUTxMK1U6YUWGMoo5pBumGJoBoQO3E84v3kziad9w12jXcNdv0g=="
+      ]
+    },
+    "gateshead": {
+      "id": "E08000037",
+      "name": "Gateshead",
+      "alternate": "",
+      "center": [
+        -1.68327,
+        54.93498
+      ],
+      "difference": 0.0495,
+      "contours": [
+        "TT4wOx5FF2APYxSBCoEBkRmgLKM2mT+fTJFXkF+cc5x4pISbgqiPs5iylsKuuMCly8Tcu9eh25zTiNyB/n76Xu9d7FTfXb1OoF6gXYNVcmmBVnFNZFE="
+      ]
+    },
+    "gedling": {
+      "id": "E07000173",
+      "name": "Gedling",
+      "alternate": "",
+      "center": [
+        -1.11936,
+        53.02842
+      ],
+      "difference": 0.03266,
+      "contours": [
+        "WAFaCWwIaxR+HXUyhS2YMZ4smTylVb1w14K/k8CY06LPseu77cHkytrBz8XU7Mv5t/us8qD9juR/3nzFacBtsl6uaJ9RmVCTQJJHcUJbLlYgWhVRFyYuHT8J"
+      ]
+    },
+    "gloucester": {
+      "id": "E07000081",
+      "name": "Gloucester",
+      "alternate": "",
+      "center": [
+        -2.24,
+        51.84934
+      ],
+      "difference": 0.02679,
+      "contours": [
+        "Rjg4TB9UMIQamBarA68DvxnQK+Mo50H3UP5d0XLCgsSXup/Bmsyg0eCN/GHWQdMWxQmxAZEMeAtfHkciQzg="
+      ]
+    },
+    "gosport": {
+      "id": "E07000088",
+      "name": "Gosport",
+      "alternate": "",
+      "center": [
+        -1.16107,
+        50.80506
+      ],
+      "difference": 0.03746,
+      "contours": [
+        "egt3E4sDmQ6fGJklnjGOPqEyqTSxVt+AzIfFgr6P34jimN6c8KjlvuK11LfXwcG9y8i30bbXydDdv/HG+Ln7wLr9sPyE00vGPLwEdARuDms1bVdlWFxAQU4tUgtgAQ=="
+      ]
+    },
+    "gravesham": {
+      "id": "E07000109",
+      "name": "Gravesham",
+      "alternate": "",
+      "center": [
+        0.39509,
+        51.40235
+      ],
+      "difference": 0.02861,
+      "contours": [
+        "LxsqG0UjfyisIcEQ5TDgNeVK4l3TX9Zpy3HLebl5voG7hqKMm6F11XnacuVp5GXqbOtp9Tz+Pck2vjetMrAxqjWJQIM1eDJIKT0rKSQaGhYfAQ=="
+      ]
+    },
+    "great-yarmouth": {
+      "id": "E07000145",
+      "name": "Great Yarmouth",
+      "alternate": "",
+      "center": [
+        1.65986,
+        52.64233
+      ],
+      "difference": 0.06212,
+      "contours": [
+        "a4RtjHeCbYJvgZeFoY6rhLSEoY+XhX+EfYiJipeZg6V+onWwf7SIo5meo5K2l7SbuKiwmoOvg8N5xnjVZOlu7nT+efx58YnrkOKo6Ln5w/e90sLIvci5qcHFx8DBt8aJpBeUAYAIcCFXJUoyPDQ8SD9TRFFBa0pvSXtYemOL",
+        "tIS1hLmNt5U="
+      ]
+    },
+    "greenwich": {
+      "id": "E09000011",
+      "name": "Greenwich",
+      "alternate": "",
+      "center": [
+        0.05629,
+        51.4728
+      ],
+      "difference": 0.0388,
+      "contours": [
+        "/mb0Yelx42jSariCuZSylr2ewMG5wbvFq9Wr45X2cMdhvl/FUcNSskevTqpBnT2ERIFCeUl7R3FLbxZyFH4HbRRZD1UhVDBJMTsqKC8cNhxSOI44rTPIEPcJ",
+        "D1wHXwFaBE8="
+      ]
+    },
+    "guildford": {
+      "id": "E07000209",
+      "name": "Guildford",
+      "alternate": "",
+      "center": [
+        -0.56163,
+        51.24779
+      ],
+      "difference": 0.03316,
+      "contours": [
+        "uyjbLNUv2UXuR/FQ+U33Yv5y95Dtk92N45jare7C79Xg19bNzda307XMq8yrtZmrjq+Iu3u8ecdtxHO8brdfsVK3TsBUwlPMR9U8uivHIcMetw2+A7IGpAGgBp8Cmg57DGIgXCw7NzdIPUdFXF5oWpBxl2iMW49PpkSoPK5DtzjAOLYt"
+      ]
+    },
+    "gwynedd": {
+      "id": "W06000002",
+      "name": "Gwynedd",
+      "alternate": "Gwynedd",
+      "center": [
+        -4.0215,
+        52.89305
+      ],
+      "difference": 0.05622,
+      "contours": [
+        "lxWiHZA/mkqYXKhZqWG4b99c42n+ZfR0+Xj3h/GQ4pTent+6zMS5wrPaq+GL7H7Yhdl+1oHMjbeoqou1epqClHuBiICIeZhvg3t+dXp8YXlle1mAS4A+iziVPJ40oyaVH50QnA6iCJ4efC1vNnJUVVY8WzpbQ1w4YzdxH38X"
+      ]
+    },
+    "hackney": {
+      "id": "E09000012",
+      "name": "Hackney",
+      "alternate": "",
+      "center": [
+        -0.06334,
+        51.55226
+      ],
+      "difference": 0.0298,
+      "contours": [
+        "fgGFGKU8o0PXSvJk95fVnMqSqriZtYTAerp7w3PEcMxZ0lLdVfNI9UL+PPw94jjkIdUcxTmyQIlTi1SHTHMuaCtOGEsIOh8gGxNIClUN"
+      ]
+    },
+    "halton": {
+      "id": "E06000006",
+      "name": "Halton",
+      "alternate": "",
+      "center": [
+        -2.7122,
+        53.34515
+      ],
+      "difference": 0.05475,
+      "contours": [
+        "3H/XjeqK8pPkqP6478ruwOe738/Jzs3XnsSN1XXIZ9RMs1WSeo+PeqmA2G0=",
+        "fi+BPphHkVKVcXB+aopQh0l9T4dFjjulNJ87qy64D6UHpwGdEJkPihp9MXs8T0RKUU9OSVtBWDhgNV4p"
+      ]
+    },
+    "hammersmith-and-fulham": {
+      "id": "E09000013",
+      "name": "Hammersmith and Fulham",
+      "alternate": "",
+      "center": [
+        -0.22126,
+        51.49595
+      ],
+      "difference": 0.04048,
+      "contours": [
+        "WQNlCmofZix7V4NZfmSIeszQ187P7r78ofyA7HPZcb5lpVifQKVAgzWGKGs9aj9iLh40Dz4HPAE="
+      ]
+    },
+    "harborough": {
+      "id": "E07000131",
+      "name": "Harborough",
+      "alternate": "",
+      "center": [
+        -1.00789,
+        52.53935
+      ],
+      "difference": 0.03873,
+      "contours": [
+        "wRnAIcshzCvVLNAz2DnQV9xW6GHyf/2L65O8iLafr6S2r663mKqDr3HBdchu0WDHROMu4wGfGn0hdC2HUHtjf2pxYHNjZnJWZUtwPG8ufi6NG6ci"
+      ]
+    },
+    "haringey": {
+      "id": "E09000014",
+      "name": "Haringey",
+      "alternate": "",
+      "center": [
+        -0.10744,
+        51.59037
+      ],
+      "difference": 0.03521,
+      "contours": [
+        "VjzkPv5I7GTpgNaY15+QrJS2g8hmpzm7Fq8BsAyOHIUWfxlzE2IeSShiNVk6Tjc+Rzc="
+      ]
+    },
+    "harlow": {
+      "id": "E07000073",
+      "name": "Harlow",
+      "alternate": "",
+      "center": [
+        0.10856,
+        51.76835
+      ],
+      "difference": 0.02387,
+      "contours": [
+        "0B3eHNot4Tj+Q9CeorGjvHnJeMJsxmHRaOBE8DzYIMAgtRaxH5AVjRKVD44LkQmAA34BXRFUCU4OQyA/NERWPWVCdzGVKaAXtxfDDw=="
+      ]
+    },
+    "harrow": {
+      "id": "E09000015",
+      "name": "Harrow",
+      "alternate": "",
+      "center": [
+        -0.34125,
+        51.59772
+      ],
+      "difference": 0.02588,
+      "contours": [
+        "tRT7ddGJ3JLforeckLSYzorVjeOA9GrrN/4brBqYC34EUDdCVC14HXshoQG2Cw=="
+      ]
+    },
+    "hart": {
+      "id": "E07000089",
+      "name": "Hart",
+      "alternate": "",
+      "center": [
+        -0.89746,
+        51.28484
+      ],
+      "difference": 0.0263,
+      "contours": [
+        "YAODFK8UvCTVKOlE20bOU9BZylnFaNF3wYHEq7G6pdWd22zcaOND6i/+Jfgk6izOJ8ouxie5L7QerCyBKHEYbRZmF14dYCZUKSogKB0cJAo="
+      ]
+    },
+    "hartlepool": {
+      "id": "E06000001",
+      "name": "Hartlepool",
+      "alternate": "",
+      "center": [
+        -1.25925,
+        54.66943
+      ],
+      "difference": 0.03856,
+      "contours": [
+        "hRuOHZUooSHqVetc4FvaVN5T103TUdxb1F3VY9Fe0GnVZdB06qj2tP6y8rr4ze3P+c3p0dXN2tPO46veps+l3ZLblt+R4o3dhOF12WDaYctXyEy4Prs40zLKAroUsTGvKZc6gzxxOGMtX0lfUFZPTF0/WSxqKw=="
+      ]
+    },
+    "hastings": {
+      "id": "E07000062",
+      "name": "Hastings",
+      "alternate": "",
+      "center": [
+        0.57042,
+        50.86986
+      ],
+      "difference": 0.0443,
+      "contours": [
+        "SkRaP2FMglmcV6ZmtWC5Vd5p6nj6df583oPHkq6Vk6YvsQHCDawTsSKqIpkckyN+IGonYyRbL0M7PQ=="
+      ]
+    },
+    "havant": {
+      "id": "E07000090",
+      "name": "Havant",
+      "alternate": "",
+      "center": [
+        -0.99049,
+        50.84817
+      ],
+      "difference": 0.06404,
+      "contours": [
+        "XYtrjluO",
+        "mJeflZ+Rn5eolq+kp7Ort6jDo7yXvaLAncWUwJnMpsitz6jTqt2g5pvkm+qn5a/rr++i86b1uu6567/zuum/6cL5vf1s7V3vWOhW2V/gX9tq33vViKqBo4WkhJ6Ano+Tm48=",
+        "chRvGn4jjj2aPptGpEigUr5FzFjEacZ/rn+lh5OBjIeNjoqKi4+EhoaKgYp2gnNwcX9bgFqKWW08azNmOlczVjNRO1Q8RUo4PzM5JEwPSwlYCFcBXgJeDA=="
+      ]
+    },
+    "havering": {
+      "id": "E09000016",
+      "name": "Havering",
+      "alternate": "",
+      "center": [
+        0.22112,
+        51.56439
+      ],
+      "difference": 0.02621,
+      "contours": [
+        "cgGfKpM2pDqnTrt31HXWg+SP6qGfsJ7Jk8mOtoXBiceBxobadN556mjvY/pM/kHfK9MxuU2MRX1IdS58HnAjQR8jFQ82E0QLXA0="
+      ]
+    },
+    "herefordshire": {
+      "id": "E06000019",
+      "name": "Herefordshire",
+      "alternate": "",
+      "center": [
+        -2.74511,
+        52.10368
+      ],
+      "difference": 0.03011,
+      "contours": [
+        "bgRxEoETeBuHKJAmkxmfIqAplCqbMqYznka6QsI/wDXOMtU4yEXhTdtO3lTTZthw6G3rduqn2bPLpsOsybPBwsrG0d6/5LjvpfGY/oX0gPl17HjmZNVe12PTWs5B2z/RNtEdpyCaFo4cfRJ4JWwXaB9fHVclUiVILEcvP0Y5NTU4IksVSRBUDk8FVgtgAQ=="
+      ]
+    },
+    "hertsmere": {
+      "id": "E07000098",
+      "name": "Hertsmere",
+      "alternate": "",
+      "center": [
+        -0.28106,
+        51.67728
+      ],
+      "difference": 0.02669,
+      "contours": [
+        "pkCoUa5Jv0T+Xf19847entCT0pfImcugx6ObrZPHjcGBzGjSUMk43RzoCcsSxAW6AasElRWEFXkKbw5qEnMlbiZeOmFFVkpoWWBjY2FOdUN9NnM2djBvKXcfjBc="
+      ]
+    },
+    "high-peak": {
+      "id": "E07000037",
+      "name": "High Peak",
+      "alternate": "",
+      "center": [
+        -1.8739,
+        53.37309
+      ],
+      "difference": 0.04001,
+      "contours": [
+        "gBCHDZIWjhqUHZMuqzqtWLtbvGTTbsp+y42+oLKjsZWklYmvl9F/1XLmhfKA/nPvb/ht7WjyYupl+07wTOdB8EbkN844iSx/OXI/XTFZL1A6TUI/QDBIG10XYgNqBnMB"
+      ]
+    },
+    "hillingdon": {
+      "id": "E09000017",
+      "name": "Hillingdon",
+      "alternate": "",
+      "center": [
+        -0.44564,
+        51.5415
+      ],
+      "difference": 0.03176,
+      "contours": [
+        "UwJzHYISohu5bqd4qn+Ug5uLupO7mKuynbyX1Zzmf/5E6lyyVKRXk1GFYmlOOVITTQU="
+      ]
+    },
+    "hinckley-and-bosworth": {
+      "id": "E07000132",
+      "name": "Hinckley and Bosworth",
+      "alternate": "",
+      "center": [
+        -1.39102,
+        52.61652
+      ],
+      "difference": 0.03237,
+      "contours": [
+        "wwvEFssaxiHWLd8q7Dr2Nf5A6lLuVehb1F/iY9Rp13fLd8uIu5i8n86lzK+4tKqtorWi1K3oqfgiqh+cCI0NeARyAWETVw49GT8wMjY7QTJIPFdBZSp0OI0vkDOdI5cf"
+      ]
+    },
+    "horsham": {
+      "id": "E07000227",
+      "name": "Horsham",
+      "alternate": "",
+      "center": [
+        -0.36613,
+        50.99393
+      ],
+      "difference": 0.03206,
+      "contours": [
+        "MaspsSKrGrAXvCTKI8EuuTe8LrojwinQIdAe1ybkHOYf7CnoLe0+3EPpSN1L6VLqWuBg8GXicOhw7nvigumL5orxlPyw+q/3tP3I/sn20fvM9M/V29HWvNq10azWeM5302/Ma81k3WDbTOFI4S/dKNYq0x/oBcwCrxJ8GWEqXyVDK0xvRnk4ezSDOosxjCqq",
+        "NqtGrT2tPLA=",
+        "queq5rPWtNiq5g==",
+        "sM+pw6vB"
+      ]
+    },
+    "hounslow": {
+      "id": "E09000018",
+      "name": "Hounslow",
+      "alternate": "",
+      "center": [
+        -0.36707,
+        51.46838
+      ],
+      "difference": 0.05184,
+      "contours": [
+        "3T/xQfQ1+D7+PP5N8mvlbNNSxk+2WL1YtWSjb56Iko2OhGiHV5dipG+lV71azELJMrYmvRq6GrIRshOoB6sGlwGXBIoVjyCJIoA8cDVZPjdYQmI+aUqCOow/q0CvR7Y/wEG8OdQz"
+      ]
+    },
+    "huntingdonshire": {
+      "id": "E07000011",
+      "name": "Huntingdonshire",
+      "alternate": "",
+      "center": [
+        -0.22078,
+        52.37375
+      ],
+      "difference": 0.03539,
+      "contours": [
+        "QgJFC1sTZi94JXwZiBioObcvuCm9K8Myw0PUTt1d2Gbkh9SRzKLAobyvsrqst6XDnbSRtpHHmMWhzJvWjdSK45Hnmt6q4a3wne+Y+YL+dfZ663LgZuBmzUnSSbU4szKhKJwnkxyGHXkweDlnTVpKVlVGUC87Iz8cOgQ="
+      ]
+    },
+    "hyndburn": {
+      "id": "E07000120",
+      "name": "Hyndburn",
+      "alternate": "",
+      "center": [
+        -2.38979,
+        53.75866
+      ],
+      "difference": 0.0265,
+      "contours": [
+        "dgF7BnMQcx+aI5gyoDasNqwqxznITtBU0X/llOWe1Z7Vu8TFvNau1qbjYP5X9lnvRd1FyjqpPJktiTRyGlIpSzwx"
+      ]
+    },
+    "ipswich": {
+      "id": "E07000202",
+      "name": "Ipswich",
+      "alternate": "",
+      "center": [
+        1.15978,
+        52.05633
+      ],
+      "difference": 0.02964,
+      "contours": [
+        "XgRzF3AbfR59NIwuszGtPLhDtUfBStZq0Zvcn83F+uDx9+jt3P7M8r/xrPql8Zz7id112XDPfKt1nWqTTpNAhT56P4VNlGuUcpt0rWnLNN4lyxHPBaYUnguOJIAkcghSDz8IMQ4iCB8JFxIQIRlHFkkE"
+      ]
+    },
+    "isle-of-anglesey": {
+      "id": "W06000001",
+      "name": "Isle of Anglesey",
+      "alternate": "Ynys Môn",
+      "center": [
+        -4.37391,
+        53.28716
+      ],
+      "difference": 0.05178,
+      "contours": [
+        "drl0xGrJbtWL4IbaiNKR1LS7uqjJpcqd4JD3bdlounmwUKNOnUSYTKE7myuBLXsmXydeLVQoTy9IKzA0N0YtZDRpNHRAbit/N4g3kz6bR5pDoUytSrpRwFq1Yc4=",
+        "erWRn4Ww",
+        "FWgfYQ9oCGUCbwl1Bn4ggR2HJ5k3ljGMNYosiy+FI4Eseixz"
+      ]
+    },
+    "isle-of-wight": {
+      "id": "E06000046",
+      "name": "Isle of Wight",
+      "alternate": "",
+      "center": [
+        -1.29769,
+        50.67465
+      ],
+      "difference": 0.04962,
+      "contours": [
+        "LGUtZCNkFnoDhjWDR5VioY3JxrjSkN+G8IT9c+tu7mrxbutZ1VC3T7hMqkyoQpk3kzuaUZNsl1KONoU3dExdVGVYYVxsWmliWltfYVheWGdXXkxoWFtRVQ=="
+      ]
+    },
+    "islington": {
+      "id": "E09000019",
+      "name": "Islington",
+      "alternate": "",
+      "center": [
+        -0.11026,
+        51.54849
+      ],
+      "difference": 0.03443,
+      "contours": [
+        "cBedQrBFtGDSa9t/2oTGgb6ror6mz73ew9y//aLpoPSL/obudON2223MW8hbrE99KEQkHUMKYwE="
+      ]
+    },
+    "kensington-and-chelsea": {
+      "id": "E09000020",
+      "name": "Kensington and Chelsea",
+      "alternate": "",
+      "center": [
+        -0.19273,
+        51.50162
+      ],
+      "difference": 0.03458,
+      "contours": [
+        "DgIrCTISThZbJV4vVS9iTG9Kd2OEYY+JmoudnceY24fmr+PE9deo6p77kP44kSp1MHMxZi1gJmQMLRAp"
+      ]
+    },
+    "king-s-lynn-and-west-norfolk": {
+      "id": "E07000146",
+      "name": "King's Lynn and West Norfolk",
+      "alternate": "",
+      "center": [
+        0.47553,
+        52.71846
+      ],
+      "difference": 0.045,
+      "contours": [
+        "V1Blb1p+X4tdrjzhMdg41DHRNcAtsjWpJ5wrjyOOJIEodERkPF5DUA==",
+        "0yncLdUx1DzBQMpQul6ycrt0voGRjpmalbWLvqLSmvd0+W/+b/Ze4E7bPOFdrmCLWn9mbltUYlFbUXA/dUR0NYgKyQjDDc8F"
+      ]
+    },
+    "kingston-upon-thames": {
+      "id": "E09000021",
+      "name": "Kingston upon Thames",
+      "alternate": "",
+      "center": [
+        -0.28687,
+        51.3879
+      ],
+      "difference": 0.04877,
+      "contours": [
+        "uE21XMF2uIOhhYClZNhh6k/6Qv4+zE6xUpNfh1FkXFZhJlcRZw5xGncUfSirAQ=="
+      ]
+    },
+    "kirklees": {
+      "id": "E08000034",
+      "name": "Kirklees",
+      "alternate": "",
+      "center": [
+        -1.76321,
+        53.62739
+      ],
+      "difference": 0.02959,
+      "contours": [
+        "sQjMG9cZ4DXzNv5B7kjsT/JS5F3zbd915ZH1n/Sv7Lfvv+TNzc/K1qbQnOKK6XfmbfVi90/jROk75TnYKM4BmBaQLHpDfGFoW2JrZJhNoVqfO5Uuiy6QJpkmmRmgGg=="
+      ]
+    },
+    "knowsley": {
+      "id": "E08000011",
+      "name": "Knowsley",
+      "alternate": "",
+      "center": [
+        -2.8341,
+        53.42517
+      ],
+      "difference": 0.04159,
+      "contours": [
+        "TgJkFm8SdSGHH48rjTybPJhOpGOaarZ9sIm0jq2QrKbUpdWwzrLRu8XByMe9wrbHq++W8I38eP1s42nKdcWKx3+6e6hpsFenUZtInUeVTo1blGCLWW1eWT85MUAqLywkQBVBBQ=="
+      ]
+    },
+    "lambeth": {
+      "id": "E09000022",
+      "name": "Lambeth",
+      "alternate": "",
+      "center": [
+        -0.11825,
+        51.45312
+      ],
+      "difference": 0.04847,
+      "contours": [
+        "hgGOEoUgki6KPJFJikqXU55lo2CncJaPlpiy37rlruij4IPecPhh+WD+Svla5FnLXsxXu12uUa5Oo1OWSpNFcF9cdCx6CA=="
+      ]
+    },
+    "lancaster": {
+      "id": "E07000121",
+      "name": "Lancaster",
+      "alternate": "",
+      "center": [
+        -2.68955,
+        54.06953
+      ],
+      "difference": 0.05601,
+      "contours": [
+        "yEG8R7tdzXPogumN5pncntmsy6nCsrWzs7290aLjmN6U5nvqdM1r0mLjYdtO0UfoTPAw/ibvMOIl3jHhLd0z3zDaNNk94TXZPdos1SnONL5Dwj6/QaI6mk6VUY1OlDiaPbU1uTmyMrotsjC6KbkoxiW8JsUfxB2sFKUogkR4RGxXU05ZTE1JVUJPQUlJREBFPDROImwtazmFP5cfpyW9IesB"
+      ]
+    },
+    "leeds": {
+      "id": "E08000035",
+      "name": "Leeds",
+      "alternate": "",
+      "center": [
+        -1.50602,
+        53.82577
+      ],
+      "difference": 0.03299,
+      "contours": [
+        "5Br2IfUq/Cj2Lfss+TjuPPNb32PscOd294TyivKi/rH8uPO38sL4w8jWss+Y1JHNeedt2VnXUr5HwDy3TK1Qoy2hNWIrWxVdBE8EQxdLJkoqRSNCJDcvLjo1STRLOmU2az1uNn08fjWZMa44uDW5JsQnyRs="
+      ]
+    },
+    "leicester": {
+      "id": "E06000016",
+      "name": "Leicester",
+      "alternate": "",
+      "center": [
+        -1.12848,
+        52.63795
+      ],
+      "difference": 0.03112,
+      "contours": [
+        "aQNtCYM9kSu4Ns0z5kDjUfJU7W31e/SD54fpmc6zr6ytubO+ptuP14XchuZx6WH+Vvpd8lrnROJQy0jFUrxQtAqDFHItdjhZNEdAPzs0PyBRB1sB"
+      ]
+    },
+    "lewes": {
+      "id": "E07000063",
+      "name": "Lewes",
+      "alternate": "",
+      "center": [
+        0.00464,
+        50.88278
+      ],
+      "difference": 0.0408,
+      "contours": [
+        "cgJqGGMbUBlKDEEPPRkvHDY6LD8igTaHPIJChkqmYqZcuma/bLpvwWHSn+mWyIvBiq6Sn4eQiIuHkZKgmZmLrovBlsif49X92vPV6Nndx9e5vMeqyqHEnsyWxIi5ibV6yFqfT5k6nCWTJosXgRt8Cg==",
+        "gHeAcYFwhHc="
+      ]
+    },
+    "lewisham": {
+      "id": "E09000023",
+      "name": "Lewisham",
+      "alternate": "",
+      "center": [
+        -0.02022,
+        51.44809
+      ],
+      "difference": 0.02914,
+      "contours": [
+        "YwFyGW8mdiyBKXY8hVGHQqFFxz7BQcRNvEu+VbVYt2vKhcGKz43Ood2l3K7UsNa43LXhw+6/8dvr4tbNs+Cq8qfunfmW9of+h/l39HrmaNhI4hHWE8MfvSWyIqYpkTGJOI5Ii1F6SHRIXjxNOBFHCU8LUwI="
+      ]
+    },
+    "lichfield": {
+      "id": "E07000194",
+      "name": "Lichfield",
+      "alternate": "",
+      "center": [
+        -1.80497,
+        52.68823
+      ],
+      "difference": 0.02884,
+      "contours": [
+        "KhIyDEsgUhFjFGgfXC9jPnVAeUmFQ5BQolCmWc9j0H3defF/93v+gvKZ2qm8tqOxm7mdxrDZt9e55K/vr/iZ9pXxd/hx61zhS+c++zHrNdkhwyi6H7MmrhWmDawBmAqAFoAhcBJpFV0jTSQ6CCMNGAQOCQQ="
+      ]
+    },
+    "lincoln": {
+      "id": "E07000138",
+      "name": "Lincoln",
+      "alternate": "",
+      "center": [
+        -0.55492,
+        53.22475
+      ],
+      "difference": 0.02721,
+      "contours": [
+        "1RHmH+0c8ST3If05/HDubvB94YfYh9eAtoq6kqaipLaSr4rwcu1FwSy3EroHqAuUAYk0YjdnXltnYWRLNy6aEg=="
+      ]
+    },
+    "liverpool": {
+      "id": "E08000012",
+      "name": "Liverpool",
+      "alternate": "",
+      "center": [
+        -2.91669,
+        53.40395
+      ],
+      "difference": 0.02802,
+      "contours": [
+        "dgF/EogShwmNC64tqEOwYqpsnWSVbZd1oHOmf7qKzYHRlNyguqW8v8rb4Nrg6NLs2PbO/rv9o/FHqjeYJW8eP0E3QhZJDVENVAQ="
+      ]
+    },
+    "luton": {
+      "id": "E06000032",
+      "name": "Luton",
+      "alternate": "",
+      "center": [
+        -0.42557,
+        51.89423
+      ],
+      "difference": 0.0254,
+      "contours": [
+        "hiOOSKlPq0bEP9Fs13Tld/WP+aD+oPas4K/ktd680bWztZ7Nk8yV1IngU5dBhyWHI38BZxRYJ1QtOyItWydvHw=="
+      ]
+    },
+    "maidstone": {
+      "id": "E07000110",
+      "name": "Maidstone",
+      "alternate": "",
+      "center": [
+        0.58063,
+        51.235
+      ],
+      "difference": 0.02787,
+      "contours": [
+        "dR+IIoopkCCfHq4mtEnMQ95X61jia+ls8mL6Z/5235rOmMqjuqu7t66+oNub16DRktWIyoPQeM172HHicNld4knYONk3zSe5BKcHoQ6kFI4BghJwIXMiXz1dRE1ORkY+UjxaIF8eZSc="
+      ]
+    },
+    "maldon": {
+      "id": "E07000074",
+      "name": "Maldon",
+      "alternate": "",
+      "center": [
+        0.76851,
+        51.71042
+      ],
+      "difference": 0.0548,
+      "contours": [
+        "SHpJdVOBWXFoe3tweWyDcIVqi3CQabFxumy3Zr1qz1vAVblbu1OsTa9IvkfATtBU1U2+Pa9CmDagN5syniyHHnsnXi9YIV4fSgtAHzMkLTwhRCBLK1YjWxZVCGMDXwF6EIILmRGdD7EXuB3hMeMt1jjdM90z4zrfPuRV5FvdbN9v2nrbkvGX7L/13vTu7fXk+cXywvnC9L/6u/W8+7rzuvy487j8tvK0+7Xzsf6v8qz9q/ap/av3pfum+JH+gvds62XYa7qNo4SSh4+Qk5OBmIatfpl3p2qraqNxpnKcgJN1kW+XcI9XjU5/",
+        "QXVIdEh5",
+        "jYN1gIKH",
+        "XOBX42rm",
+        "YYlcelWG"
+      ]
+    },
+    "malvern-hills": {
+      "id": "E07000235",
+      "name": "Malvern Hills",
+      "alternate": "",
+      "center": [
+        -2.34503,
+        52.18297
+      ],
+      "difference": 0.05976,
+      "contours": [
+        "fAF1HpwgpBOpHrUdsj7DTMJkvGS3dsSCzoDTjd2P0JrjqODB2MTU3d3rx+y7/p74nuWU4Jqwk5mXlpKJfI50f4VlgF6IXGVRdTtiNlo8XUcpUilHNTclNRwqPiFDJUMXTBBWGmIZYAllAg=="
+      ]
+    },
+    "manchester": {
+      "id": "E08000003",
+      "name": "Manchester",
+      "alternate": "",
+      "center": [
+        -2.23248,
+        53.45155
+      ],
+      "difference": 0.05063,
+      "contours": [
+        "eweKApUQth24JawpqDG0OrBRvVq+aqx5qYuhh52Sjp2Pq3a5fdl65m/lZ/FN/lHzROlP5FnRT8dAplCqU6NfoWKYTodZd3FqZl52S285dyluInYUaRpmCnIB"
+      ]
+    },
+    "mansfield": {
+      "id": "E07000174",
+      "name": "Mansfield",
+      "alternate": "",
+      "center": [
+        -1.17278,
+        53.17075
+      ],
+      "difference": 0.03301,
+      "contours": [
+        "4wTkI9wj2znQU7Blnn/ApdOtu8a+6sf1s/am74r9dfxy9EbeMco1vDCuHqsYliCUL3lMeGdraFtXJ4ckrxbDGMgI0gzdAQ=="
+      ]
+    },
+    "medway": {
+      "id": "E06000035",
+      "name": "Medway",
+      "alternate": "",
+      "center": [
+        0.55401,
+        51.41516
+      ],
+      "difference": 0.06947,
+      "contours": [
+        "mpqglZ2cq6StmLqYsKewr7mzpNqC1XPjatdl2lXQU8FMxC+xSqFVkVucYptufA==",
+        "qo+niZ+QmompiA==",
+        "kIZ/hYJ/",
+        "eySKIJAmkyCqK80o5D/VL+su/D/+U/Re22DWTc9TzEzBU7pPrVqib6xmsWunc4x1gn1qeWKJXYlii1+ZVoxMkUmfKbQt0xHKA84bmCyUK4s4iz15SHZHUzBELTo4OTA2OCJEHHUd"
+      ]
+    },
+    "melton": {
+      "id": "E07000133",
+      "name": "Melton",
+      "alternate": "",
+      "center": [
+        -0.85614,
+        52.79647
+      ],
+      "difference": 0.03539,
+      "contours": [
+        "owKjD64WpDmsPKhGs0nPgNiqr7mks5O+j8mf2aHrkv6O+JX1i/SG537pf+Bk6znYNs08wzC6J5csfEV4R2leVlhOY0x+OH0wjxuKFg=="
+      ]
+    },
+    "merthyr-tydfil": {
+      "id": "W06000024",
+      "name": "Merthyr Tydfil",
+      "alternate": "Merthyr Tudful",
+      "center": [
+        -3.36111,
+        51.74097
+      ],
+      "difference": 0.0454,
+      "contours": [
+        "XRh4H34qhCaCO5c8nGergKeKtIfJzMDTwOy35Kz9qO+i9JrucaVinVaGNmNLZ1RbQDU8GlMBYA0="
+      ]
+    },
+    "merton": {
+      "id": "E09000024",
+      "name": "Merton",
+      "alternate": "",
+      "center": [
+        -0.19723,
+        51.40996
+      ],
+      "difference": 0.02385,
+      "contours": [
+        "fDl+QIY6jlSvY7VjuVvWat5lz3nrf+x593vujP6p6r7cw9e+rsebtoHPdsdq0FfGR98pyCe/HcMOqRKLAUYHPC4qUit+IA=="
+      ]
+    },
+    "mid-devon": {
+      "id": "E07000042",
+      "name": "Mid Devon",
+      "alternate": "",
+      "center": [
+        -3.55619,
+        50.87623
+      ],
+      "difference": 0.04376,
+      "contours": [
+        "oyyxM7JIwEXaWvZX72r+del74XLRhryLvZW1k7icoZyQp4qjiJWDqXOoe7B4uG3AU7U+ykLOPtQ1yCTNHsUotyOsG6wdmRGZCZEPigGACnsDcCRoJG4vbjl7QWphZWtaa01kTGE5aUFpOX86hC8="
+      ]
+    },
+    "mid-suffolk": {
+      "id": "E07000203",
+      "name": "Mid Suffolk",
+      "alternate": "",
+      "center": [
+        1.09261,
+        52.24689
+      ],
+      "difference": 0.02941,
+      "contours": [
+        "5A3+Keg66ETzTPRX+13oZeRY3FThatFvy3y7hLmWv5i+n5vFns2W4oPigu568m3xaOlh71bbSd1K1kHVO7QouB6uCKwSmgiUDX0BdAJrFG8UaRlpFF44SzZBQzhHJHEerS7LFtgY"
+      ]
+    },
+    "mid-sussex": {
+      "id": "E07000228",
+      "name": "Mid Sussex",
+      "alternate": "",
+      "center": [
+        -0.12692,
+        51.02093
+      ],
+      "difference": 0.04024,
+      "contours": [
+        "mgfLBMsY1R/FJcAfwSamLqs/s0C2UMNQuVm6Y65sr5KnmZeYkIyFmHyXd6N+pX65dbpr71nyWedR6079N/Uu/i3aOdY0vzm5L7A2kC+RNHoteTJxKm0sZjxhN146TUBJQDVdL2ohawI="
+      ]
+    },
+    "middlesbrough": {
+      "id": "E06000002",
+      "name": "Middlesbrough",
+      "alternate": "",
+      "center": [
+        -1.22229,
+        54.54202
+      ],
+      "difference": 0.03663,
+      "contours": [
+        "eRxHAjkDLD0MSR5hF28XfhJ8BpsLzTbhPtxZ5GXfjO6r7b30vvrJ9+r9+dfU1MzD0bqUhMlpulS3QI8mjh+LI4ofciI=",
+        "kSabIJYZjh4="
+      ]
+    },
+    "milton-keynes": {
+      "id": "E06000042",
+      "name": "Milton Keynes",
+      "alternate": "",
+      "center": [
+        -0.7335,
+        52.08385
+      ],
+      "difference": 0.02847,
+      "contours": [
+        "pQHMEcovwzLHQdpH5WDbdcqCsKXCssPBvMfB0LXcwPu7/pHnkfR//XDsVOxJziWvMqMrmDuVQYw2didsJV8aXCdKQ0hAPE09US1cM2Ugbh1wJnkimQQ="
+      ]
+    },
+    "mole-valley": {
+      "id": "E07000210",
+      "name": "Mole Valley",
+      "alternate": "",
+      "center": [
+        -0.32511,
+        51.21232
+      ],
+      "difference": 0.03854,
+      "contours": [
+        "gQOSHJxSt1i0aqtup3ixfbKGuIiyj7qRuZq9lMGds6Ssoaypw7TRqtq6wcfAzqTTpNmW4kbyQPoz/jOzOq45nSWLLnQoakJsSU5CP0IaWxtwCA=="
+      ]
+    },
+    "monmouthshire": {
+      "id": "W06000021",
+      "name": "Monmouthshire",
+      "alternate": "Sir Fynwy",
+      "center": [
+        -2.87234,
+        51.76609
+      ],
+      "difference": 0.04628,
+      "contours": [
+        "XCBnIGgsiByTI44nlSWuOqpCuFK+S9ZYzWTMd9KAyYzQmsud1KzKstGxzLvUycHfnO6P4JnMosyXuoq/hLqAxnLLXa9gqWasaaJeo2WWVJFVhEpvKWgpXTVRPFVJQ0Y9UTdOKUIePwtHAQ=="
+      ]
+    },
+    "neath-port-talbot": {
+      "id": "W06000012",
+      "name": "Neath Port Talbot",
+      "alternate": "Castell-nedd Port Talbot",
+      "center": [
+        -3.74154,
+        51.68157
+      ],
+      "difference": 0.03426,
+      "contours": [
+        "PwEsBzYVMyYiIBgkMkE5YExmMao5rk+oUZ5SplakR7BdzGjDWs9izWTXadh6+YL1mf6h9bL0tN2ewqC6qLylqbCU1Jvnk9h23lDTJasWiyCBNHQzWgk=",
+        "UZ1KnU+PanxPjw=="
+      ]
+    },
+    "new-forest": {
+      "id": "E07000091",
+      "name": "New Forest",
+      "alternate": "",
+      "center": [
+        -1.63131,
+        50.85993
+      ],
+      "difference": 0.0428,
+      "contours": [
+        "BDIiWy5SOlU4YytsKn87e0KNOZ9EuVKwVMRswWnHn92U1afKo8ipxaW5sr/as92x2Kzsrf6X95nxiemJz2e4YbZcvV67Va9Hp0aiO5I/kEZ+QXRKXTY+LTgxMCIhMSEkDCk=",
+        "16rGl9Wg"
+      ]
+    },
+    "newark-and-sherwood": {
+      "id": "E07000175",
+      "name": "Newark and Sherwood",
+      "alternate": "",
+      "center": [
+        -0.91984,
+        53.12396
+      ],
+      "difference": 0.03199,
+      "contours": [
+        "xTrDMbEzrSafKpAhciluGlYXSwImFyodITcNSSJbGWUedwF7HZIZnS2aK6IxrkrFPs5I1UbdVeVk5YW8lNSc0LHZtOWq9LX9ve3H7LrPvtHCxM/B1azwo9+J5XrdcOZp5EfORN4s5i7vJPkm/hTzBNwI3BDIDsg1"
+      ]
+    },
+    "newcastle-under-lyme": {
+      "id": "E07000195",
+      "name": "Newcastle-under-Lyme",
+      "alternate": "",
+      "center": [
+        -2.31873,
+        52.99321
+      ],
+      "difference": 0.04384,
+      "contours": [
+        "2h3QGbYty1rNZcVqxHbMjqOgnq2myoTBctRrz17VWu9F8TL9JN0t1C7IQa5NsUmiUaNVrlqrXpNlkFxzZGtbX11Dcj+FJZQorRixHMgB"
+      ]
+    },
+    "newcastle-upon-tyne": {
+      "id": "E08000021",
+      "name": "Newcastle upon Tyne",
+      "alternate": "",
+      "center": [
+        -1.65827,
+        55.00827
+      ],
+      "difference": 0.03116,
+      "contours": [
+        "lUyPWL5dxHW9eLaRzJHTnOGZ3bHkr+i27LDvt/S19cH+v/jh8efm68vgvs7C2JPrYOBF0U3XOtw0zx/DB8UBtgOcFZ0beCZ3J24zZ0BmPl1GV1RWUUVEREEtSyxKI1glWCB3FoUU"
+      ]
+    },
+    "newham": {
+      "id": "E09000025",
+      "name": "Newham",
+      "alternate": "",
+      "center": [
+        0.0364,
+        51.52834
+      ],
+      "difference": 0.02667,
+      "contours": [
+        "Jo0hkhymJLEpqzW0NMU+uT3IRc1D017vxO7W3dPa4cPwuP628Zj0k+WT1ofKhr1fwDS3Jq8pmg+JF5IuZTFhJ1M0Ti5GMEM6Ozw2OBw/FzYGOQxZAWsKfxyMHpwdjQ=="
+      ]
+    },
+    "newport": {
+      "id": "W06000022",
+      "name": "Newport",
+      "alternate": "Casnewydd",
+      "center": [
+        -2.96587,
+        51.57935
+      ],
+      "difference": 0.053,
+      "contours": [
+        "c4JwiHyPgZ1yonSpibKgsKepoLGutu+a5YbXhNJ63HDYZ+pT6U3+TOMhxi+/K7E9qzusQqE+kUqWTY9UkFGVTY9Jjj5rPGNHU0s+RD9YI0cjUDBbGmQZaxBkBGoDehR+HIgZjxGNFJMFpgykI7ctxRzSIt5nsWujX4troHqZbYg=",
+        "aGRoVHRZc1pqVWlg",
+        "aWNpbnt8dnp1fWhu",
+        "h1yEX3hVelOFXQ=="
+      ]
+    },
+    "north-devon": {
+      "id": "E07000043",
+      "name": "North Devon",
+      "alternate": "",
+      "center": [
+        -3.91092,
+        51.06909
+      ],
+      "difference": 0.03541,
+      "contours": [
+        "THY4bjp5KnQgfBmYOJk2nkOjV6BXsF23aq92s3PAZ8Rm0XbWidCJ36rYquC238Dvy9rx1fzI/bj0uPGh/Kn2m/6D6YHZdM50o1GhOs04yR7OGLcRrRmcF40egBl0IFoiVihGIRgsDTMVPBFMAU4QXhJ2HH0ldCZoJnI3a0h0UnBLdA=="
+      ]
+    },
+    "north-east-derbyshire": {
+      "id": "E07000038",
+      "name": "North East Derbyshire",
+      "alternate": "",
+      "center": [
+        -1.44831,
+        53.22594
+      ],
+      "difference": 0.05003,
+      "contours": [
+        "lQSiCaAasR7BHccPyxLRCdkL4BLcHuQjyyTSMMkzzkHDOL09rjmoL5pBkDuBQ3U/cU9mVGxbZWZsbmx0ZHVngH+CgImYiZlzpmm5ZrtuzW7Sds2mtaens7fDp9ys+Hv+be1i6TurO5hQlS5/LGw2YzBWJFUhRCg8HDIbIiQXJyEzHTMnQihTHXMZcw1+BowJ"
+      ]
+    },
+    "north-east-lincolnshire": {
+      "id": "E06000012",
+      "name": "North East Lincolnshire",
+      "alternate": "",
+      "center": [
+        -0.13797,
+        53.54264
+      ],
+      "difference": 0.03009,
+      "contours": [
+        "oEmqTrVG4XPdaPCK6pPXmsecwpS0lq26nr6iyJXSqOiM/nr1cNx011/TWsBKvU+eSoZDhVtfWFlOVUFZOUMsRS46FSwPIjoVUQE="
+      ]
+    },
+    "north-hertfordshire": {
+      "id": "E07000099",
+      "name": "North Hertfordshire",
+      "alternate": "",
+      "center": [
+        -0.1925,
+        51.95909
+      ],
+      "difference": 0.04999,
+      "contours": [
+        "hS2QM5dKyiXYMOwt/ln8Z/ps6WPYadVgyl3HaL5swna0f7BzmIyYmIqTg592lGCWXrFntWvBfMWA0W/Tatdu4GjjZ9ph3mDpV+dU3kfnL+Yf1R/CELEKmwGUBXYObA2EE4cfehZpM2o7WUJZR2tObFZbbVJjO3AlfCeEFg=="
+      ]
+    },
+    "north-kesteven": {
+      "id": "E07000139",
+      "name": "North Kesteven",
+      "alternate": "",
+      "center": [
+        -0.44614,
+        53.08121
+      ],
+      "difference": 0.03133,
+      "contours": [
+        "RQJZFEcaRSNbMWAyah11F6cTsxbAM88420frdPN555z1s9rxsOqt95D+jPV77H7geNBy1W/MYNBkxGvGbY9Tkh2JJoQYbh1iF1oeVB04CjULMRghLh05BA=="
+      ]
+    },
+    "north-lincolnshire": {
+      "id": "E06000013",
+      "name": "North Lincolnshire",
+      "alternate": "",
+      "center": [
+        -0.59368,
+        53.59084
+      ],
+      "difference": 0.04573,
+      "contours": [
+        "UF9Vb0p0RYlHqT6wOcU0yRvDDMYSvgGoAqAUmhOAHmEjZFZH",
+        "3jb+YPNp2m/cetCOtIyxhZyWmZqwlbieuaadraK+bchvqUikRodMdFZxUWBaTlhAczZ8QpFLoz+sRKxAvT6+RL89"
+      ]
+    },
+    "north-norfolk": {
+      "id": "E07000147",
+      "name": "North Norfolk",
+      "alternate": "",
+      "center": [
+        1.17328,
+        52.84791
+      ],
+      "difference": 0.07137,
+      "contours": [
+        "KEQlQBQ/FmEfZBhoF3MGdQ6FAZIYmiOIMZE4iz2SQYtTjWiAdYd5gICGhoCeiqObuKq7u8a1ybzUvNO53MHZteO3/qWnWUc+QkNPQVlFWEpVRFBJK0koRC9FK0A="
+      ]
+    },
+    "north-northamptonshire": {
+      "id": "E06000061",
+      "name": "North Northamptonshire",
+      "alternate": "",
+      "center": [
+        -0.6259,
+        52.42563
+      ],
+      "difference": 0.0352,
+      "contours": [
+        "pgG0DKshsSjHJcs8x0PcTuBk2XfGg7+Rq5WqoLa0o7ebx5zZk9uHzXjRe+pw/GT+XORQ3kbiQ9w9vEiwR6M2jSWKJnwtdiByJ2EiVy5CUktgRXMrjhyRIZsdmRM="
+      ]
+    },
+    "north-somerset": {
+      "id": "E06000024",
+      "name": "North Somerset",
+      "alternate": "",
+      "center": [
+        -2.79415,
+        51.38978
+      ],
+      "difference": 0.04141,
+      "contours": [
+        "uzDPP9o750roev6A7YXyi+uH6ZDjkN+o06nXm9Kcy4zMpMStzrLJvZG1k8lzym/FadFXxz3KQKQ7n0iZSpBBhlV+VYRggG2GYoCAUpg7pTS4Ng=="
+      ]
+    },
+    "north-tyneside": {
+      "id": "E08000022",
+      "name": "North Tyneside",
+      "alternate": "",
+      "center": [
+        -1.51924,
+        55.02837
+      ],
+      "difference": 0.04282,
+      "contours": [
+        "uyrLMstO5G/fdeyR/prwl++b4p3Psc7Dxsu3xpXLhL2Uy2zVbMlTxFirSq5CoyujMok5hTRtAmgJWwE/CDpDQERMUFBbUGxCdFCMT41cpFGfOq04"
+      ]
+    },
+    "north-warwickshire": {
+      "id": "E07000218",
+      "name": "North Warwickshire",
+      "alternate": "",
+      "center": [
+        -1.62802,
+        52.54757
+      ],
+      "difference": 0.03397,
+      "contours": [
+        "qxSxI68uoDWjRKpKpl27ar125InUlamdq7C+xMLVsNm526bqlOOP63/idfZo9Wb+X/0wsDCoQKUzni+FJHwqdhtmN146ZE5lbV14RXNEdDB6LXMfjA+VAQ=="
+      ]
+    },
+    "north-west-leicestershire": {
+      "id": "E07000134",
+      "name": "North West Leicestershire",
+      "alternate": "",
+      "center": [
+        -1.405,
+        52.75317
+      ],
+      "difference": 0.0318,
+      "contours": [
+        "7gXpFfEX6yLvMOoy7ED0RvNQ6FzncMpuv5DXnOCr75v1nv2o8LHytt3Is9q536zvqOuO9H7mb/5f+VjuTPhG7i38EO0C0yS7KK4blyCKMotFg0yNXoRneGJscWVwWYNbnSauGrMdtwzFDtMB"
+      ]
+    },
+    "north-yorkshire": {
+      "id": "E06000065",
+      "name": "North Yorkshire",
+      "alternate": "",
+      "center": [
+        -1.41987,
+        54.1902
+      ],
+      "difference": 0.04187,
+      "contours": [
+        "nqeUnpWQm5Kai6OGrYyqk7qMy4/OheN86HD0d/5z61/dPsApujaQMoQ7eDN4PVwsVDdPM0Q9OTcjPRZPHFUbZAxmAXoMiRaHGZIpljmsQKhDmGqihZqKnoOqh7+Ux47SpNCcwqXItMOit6K0rL6xu7Kmn6WbrQ=="
+      ]
+    },
+    "northumberland": {
+      "id": "E06000057",
+      "name": "Northumberland",
+      "alternate": "",
+      "center": [
+        -2.06825,
+        55.23962
+      ],
+      "difference": 0.03651,
+      "contours": [
+        "gw12E2krWyxzVltkVXNHcTx6Kpcupzy1RrRGvzrFNtA+2jXlQPhQ7F37a/5374rplvGj4J/dpM61vrS3z73WttCp0qzLodCbx4fJeb5zxnW/acZfvTqxMao0qCegKpwdigyMDIUBfgV+DQ==",
+        "0KnHqM6l"
+      ]
+    },
+    "norwich": {
+      "id": "E07000148",
+      "name": "Norwich",
+      "alternate": "",
+      "center": [
+        1.27697,
+        52.63309
+      ],
+      "difference": 0.04097,
+      "contours": [
+        "qRegAZEWbhZ+NZRHk05Nbj99FnEJcguBG5AYoyKoLpY3mTqhM7I5v03AStRa32r3eOyR/sfG0MPPt8O5tbGzp7yRtbDGuNmv1KfeneGH9nzzZNVyvVuhVqAmrR+uGA==",
+        "vJCyjaCYmZOgl7KNvI8="
+      ]
+    },
+    "nuneaton-and-bedworth": {
+      "id": "E07000219",
+      "name": "Nuneaton and Bedworth",
+      "alternate": "",
+      "center": [
+        -1.47585,
+        52.50113
+      ],
+      "difference": 0.02414,
+      "contours": [
+        "3SjVNM1c4lnvYex584Dmnu+o8bjo1djdzdS/0Z7xl+qK7m3pafdZ/kP2Ru007STZM8wcxkq9S6w9n0CSNIwibhtuEGEMTBJADDQVLTAtXiJlGXUengE="
+      ]
+    },
+    "oadby-and-wigston": {
+      "id": "E07000135",
+      "name": "Oadby and Wigston",
+      "alternate": "",
+      "center": [
+        -1.09341,
+        52.58716
+      ],
+      "difference": 0.03022,
+      "contours": [
+        "tRPTJ8o6/lTEnaqyqLmuvqfEpN6Y+5L8kPB86HjXX9Zd3EXRPNMyyi3lJOQm3hzcGtYetgqrCpYDlwN8Cn0JdC1wLF07Xj1VZVxqQ34pfiJyH3YJmgytFbcDwAc="
+      ]
+    },
+    "oldham": {
+      "id": "E08000004",
+      "name": "Oldham",
+      "alternate": "",
+      "center": [
+        -2.05064,
+        53.55189
+      ],
+      "difference": 0.02741,
+      "contours": [
+        "lSOjJL9T3GrgefuJ/p3yqe6498Tmz9TRrraju5Oreah6tla5UMY+zy/lFeMX2wjPDMUYxB69GrYUuQ+uAawQkQ5/IXEcWjhTRElGP3RKd0KKOpMZ"
+      ]
+    },
+    "oxford": {
+      "id": "E07000178",
+      "name": "Oxford",
+      "alternate": "",
+      "center": [
+        -1.24095,
+        51.75461
+      ],
+      "difference": 0.02894,
+      "contours": [
+        "LwE8BksDVA1eCWgXZh+jSLVI3VbfXO1b7mTjbd9603XUsu+z9bvbzubf3PPJ+63woP6L3XHLZ8xnxEygJo0KOxEl"
+      ]
+    },
+    "pembrokeshire": {
+      "id": "W06000009",
+      "name": "Pembrokeshire",
+      "alternate": "Sir Benfro",
+      "center": [
+        -4.88577,
+        51.85582
+      ],
+      "difference": 0.07355,
+      "contours": [
+        "nZ6jl6aerJumqKyqqrC2rK6vt7epsKK2n7SVuqC8nsCKuIW4hr56uXW8gsOD0ZvZptWuyL/MxMbOxtS30bHfqtyU4o/Phsxs12XeauZi6mb+We063zvcM9c60irKJsQzsT+4SKNCoUuXUJJFgUN+WWZfTXBRck1/aHp3hHmcZaNjqlqpaLNqvXC1bKt3snyofrSmsqWf"
+      ]
+    },
+    "pendle": {
+      "id": "E07000122",
+      "name": "Pendle",
+      "alternate": "",
+      "center": [
+        -2.18493,
+        53.86551
+      ],
+      "difference": 0.03292,
+      "contours": [
+        "iByDIoYslS2XOLI5wknLbt6E15DejeSY/ar8ycPstdev3aDSec9w5GHaQek53y7qI+gc3x3WE+MPzBnJHL8BuQ+vCKkSpA6ZGow2fz2EQnthbk4vYB9pIoQT"
+      ]
+    },
+    "portsmouth": {
+      "id": "E06000044",
+      "name": "Portsmouth",
+      "alternate": "",
+      "center": [
+        -1.07016,
+        50.82071
+      ],
+      "difference": 0.06576,
+      "contours": [
+        "y0PUk8yg2pzYoOCS4KeJvW2gbptyn3KRaYlpenGBdHKHdYhvf3CJYnpMhEeRUZ01",
+        "gVuFZ3hr",
+        "rAOxCsAHyA3qEOgg7i/pTdlG1zjMQMs7nzSXNYpIjEKCQnEzdh9mHmkmYCRjA3oGgwGeCA=="
+      ]
+    },
+    "powys": {
+      "id": "W06000023",
+      "name": "Powys",
+      "alternate": "Powys",
+      "center": [
+        -3.40974,
+        52.32562
+      ],
+      "difference": 0.04789,
+      "contours": [
+        "QExJQ04yWzRqLGwRiAObCaYCpRmvGL8muCizPahHqVO5SbpVm2aze8F7uYrBjLGUqqSxpairrK6u0rXfre2U7ov2guxr/mD2Uv1O9VvgZL9Vq1WQW4tWgmJ7U2ZYWE1eSU4="
+      ]
+    },
+    "preston": {
+      "id": "E07000123",
+      "name": "Preston",
+      "alternate": "",
+      "center": [
+        -2.69746,
+        53.81209
+      ],
+      "difference": 0.03394,
+      "contours": [
+        "Me427zDvNfAy9lPwcPFt7lbwbO138H/+jveZ/KH1rf226cLqxOHZ2M3E5Mrwxe639Kvjn9aL5HrnY9hW4U7SP9YczBjLC7sBmQqUJoQvgEpwUVtPZn5PeUNhOG0ybyxnJW0oewuDFpg5uyfYKuYy4SrnL+4=",
+        "K/cx9jDw"
+      ]
+    },
+    "reading": {
+      "id": "E06000038",
+      "name": "Reading",
+      "alternate": "",
+      "center": [
+        -0.98385,
+        51.45298
+      ],
+      "difference": 0.03431,
+      "contours": [
+        "0hbdONI+0lHDVcJi5Hj1k+6f1o/QpNmn2cO/37b2oP6g9ZT1jeKR3YvZdeBntUWvQpU8li58FoMRgBZxCmQaVSk3VFJgTl9CZT9hPW43cRx7FpcYmA+fFKYJtgE="
+      ]
+    },
+    "redbridge": {
+      "id": "E09000026",
+      "name": "Redbridge",
+      "alternate": "",
+      "center": [
+        0.0759,
+        51.58568
+      ],
+      "difference": 0.02958,
+      "contours": [
+        "OyoXBAshASEPJxg4CVoHbRSvE7kLuwzNH91F2j3HTMBY0Wnbbvlr4nL7mOmZ9LvhvdPK0MTOx8Paud6p2ZzhkteN1H78W/o06hTZGsgrwyesM6IrlzCbOZhGjkuAQ3RKYkNIMVIj",
+        "adlZyWjV"
+      ]
+    },
+    "redcar-and-cleveland": {
+      "id": "E06000003",
+      "name": "Redcar and Cleveland",
+      "alternate": "",
+      "center": [
+        -1.02074,
+        54.55169
+      ],
+      "difference": 0.02973,
+      "contours": [
+        "LDc/RFxMhmmUbaJpu3zWe/KJ/of3keaU2afWxNzSvcqZ1JDKesRuxWbNQ8A0ySPEKLcbthqtA5gWjhB/AXUaWSNeHFggTitVIE0eQCk9JTYoKw=="
+      ]
+    },
+    "redditch": {
+      "id": "E07000236",
+      "name": "Redditch",
+      "alternate": "",
+      "center": [
+        -1.95183,
+        52.2823
+      ],
+      "difference": 0.0291,
+      "contours": [
+        "wQPCDOAJ/TbpYOlr2XfQdcx/to2QipXOgdFr8E/6LvEt/gb4AuwQsAibHJUXjB+IHYMndSBoP1w+RkNITDtDLksqUS5YG2gccgo="
+      ]
+    },
+    "reigate-and-banstead": {
+      "id": "E07000211",
+      "name": "Reigate and Banstead",
+      "alternate": "",
+      "center": [
+        -0.19184,
+        51.25321
+      ],
+      "difference": 0.0448,
+      "contours": [
+        "gQKVFJ4TpDu0PL9PuVK9crl8rYCtk6Wcrbi1tq/Zu+m897H9mvuH4H7ggOl17FfZc9BuxGrMasFgvmi2YLJgqFKhV5Vkj2h8W3NMd0VyQEdHPlZAWSByEw=="
+      ]
+    },
+    "rhondda-cynon-taff": {
+      "id": "W06000016",
+      "name": "Rhondda Cynon Taf",
+      "alternate": "Rhondda Cynon Taf",
+      "center": [
+        -3.4357,
+        51.65045
+      ],
+      "difference": 0.03575,
+      "contours": [
+        "agF/MHo4bTWQXKeFr4a6t9TSyODC1rHYoeWl95Hzhv5m8lj0adxdxGSwUqNFjzmOLXQyVys8ODM7KUYqRCRiEQ=="
+      ]
+    },
+    "ribble-valley": {
+      "id": "E07000124",
+      "name": "Ribble Valley",
+      "alternate": "",
+      "center": [
+        -2.44471,
+        53.90729
+      ],
+      "difference": 0.03008,
+      "contours": [
+        "lgGeG6cjoSKhMKc0sjG+Qd875D7eROFN8Eb2Vddl4oqyo7KwqrW6vLPAtc2p3J7Zmt6Y14nVispq6GHpSPs2/j3tI+kl2xbLH7cUpBaTDIcaghtxCVUQTxpVOEEtKzEfPh9IFVUZWgllA3sK"
+      ]
+    },
+    "richmond-upon-thames": {
+      "id": "E09000027",
+      "name": "Richmond upon Thames",
+      "alternate": "",
+      "center": [
+        -0.31298,
+        51.44216
+      ],
+      "difference": 0.04719,
+      "contours": [
+        "/TXvMu9H0UTNSchc4nm3mairn6+ZmpOgiZSBmHuTdpyCrX7abvFi80/YM8MVzQbGCrABqAyuCZsofBd6CWofVkNYUFJUXWNXa0OFYH5rZnBcfWOScJpjkF98g2uHY39TbkVwOIEtkhWiErcyxjjTMNgX4w3vDPYU"
+      ]
+    },
+    "rochdale": {
+      "id": "E08000005",
+      "name": "Rochdale",
+      "alternate": "",
+      "center": [
+        -2.15782,
+        53.61657
+      ],
+      "difference": 0.03509,
+      "contours": [
+        "oxi7GsEZxA3jBOAW8CfsSfdR+mTxh92Q2piqjKiXm6F+qIPBb89x4mH+TvdC5jDuLNExzSbHK7kbow6tBaULmRGdEZgbmCmKD3QccR5qEUEoJTsZTSlPNGU+Yk55SXczhgeLDZMB"
+      ]
+    },
+    "rochford": {
+      "id": "E07000075",
+      "name": "Rochford",
+      "alternate": "",
+      "center": [
+        0.74358,
+        51.59498
+      ],
+      "difference": 0.06718,
+      "contours": [
+        "tZuwnKyXsI4=",
+        "qpehgq14s3k=",
+        "kluOYpNdoV6pZKhhqWOtYapkrGW5Y7Zlw2vEZcFlxWXEa7dnumzAbMJzvXipdahwmmSUZ5Fik2eOa5tmqHaagpKAhoWAgH6Cg4OCh2yIbopnj3yIhIyGh6CCoIiYjJ2Tk5WZlp+TnZChlaKSmY2hiaWMp5qrmK6dtJy8oLqkqa+lrKOwla2Uo4SjfZxqm2KUVJNPjzmLNJEbigl/C3oBdwNrBmwJZgtoDF4YXhlWHlUlWDhVPlY7Wj9dQFhEWERRbFF1VoZP",
+        "/GH7Z+551o/NlcqUzJbHl8iawZ+1mrCMtIa4hsOQuYW1hrR6xXnKZg=="
+      ]
+    },
+    "rossendale": {
+      "id": "E07000125",
+      "name": "Rossendale",
+      "alternate": "",
+      "center": [
+        -2.26731,
+        53.69383
+      ],
+      "difference": 0.03712,
+      "contours": [
+        "qyu5Kd0650jva/5z/YTssO/F2MrbusWwuZmxlp6ih76U55PthvGF6nvnb8dsnVyvOKo2oCecJHsNdQFfQUNSMFIbbxN5IYkjjh2KGpkO"
+      ]
+    },
+    "rother": {
+      "id": "E07000064",
+      "name": "Rother",
+      "alternate": "",
+      "center": [
+        0.53731,
+        50.95219
+      ],
+      "difference": 0.04868,
+      "contours": [
+        "JB8jJhMsEE8EUwFfAncLeguJFo4SmRmnF68csi2oNqo8tRrRG+BWz13JXbZlqqG6vpzTkr2BwoHDgdKP+JT9kPN85YfUbtNiwlyzYZ5Pc1lnVGVMRkZGOCss"
+      ]
+    },
+    "rotherham": {
+      "id": "E08000018",
+      "name": "Rotherham",
+      "alternate": "",
+      "center": [
+        -1.28626,
+        53.40867
+      ],
+      "difference": 0.02961,
+      "contours": [
+        "RQFtA24VfR51J3cwiySWKpI+l0mTSJdYolmhY9Fg2G3pbOJ79334jeqW7abirui+173by+XJ58/O4s7nwum6+6f2lv557n7hdtlt12vhZOBfwjWdQJI0cj1tKXERUQcyCiUSHhskKw0="
+      ]
+    },
+    "rugby": {
+      "id": "E07000220",
+      "name": "Rugby",
+      "alternate": "",
+      "center": [
+        -1.32834,
+        52.38445
+      ],
+      "difference": 0.02925,
+      "contours": [
+        "SgGGJqpW0J2etqbAu8au3Ljyrv6g+5DrhfpZ00jQT8I/ujurNKo3oC+fMIxCez5xRlwySj49TT5QNVAUQxE="
+      ]
+    },
+    "runnymede": {
+      "id": "E07000212",
+      "name": "Runnymede",
+      "alternate": "",
+      "center": [
+        -0.54135,
+        51.39379
+      ],
+      "difference": 0.02455,
+      "contours": [
+        "ZhVvEqYvpE2yULJctlTAWcuR14rgneyc66XxoOSt5MHZxdjP5dbJ66D+mfBy6WjKVM5OtjGpLJMOhCJNIi0xFkYPUQE="
+      ]
+    },
+    "rushcliffe": {
+      "id": "E07000176",
+      "name": "Rushcliffe",
+      "alternate": "",
+      "center": [
+        -1.03752,
+        52.90089
+      ],
+      "difference": 0.03277,
+      "contours": [
+        "2Sj0Kfow/j3zTftU9GH6Y+V95YfGnrmgwKqvvqXBodSN0n3acdlv0FfVUOE/4CzwHO4U4QngAsUHsQGvBaMUnRKTH48jhyGLOJVBi0VpSm5QZGJlcFiCXIU+j0KmPMoP"
+      ]
+    },
+    "rushmoor": {
+      "id": "E07000092",
+      "name": "Rushmoor",
+      "alternate": "",
+      "center": [
+        -0.76746,
+        51.27348
+      ],
+      "difference": 0.02681,
+      "contours": [
+        "qh+5YcFuvXjDjr2qxLe5yrTgueqo/n3tct5Z3EXmP9VCiDt/WWxLZU9fQ05NQE0vVzBbJ1Qjbgh3CoEB"
+      ]
+    },
+    "rutland": {
+      "id": "E06000017",
+      "name": "Rutland",
+      "alternate": "",
+      "center": [
+        -0.65462,
+        52.66077
+      ],
+      "difference": 0.02298,
+      "contours": [
+        "igOMDaEKpRO2GrUqyC3TOP09+1LsYtNo1GzBZ9OCxX+2ka6rtLSrsqi7orucsZe6jrh3ymjNV+VR5kr5Qvs07DbjKdIlvxSvArADoQuWCXsaYhhIATAOGx4ULhtSEVkG"
+      ]
+    },
+    "salford": {
+      "id": "E08000006",
+      "name": "Salford",
+      "alternate": "",
+      "center": [
+        -2.37013,
+        53.48955
+      ],
+      "difference": 0.03564,
+      "contours": [
+        "XhhtJI0tjh6WGqwsuizDPc9G4z35P/5T813+ctmYrH1sm1iwStYr7SjbHsoRxQ+1AaA6mDZoPlNJT09BQjYmLTcS"
+      ]
+    },
+    "sandwell": {
+      "id": "E08000028",
+      "name": "Sandwell",
+      "alternate": "",
+      "center": [
+        -2.00896,
+        52.51546
+      ],
+      "difference": 0.02765,
+      "contours": [
+        "cgKaEK0hrhm5GL0PzhPPHtwV6BfpJf406TjuP+5Z1lTPXcJZwGHGdL+X4qbZrNu20Mm9zLbYu+Cq7nj6dudqz0/gQvYk/R/1GfgM7QHsBd8j1ynCL8AorzKiMpA5hhpqGlAfUyREIi4zNUItQihRJA=="
+      ]
+    },
+    "sefton": {
+      "id": "E08000014",
+      "name": "Sefton",
+      "alternate": "",
+      "center": [
+        -3.00457,
+        53.55114
+      ],
+      "difference": 0.06623,
+      "contours": [
+        "jwSJA4QRcxR4IllMP45Bn0qpVK9Yple9ZOR2/or5i+aV3KrZwK+sq5qXi5OImJGsibNgmGSDbn5vcWdta159R4ZLjkKeKJcSlBCXCJINkweMBw=="
+      ]
+    },
+    "sevenoaks": {
+      "id": "E07000111",
+      "name": "Sevenoaks",
+      "alternate": "",
+      "center": [
+        0.17212,
+        51.27549
+      ],
+      "difference": 0.04001,
+      "contours": [
+        "ihSbFJ8KrwrRHdVMxki/PLVCtFOqXaZsqZCgkZ+gl6WSmoakjKyHsIq4osOWyZDWgduO6oL3e/5h8DP1NNMpuDeXLnBGb0ZbWE9YQmNCayxpF3EYaQlxC4UB"
+      ]
+    },
+    "sheffield": {
+      "id": "E08000039",
+      "name": "Sheffield",
+      "alternate": "",
+      "center": [
+        -1.55047,
+        53.40445
+      ],
+      "difference": 0.04022,
+      "contours": [
+        "OCiBOIxMhlqQYZpVmUqkNrQ+wVzSceBt2XHjiduS/LD+wvjN28vdvdC3y73Au7bBuciyzaDMjdiA1oDOdtF0yWzSZ8hdzWW1cbNKoE+JNH4ycyJwH0wBOwo3Ij4mMg=="
+      ]
+    },
+    "shropshire": {
+      "id": "E06000051",
+      "name": "Shropshire",
+      "alternate": "",
+      "center": [
+        -2.73414,
+        52.63543
+      ],
+      "difference": 0.0415,
+      "contours": [
+        "zgHNEccOyBTBFbojvy7PKMs9ukK9ULZRtkirT6FHn1KOXJBjnmeYbsCNz1/dYt907HXqj9uO6ajdu+PI3c7SzdDb2OHH4Mfntuu39avwpvyb/o/xjPyE/XjzgOxz7G3fZd1c5VfhW+hT7jzwIuAU1BHJGcA+tz2vRLBBnCetLKgmmDeHMoQ5gUBlTWhBVTNUMUsqUCFMIDgoMSQoKycvGj0aSgxUF14SaBVxJ4EcfwuHApYCoBGmDa0Urwq4Dw=="
+      ]
+    },
+    "slough": {
+      "id": "E06000039",
+      "name": "Slough",
+      "alternate": "",
+      "center": [
+        -0.58625,
+        51.50841
+      ],
+      "difference": 0.06278,
+      "contours": [
+        "Ni1gRWpSd1F+N4s5ij9/Qo5WiV2JbcdxwJj+lPCj49Hb1MvMy7m8p5+doZSVjo6caolojlqCT44zfSeHHIYbgQmFCn4CfAp0C2QBVwFEGDE="
+      ]
+    },
+    "solihull": {
+      "id": "E08000029",
+      "name": "Solihull",
+      "alternate": "",
+      "center": [
+        -1.72706,
+        52.41313
+      ],
+      "difference": 0.04061,
+      "contours": [
+        "dg+yeLt5v2zGcdJt4VnhT/1e/HLwdPKA6oTyiO2N9pbypfi47sjw0efR5tnf3OLh1uHM7sDhq+Sr76L3n/CM64zvi9Z92nPxZ+xk41XjVu5c71b7O98B3hmtBKcGnRueM35CV1VjZWJrWmNLakNjLGoaQxFjBA=="
+      ]
+    },
+    "somerset": {
+      "id": "E06000066",
+      "name": "Somerset",
+      "alternate": "",
+      "center": [
+        -2.93866,
+        51.09888
+      ],
+      "difference": 0.04742,
+      "contours": [
+        "gkCJW31miGmIan1mg1tVZUZkMFgkXBRYE2UBZgJvKIQlkEOLSo5KmFGXXqFsoGipb65+qYC4ireNwJi4w7DFmM6S3Z/umOiR8X7rdf5S+UDZTaZApEaKSA=="
+      ]
+    },
+    "south-cambridgeshire": {
+      "id": "E07000012",
+      "name": "South Cambridgeshire",
+      "alternate": "",
+      "center": [
+        0.08127,
+        52.17282
+      ],
+      "difference": 0.04205,
+      "contours": [
+        "axKSJ7wluTmtR7Nf2ID+jv2d77D5xO7R8trh0cq4vcCqtqLCpcuc0o3ThMt67HLna89d0VTIK+Mo0yDPJJoBlRKGH4ckfTV+Mm4haxh0EHATYCJiKVcfUBdTGEAlPi1PNEI7RUU5SipWLF8a",
+        "dmiEeYSNkoWihp9ol2KeXQ=="
+      ]
+    },
+    "south-derbyshire": {
+      "id": "E07000039",
+      "name": "South Derbyshire",
+      "alternate": "",
+      "center": [
+        -1.55954,
+        52.83106
+      ],
+      "difference": 0.04248,
+      "contours": [
+        "VQZWEGoReRpyJns+kkOXUalPtVrBVr1RxUzDQ9Iy8j7sR/5M+1XvU+th5l/ScdZ1xJS1k7WcqqKurKa1l72RtXy8dblvxXnYduNW+kT0Ofg44RzYI8wgwzKkPKlCokmpTqRSp1ChX5VejFOFYXZJYCRWHlobVA9bAVQJOQEoFisZHysfNzE7CQ=="
+      ]
+    },
+    "south-gloucestershire": {
+      "id": "E06000025",
+      "name": "South Gloucestershire",
+      "alternate": "",
+      "center": [
+        -2.45752,
+        51.54193
+      ],
+      "difference": 0.03048,
+      "contours": [
+        "dhR2JZEesiqpLrA4rVG6Ub1L0VbmU+1i+Wr1ffyW1a3ctui25dDr0eHv2/HU5MriqOmR9XX2dets72DdWtxk2GrNZ7BTsT6pQpoYng2CE2cjVyhJRTJPEl0I"
+      ]
+    },
+    "south-hams": {
+      "id": "E07000044",
+      "name": "South Hams",
+      "alternate": "",
+      "center": [
+        -3.82328,
+        50.37511
+      ],
+      "difference": 0.0676,
+      "contours": [
+        "drRzt3zAd8yJ2pbens+byqHMn8SWxJvDl72ev5q0nrqhs6LEr7uixqPNr8iozK3OoM+b1q/jvtfN18bNzK/Xn+mV5IfbieKA7ZP6j/588H/jadFg0lfhUd4/1kfLTMdFwkuiL509oUmaSpI7mziVNJIghyyBIXUccSB0PW1FWDUxUCtHIFIfSw5LDVQBXwlhHVYtbkB0PXw1fDSJJpIYkBueM6M0jjeYQZE0nzyhK6g/rVukY45fm2WXXKw=",
+        "eLN9pIij",
+        "4Hneddd5z3HBcc1t2HTlcw==",
+        "yGrDaMJj",
+        "vlu8VcFR"
+      ]
+    },
+    "south-holland": {
+      "id": "E07000140",
+      "name": "South Holland",
+      "alternate": "",
+      "center": [
+        -0.04899,
+        52.7884
+      ],
+      "difference": 0.02695,
+      "contours": [
+        "QycbGxFBF0gRRA5MFY4BoCbZLdgz4zjdSeRa1WHZbdN53JDanM6atqOtrrDBpNKl1KHSpdin/ozyhPxv5mnkcOVm4mjfY+Rj3F7dV9hY21LSU89L1E7XTtFL1knSQck9x0XJPcJCvzzDQsY7vTe7PLs2uj26Pro9uj66Pbo3uT22Obg3szSzNbM0sDqzNK87rzaoM60wozKrMKcskTWUMWFRaUpJOw==",
+        "X1NNeVtX",
+        "nyiVMqUr"
+      ]
+    },
+    "south-kesteven": {
+      "id": "E07000141",
+      "name": "South Kesteven",
+      "alternate": "",
+      "center": [
+        -0.51826,
+        52.85449
+      ],
+      "difference": 0.0285,
+      "contours": [
+        "PgFkCnoHeThzNm9BhUGKT4dZlmGZabNjtljbXtZv23XWctR52q/JwNfb6+7Z98/sv+ml+ZT2hP5674Dyk+yb5JzXc8x0w2i6R7hAlypsImkkYR5fJkIdPh4vFCEaFiQTKAQ="
+      ]
+    },
+    "south-norfolk": {
+      "id": "E07000149",
+      "name": "South Norfolk",
+      "alternate": "",
+      "center": [
+        1.27549,
+        52.51455
+      ],
+      "difference": 0.04377,
+      "contours": [
+        "ViVPLEYoQjgzNC07Ji0bOhpIIEghVwdUAV4Kaih0NH8uhTSfLKMnthu4H7kezl3bdseCyJCyqKihn6SZraK5mdOh25TrnvqW+4f0iNloyW7MZ8dpxV67YbtZr1SpRZlOkkOHQ3VTbFJZN2Q5aDJfJ1ov",
+        "5G/vWNtp6Xc="
+      ]
+    },
+    "south-oxfordshire": {
+      "id": "E07000179",
+      "name": "South Oxfordshire",
+      "alternate": "",
+      "center": [
+        -1.07145,
+        51.63387
+      ],
+      "difference": 0.04131,
+      "contours": [
+        "WQNfDWsLbRR+GX8qjzKWMpYpqS2sJ7cp1UXSWNhg0GPZactlwmrDdbl1wH+5ib6NvJbImr2kvq7Puc/H3d67/rf6vfO25qTsnfmM53fpcdpk1mXCSM1Ixj7ISZ89qCylIqktjDeKQnwjeCdpPmM4QEBKSkpVO0wyUyMyFTcSMww4BE0NUAI="
+      ]
+    },
+    "south-ribble": {
+      "id": "E07000126",
+      "name": "South Ribble",
+      "alternate": "",
+      "center": [
+        -2.70878,
+        53.72801
+      ],
+      "difference": 0.04288,
+      "contours": [
+        "DXwLfRGDHXsRgxuQG6ITphi0KLdar1y2Z7hkyHbMeb6iwKKykq6YlaKMpZS5jchw3GnlXvFk+F74VvFX70/+Rfw84T3eM8g4tjO/Q65KrVKjUZ1iklyMYZZlg153Y2tWVVZDW0RjQ1s8XB5nHXAdaAF0CnsIcxFyCnY="
+      ]
+    },
+    "south-staffordshire": {
+      "id": "E07000196",
+      "name": "South Staffordshire",
+      "alternate": "",
+      "center": [
+        -2.17667,
+        52.62559
+      ],
+      "difference": 0.06277,
+      "contours": [
+        "mQWlCqEPrhK2JatNv1PIZLRxtHeodKR6nnqWaolpenV5fG5+cYtpjXWVd6OIo4iwgbeEvXDGetx26Hz+b/5l9kjwPdBSuE+zVKtJo1KXQog5hzh6VXxeYlhbWElBSTpAOyNNH1kzZSZ9H4QDkA0="
+      ]
+    },
+    "south-tyneside": {
+      "id": "E08000023",
+      "name": "South Tyneside",
+      "alternate": "",
+      "center": [
+        -1.44444,
+        54.96276
+      ],
+      "difference": 0.02698,
+      "contours": [
+        "W2RTVxlZCWIBiwiPBpwWmRueGLcj30HfSORo4HjXj9qQ4aLhpdfAyd/Q4cDswfe0/p3zfdxs2Fm3RqksuxujLpsihiuARoNEeFdjXVhY",
+        "WGhbZVxnbm0="
+      ]
+    },
+    "southampton": {
+      "id": "E06000045",
+      "name": "Southampton",
+      "alternate": "",
+      "center": [
+        -1.39912,
+        50.91991
+      ],
+      "difference": 0.03904,
+      "contours": [
+        "fy6LLpA3tTXJRMJMzFPDX8tq2XPhcet7+pjznf6s6bW44pnGmKStj6WEo4iTgqV2n1uqT59Wn3eUeY6EppKTnJS1krqLuJK9i8yFwYragMyBvH7Hebo9mTmRPJospBKSAnICYxdTFUokNyw8Li08NEUvWDRdKW8udR0="
+      ]
+    },
+    "southend-on-sea": {
+      "id": "E06000033",
+      "name": "Southend-on-Sea",
+      "alternate": "",
+      "center": [
+        0.70949,
+        51.54776
+      ],
+      "difference": 0.06112,
+      "contours": [
+        "a1oVRhBKDFURaAR2A5UckKSozLn+kPaK8ZLVjdJ4sneiantn",
+        "B6ESoxiaCKEelQOaBqI="
+      ]
+    },
+    "southwark": {
+      "id": "E09000028",
+      "name": "Southwark",
+      "alternate": "",
+      "center": [
+        -0.07459,
+        51.47314
+      ],
+      "difference": 0.04057,
+      "contours": [
+        "bwmBEn0YgROaF7YExg3GLrgutTagPKNyroGulrabrqqgrZmpkrCPzXrjfO50/mLlVrdLo198WmpUcE1cPlJGUT5CRzM5JEMUPQI="
+      ]
+    },
+    "spelthorne": {
+      "id": "E07000213",
+      "name": "Spelthorne",
+      "alternate": "",
+      "center": [
+        -0.468,
+        51.4248
+      ],
+      "difference": 0.03086,
+      "contours": [
+        "KRAzDTQTRRVMHmcibSmFL4BCh0GIXZlZlmajZ6NxtHbFbNuG8Yb5jPSk/qroqtK1sOmq6Z7am+KQ4JLqfviA7nPvcuRo2VrhV8tQwU2hQ5w9pD6XLpMydBtjG1kQVBdFAS0SCyAI"
+      ]
+    },
+    "st-albans": {
+      "id": "E07000240",
+      "name": "St Albans",
+      "alternate": "",
+      "center": [
+        -0.34246,
+        51.77209
+      ],
+      "difference": 0.0228,
+      "contours": [
+        "iwWUFccZ3jrcQ71Sw129cc+N0p7cmuCo3bnTvMivtrexv7TKvcm31KXep/Ce7pL1jeWE7nPscvli/lngQdVEyj7JPbwtpTKeLpgxhCqBKXIfYyxbOlw+UytEOTEzJjoTQg9gIWoNcQ+BAQ=="
+      ]
+    },
+    "st-helens": {
+      "id": "E08000013",
+      "name": "St. Helens",
+      "alternate": "",
+      "center": [
+        -2.7236,
+        53.45949
+      ],
+      "difference": 0.03239,
+      "contours": [
+        "OiFDI2EVaCd2H4E1ozm4WtpZ3mrXa9Z253v+lfWf6I3qmtubyqm+l5iJk6GgnZqrpbOdvqLIncmY+Xv6bOMo4SnKMcgswjO2FaEfmROEFnAHcQleAVIDLywD"
+      ]
+    },
+    "stafford": {
+      "id": "E07000197",
+      "name": "Stafford",
+      "alternate": "",
+      "center": [
+        -2.17648,
+        52.8482
+      ],
+      "difference": 0.0273,
+      "contours": [
+        "bAx8Kn4khiSPEJsisRitErcXxSa6P9RN21nmWPBs/Wz8f+yU9aPxqvjA6crRzc3gxMqzxrnAsrqpuam1p8CfxJG3icGF3H7aeeNp41fyVeVL2zjcGr0btxW3FZ8Bkg2JFloURyBCJUY0NlE+SSZOGw=="
+      ]
+    },
+    "staffordshire-moorlands": {
+      "id": "E07000198",
+      "name": "Staffordshire Moorlands",
+      "alternate": "",
+      "center": [
+        -1.98126,
+        53.07941
+      ],
+      "difference": 0.02593,
+      "contours": [
+        "lA26Gtc41EvmZuFy6onpleGa5qbgr9iiw560rcDOrtGg26vmqOug6pryi+po/l35Z+JRz1XPUbxJvEqxQKs/hS2BKHEVWzA3Nzo3JEUwVi9gKmYcexyCC48B"
+      ]
+    },
+    "stevenage": {
+      "id": "E07000243",
+      "name": "Stevenage",
+      "alternate": "",
+      "center": [
+        -0.18931,
+        51.90434
+      ],
+      "difference": 0.0292,
+      "contours": [
+        "wBfDLNRC0GvWdMx0y3/ch9K4yL/Xt+G92MnV3eXm7Pno/pXefMde0kmaQZ1BkjmTKp4ojR2HIXUTbispJCArDScKTwtQEVYMXBBiCGwQdgl5FIYRjgE="
+      ]
+    },
+    "stockport": {
+      "id": "E08000007",
+      "name": "Stockport",
+      "alternate": "",
+      "center": [
+        -2.1281,
+        53.39398
+      ],
+      "difference": 0.02895,
+      "contours": [
+        "WRVoJmoxfDJ8LH80gy2QOp4yqEW/PNBD3D/jR99O6Vb+V/KH45HhmtWZ2qHOnL+ouraotpipe7Bsp224YMdn0F/oV+pN4kTlNddCzjvGPsAZtAe0C6IBdyNlIlE2Qzs0RzpLIQ=="
+      ]
+    },
+    "stockton-on-tees": {
+      "id": "E06000004",
+      "name": "Stockton-on-Tees",
+      "alternate": "",
+      "center": [
+        -1.3323,
+        54.56163
+      ],
+      "difference": 0.03361,
+      "contours": [
+        "eAOGD4UZnx60HrkYxyPrIu8X7CL0IfYu0Vm8VLBJpVCjZoZPo2ePcZx9kJmSsqG6tLu5w6fKp96T2YTueexh/mDyVvJQ+0nzS99C1EHeN+A01i3VKewY6B7hFtkfyxy6IrALnhGQDX4qcSViLUkgPBRHCDYVLB4wKSk9FEAETQNoFG0D"
+      ]
+    },
+    "stoke-on-trent": {
+      "id": "E06000021",
+      "name": "Stoke-on-Trent",
+      "alternate": "",
+      "center": [
+        -2.16455,
+        53.01808
+      ],
+      "difference": 0.03758,
+      "contours": [
+        "cgd9KKIyoESsTpxPnmSpc6WBuY63pcmmxbrSzcnP0NjN3bzls+Ky6qbtndONyojff+B88m3xb/xo/mP2Xvda30jEUMFDnkmVRYdSfjgzMTItIkQOVAtWAQ=="
+      ]
+    },
+    "stratford-on-avon": {
+      "id": "E07000221",
+      "name": "Stratford-on-Avon",
+      "alternate": "",
+      "center": [
+        -1.62294,
+        52.1788
+      ],
+      "difference": 0.03907,
+      "contours": [
+        "NgxCFkYtUDVnOmZJfFR3Yn5ch2GMWJdcm1OhValHt0GzNb0vxzHjSetA/kzyVuxU9mvib9WPx5bSosmmu5ixm7OkqaKY343gkOaF6n7ogex69Gbfd8t2xWjJXsVbslGxUqJLpkiZO5Y+kDGOK4UmjRuDFY8PhAeDCnsBegh3EF8KPxs5Ix8aDw=="
+      ]
+    },
+    "stroud": {
+      "id": "E07000082",
+      "name": "Stroud",
+      "alternate": "",
+      "center": [
+        -2.2952,
+        51.72851
+      ],
+      "difference": 0.03541,
+      "contours": [
+        "gSSVM5wjqCGqJ70SwhXKIuMx5Dr2Q/xU7FbpZ+xt82j+b/Zy9XjafeCN0pq2l7Chvau7tKWznaaHoomvdMx504TMjtyF7nfyXeVa603rUNNKylLGM7sZwRmxAaUZkR2UHnsvbjlxVVxTTjFCODA9LEg4X0BoOV8mZiBkEXwR"
+      ]
+    },
+    "sunderland": {
+      "id": "E08000024",
+      "name": "Sunderland",
+      "alternate": "",
+      "center": [
+        -1.45278,
+        54.87996
+      ],
+      "difference": 0.03988,
+      "contours": [
+        "RHVPgEuUUcZf2VvgaOxd/Y74kf2j963UpLius6yuzKrZmO6T4VrhTutE5DbpLdY9xz2/MbI4ojKIPn1RfFCGP54vtDW+L8c81TvaLOIt3ybqKdwh3QXUAtIOuQqmGokTZh09FCAeHRoRIxw+F0UdaRh4LHw2dEJ4",
+        "RnNwSHdIfFBxSE9w"
+      ]
+    },
+    "surrey-heath": {
+      "id": "E07000214",
+      "name": "Surrey Heath",
+      "alternate": "",
+      "center": [
+        -0.67053,
+        51.34292
+      ],
+      "difference": 0.031,
+      "contours": [
+        "xyfLN+JB5lT2Uf1r43Tef7x5tH+2hqiBqpygppCqdaBjp1HcP+Qy4ySvEKABhhR3LkuHJLIqqiCyGw=="
+      ]
+    },
+    "sutton": {
+      "id": "E09000029",
+      "name": "Sutton",
+      "alternate": "",
+      "center": [
+        -0.17754,
+        51.36209
+      ],
+      "difference": 0.02458,
+      "contours": [
+        "pyDIF98Y5yfkMexG6EnxVPBn9m3vffV//qTqp+ef36nHsMq1wrrI1L7ayOO777DxrOmo66Hjo9WQ1o3Mc7Rgq1i3QcU+1THXIME4rCt6GWUBYgI2DiUMGxYXGCA3OEceWilmH3EnjA4="
+      ]
+    },
+    "swale": {
+      "id": "E07000113",
+      "name": "Swale",
+      "alternate": "",
+      "center": [
+        0.81607,
+        51.3355
+      ],
+      "difference": 0.0566,
+      "contours": [
+        "Ty47LkE5PDk8P0lNOlU/STVKK1sjSBlGD18WYgGHGX8ohi2pRqNYuGS5XMxjzWzDdMh36Ifsk+Ce5qHew9LFytXN2MDjwem497L9ktV2tXrAhrR/q4e1eKJshGyBdYNqZ2ZYd1J2ZGVkUU1CRzU=",
+        "wIbBh7CS",
+        "ll28bdZbuDGJKHMaVxNTKloyUTlKM1FBZE1lXn5cmWSRXw==",
+        "NzcpOC1DOkQ=",
+        "NS8oKiUvKi0sNA=="
+      ]
+    },
+    "swansea": {
+      "id": "W06000011",
+      "name": "Swansea",
+      "alternate": "Abertawe",
+      "center": [
+        -4.05053,
+        51.64356
+      ],
+      "difference": 0.05331,
+      "contours": [
+        "OZY3lDSaNZMunjWKMIc2hi6GHaAOpRjBDswdzUDhSdhe3lzNd8BzxozRm8agzLbLucetvrCuwaPRotGf06jon+19+m/+XO1X5jrRIL8lrR2eOpY8l1WRU4pqhWiNcYN6lH94gXGIgIVmimiSW5FdlliWXZdUoFiWSplMn0ebTZc9kEGY"
+      ]
+    },
+    "swindon": {
+      "id": "E06000030",
+      "name": "Swindon",
+      "alternate": "",
+      "center": [
+        -1.74379,
+        51.57156
+      ],
+      "difference": 0.0332,
+      "contours": [
+        "ngGmBJkaoSeeMbdGrVWyXaBqpHyghKqVu43AkuLTi+iN91D8RO1E4DLoK8wwzDLcONYttSaxKakdoSGaLJ8ply6KPYQygDZ0L28uYjlSV0lPJVwdcSaJHg=="
+      ]
+    },
+    "tameside": {
+      "id": "E08000008",
+      "name": "Tameside",
+      "alternate": "",
+      "center": [
+        -2.06281,
+        53.47749
+      ],
+      "difference": 0.02193,
+      "contours": [
+        "sBe7ILonxizVJv4/807xbOF635Hpn+Cl46/XudjBx8zM2MDPrOeh6o3gdexp6GrbZNVZ1lrcU95Dzj7XO8061CPTIsYPsBmqFp8dlxiLC4cDfQZlEF8qZDBXPVE+SFY7XymPJosU"
+      ]
+    },
+    "tamworth": {
+      "id": "E07000199",
+      "name": "Tamworth",
+      "alternate": "",
+      "center": [
+        -1.67786,
+        52.62643
+      ],
+      "difference": 0.03001,
+      "contours": [
+        "5CfyNN0+50ndYed22YjrjNrIweS06KnkqfGD63ztfft2/l74U+Zn2Xa/cblwlFiaQnciXhdcDU0URxAwLSUqFy8XQxx0GYAn1wE="
+      ]
+    },
+    "tandridge": {
+      "id": "E07000215",
+      "name": "Tandridge",
+      "alternate": "",
+      "center": [
+        -0.04338,
+        51.22708
+      ],
+      "difference": 0.02456,
+      "contours": [
+        "lAKaDJ4Hpw2xPL8oyDPTc8Chz8fK2dDwzfe4+5f4ef5i91z8P/s69z3iN+FB3UDONcA7oDOhLIgzgDNvPmtCYT9FXjBoGXoXgBJ+CYgB"
+      ]
+    },
+    "teignbridge": {
+      "id": "E07000045",
+      "name": "Teignbridge",
+      "alternate": "",
+      "center": [
+        -3.65818,
+        50.60659
+      ],
+      "difference": 0.03295,
+      "contours": [
+        "lwl1AXENYg5TI1opVTktOzNLK1kvWxpjBo0Mogq+GsEj0DK/Mss5zzbcPuEy5j/8R/lC6UnVU9hg7Hb9fvV8+4T+lPea6qTwwdrFz8zQ0r7Luqu9wbbQt9G8+X/uieFG0Tu8PK8xrBGkFA==",
+        "p76eyaHBmMOdwZe8ncI="
+      ]
+    },
+    "tendring": {
+      "id": "E07000076",
+      "name": "Tendring",
+      "alternate": "",
+      "center": [
+        1.11025,
+        51.87043
+      ],
+      "difference": 0.05,
+      "contours": [
+        "T+hQ6FLpTuqB6Me/+IX7dehn7HHvbfdz63HwiuyO7IHggN6J3oLUg9KKznfEfqx4wnC7acRjz2LEXM5T31XiTuRK4EneRuZA5kX3Lv4v+yDxLNshzyuuKacihCtcJFUYQxk1MCAqDjABSBNUDVsXYRBuInciixmOJ5w/oSagLbY4wkTDXLpdtFGuYLBcvVDFUcU9x1DYUttM207fStpP41LbUOZF1Enj",
+        "UulR6Gfn",
+        "31bZWNxd",
+        "53fgeOl+",
+        "6G/idOh2",
+        "5WvQbc5z23s=",
+        "0lfQXdNf0WPYZNRg22XbXQ==",
+        "ynXJcMB4"
+      ]
+    },
+    "test-valley": {
+      "id": "E07000093",
+      "name": "Test Valley",
+      "alternate": "",
+      "center": [
+        -1.51063,
+        51.12864
+      ],
+      "difference": 0.04633,
+      "contours": [
+        "ngOcGaAkjzScR7NVt0+9U71gylq/cK9+soKkiKSNmouZlqGXoqeRuZ/Jqcyo5bHurfOk7ZTxif508G/lYOld8FLrWN9O0lrLWsNMuU+KQYRFcj9cNVQ3TkxMVzZyOXAleRx0CHUC"
+      ]
+    },
+    "tewkesbury": {
+      "id": "E07000083",
+      "name": "Tewkesbury",
+      "alternate": "",
+      "center": [
+        -2.08704,
+        51.94574
+      ],
+      "difference": 0.05847,
+      "contours": [
+        "XStuNGM7XkpjUHBEh0SRTKo0uTPCOcsu50n8TflY4VPYW99e3WnSbcxmwm/GgNeG1pHflNqc5p7Lo8OWtZimjqOXmJiSlpGJcn10iHGOaotipWmjaKmDsX67drpr1VjQTcNSukClKKwooRzMFsEBwRK3CawQoh6eGpchiBuBIXMocidmMGg+UldSTUFSPlIt"
+      ]
+    },
+    "thanet": {
+      "id": "E07000114",
+      "name": "Thanet",
+      "alternate": "",
+      "center": [
+        1.33778,
+        51.35425
+      ],
+      "difference": 0.03493,
+      "contours": [
+        "2qvZp+Kh5KrjofaB/V/+UuQ3wDixQYVDgUpvTl9JQ1IPTxVnBWUBaheUM65quW6zkMiWwKK/n7ujwKSxsqQ=",
+        "pb6rvqe5"
+      ]
+    },
+    "the-vale-of-glamorgan": {
+      "id": "W06000014",
+      "name": "Vale of Glamorgan",
+      "alternate": "Bro Morgannwg",
+      "center": [
+        -3.39914,
+        51.44572
+      ],
+      "difference": 0.0351,
+      "contours": [
+        "e06AVIxJsE3FceFp8X/+gvuj76ndpsG1wK68tLCvoLiDt4Sqfrl4sy2nGYYBcw9lLVo7YzdbPlk8Uk1J"
+      ]
+    },
+    "three-rivers": {
+      "id": "E07000102",
+      "name": "Three Rivers",
+      "alternate": "",
+      "center": [
+        -0.46056,
+        51.66098
+      ],
+      "difference": 0.04637,
+      "contours": [
+        "rRSuJLUkszTNPtNXtUeqX5VqmX+Me5CSnZuWsqy2ta++usO20bri07Tmhdp550zFTfs1/SjfI7sduSelIJ8gkSWMMJUygzmIQ3o9bi1wNEM4PkZJcVKCTYtIgBygAQ=="
+      ]
+    },
+    "thurrock": {
+      "id": "E06000034",
+      "name": "Thurrock",
+      "alternate": "",
+      "center": [
+        0.36797,
+        51.50908
+      ],
+      "difference": 0.03855,
+      "contours": [
+        "kUSMOU86X1krZCp1InUeaBhvG3QVcxmBDYMQjASQAZc3u0StU6tlxo3FrLq1ja6KvYPGiv5873fkXuBl41zYWtNQxVLBSbBUqk6nVKBF"
+      ]
+    },
+    "tonbridge-and-malling": {
+      "id": "E07000115",
+      "name": "Tonbridge and Malling",
+      "alternate": "",
+      "center": [
+        0.35758,
+        51.27342
+      ],
+      "difference": 0.0377,
+      "contours": [
+        "nCWZG5Msiy2NN249bjhTJ1IdSxxDJEI9M0szYC5fK3kzhDKTJZMlqRmwEqABrgq6Ar8HyyDaKNck4hfiGO0991XYZtpv4YLehNac2qO9i62jlrSbtYHYfuhg2lvoYONW8lT+Pf0x7ifsGOUbxArIG8IgyTDDNso2zVfMVsk2wzfFKqoh"
+      ]
+    },
+    "torbay": {
+      "id": "E06000027",
+      "name": "Torbay",
+      "alternate": "",
+      "center": [
+        -3.55421,
+        50.44174
+      ],
+      "difference": 0.06307,
+      "contours": [
+        "qgGzBqxBv0y6UcVVyGHSYcZqt2iqcpxsoGmaZZxrl2KPZn2FepaBnXqifsCKzKbKr9e20K7GuNDQ0bjkwPCL/nzzdN1p2mrMY75Ovz62Paguoi2UMYg/flp3VmhgV15FbzF0OHgriyaTF5sZ"
+      ]
+    },
+    "torfaen": {
+      "id": "W06000020",
+      "name": "Torfaen",
+      "alternate": "Torfaen",
+      "center": [
+        -3.05348,
+        51.69864
+      ],
+      "difference": 0.04639,
+      "contours": [
+        "UgJ5EoYjgC2TRY5flWmmZbdsqI7Ejbulrp2nq73BwNjL3Mzis+Gq7aPqmvGD6YX+Vt1swW+kZJFWmUqVUmZNU1JKSzVSMDMPOwY="
+      ]
+    },
+    "torridge": {
+      "id": "E07000046",
+      "name": "Torridge",
+      "alternate": "",
+      "center": [
+        -4.25005,
+        50.88599
+      ],
+      "difference": 0.05502,
+      "contours": [
+        "lEF1YGViSlM6UzdZNH5OfUyFWJpQtEO7V8hgwmPGcP5395PwjeCP0pvLlcShvpq9oLmhqqyks6i3mr2Wxp3SmdKh3J/irfKj5pjuleeL7X/Rf91my2vHWrdcr1SdUpZZnV2bX5ZhlVmaRA==",
+        "DwEQFRUT"
+      ]
+    },
+    "tower-hamlets": {
+      "id": "E09000030",
+      "name": "Tower Hamlets",
+      "alternate": "",
+      "center": [
+        -0.03558,
+        51.5172
+      ],
+      "difference": 0.0312,
+      "contours": [
+        "jwiyB6UisDvCRMpRxmzOe9d15X/mlfCG7Zf2nPai6J7PrMe81urS9b/+pvmZ6pPZlrSKoI6cYpo+tgmgDZcalheECXASYQ9MFkEsOy8zNzI2KUAvVSVlJ4UB"
+      ]
+    },
+    "trafford": {
+      "id": "E08000009",
+      "name": "Trafford",
+      "alternate": "",
+      "center": [
+        -2.35534,
+        53.41901
+      ],
+      "difference": 0.03024,
+      "contours": [
+        "2yjwGu0g/jDpRNlH0U/VVdBfyl3JZNZn3HTneeKG0IrMk7ONybLJwdnQye6v8qTkjt976FjSUMNEvTW6I60JsgGqD6IghkNrU0NpLK4M"
+      ]
+    },
+    "tunbridge-wells": {
+      "id": "E07000116",
+      "name": "Tunbridge Wells",
+      "alternate": "",
+      "center": [
+        0.43071,
+        51.11438
+      ],
+      "difference": 0.04786,
+      "contours": [
+        "cjGVQ6dgsl3EZtNe0WbcXdpU51LwW/tX+2PoaOtz4XjkivWJ/o/jsefK19DJysbBpbqlq4adgpB3i2eOa35ffVpvQXFBeCduEHUDcQNjEGgiVhZKGUQcSCw8QkVSMGM2"
+      ]
+    },
+    "uttlesford": {
+      "id": "E07000077",
+      "name": "Uttlesford",
+      "alternate": "",
+      "center": [
+        0.27974,
+        51.9347
+      ],
+      "difference": 0.0348,
+      "contours": [
+        "pSywMMIrxT65QL9TuGDBbb2CwoTTp+mz7L3IzsLMubm0xbnZq+eg5KHplumS9Jr5lv6C+oHsZfRi6FHoTdVA0ES1ULBHpEucLqMmXyFVFFUTRR84JRosGjAkQiROGksQVAFjBGsNdwE="
+      ]
+    },
+    "vale-of-white-horse": {
+      "id": "E07000180",
+      "name": "Vale of White Horse",
+      "alternate": "",
+      "center": [
+        -1.44156,
+        51.63423
+      ],
+      "difference": 0.03454,
+      "contours": [
+        "yRDQLupF9GTtctV20ob1iemZ3p3eqdG+3LnwvP2y8uHg377Kttqq06Ldl9eO4IzYgeB53nbmYNRX2EvSMu8cwxi/DcUGuQanEp8OmRWPBYAFZgtiEWomZ1BXbF9xV3lafE+eValGrB8="
+      ]
+    },
+    "wakefield": {
+      "id": "E08000036",
+      "name": "Wakefield",
+      "alternate": "",
+      "center": [
+        -1.41181,
+        53.66067
+      ],
+      "difference": 0.02905,
+      "contours": [
+        "xi/VR+xH7kzyR/JP/lX+W+Nd3I3tqeGq4bnJzb3To82XtYa7aq1Vv063Tb1AujbAJ7MZtAiiAYQWfQdvFWEOXhFWIVAoV0U4TkBSOm06h0OqMg=="
+      ]
+    },
+    "walsall": {
+      "id": "E08000030",
+      "name": "Walsall",
+      "alternate": "",
+      "center": [
+        -1.96631,
+        52.59929
+      ],
+      "difference": 0.03147,
+      "contours": [
+        "mgqkF7MNvBjMFNIcxiTWMshC7Wrmi/6o98fG9bPnstuo2Z3hnNiN1H/kU8lA0kLWJewV3h3ZGdIjwgGmD44eiCZpIGciYDxnNV5cPmw/djaNN5IdmBySDA=="
+      ]
+    },
+    "waltham-forest": {
+      "id": "E09000031",
+      "name": "Waltham Forest",
+      "alternate": "",
+      "center": [
+        -0.01261,
+        51.59403
+      ],
+      "difference": 0.03773,
+      "contours": [
+        "kAnCD8cgtUmrScBbsY68yrzTtdW15cDxr/Kt+4/+jPeC+m/hUN04sUibS4RmYmRZgiOJApEC"
+      ]
+    },
+    "wandsworth": {
+      "id": "E09000032",
+      "name": "Wandsworth",
+      "alternate": "",
+      "center": [
+        -0.18642,
+        51.45135
+      ],
+      "difference": 0.03379,
+      "contours": [
+        "/R3uPM9T1X3ggdmQ3Z3snOSs7cDnv+jc4+Lb5r7Yu+C035TRjbeFvYK2hZ5aqTaoELkLqyKZGIYBdQ1VMlk2PkZBZFl6XH5mfFyRVagn0x3qIfoZ"
+      ]
+    },
+    "warrington": {
+      "id": "E06000007",
+      "name": "Warrington",
+      "alternate": "",
+      "center": [
+        -2.56274,
+        53.39912
+      ],
+      "difference": 0.03449,
+      "contours": [
+        "J6sexBbJP7o/1k/UVttK7mP7afB++onrj+6U5ajcpdPFtNm737Txtvyo/pfpitSOzYjcfOhe3EnNPs83wB3DDLwEiBiLIncnaURdNF9AUUBCTTc9FDAQRhxCFk8hVhlgHmkZahWVAZ8FvhfFJKs=",
+        "KKsxqzmkRqlVllqqValVl0aqOKU0rQ==",
+        "O6JNkkOg",
+        "WqpkmHCaZJhbqw=="
+      ]
+    },
+    "warwick": {
+      "id": "E07000222",
+      "name": "Warwick",
+      "alternate": "",
+      "center": [
+        -1.58468,
+        52.31002
+      ],
+      "difference": 0.03153,
+      "contours": [
+        "eh6RI5s6rim1Nbsr1SzWQeJG3E3lT+JU6mL2ZP5v9XTxh+GI6p/Oq77Gs8Or1JbNjd6F1XnUbeFp03TPdsZqxWy/Y7tcr0ywR6JOkkGUJ4MgiBx/DXgBOw06GEQfNCkxK0M4RDtJQjtSOVpCbDhpNXYt"
+      ]
+    },
+    "watford": {
+      "id": "E07000103",
+      "name": "Watford",
+      "alternate": "",
+      "center": [
+        -0.40332,
+        51.6681
+      ],
+      "difference": 0.03318,
+      "contours": [
+        "phe8G70lxSa+N9NG0FTVXbx+sIGxjqmYstLO5br0vv6h85f8ivOO7oPkduhv80TuPutL3kDRScpOuDKlLZQyhSpzO3M/fUV8R20+TUdBajWEAQ=="
+      ]
+    },
+    "waverley": {
+      "id": "E07000216",
+      "name": "Waverley",
+      "alternate": "",
+      "center": [
+        -0.6327,
+        51.14979
+      ],
+      "difference": 0.0311,
+      "contours": [
+        "KzIRNQFPD2oKiRqCIYcvpj2qO7I1sjjCVMlZ0IDAkcifwrXGt7vKwNK47rLvt/ux/HbtaOVwyWjIVLlMq1qhWp9klWGaWpZWiVF+V39odm9tWV5jVmBUVkVcO089PQ=="
+      ]
+    },
+    "wealden": {
+      "id": "E07000065",
+      "name": "Wealden",
+      "alternate": "",
+      "center": [
+        0.19846,
+        50.96781
+      ],
+      "difference": 0.03323,
+      "contours": [
+        "YgE6BjoTQBg2HDMYMx0hIiw5NDkmTCdaM2pDcEWKXpFTo2C1Vctb2mXdaN1n3mnwgf6I15TYoNCz2MLLwb/eqtme0ZzApLqPvoa0grV1rXOtXK9UuVG8NMopuCi7HLEbrhCaEpoXhw9tFGkLbgY="
+      ]
+    },
+    "welwyn-hatfield": {
+      "id": "E07000241",
+      "name": "Welwyn Hatfield",
+      "alternate": "",
+      "center": [
+        -0.1941,
+        51.76692
+      ],
+      "difference": 0.04125,
+      "contours": [
+        "gQGQEY0ghR2NIIkjjiuBQ6BakGOmfqmzyqjSq7/LxtXG9Z/+k/qT6YHgYdVP4EG+SrtJnkCiPZItfTJlLVxJTktGOCcwJTEeSBZMJVsiXChhIVwVaRBtFWUfcxl1EWwK"
+      ]
+    },
+    "west-berkshire": {
+      "id": "E06000037",
+      "name": "West Berkshire",
+      "alternate": "",
+      "center": [
+        -1.30447,
+        51.4496
+      ],
+      "difference": 0.03284,
+      "contours": [
+        "i0OhQqFJvD+7UcdVy2LkY+dt4nzoe/aL8aP+r/y44bvSqcawxrm9u46xS7E9vUPJJ84swiW8KLMPohCYCJQbjxx/A2AEQw84IDkySDVCRD1GRE08VkFdOGc/bTE="
+      ]
+    },
+    "west-devon": {
+      "id": "E07000047",
+      "name": "West Devon",
+      "alternate": "",
+      "center": [
+        -4.04565,
+        50.65689
+      ],
+      "difference": 0.02997,
+      "contours": [
+        "fwqOBI0OmwyhHbAYuCHGIcQ3zTfSQ8dTzlzhVe1n0WnTf8WDupe2oruvs9C25KfknNh282/pZfVk7VXsSP496jjxNe495jvaRN1K1kLWQMU3xjG/KcMtviawKakkqCOtGqcejBKEGns+cjdZO0pIREE6TzNGMk4tUBpdE2YYawU="
+      ]
+    },
+    "west-lancashire": {
+      "id": "E07000127",
+      "name": "West Lancashire",
+      "alternate": "",
+      "center": [
+        -2.86999,
+        53.59922
+      ],
+      "difference": 0.04038,
+      "contours": [
+        "hQKYFZQonTGaQ6t4sHasccF5znDedudt6XPkeuqE6JPjkdig4a7ZwdnRwOC63rPNnuCZ/n/zceF32F/TUMA+vkfWP90VwRirI6ckmBuVIIUybTxyRGlUTU01TixWKk4sSyZWKE4jViFMH1IbWSNdH1UdVxdQGFULZBhbC2MJahplC28Zbgo="
+      ]
+    },
+    "west-lindsey": {
+      "id": "E07000142",
+      "name": "West Lindsey",
+      "alternate": "",
+      "center": [
+        -0.47649,
+        53.39286
+      ],
+      "difference": 0.0374,
+      "contours": [
+        "vQPODs0T0xLXHeId2DHbTO9Y9mnlZ9pu3XnVf92Oy57Mp8WrvqS5rL62trm2xMTeu+zA/rb7quJ543nXctNW2E3QPts20CbTJtgY1xzIGMEduCO8Iasbpx6ZE5MYgAlnFVobRSU5TD1KXIFTe0KYOpcyjyp3LpAZkx+wIg=="
+      ]
+    },
+    "west-northamptonshire": {
+      "id": "E06000062",
+      "name": "West Northamptonshire",
+      "alternate": "",
+      "center": [
+        -1.03613,
+        52.22305
+      ],
+      "difference": 0.02971,
+      "contours": [
+        "lAGkCaMTrxeoHKcptyzGPshLvlbDc8Z4z3XaeuGS057KncamwaO7r6qzqLm6zrDUs9mq5KLnlMmPz3jNfdJf3Fz0SP4u/S/rJNgpyyLHOMAemySSNo4tejN8Qm09YERTNElPPkcqVyprFnYdfQo="
+      ]
+    },
+    "west-oxfordshire": {
+      "id": "E07000181",
+      "name": "West Oxfordshire",
+      "alternate": "",
+      "center": [
+        -1.50684,
+        51.83767
+      ],
+      "difference": 0.02456,
+      "contours": [
+        "dgSEE6AHrhWyD74PxhjGKNUt0TPlReNN7GPkaOZv1G7Rc9CI2IvSl9qqxbfD2rrqleaT8YvuhvZq7lrxUPs3/iPnH94j0R24E64lnyl3JGstYjJSPlA4PUcxPyIwHC4JSSJTFk8RWRRoDmQFawE="
+      ]
+    },
+    "west-suffolk": {
+      "id": "E07000245",
+      "name": "West Suffolk",
+      "alternate": "",
+      "center": [
+        0.62221,
+        52.27788
+      ],
+      "difference": 0.03841,
+      "contours": [
+        "hwOYCYUiiiefK6QyxSfQLukv9jryTelQ6V7hZNZm2GrQZ8dvzHnIf7d7toTBi7yfxaXFr7y2qrSnvpCvjr58vHXPf+xF/jnvNPUh9xngJs0mvTO0QrlLkyqCJ4sVkwqJEYUJehBnGWopgUV2R281XCtcKVQwRyJAFiIxCloFcQk="
+      ]
+    },
+    "westmorland-and-furness": {
+      "id": "E06000064",
+      "name": "Westmorland and Furness",
+      "alternate": "",
+      "center": [
+        -2.71938,
+        54.48044
+      ],
+      "difference": 0.03381,
+      "contours": [
+        "Ht0f7i39Jv0c6g==",
+        "yRXBM8w9x0fKUuJm5G/jfcyDzJa/ncmnxsG+vrPGrsGczo7NhtpxzmrWZdNzxXDHbrtuyGHOVd1M3E7URc5Ky0TDSsFLuEPCQdkt8jH4IOce1yXVLMEpxCO7IacujziLL31KcEZXS1I8TDw+Qzg+M04zTytII2UHgg2LApQCoRG3AQ=="
+      ]
+    },
+    "wigan": {
+      "id": "E08000010",
+      "name": "Wigan",
+      "alternate": "",
+      "center": [
+        -2.58954,
+        53.52417
+      ],
+      "difference": 0.02955,
+      "contours": [
+        "TxNTLG0tezeKUoJkimaIcJ+FtXD7jP2U8Z7rru7TwtrCxby+j9CS2IHcfO1q2V3VXsxjy2C+Rb80pRqhEZEGlgGIC38LahZQC0IONhkpHywiGA=="
+      ]
+    },
+    "wiltshire": {
+      "id": "E06000054",
+      "name": "Wiltshire",
+      "alternate": "",
+      "center": [
+        -1.94468,
+        51.29764
+      ],
+      "difference": 0.02934,
+      "contours": [
+        "nBiSHpUpjDGSRZdCn0vHPMdH01bTXslh23jZftN70ZnCl7yjsKi4t7bBvsS83sTpvezD87f+qvOW8JLoivGK6nfuW/4+1CTKPZQ1ijd/KHgzcTZhM0ksRjs8OClFIlAnZAt6F3oNhxOFCZERlw6WAQ=="
+      ]
+    },
+    "winchester": {
+      "id": "E07000094",
+      "name": "Winchester",
+      "alternate": "",
+      "center": [
+        -1.2212,
+        51.02828
+      ],
+      "difference": 0.03153,
+      "contours": [
+        "iAaRDZgKmxmOHY4inzC0KcUrxkPQRMBQwFjMcNlwz3vVhNGX4bfb2+Lb2+Ph69j12P6v/KTlluiV74T5e/F2337addZ2yWm5eaNppmqfW5xZoVChTZQuiR10Ml8xTCdKKD00QTQ6RTNGJ1UdYgI="
+      ]
+    },
+    "windsor-and-maidenhead": {
+      "id": "E06000040",
+      "name": "Windsor and Maidenhead",
+      "alternate": "",
+      "center": [
+        -0.69952,
+        51.48566
+      ],
+      "difference": 0.04635,
+      "contours": [
+        "bRd5GH0idFqBX491nHmpcaFso2evYr1rw2XdcuFr/YH9ivCb/rflr9mkx6+x77f2jPR51Ym7q9CnwKyulKyYl4ubf5BskGSdTpZFmUGPOI4qsBytEJMaiRR2HWwdXwFHCjAiJzAoPRVLGGEJawo="
+      ]
+    },
+    "wirral": {
+      "id": "E08000015",
+      "name": "Wirral",
+      "alternate": "",
+      "center": [
+        -3.07115,
+        53.36217
+      ],
+      "difference": 0.04299,
+      "contours": [
+        "VtZa3VfaV9xW2lTYUt1R0lDYS9RO4FflYNxa4mPig8aQ0JnNrODI093b7dj1zv7RwHO0P6ATMkwWaCWCaMlrz1C0UMdbxFXJXsZXyl/JY9BdzlfUZNNo2mHWWdpW1A=="
+      ]
+    },
+    "woking": {
+      "id": "E07000217",
+      "name": "Woking",
+      "alternate": "",
+      "center": [
+        -0.56068,
+        51.31389
+      ],
+      "difference": 0.03386,
+      "contours": [
+        "4ybpM/o5/FDtVt9M2FDYWedf62zabcmCvHS4e7uDqIqilZSOiLGcyJXQmtKO2oDOetFcwUOuLLUEhgV2GHEkZSFFMksvQzk7UjphQmg1iSmuL7U8"
+      ]
+    },
+    "wokingham": {
+      "id": "E06000041",
+      "name": "Wokingham",
+      "alternate": "",
+      "center": [
+        -0.8838,
+        51.42944
+      ],
+      "difference": 0.03232,
+      "contours": [
+        "nBGrFqIsvkO+ULVau22yd72Qy5PQusm5yr7T5sHoq/6Q/W7tP/U77ELhLM01tjOlN61Dq0i5UbVfoV6NZ5Nqjlt9b3KFUJZIjz6QL4AfiQSSAQ=="
+      ]
+    },
+    "wolverhampton": {
+      "id": "E08000031",
+      "name": "Wolverhampton",
+      "alternate": "",
+      "center": [
+        -2.121,
+        52.58921
+      ],
+      "difference": 0.02741,
+      "contours": [
+        "lQScDakMsi+9NMlJ30jdOOUx+jD2Ov4+9GXubeFu4Xbads+M+7HuxvLO6NX66enz1evN2LvunvuJ2X/VfuFq1GPeV+FE20ThPNsz3zPFLMYqwDG+K6smpB+rHaMJnwaSDJIBjw2FHYYaYhJWIFAhVytbOE09TzpCRDw+NEk2RzBZJ1cacBp5BQ=="
+      ]
+    },
+    "worcester": {
+      "id": "E07000237",
+      "name": "Worcester",
+      "alternate": "",
+      "center": [
+        -2.21123,
+        52.1967
+      ],
+      "difference": 0.02253,
+      "contours": [
+        "fRajHvZF34DWq7yxssKz1q3eluKF9Hz1fftx/mXmWexg8Fn3VuhN4SzhM9oouiC5Ia8MtAmrDpUWjw+QD4AjfyV0LWwnXilMMEo4UkhJNTQ2JEcjSxJXGWQB"
+      ]
+    },
+    "worthing": {
+      "id": "E07000229",
+      "name": "Worthing",
+      "alternate": "",
+      "center": [
+        -0.39629,
+        50.83001
+      ],
+      "difference": 0.03003,
+      "contours": [
+        "lxixH60yskjFW8WI0I7Lldak8Kf+t6XWGOkHqQiAAXQIcQJoN2U2IFQ8YS4="
+      ]
+    },
+    "wrekin": {
+      "id": "E06000020",
+      "name": "Telford and Wrekin",
+      "alternate": "",
+      "center": [
+        -2.48877,
+        52.73021
+      ],
+      "difference": 0.02772,
+      "contours": [
+        "tAPPFdQpyi/YN9Y+8VXxXP5p/HLxdtdy1mnQasx/vpS+rbLEsuel76T9d+xv31bOUbshmiCVLZEzgyCCG3kIdQFeBFISShpTIj82PjIlPhxMJFIgXyleNWkkdieCHYEjiSSBOpY3kiyWJYsL"
+      ]
+    },
+    "wrexham": {
+      "id": "W06000006",
+      "name": "Wrexham",
+      "alternate": "Wrecsam",
+      "center": [
+        -3.0177,
+        52.99028
+      ],
+      "difference": 0.05586,
+      "contours": [
+        "oiq2N8ExuUTJWcRayl3FY8toyXHWg+iC/Yr8sPKw4MPRpb+erqedlI+cha1urWfEWsdPv0PFONYo1h7MAcUZokakbZpomHCSaJRZgWBwWWRgUYhElSw="
+      ]
+    },
+    "wychavon": {
+      "id": "E07000238",
+      "name": "Wychavon",
+      "alternate": "",
+      "center": [
+        -2.05106,
+        52.16431
+      ],
+      "difference": 0.0457,
+      "contours": [
+        "JgI1GD0WPCBHC1AHVhJRImIiXzSGOoBBf1iVWKNNqWuib6CCl4aih5+RqJOwoLiXtpDAk8Wdy5PTnuOh4KrvreGz18fUws/LyMa9zdLozPms36TpjeV2+m3zVPRN/kb5S+pV4z3cO9VD00bJR7UypkCaNZcviT19Q2koXB5iI08RPxcYEhUdAQ=="
+      ]
+    },
+    "wyre": {
+      "id": "E07000128",
+      "name": "Wyre",
+      "alternate": "",
+      "center": [
+        -2.83157,
+        53.89703
+      ],
+      "difference": 0.05774,
+      "contours": [
+        "ZqVetXG4asN6w4POk8qSwaO6qsi3y7Gwxq3UifSG/nf2WupQ00/LVcMxvDO0SKxMqkKTNpBNilOQXW1uYVtjU1VaR1RSUk1PImAgdyR0J3sheSOCKIImhyiCJ4o0li6iPq5TomSm",
+        "HGgWYwJrA5gTnhjIIsMyxzKzKakwmBl/F2w="
+      ]
+    },
+    "wyre-forest": {
+      "id": "E07000239",
+      "name": "Wyre Forest",
+      "alternate": "",
+      "center": [
+        -2.27462,
+        52.37959
+      ],
+      "difference": 0.04155,
+      "contours": [
+        "hjqvPsNO1EvfYPJf92XvdP6j9aPmstjX0tnVxcXJt6mln5mflrOGv4XFjcqK0IPJb9FlulvAXsVU1TvbM9U2zCbTHMwD0QTIDcMNrxWjFn0mhDh8U300aTliOzlkO3gkciw="
+      ]
+    },
+    "york": {
+      "id": "E06000014",
+      "name": "York",
+      "alternate": "",
+      "center": [
+        -1.06145,
+        53.95878
+      ],
+      "difference": 0.02797,
+      "contours": [
+        "bO1s8Hvyhf6z6cD96Ovv9/n2++jj4/HP8sP6vfSx+ofwe/tevmfRVc5JxkzLONUwySXIGcAVuAOuC4kBig5xDVgoRydATEpcPl8tTidSIE0lZB1mF18FawaEE58XuC/PM8w84EXlSuBU82T8"
+      ]
+    }
+  }
+}

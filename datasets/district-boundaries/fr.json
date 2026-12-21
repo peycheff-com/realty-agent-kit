@@ -1,0 +1,4696 @@
+{
+  "country": "FR",
+  "source": "https://contours-administratifs-files.data.gouv.fr/2025/geojson/communes-100m.geojson.gz",
+  "source_sha256": "0eb1a722ce042a35dc64b0fd33526f58442917e20234525944c6d0daa40fd58c",
+  "publication": "https://www.data.gouv.fr/datasets/contours-administratifs",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "Contours administratifs, Etalab, IGN Admin Express, © OpenStreetMap contributors (Saint-Martin). This adapted boundary database is available under ODbL 1.0.",
+  "method": "Simplified diagram in a square. North up. Not a parcel boundary.",
+  "districts": {
+    "01053": {
+      "id": "01053",
+      "name": "Bourg-en-Bresse",
+      "alternate": "",
+      "center": [
+        5.24563,
+        46.20499
+      ],
+      "difference": 0.01891,
+      "contours": [
+        "/hbyMe5X5FfSZtZ5y4DMkeKb1qnOqbbZnOGV6573YfxY9VfRQtA1vjmqArMHlgJwE2cOWChQIDQjJDMPbhF6DKIkvxjXAw=="
+      ]
+    },
+    "02691": {
+      "id": "02691",
+      "name": "Saint-Quentin",
+      "alternate": "",
+      "center": [
+        3.2777,
+        49.84743
+      ],
+      "difference": 0.02769,
+      "contours": [
+        "zkDZRdpU0VnRbeN+9G70e/6B14fdpPez48Dfus3CzsyZrX29d7RtsWTBT85A6SnmPdwoyBfHAZgVkyJ4MWs2WkJfSFBWTFIgbB98LnsfhxaPJpggqyyrNMJH"
+      ]
+    },
+    "03310": {
+      "id": "03310",
+      "name": "Vichy",
+      "alternate": "",
+      "center": [
+        3.4245,
+        46.12993
+      ],
+      "difference": 0.01749,
+      "contours": [
+        "QTYvJS4UQQFdOHg5iS2IY5djq36qmbnCwrvNwsrW0f647q3vldpx1FzKTLlGpFCI"
+      ]
+    },
+    "04006": {
+      "id": "04006",
+      "name": "Allos",
+      "alternate": "",
+      "center": [
+        6.62667,
+        44.26186
+      ],
+      "difference": 0.02972,
+      "contours": [
+        "Eh49MU9HTlZbXndLiViYT6NYvFDfWeZu34b3iPaR/p34ovW++s3s257UhuF20G/QVuBRxz69H78NuBGvDJYThgFdBEE="
+      ]
+    },
+    "04070": {
+      "id": "04070",
+      "name": "Digne-les-Bains",
+      "alternate": "",
+      "center": [
+        6.23518,
+        44.08795
+      ],
+      "difference": 0.03155,
+      "contours": [
+        "T/k/6CnoA9IbtgqnDJwbmAxeAU4kMCwgIhgxBmAkcCJsWXVTn2qbc6R7rnyujtF+/oH8oOLs0+y92pmliLmFy3bO"
+      ]
+    },
+    "04094": {
+      "id": "04094",
+      "name": "Gréoux-les-Bains",
+      "alternate": "",
+      "center": [
+        5.8652,
+        43.76763
+      ],
+      "difference": 0.02208,
+      "contours": [
+        "5YvXlMWUybbCw6fWetdv42S5UaIpnQGPLGVHI2k0mRy0H70q2ynoOPo8/kXjXt2J"
+      ]
+    },
+    "04112": {
+      "id": "04112",
+      "name": "Manosque",
+      "alternate": "",
+      "center": [
+        5.79105,
+        43.83514
+      ],
+      "difference": 0.03302,
+      "contours": [
+        "ZwFxFIESiSaaLaIlrSrpcr6nnv6O1lOlQ4grcCR2GW4ZSC5SLzk8PkouRiRLEA=="
+      ]
+    },
+    "05023": {
+      "id": "05023",
+      "name": "Briançon",
+      "alternate": "",
+      "center": [
+        6.64922,
+        44.89952
+      ],
+      "difference": 0.02338,
+      "contours": [
+        "C+YJ3BbRDMgTuSCyLLc7pUKPNHggdBNaAU4SMipFNiJHGnAZcTGHM5dBnVurWqxiwGXRgdCR/o/yree40sHIvsHFpb6d5IXXbsBuuWO2Pbon1g=="
+      ]
+    },
+    "05061": {
+      "id": "05061",
+      "name": "Gap",
+      "alternate": "",
+      "center": [
+        6.06491,
+        44.58021
+      ],
+      "difference": 0.04145,
+      "contours": [
+        "nzChR7ZMwUjSTtNlv4LBkcqQzpa3pLTEocib45PolPR8/nf1aO9n2VzPUM5huFeqTKtLm02JV4hvbnFLYj9SOT8+MDIrJDYiMgM8AUwKWgFhA3EhbS56O4Y8"
+      ]
+    },
+    "05110": {
+      "id": "05110",
+      "name": "Puy-Saint-Vincent",
+      "alternate": "",
+      "center": [
+        6.46419,
+        44.81429
+      ],
+      "difference": 0.03197,
+      "contours": [
+        "9mD0av5s6ZfPnM2kbaxduCrFC8ABth6FMoBJb3BqjUK1PLhE10w="
+      ]
+    },
+    "05119": {
+      "id": "05119",
+      "name": "Risoul",
+      "alternate": "",
+      "center": [
+        6.62302,
+        44.62456
+      ],
+      "difference": 0.0338,
+      "contours": [
+        "rv6d3GrbRctPyz9xRk0/MkARUgR0Am8Qjg+VHKQTsRO7KcA5s025T7lvp4SmlqmouLe8wrLOwOg="
+      ]
+    },
+    "05139": {
+      "id": "05139",
+      "name": "Dévoluy",
+      "alternate": "",
+      "center": [
+        5.89086,
+        44.68484
+      ],
+      "difference": 0.01987,
+      "contours": [
+        "eBqICZYKnxS1AcQHwR/KPdtX5lf0Y+CA8JzvuvTFx9Cy3o/RgtqE4F7zV/5C7zPxKOgm4BfUGr8KsxaaFZE5djVmF1wjUyo1OCQ1BlAV"
+      ]
+    },
+    "05161": {
+      "id": "05161",
+      "name": "La Salle-les-Alpes",
+      "alternate": "",
+      "center": [
+        6.56513,
+        44.95258
+      ],
+      "difference": 0.03745,
+      "contours": [
+        "5jnRR7hBvVqih6KhpqN15Fv4PP4z9yTjGK9nhI1ciUmXOZ4JtgHCEMsF5h8="
+      ]
+    },
+    "05177": {
+      "id": "05177",
+      "name": "Vars",
+      "alternate": "",
+      "center": [
+        6.71376,
+        44.5927
+      ],
+      "difference": 0.02073,
+      "contours": [
+        "AasFmROJCHYPbg1lFmMbUiZLMx4+FUkZfwqYGJcjoinNI+dI/lnxfOF2yYfSl8ymvqWxraDQk9iL1G/wYPU97TPdINEV0Q=="
+      ]
+    },
+    "06004": {
+      "id": "06004",
+      "name": "Antibes",
+      "alternate": "",
+      "center": [
+        7.10515,
+        43.5879
+      ],
+      "difference": 0.04127,
+      "contours": [
+        "MCNRMXoTkxafAbsQsVy7bKhzqnu5gbCeuKfSqsfZ3ODK+rv+uval+5/tpuany5e4d6dXqlegSplHizl7LnYlYSNA"
+      ]
+    },
+    "06012": {
+      "id": "06012",
+      "name": "Beausoleil",
+      "alternate": "",
+      "center": [
+        7.42156,
+        43.74767
+      ],
+      "difference": 0.00816,
+      "contours": [
+        "SyOeAdJB60/lY71ur4aqoI/AhLg3/iDyFNMXuzeYPYdkem5u"
+      ]
+    },
+    "06027": {
+      "id": "06027",
+      "name": "Cagnes-sur-Mer",
+      "alternate": "",
+      "center": [
+        7.15232,
+        43.67234
+      ],
+      "difference": 0.02798,
+      "contours": [
+        "0SXVRNxNz3TbkNnFuL+jyH/mbf5N3ULYP9JLwCueIn1IckRdTEZcLWspXgtlAYAGlyE="
+      ]
+    },
+    "06029": {
+      "id": "06029",
+      "name": "Cannes",
+      "alternate": "",
+      "center": [
+        7.00419,
+        43.55259
+      ],
+      "difference": 0.07194,
+      "contours": [
+        "vtff2dLfvNw=",
+        "/r74xdHEtruwtM6s",
+        "L0c3QUhCUDZtOnsvfjWYOqcuty7QPtRZ5GLea8R5vo6zgrFum2WTaZJhiWOIa1toNnEPjxt2C3EOYhZkGlUUUhJEGD4BKRcgJiIxLDIzKDY="
+      ]
+    },
+    "06030": {
+      "id": "06030",
+      "name": "Le Cannet",
+      "alternate": "",
+      "center": [
+        7.00532,
+        43.57307
+      ],
+      "difference": 0.04964,
+      "contours": [
+        "/l/udfWY2ZjArJSkjZl1q0SlNrohvBq3DMEBpRqeLoU8hlt5ZmqCaJ9dsmexUL0+3l8="
+      ]
+    },
+    "06069": {
+      "id": "06069",
+      "name": "Grasse",
+      "alternate": "",
+      "center": [
+        6.93191,
+        43.65592
+      ],
+      "difference": 0.02483,
+      "contours": [
+        "IEYsTy5EP0BRM1IcPQpEB0EBkBO+K8U0xT2vULdwyYbKlu2r2q/Vvr/Fvd6p1YXZdu5592/+b/Nh7lTbQuI13yHPJbcgiyd9El0="
+      ]
+    },
+    "06073": {
+      "id": "06073",
+      "name": "Isola",
+      "alternate": "",
+      "center": [
+        7.07492,
+        44.1875
+      ],
+      "difference": 0.03005,
+      "contours": [
+        "FqoDswGnCIEXbyp1P1I2Sjk5TEpgQWpEcDt6PYhOolPEcNtj63T4b/6A/ZP2keed3KDEmbyeu6mzoZewm8CXw4/Eibhoxg=="
+      ]
+    },
+    "06079": {
+      "id": "06079",
+      "name": "Mandelieu-la-Napoule",
+      "alternate": "",
+      "center": [
+        6.91813,
+        43.53823
+      ],
+      "difference": 0.028,
+      "contours": [
+        "Xf5T/EXqLuVJr0qSNZEhgTFITy9cF3MhkQHAAtsa1CHWMt422UjQRsxOzFfeXdJtzJK4prazlrR9vnfEeNE="
+      ]
+    },
+    "06083": {
+      "id": "06083",
+      "name": "Menton",
+      "alternate": "",
+      "center": [
+        7.49331,
+        43.7918
+      ],
+      "difference": 0.0445,
+      "contours": [
+        "L80yuEamPpdFkkl/Ol81PyctLxoiCUkBXiddWmtdbnyKh5eEnHmmgbxl3aHasMWuo72cxZ/VcOxg/kbzPd0="
+      ]
+    },
+    "06088": {
+      "id": "06088",
+      "name": "Nice",
+      "alternate": "",
+      "center": [
+        7.23785,
+        43.71232
+      ],
+      "difference": 0.03506,
+      "contours": [
+        "7FPOdcuB2JbWosCkwJu0lLGKrJaUk3iaXLZc0VTfQPku/i7dGJYQOxUgKwFEDEYWSxZNK2kXeRZ9L48joiS3PMgxwhzFBskO1hHdI9M4vj3BQ89X1U3jVQ=="
+      ]
+    },
+    "06104": {
+      "id": "06104",
+      "name": "Roquebrune-Cap-Martin",
+      "alternate": "",
+      "center": [
+        7.4583,
+        43.76404
+      ],
+      "difference": 0.029,
+      "contours": [
+        "KTc/RGg8dEWBQ5Muqiy6M7o6zknLT9po8Hf+eOWl/MH+z9fPvsCTk2ugTM1ByTbRAZkVniSTIkc="
+      ]
+    },
+    "06123": {
+      "id": "06123",
+      "name": "Saint-Laurent-du-Var",
+      "alternate": "",
+      "center": [
+        7.18226,
+        43.68658
+      ],
+      "difference": 0.04402,
+      "contours": [
+        "SmdKYFJeT1ZXVFIuWiJZD2YEhgGPabXysvyj+HT+ds1rtHeQcIdtaw=="
+      ]
+    },
+    "06152": {
+      "id": "06152",
+      "name": "Valbonne",
+      "alternate": "",
+      "center": [
+        7.02938,
+        43.62798
+      ],
+      "difference": 0.02034,
+      "contours": [
+        "xTXHQbVR0GfMgdqc16f+vffD9tXN68Dnp8iXwWq5YbwinyOIDnwBWQhFH0YnPTw8QiVUNnsYrBY="
+      ]
+    },
+    "06155": {
+      "id": "06155",
+      "name": "Vallauris",
+      "alternate": "",
+      "center": [
+        7.058,
+        43.57673
+      ],
+      "difference": 0.02853,
+      "contours": [
+        "mAGOEJZUnV6uZMF7xo7Ymdinmsh3/mb7VNtWwzGxJ4hGWU04YDNsGQ=="
+      ]
+    },
+    "06157": {
+      "id": "06157",
+      "name": "Vence",
+      "alternate": "",
+      "center": [
+        7.10178,
+        43.73859
+      ],
+      "difference": 0.03243,
+      "contours": [
+        "Tj5LKVgZaBFqBo4BlQaZOaZBp0q7VMduy5/Qp9md36LQ69j+xfW+3K3JosWWxmnhWtxXozx/P3oibyJd"
+      ]
+    },
+    "06159": {
+      "id": "06159",
+      "name": "Villefranche-sur-Mer",
+      "alternate": "",
+      "center": [
+        7.32092,
+        43.71202
+      ],
+      "difference": 0.01787,
+      "contours": [
+        "eROPEaEd0hnfHug//lLfVttQoV6PcI5/c4yLsIG2bbVqmVWLRY08syTGLO4U1gGpCoEicSNiMlRHS0M3TSU="
+      ]
+    },
+    "06161": {
+      "id": "06161",
+      "name": "Villeneuve-Loubet",
+      "alternate": "",
+      "center": [
+        7.10683,
+        43.64943
+      ],
+      "difference": 0.03152,
+      "contours": [
+        "A5UHfxR8JIEpezZ7QW5GSE81XzBhGG0SojCpKb4mykPhWdZo2W7+jvOo6KnstNfttdulxqawgIFqg1mQQZU="
+      ]
+    },
+    "07010": {
+      "id": "07010",
+      "name": "Annonay",
+      "alternate": "",
+      "center": [
+        4.65112,
+        45.24631
+      ],
+      "difference": 0.04887,
+      "contours": [
+        "R508hSiUAYIEejJhL0Q9TTxUUVlabn9Ok0iYOqQzwkHEUdlXzmXyau6H/o78nu6m7MjkzNy9yr/HtM2syKXAs7qrrqmrnp+goIyNkoSdf5proFmU"
+      ]
+    },
+    "08105": {
+      "id": "08105",
+      "name": "Charleville-Mézières",
+      "alternate": "",
+      "center": [
+        4.71711,
+        49.77502
+      ],
+      "difference": 0.043,
+      "contours": [
+        "ahl+GXQgdCuGRIBJhV9+bpSYpaDUkN6aw6uuq62ztrKyworCieaO6379b/5h8UjxULdHsjnAK8AhtSWhP4tGj0qJKWg6VUY8TwtXAQ=="
+      ]
+    },
+    "08409": {
+      "id": "08409",
+      "name": "Sedan",
+      "alternate": "",
+      "center": [
+        4.9296,
+        49.69685
+      ],
+      "difference": 0.03042,
+      "contours": [
+        "X+c/6QfUAccHuQSxEqgfph2aL5g4ikmOS4dZhmp3b2SBUpVcpEnGN98Y6xX2J/RH/E7+Y+ht6XPhdeWBypGyspaViZxov1/UZdk="
+      ]
+    },
+    "10387": {
+      "id": "10387",
+      "name": "Troyes",
+      "alternate": "",
+      "center": [
+        4.07832,
+        48.29684
+      ],
+      "difference": 0.03273,
+      "contours": [
+        "pP6e9JX1ZtNhxm6yZaNynG2PV4xVbSxdMFkoTipAEDl8AaUotBbNLMtj74Xtm7Wtlsk="
+      ]
+    },
+    "11069": {
+      "id": "11069",
+      "name": "Carcassonne",
+      "alternate": "",
+      "center": [
+        2.34336,
+        43.20937
+      ],
+      "difference": 0.04552,
+      "contours": [
+        "/pfxmuWn4rXpwuXF18a9pLOgmKCCqXnIbb5xtVqmVLRFs0O/O78ksiqqI6ojoiqgLZMhkxSNFogKiQJtE2QXUwFJFTczT09ZTFFSRlpQX0pvVJBKlkDAO91QxHO7cbt63X3ckQ=="
+      ]
+    },
+    "11170": {
+      "id": "11170",
+      "name": "Gruissan",
+      "alternate": "",
+      "center": [
+        3.08175,
+        43.10366
+      ],
+      "difference": 0.02746,
+      "contours": [
+        "7TDJX8ZozHG8c3zsbOVU/ibhEsYhniF0N2xDVm09oAq2Ac4f"
+      ]
+    },
+    "11202": {
+      "id": "11202",
+      "name": "Leucate",
+      "alternate": "",
+      "center": [
+        3.0259,
+        42.89954
+      ],
+      "difference": 0.05091,
+      "contours": [
+        "Tspau2G8WqxnimpnZldXU1NFckF3R5MBmiCVValfsW2kvJbBitWN3JrGpMOb/g=="
+      ]
+    },
+    "11262": {
+      "id": "11262",
+      "name": "Narbonne",
+      "alternate": "",
+      "center": [
+        3.02012,
+        43.16503
+      ],
+      "difference": 0.05601,
+      "contours": [
+        "CL4BvAi3AYwWgBF2F3A5cTxbNlQ7RiE+Ii82OUc2USZaKGIdbCBwGoAagySeN5FXoFumZMVi0jzhRuRb/mbljMl1wXh/r3jXgOZ242KHT4ZHkj2QLJ4ppS+pD6k="
+      ]
+    },
+    "11266": {
+      "id": "11266",
+      "name": "Port-la-Nouvelle",
+      "alternate": "",
+      "center": [
+        3.03804,
+        43.02149
+      ],
+      "difference": 0.02396,
+      "contours": [
+        "XAF7B40XriG3LcEq1g3rFcxZvYbEl7yerr+d/on6d+5g+0zmMOIU0hjNNtUzijqGPm1ibw=="
+      ]
+    },
+    "12202": {
+      "id": "12202",
+      "name": "Rodez",
+      "alternate": "",
+      "center": [
+        2.56694,
+        44.35851
+      ],
+      "difference": 0.0239,
+      "contours": [
+        "64f+wfDF17rWsLystbqfvZLFitZ82WnRZ7tUtzuMKIMeiAFQCScmNC4mTUlyR3BSik2UZLxv1YU="
+      ]
+    },
+    "13001": {
+      "id": "13001",
+      "name": "Aix-en-Provence",
+      "alternate": "",
+      "center": [
+        5.39863,
+        43.53611
+      ],
+      "difference": 0.03857,
+      "contours": [
+        "+IXakN2h1KHMr9S+ttqQ23/oY85Uy0rCOshE6Cf+JeYg6RjfG9IPxgjLB7gapSCXLZ5Ol1V/YIBhem59dXNwZnxZZEJhNUkwYCJoA6MJvgXBDsgMzRLNRuJN8F3dgg=="
+      ]
+    },
+    "13004": {
+      "id": "13004",
+      "name": "Arles",
+      "alternate": "",
+      "center": [
+        4.66169,
+        43.54706
+      ],
+      "difference": 0.05011,
+      "contours": [
+        "rSe1LrFJqVCuZN+dz6/AprKnosLM5s3+t/Ju7ljiWNdyynOqfaJ4knyFdG5gc0FqO3o2eSppNFknWSBRKjk2NDklUSB1LW8WeQF8CowUgB2HIIcn"
+      ]
+    },
+    "13005": {
+      "id": "13005",
+      "name": "Aubagne",
+      "alternate": "",
+      "center": [
+        5.56323,
+        43.29359
+      ],
+      "difference": 0.02737,
+      "contours": [
+        "LCtQCmwBdgeBA9oj1XfaoOa3yMSzxqW0jL1x2VjiXvgm/hnKHL4/vDuQKJYkhkBmNUw8Qy0+"
+      ]
+    },
+    "13028": {
+      "id": "13028",
+      "name": "La Ciotat",
+      "alternate": "",
+      "center": [
+        5.61262,
+        43.1925
+      ],
+      "difference": 0.03457,
+      "contours": [
+        "gs2A1HvN",
+        "+ITwmuWS2JPFgK9+iId2l3Ord7BuuniyfLZywWi/bMdr0GXQWcRPxCOtAYAVXTZQOj1SK4BIlkWfVqtbt0PQU+lO/TE="
+      ]
+    },
+    "13056": {
+      "id": "13056",
+      "name": "Martigues",
+      "alternate": "",
+      "center": [
+        5.04953,
+        43.37981
+      ],
+      "difference": 0.0332,
+      "contours": [
+        "2Mu3+Kb1pe6H/YnwcvNW1ljPX81ayGC/VLdLoTqRJG07YTVYX1xhY2ZdkVShX89c2njRhtmT050=",
+        "cRF8BI0ClzSRS3ZYQVY/LkYb"
+      ]
+    },
+    "13103": {
+      "id": "13103",
+      "name": "Salon-de-Provence",
+      "alternate": "",
+      "center": [
+        5.06773,
+        43.64638
+      ],
+      "difference": 0.03708,
+      "contours": [
+        "7r3iveLF2MrVxMfSw82+0bKihZdPgE6ZL64BhxVkPHdkYp80zzXVLf5e6X4="
+      ]
+    },
+    "13117": {
+      "id": "13117",
+      "name": "Vitrolles",
+      "alternate": "",
+      "center": [
+        5.26342,
+        43.44985
+      ],
+      "difference": 0.02158,
+      "contours": [
+        "98fSxczmwfKc847+fP5t7kHsK9cryh+zIaUYpQiHGHgbVSFMEBlUKmsKkAGODJYMlQOfAqgJrBq2I74hwD23Qsxb11TWhQ=="
+      ]
+    },
+    "13201": {
+      "id": "13201",
+      "name": "Marseille 1er Arrondissement",
+      "alternate": "",
+      "center": [
+        5.3826,
+        43.29979
+      ],
+      "difference": 0.00358,
+      "contours": [
+        "Ff4L3SXHKrUQiiuGMWxuS80B6jHnUfRnv36c0Q=="
+      ]
+    },
+    "13202": {
+      "id": "13202",
+      "name": "Marseille 2e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.36203,
+        43.31422
+      ],
+      "difference": 0.05184,
+      "contours": [
+        "3uXg3Meg0JyjTZtGlzV0MIo4j0F1P3hFhUaFUpJnpnangJ6Fp5i4mbuos8q6zK/cs+qp8LX+2Pfb/d321Oc=",
+        "OhUfAUYi",
+        "VzFgOa64nphkOw=="
+      ]
+    },
+    "13203": {
+      "id": "13203",
+      "name": "Marseille 3e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.37933,
+        43.31179
+      ],
+      "difference": 0.00551,
+      "contours": [
+        "EzobFE8BkTrEUPY+9mHqjoPfSv4JYCFX"
+      ]
+    },
+    "13204": {
+      "id": "13204",
+      "name": "Marseille 4e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.40105,
+        43.30664
+      ],
+      "difference": 0.0044,
+      "contours": [
+        "IMZOskKfRYQsWzhRQyhDCGoBmxqnAcYX2BnFQclX3Fzfg7fZy97J/q74gPyF6FfXINc="
+      ]
+    },
+    "13205": {
+      "id": "13205",
+      "name": "Marseille 5e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.39825,
+        43.29234
+      ],
+      "difference": 0.00959,
+      "contours": [
+        "/nT4idCMrZiwuZTEcsJb1zbZH7MfeAFrHyYfNlQ2gUZ9WqpW"
+      ]
+    },
+    "13206": {
+      "id": "13206",
+      "name": "Marseille 6e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.38051,
+        43.28675
+      ],
+      "difference": 0.00385,
+      "contours": [
+        "GD2xCtkb2mr4nv691LjPw4jYcNFV8Cv1A6wBbg=="
+      ]
+    },
+    "13207": {
+      "id": "13207",
+      "name": "Marseille 7e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.34442,
+        43.28058
+      ],
+      "difference": 0.06433,
+      "contours": [
+        "IKM0iDF7Fn08ZU1qU19lZ2JwWXBQeUN0PH40fzaISopDlC+ZKqkfrhK/CL0BsQ==",
+        "+6rtqMJ+rnbHVcZB1EDaR99D6En2RflP81v0a/59"
+      ]
+    },
+    "13208": {
+      "id": "13208",
+      "name": "Marseille 8e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.37508,
+        43.23791
+      ],
+      "difference": 0.06668,
+      "contours": [
+        "me2097f9o/2O9Ivu",
+        "hcd7x3C8",
+        "U61Do1Wk",
+        "sCS5QrFFtVOqYK1vnneWip+KnKl+r2KiWaJWn1uZYZxfiWd2c3J9XY1Yj1ONSJI6hSONJI8KpwG4Dbwh"
+      ]
+    },
+    "13209": {
+      "id": "13209",
+      "name": "Marseille 9e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.45274,
+        43.2344
+      ],
+      "difference": 0.03069,
+      "contours": [
+        "83T+fPmE4oPdiN2X8Lbj2+HW0tzIzrTIrMyLu3bEhM9PvEm/U8lNyiq1Br8KnwGfCYsYgxV0IWYdWCVVHDYoMyYmOSM8NVk7WEWTV7RUuk63RMs00j3oQQ=="
+      ]
+    },
+    "13210": {
+      "id": "13210",
+      "name": "Marseille 10e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.42772,
+        43.27516
+      ],
+      "difference": 0.03822,
+      "contours": [
+        "XyqGMoVHwEjJWMBdymfJc91+8nfqof7G8NDI1ZLAlKtYnVJ3QYA3eil+JW8BVA5WDExAPj8x"
+      ]
+    },
+    "13211": {
+      "id": "13211",
+      "name": "Marseille 11e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.48377,
+        43.28831
+      ],
+      "difference": 0.02992,
+      "contours": [
+        "08DQzrvHssmovp/BjdKR4IjpcO9Q6kDhUdlEwUmlO6kuoyiGAoUBbCVgKWhOWE5Teld0SXo5bSixJrYewh3TEOcU4yPoKfow8Tr+WfRr62vdf9B7y5G+jr+q"
+      ]
+    },
+    "13212": {
+      "id": "13212",
+      "name": "Marseille 12e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.43973,
+        43.30796
+      ],
+      "difference": 0.0194,
+      "contours": [
+        "2TH4W+pb/XT8hfSN/qPkpcubupy6pZ+sgr18sVvBRMJG1R/NIcQIuQmsAaoShhF1CHMHag9ZKEcqPTRBQzVSOFguaDJuKn1FmDinSLdAwkzORs84"
+      ]
+    },
+    "13213": {
+      "id": "13213",
+      "name": "Marseille 13e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.43383,
+        43.34986
+      ],
+      "difference": 0.02867,
+      "contours": [
+        "qg7TaLaSsK3Y49DxyPXB7bbyrOea8JDejOOB4X3nc+Vp7mLrWvlQ/kL3P/4n+UXIUq1QolqVVItfgVRmXCqNDZQB"
+      ]
+    },
+    "13214": {
+      "id": "13214",
+      "name": "Marseille 14e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.39309,
+        43.34473
+      ],
+      "difference": 0.03109,
+      "contours": [
+        "gBuIE5sUqQm4DcQBvRG7Schpu3XCgraRuJ6Y3oX4df5R5kbqN747tjiiVpdZf1B2VWR2MZMrhxo="
+      ]
+    },
+    "13215": {
+      "id": "13215",
+      "name": "Marseille 15e Arrondissement",
+      "alternate": "",
+      "center": [
+        5.36345,
+        43.35952
+      ],
+      "difference": 0.04819,
+      "contours": [
+        "WhqHAZcEoBKfJJcpoDGbQ6RGyD3TTLlRnH2YjaCVnqqDs4LMj+yJ/mS9TLpHsDqvVKZPjmOHYn1SZVZSSlNAXz5KLEA8LEszZTQ="
+      ]
+    },
+    "14117": {
+      "id": "14117",
+      "name": "Cabourg",
+      "alternate": "",
+      "center": [
+        -0.12781,
+        49.28253
+      ],
+      "difference": 0.01876,
+      "contours": [
+        "yWnEeriHup/Cp7C1sMZZxlXlS/Iu7BjxD9UB0QW0F6UfhTCMOXk7S/4N4jngUQ=="
+      ]
+    },
+    "14118": {
+      "id": "14118",
+      "name": "Caen",
+      "alternate": "",
+      "center": [
+        -0.36996,
+        49.18505
+      ],
+      "difference": 0.02117,
+      "contours": [
+        "zP691qPkjOCSzIzIfNVv2E3SQ8Ioti+cE3cWbyRyGVciTDI/P0lFO18fhQGoFMA0uTzIRN9e2WPle+CJ7KfrxMzR2+k="
+      ]
+    },
+    "14715": {
+      "id": "14715",
+      "name": "Trouville-sur-Mer",
+      "alternate": "",
+      "center": [
+        0.10152,
+        49.37257
+      ],
+      "difference": 0.03086,
+      "contours": [
+        "9GP+b/Fs7X+romrSR/cXsQazAaGHCLQ0wErQS9lj"
+      ]
+    },
+    "14754": {
+      "id": "14754",
+      "name": "Villers-sur-Mer",
+      "alternate": "",
+      "center": [
+        0.00642,
+        49.31099
+      ],
+      "difference": 0.01575,
+      "contours": [
+        "RcIyuj+IF6MchCd4M1oyQnQgngGmFrIgqy23S7NfvXG4isqc6KnT0MLPq/Od/oDjftRntg=="
+      ]
+    },
+    "15014": {
+      "id": "15014",
+      "name": "Aurillac",
+      "alternate": "",
+      "center": [
+        2.44153,
+        44.92444
+      ],
+      "difference": 0.03385,
+      "contours": [
+        "8k7lWNxxz3rEeMiJzojbn9Wkw5u3npW2nMOUx47ef+5w7XDlWdtO+EH+OuER9A3wD+Mc4R3ZEtATxxm1I7MlphWRI4YraTxrS2RJVmJXfEyERXk6iCeYLaEdqRitHMUBzAbBFskhwCW+RsNAzFDbV+xG"
+      ]
+    },
+    "16015": {
+      "id": "16015",
+      "name": "Angoulême",
+      "alternate": "",
+      "center": [
+        0.14501,
+        45.64744
+      ],
+      "difference": 0.02593,
+      "contours": [
+        "9L3yyeLD3cvByMC/o8GB53Led9dtyjSWH4olaxNsAj8FIBUYSD9oTG5BZzVsLnc2cTx1Qn8wzEnXNvta/mbmb+d905/ktw=="
+      ]
+    },
+    "17299": {
+      "id": "17299",
+      "name": "Rochefort",
+      "alternate": "",
+      "center": [
+        -0.97217,
+        45.94295
+      ],
+      "difference": 0.02253,
+      "contours": [
+        "4kveddNwvn65qMvVt/V1/mT4S9YnwB6yHaA2fUNTU1hzS3AkexKNGZUNrgE="
+      ]
+    },
+    "17300": {
+      "id": "17300",
+      "name": "La Rochelle",
+      "alternate": "",
+      "center": [
+        -1.17323,
+        46.16245
+      ],
+      "difference": 0.03277,
+      "contours": [
+        "B3oCfQGGBYc=",
+        "C3gWdRKIFowjgimJPYc9jCCMI5MXmxqhI54pqD2mSKxqnWuXgpmZkaCbmLeLuIXBp8S00Li9ycHXpO+p/qTpfvRsyU63UYxqhGaCW4dYhUd1SmNCXTZPL0VAN0QuTiJp"
+      ]
+    },
+    "17306": {
+      "id": "17306",
+      "name": "Royan",
+      "alternate": "",
+      "center": [
+        -1.01777,
+        45.63441
+      ],
+      "difference": 0.02323,
+      "contours": [
+        "Hx9pKWwfvjumZ751zHLig82Ox5r+pfu58r/mvOTKz8O0xqzTotmR04bgbLtZr0m9SMQ9wDrFJMYivRG8BrIMowKdC4oBcxNTKEk="
+      ]
+    },
+    "17415": {
+      "id": "17415",
+      "name": "Saintes",
+      "alternate": "",
+      "center": [
+        -0.64991,
+        45.7421
+      ],
+      "difference": 0.02923,
+      "contours": [
+        "jel/6HjxZepK/kL5LPoi6hbzCdsO2AbJCMEOwhC5K7c2qCWYM4oLmwF/DH0MdRtxMHhSdVNfaUNILUUWUBZeBm8IfAGBEYsaoB+yNaxQs1e1UsVU2Gz3c/WP/o/7ltuf1q+4trTEpsg="
+      ]
+    },
+    "18033": {
+      "id": "18033",
+      "name": "Bourges",
+      "alternate": "",
+      "center": [
+        2.4047,
+        47.07492
+      ],
+      "difference": 0.03505,
+      "contours": [
+        "DWUUYitvUmpRYXBdb1N3UXY7bjNoEH0DpQ/VDtwVuTPGSslq4mv0ZPds+KLTxe3p4/HW8dT+0Oy454nDceBqo12lPfkp5h/zCbskriefGIsFihB8HHgccA=="
+      ]
+    },
+    "19031": {
+      "id": "19031",
+      "name": "Brive-la-Gaillarde",
+      "alternate": "",
+      "center": [
+        1.51907,
+        45.14344
+      ],
+      "difference": 0.02262,
+      "contours": [
+        "xPic14vThcN2y3TcZetb6ErJOc80yhTVJq8BrwGgGpUedSNzIW0tTzZXNElATUwrUyVrNXMlpBW0Bc8jzTrcWPBa/mzxkOyQ8qDpqOCl4azTs9XF7enp8dzr1Po="
+      ]
+    },
+    "21054": {
+      "id": "21054",
+      "name": "Beaune",
+      "alternate": "",
+      "center": [
+        4.8374,
+        47.02551
+      ],
+      "difference": 0.02936,
+      "contours": [
+        "mOJ102rbWNM8rRCLAVsESRQ1ECgBIQkWIRstKmMxk1O8Tt1S0mjVb8dtr4e1i6WXy5rRns6k8bD8ufjQ/tb16ezprcs="
+      ]
+    },
+    "21231": {
+      "id": "21231",
+      "name": "Dijon",
+      "alternate": "",
+      "center": [
+        5.03747,
+        47.32288
+      ],
+      "difference": 0.04028,
+      "contours": [
+        "5+fo+dnu1/K30arXoMuj1Jjgjtd53nPXct9WzU3WJM8KtAqpEaMNnAGYDogahSuNOoJblGRrd3t6dY11g0yERI5BhxyjBqoUoynEStpPzWLCXs6ExIjLkMqd453krtqu4L7+xw=="
+      ]
+    },
+    "22050": {
+      "id": "22050",
+      "name": "Dinan",
+      "alternate": "",
+      "center": [
+        -2.05128,
+        48.44607
+      ],
+      "difference": 0.01678,
+      "contours": [
+        "0yi/PbpLyV20arx4tY7AlrS2xcrK5bDrrf6Q+n/xX9A5uyyPO45DaE9bTUWEGpgbowu5AcgC"
+      ]
+    },
+    "22070": {
+      "id": "22070",
+      "name": "Guingamp",
+      "alternate": "",
+      "center": [
+        -3.15345,
+        48.56072
+      ],
+      "difference": 0.00609,
+      "contours": [
+        "CDsmMT4BUR13EIshlzaaW8pp1IPvi/if4qXrx8nVosiX0Kr3hv50+1zJZbpil0KtKbA0cAdV"
+      ]
+    },
+    "22278": {
+      "id": "22278",
+      "name": "Saint-Brieuc",
+      "alternate": "",
+      "center": [
+        -2.76335,
+        48.51477
+      ],
+      "difference": 0.0358,
+      "contours": [
+        "i7KNo4OdeqdxpmaWT5Q0cS5yKmUYaRdeAUULPR1AITI4Mjo6RTdNLVw6WUBhSIFSlE6dU7pMwz/ZQv4x70LvTv5c6mrca9CG0ZKi0g=="
+      ]
+    },
+    "24322": {
+      "id": "24322",
+      "name": "Périgueux",
+      "alternate": "",
+      "center": [
+        0.71198,
+        45.19183
+      ],
+      "difference": 0.03857,
+      "contours": [
+        "PC4/HlMtUERoUGxFejuRRZRqm22vcLlp2mbfcch80Iq6kbuZ5Z7ksvW1/sHJ0bjMouGI3Gi/TGw4Wi1eDJEBYR9fKFQqOQ=="
+      ]
+    },
+    "25056": {
+      "id": "25056",
+      "name": "Besançon",
+      "alternate": "",
+      "center": [
+        6.01931,
+        47.25515
+      ],
+      "difference": 0.03777,
+      "contours": [
+        "ohfLAdUX3AjmKMNYxl+8a79xuoDFk8KkyqrCzpHih+GG2nbbX/454ivsJOgZ3iu7P6lFlnVed0twQg=="
+      ]
+    },
+    "26198": {
+      "id": "26198",
+      "name": "Montélimar",
+      "alternate": "",
+      "center": [
+        4.74847,
+        44.55382
+      ],
+      "difference": 0.02374,
+      "contours": [
+        "G70KqAWpAn0KYxNhHG0lWCM3QjxiMWIWdg2XDJkUtxXtJu1S/lr0X+ai6ar+tPbG/szq0bHylfNt62HlZNw="
+      ]
+    },
+    "26281": {
+      "id": "26281",
+      "name": "Romans-sur-Isère",
+      "alternate": "",
+      "center": [
+        5.03832,
+        45.05484
+      ],
+      "difference": 0.04566,
+      "contours": [
+        "fLh1xHfcaeM00A7SFa4ToQuiFnojbiNYGUQBSBocIy8+MUc5V09bYm5qcXWihrtkxGPEbtNt1Hjcc/Ge/pv8qu2/"
+      ]
+    },
+    "26362": {
+      "id": "26362",
+      "name": "Valence",
+      "alternate": "",
+      "center": [
+        4.9136,
+        44.92254
+      ],
+      "difference": 0.0312,
+      "contours": [
+        "f89z31HoNOc31QHMB7oepyWLQlthUXc3kyWyHrMu8Bj9LfI4+jvtRP5J+FXnVdlOxFC+XL18snejm6rDmMA="
+      ]
+    },
+    "27229": {
+      "id": "27229",
+      "name": "Évreux",
+      "alternate": "",
+      "center": [
+        1.14161,
+        49.01981
+      ],
+      "difference": 0.02583,
+      "contours": [
+        "PSBKKXUSeh6eNLk5ui7IOvAy/nL4cvGF64Tpk9qQrrG0wpXYj9BG7UnkMchDoy+YJ6EZdwFsKWwwZzxQHSw="
+      ]
+    },
+    "28085": {
+      "id": "28085",
+      "name": "Chartres",
+      "alternate": "",
+      "center": [
+        1.5057,
+        48.44708
+      ],
+      "difference": 0.02611,
+      "contours": [
+        "XT91ZKVVxkHMUNVI21nnV+9l9oT0ofuj/q34te2v5L23qJ/YkcqC0W3KXs9UwEvFN74yqCSeI5IZkzSEM3EkayJgDWABWRknJT9HOFJF"
+      ]
+    },
+    "29019": {
+      "id": "29019",
+      "name": "Brest",
+      "alternate": "",
+      "center": [
+        -4.5022,
+        48.40034
+      ],
+      "difference": 0.03459,
+      "contours": [
+        "7p7sveLG1cXavtS5zsLJvs+2zLO3w5y/h895yHzQXOpQ7kn9FewT4h7NEKYTnhyYKZsvkVqJWH1ieWlaekl8NnU0didhG20QbQd+DIcBjQiTH50mlTWkOK1QuUrOX9Frw2vEc9F51os="
+      ]
+    },
+    "29039": {
+      "id": "29039",
+      "name": "Concarneau",
+      "alternate": "",
+      "center": [
+        -3.90717,
+        47.89641
+      ],
+      "difference": 0.04154,
+      "contours": [
+        "gxWPLqFAiFqlkaegyqnSptiu2cbBya/imeSC/nT3b/te7Gjjcut74WvQbrpqt2C9Y8lKxEetLJonjC9xKDlHM0QfTBtJEjoRPAdXAWcV"
+      ]
+    },
+    "29220": {
+      "id": "29220",
+      "name": "Pont-l'Abbé",
+      "alternate": "",
+      "center": [
+        -4.21669,
+        47.86514
+      ],
+      "difference": 0.02241,
+      "contours": [
+        "JuUjzBjNDcUIsxW2G7EcpxOnEpYEhwFzC244gEx7WoFiemNqbF1gV1tIbi9uIXkdfhSIFIUJjwGrE6wcvyHGKs0o0zPfMeU36FrOV8RizGjNgNWG64DqkP67+M3aqcmGt6C7sMCvyL7E0LrVucqc0KbnnOic8Y33fNdu1XXoS/5C6DDu"
+      ]
+    },
+    "29232": {
+      "id": "29232",
+      "name": "Quimper",
+      "alternate": "",
+      "center": [
+        -4.09105,
+        47.99707
+      ],
+      "difference": 0.0432,
+      "contours": [
+        "QEFTNFgoXzNgLHAvbCF2G3YVbhJ2DnQEmQWlIKMqqiqnL7E3qz61SapUqnWhidSK4Y3pmOimy7/K177xr/6F7Y/ZmNqV1ovYgudy53PYf9OAsWyqZ5tnq3qxeblwwGy7Wb5Wrk6pU548mDJvFlocUjFdSldTXFRURU4="
+      ]
+    },
+    "2A004": {
+      "id": "2A004",
+      "name": "Ajaccio",
+      "alternate": "",
+      "center": [
+        8.70087,
+        41.93484
+      ],
+      "difference": 0.04788,
+      "contours": [
+        "AsMPvAjG",
+        "KUFERkZMVVBaW2VefFSAXYddh1aRW5BOl0moTqtIt0/NSNlZ9Fv9V/Vx/XT2ff2E64zlmdB8x3jBf7dxrnCnc6eKnYqOlW+TXJk9khykIZwcjSF+KXspbyZnGGMYVw9VDkoHRiA5KTs="
+      ]
+    },
+    "2A130": {
+      "id": "2A130",
+      "name": "Grosseto-Prugna",
+      "alternate": "",
+      "center": [
+        8.87626,
+        41.88324
+      ],
+      "difference": 0.07829,
+      "contours": [
+        "IVkvUD5VS3RVeGlya2qQd59srG+/ZMly2mnXX+BY6WXjbfWH9JP1l/yU/aT3ruut65/Xms+KsIOeiJZ9gXZodWN+Z4xgl1yQTYs5kDGKJ4sTmgKMCYcBewt8HXIgahhQ"
+      ]
+    },
+    "2A247": {
+      "id": "2A247",
+      "name": "Porto-Vecchio",
+      "alternate": "",
+      "center": [
+        9.25341,
+        41.59274
+      ],
+      "difference": 0.05403,
+      "contours": [
+        "Hig6FTUFPQFIBVEfYB5rJYlFpC+xKrQvt0ahS6FakWKNeZuAsGe7aMF02nDbeNCAw6C0oJDDg8ODzY3SfuiG7pDrkP2J94H8d/Nq/l/oZrVVnE2dOIoxaiRd"
+      ]
+    },
+    "2B033": {
+      "id": "2B033",
+      "name": "Bastia",
+      "alternate": "",
+      "center": [
+        9.42501,
+        42.68633
+      ],
+      "difference": 0.01669,
+      "contours": [
+        "A7MDpxeDKT4yOz0qOR5ZHncHuRnGF9UE5gH2DPwf7TnwQ+pS8V3datd82M3j+cn+VeI="
+      ]
+    },
+    "2B050": {
+      "id": "2B050",
+      "name": "Calvi",
+      "alternate": "",
+      "center": [
+        8.76033,
+        42.54499
+      ],
+      "difference": 0.03618,
+      "contours": [
+        "8nTefOOS/qjbxM+9zc6q5orsfeNvyV3JT645rSe1Jb8awRawCa0dnRmSJo4YfCR1J2kgZR1XFFMZPAhCAT0NNg8uByovEyk0MEAxWklOTkNZSXM7eUODQXRTeF6Ma71m0k8="
+      ]
+    },
+    "2B313": {
+      "id": "2B313",
+      "name": "San-Nicolao",
+      "alternate": "",
+      "center": [
+        9.50929,
+        42.36855
+      ],
+      "difference": 0.02514,
+      "contours": [
+        "ENABvRuXD3cnYTRnZ1Z0PIgvtEm/RdVQ9EjygP652LzHsrezqqh5sTSm"
+      ]
+    },
+    "30007": {
+      "id": "30007",
+      "name": "Alès",
+      "alternate": "",
+      "center": [
+        4.0886,
+        44.12531
+      ],
+      "difference": 0.02181,
+      "contours": [
+        "GlgiVChCO0JHOkstVjJeDWkIehV6JIkimQGpKaY1uC3PPr9PxGXXdeGV65bjoOaz3sLHtLrMscWTy5jVkuSK3WnZXvVP7E/7Q/4/80fhPt0/ySOXFIs="
+      ]
+    },
+    "30032": {
+      "id": "30032",
+      "name": "Beaucaire",
+      "alternate": "",
+      "center": [
+        4.59385,
+        43.77974
+      ],
+      "difference": 0.02227,
+      "contours": [
+        "u7Oi/Xn+IvIk5zXVQakdixlxLlgmRD1Bb0qAEYgOhwHFBdMO5DrjbuB8"
+      ]
+    },
+    "30133": {
+      "id": "30133",
+      "name": "Le Grau-du-Roi",
+      "alternate": "",
+      "center": [
+        4.16604,
+        43.50739
+      ],
+      "difference": 0.03497,
+      "contours": [
+        "OYA4eS91LokbjSy0Q8h+5OT+5dL0sfKpxqy2pZB2i1xzMG8ySxAYAgsjOD1LYUNsM288d0tyTnhAg0B+"
+      ]
+    },
+    "30189": {
+      "id": "30189",
+      "name": "Nîmes",
+      "alternate": "",
+      "center": [
+        4.34762,
+        43.84463
+      ],
+      "difference": 0.03115,
+      "contours": [
+        "F10VRCEpMx82FkUaRRZsKHwlghWwHK8SoQisCLMBwAzAJ9Mmy1jPY9hk4X7rgcV8yIuYsqO4p8awwb7Uw+i2/KP7ne6A6H/Vc8J6vGqmZa1TkkZ0TWxAakRlP2Q="
+      ]
+    },
+    "31042": {
+      "id": "31042",
+      "name": "Bagnères-de-Luchon",
+      "alternate": "",
+      "center": [
+        0.62702,
+        42.7349
+      ],
+      "difference": 0.03808,
+      "contours": [
+        "SQFbBl4RVDJdUnxtun+4h8Sn0LDJw9fVyerM+8H+oPOT93HvX+lN1U+1Wo1hiEt3R2M1VCgwMB83IUoXRAg="
+      ]
+    },
+    "31555": {
+      "id": "31555",
+      "name": "Toulouse",
+      "alternate": "",
+      "center": [
+        1.43201,
+        43.5961
+      ],
+      "difference": 0.02431,
+      "contours": [
+        "7Kzsw9vWx9m70K7apuqd76b+fONz6WLfRPYo3jLYHcopsh2oK6I0kyCQJYkQeRlbKks0UDBdQmRHW1NZWD9VJ1wZVgFYB2MFahB+FnsFiQGMHpsipBCrEq8pujLHKdkrzES/TNaj"
+      ]
+    },
+    "32013": {
+      "id": "32013",
+      "name": "Auch",
+      "alternate": "",
+      "center": [
+        0.57489,
+        43.65322
+      ],
+      "difference": 0.03224,
+      "contours": [
+        "RmZSYldtYW5kf3+Iin6OcaB5nWJ5VnNPeUaBR3w6cDZzLn8xiSeVMLc3vyi6Icod0iPWONFX7GLoae9s7HL+iPKN9czZ0c3NwtC727HYnOKU1o/ffNln4k/dUdZF0RDWAcgLvwSzDJoVjSGTK4g1jj6LM2ZIcw=="
+      ]
+    },
+    "33009": {
+      "id": "33009",
+      "name": "Arcachon",
+      "alternate": "",
+      "center": [
+        -1.17508,
+        44.65336
+      ],
+      "difference": 0.01894,
+      "contours": [
+        "AcQGrRuMKVQ7R108lzu8Qs9W7GH+cg=="
+      ]
+    },
+    "33039": {
+      "id": "33039",
+      "name": "Bègles",
+      "alternate": "",
+      "center": [
+        -0.54825,
+        44.80182
+      ],
+      "difference": 0.01667,
+      "contours": [
+        "42zfdfPI3s7Oy8TYu9W26IjWceFV+i/8JqgMTjc+W0KxAdVC"
+      ]
+    },
+    "33063": {
+      "id": "33063",
+      "name": "Bordeaux",
+      "alternate": "",
+      "center": [
+        -0.57332,
+        44.85765
+      ],
+      "difference": 0.03059,
+      "contours": [
+        "J4cyfy57M2xQhnKZfYWReokTmRKcCsAB1UPLc9N20ajAwtjV09nW3rH5lP6R73rbY+xc407gUcxZwDu7L6kxnSmb"
+      ]
+    },
+    "33243": {
+      "id": "33243",
+      "name": "Libourne",
+      "alternate": "",
+      "center": [
+        -0.23474,
+        44.91294
+      ],
+      "difference": 0.0465,
+      "contours": [
+        "e+h08lf+QvVDzl6rWHdqXWVGQ1I7TUc/SytZLFwkXBJQD1UBZgNtDaATmR6UHYc6q0ijUbRcrnfEd7OLu522ubC+eL5tyA=="
+      ]
+    },
+    "33281": {
+      "id": "33281",
+      "name": "Mérignac",
+      "alternate": "",
+      "center": [
+        -0.68189,
+        44.83234
+      ],
+      "difference": 0.02252,
+      "contours": [
+        "+5Tfp7mpobKeqoWsW8owxzaqIYQGfQFaE1JBWYk+pkCyNL40yznNTtZP1Fvgbfxv85M="
+      ]
+    },
+    "33522": {
+      "id": "33522",
+      "name": "Talence",
+      "alternate": "",
+      "center": [
+        -0.59111,
+        44.80588
+      ],
+      "difference": 0.02815,
+      "contours": [
+        "2YOU+W/+TuZC5knCN7I+pz1gJkhuIIwByznVVA=="
+      ]
+    },
+    "34003": {
+      "id": "34003",
+      "name": "Agde",
+      "alternate": "",
+      "center": [
+        3.48411,
+        43.30936
+      ],
+      "difference": 0.02298,
+      "contours": [
+        "qOax57XusPSk7w==",
+        "rTbARtdG3UzeX9R563npgf6ix/m5+cbnw92x5Kjfnuy0/YT7Z/Nc9kHlJuETzQPJAcEarh6iI10ZUiJINUU7NkkzQSlJIVcgWRVvFXsClAQ="
+      ]
+    },
+    "34023": {
+      "id": "34023",
+      "name": "Balaruc-les-Bains",
+      "alternate": "",
+      "center": [
+        3.69067,
+        43.44694
+      ],
+      "difference": 0.00985,
+      "contours": [
+        "Ju0ozAGFDGw8UVRZXkZrV3o9lz+NM6Evpjq2P+MS/iPiTcyQupvEsLO/"
+      ]
+    },
+    "34032": {
+      "id": "34032",
+      "name": "Béziers",
+      "alternate": "",
+      "center": [
+        3.23087,
+        43.34744
+      ],
+      "difference": 0.03633,
+      "contours": [
+        "TM9KyDzIProosiOiAX8Fahh5LX4wcTZzP2s8XkNZQU9NP1lKZ0huNYI9iC2SN5w4h1iNZp1imVyeWLNaulS7RbU91UvdWPNO/lbwbfl98ovfftWIxoa3lK6UlbmLs4HSa8hg0g=="
+      ]
+    },
+    "34108": {
+      "id": "34108",
+      "name": "Frontignan",
+      "alternate": "",
+      "center": [
+        3.74958,
+        43.44798
+      ],
+      "difference": 0.04549,
+      "contours": [
+        "/lbOkK2nf7d7vnG8YMRkyljQU7sBqTqTN4xLZXovq03DauFm7FfxXQ=="
+      ]
+    },
+    "34145": {
+      "id": "34145",
+      "name": "Lunel",
+      "alternate": "",
+      "center": [
+        4.13587,
+        43.68218
+      ],
+      "difference": 0.03057,
+      "contours": [
+        "zU22ccO1gv6E4H7VcNJmsUeTNZsulC5/O3Q6YCxVQzZZP3Uvfha0Acwf0zU="
+      ]
+    },
+    "34150": {
+      "id": "34150",
+      "name": "Marseillan",
+      "alternate": "",
+      "center": [
+        3.5472,
+        43.36047
+      ],
+      "difference": 0.02222,
+      "contours": [
+        "dQGUFu890lJ6qJLEYv5S5VPeQd5JuzK2I6oQgx11IFg3REMuUS5UJU8bdA14CA=="
+      ]
+    },
+    "34154": {
+      "id": "34154",
+      "name": "Mauguio",
+      "alternate": "",
+      "center": [
+        4.00457,
+        43.59315
+      ],
+      "difference": 0.01903,
+      "contours": [
+        "tju7YMhw3GnvVf5e8nzghr2vor6mzHnVO+9A3Tq5K6cDjAGGD3MGYAxQOkFCMXYQkSGjPw=="
+      ]
+    },
+    "34172": {
+      "id": "34172",
+      "name": "Montpellier",
+      "alternate": "",
+      "center": [
+        3.86931,
+        43.61333
+      ],
+      "difference": 0.02638,
+      "contours": [
+        "ErEYgxFsAVwSSAxAAUACNBcnHSkhNi4nNis8FkEdThteDnQdhxmjL509rFSqX8Jg12rvTvNS+2fzif6g+aW6sHPbZvFOwzem"
+      ]
+    },
+    "34192": {
+      "id": "34192",
+      "name": "Palavas-les-Flots",
+      "alternate": "",
+      "center": [
+        3.9259,
+        43.53356
+      ],
+      "difference": 0.02293,
+      "contours": [
+        "/jX6WYCXg6hznR/KAaoFWR8/e2M="
+      ]
+    },
+    "34199": {
+      "id": "34199",
+      "name": "Pézenas",
+      "alternate": "",
+      "center": [
+        3.41593,
+        43.46323
+      ],
+      "difference": 0.02814,
+      "contours": [
+        "5JnOl8ONlc6Z947+gPxw41jRYspcr1GpUKEzkC5qG1o4PkFGUDdUInIBiy2iPMJAxUm8YNF1zXjTiQ=="
+      ]
+    },
+    "34301": {
+      "id": "34301",
+      "name": "Sète",
+      "alternate": "",
+      "center": [
+        3.64503,
+        43.39179
+      ],
+      "difference": 0.0576,
+      "contours": [
+        "sBf5Jv5E+EHtSe5V6VbmT+JX4UvZTthXzGSyZqxgi28U6AHRSopieT1p"
+      ]
+    },
+    "34324": {
+      "id": "34324",
+      "name": "Valras-Plage",
+      "alternate": "",
+      "center": [
+        3.29156,
+        43.24864
+      ],
+      "difference": 0.03032,
+      "contours": [
+        "Adg1rSWiMXo8fUtsY19UR100clKAR45OnTKrKb434BjjJP5Hr4aNl4ijcaNXsA3n"
+      ]
+    },
+    "34344": {
+      "id": "34344",
+      "name": "La Grande-Motte",
+      "alternate": "",
+      "center": [
+        4.0763,
+        43.56901
+      ],
+      "difference": 0.01612,
+      "contours": [
+        "iTKcK9FU+oj+kuPRpMqnwqG3lb+dyZnNasUKyQGqDqUXlS6KPIs="
+      ]
+    },
+    "35093": {
+      "id": "35093",
+      "name": "Dinard",
+      "alternate": "",
+      "center": [
+        -2.06193,
+        48.62474
+      ],
+      "difference": 0.02424,
+      "contours": [
+        "Fv4S7CN6F3AKHxEPKgI/EFsMYgF7BIUjkSOlC6ggmC+WQINfm3DnXfVx8oTOnMK0ta2jsXipXLg="
+      ]
+    },
+    "35238": {
+      "id": "35238",
+      "name": "Rennes",
+      "alternate": "",
+      "center": [
+        -1.68183,
+        48.11171
+      ],
+      "difference": 0.03045,
+      "contours": [
+        "GlInQjJGNyxCMWQteE6lQLIvzDXRKNoq4BfoHfMN/Qz8J/Qp5kX3Y+eF7ab+r/bR1eq44bLjte+T8o7kh+lq6GHibdZ31n65dLdUvhfqA+UExhOwJaMgkTCPK4I2fDluLWkxZA=="
+      ]
+    },
+    "35288": {
+      "id": "35288",
+      "name": "Saint-Malo",
+      "alternate": "",
+      "center": [
+        -1.98072,
+        48.63998
+      ],
+      "difference": 0.04171,
+      "contours": [
+        "0TrXNd885znqSf5Z82XqY+Fy4IPsiuKU9KXytfi67cfw3ufpttCc1Yj2gfJ0+nTsh85w0WrEcqtopWOWUphXi2KTaItahF6AVXVXa3pgn0SrI5sSpxa1DroRyQXQCQ==",
+        "DB0OIQEl"
+      ]
+    },
+    "37261": {
+      "id": "37261",
+      "name": "Tours",
+      "alternate": "",
+      "center": [
+        0.69605,
+        47.39843
+      ],
+      "difference": 0.03022,
+      "contours": [
+        "PrVJqEuGRHhkb19BVStZDGkBeAJ8DJwDmwnDGckivFrBbpRzk4GlrrunvrLOqM+yprmh1ZD+ifmE4XbfdNZc2lXURdg3zzDFP8E="
+      ]
+    },
+    "38006": {
+      "id": "38006",
+      "name": "Allevard",
+      "alternate": "",
+      "center": [
+        6.11337,
+        45.38027
+      ],
+      "difference": 0.06304,
+      "contours": [
+        "37Hsr/649s/62fLlxuS/vquqo5GKfV9uQntFizqvNZ8smS6HJW4BUgNLKBkxGzooSCtKJXQ+kFmwYrh9"
+      ]
+    },
+    "38053": {
+      "id": "38053",
+      "name": "Bourgoin-Jallieu",
+      "alternate": "",
+      "center": [
+        5.27388,
+        45.6025
+      ],
+      "difference": 0.0248,
+      "contours": [
+        "SyNpA5Uzykz+b9t5zoy0oLi8wLvP2b3Qudqz16/zqPqf/IzwdMlfxWzDbL9QviWoAXYNZDBuV0E="
+      ]
+    },
+    "38185": {
+      "id": "38185",
+      "name": "Grenoble",
+      "alternate": "",
+      "center": [
+        5.72131,
+        45.1822
+      ],
+      "difference": 0.03208,
+      "contours": [
+        "EQFxKIY8lkKdPZ4muTbHM847zlzUaOVq3HTwo+a/177LzcjmwO7C/rD7rOqN5VvrUORWWFFH"
+      ]
+    },
+    "38191": {
+      "id": "38191",
+      "name": "Huez",
+      "alternate": "",
+      "center": [
+        6.08475,
+        45.09721
+      ],
+      "difference": 0.02333,
+      "contours": [
+        "/iTlZvGz0Na2x6TLZcU+0DPiOO0w+BvjE+YBzQW9L2tcOXpTfTCFIpAhsge7B84W"
+      ]
+    },
+    "38253": {
+      "id": "38253",
+      "name": "Les Deux Alpes",
+      "alternate": "",
+      "center": [
+        6.1233,
+        44.99504
+      ],
+      "difference": 0.01705,
+      "contours": [
+        "bhmCAZsLmRjHJ80vy0HWSuxL63bJiqd7mJaSloGohbF/wFP+QP0k8CvbI9YbriaCI2cTRh8mJiEpKUMJ"
+      ]
+    },
+    "38421": {
+      "id": "38421",
+      "name": "Saint-Martin-d'Hères",
+      "alternate": "",
+      "center": [
+        5.76507,
+        45.17627
+      ],
+      "difference": 0.01545,
+      "contours": [
+        "eAqMAqIsqSvKXcJ31JLOneX+h/do51j1Tesq5BrOI7o6vUqQPW4xYytHQipTAQ=="
+      ]
+    },
+    "38544": {
+      "id": "38544",
+      "name": "Vienne",
+      "alternate": "",
+      "center": [
+        4.88085,
+        45.52095
+      ],
+      "difference": 0.04,
+      "contours": [
+        "FDAZKCEuVjBdF1YOYgtuFIEBkgGYDJATliCSMbIrrDa1Z79n65Tkm+erxaK6sK6lpqyf/of2euh63WnhUttS6UHpON090zbKJNIfzWV2bF5fTUtD"
+      ]
+    },
+    "38548": {
+      "id": "38548",
+      "name": "Villard-de-Lans",
+      "alternate": "",
+      "center": [
+        5.54394,
+        45.06015
+      ],
+      "difference": 0.0327,
+      "contours": [
+        "WVhDSD08PyE3HTELTQVzBXoM/jHoZNa6vfup74ethphpeEh6O4s6qCOlIMQTvhirAZIDeRZN"
+      ]
+    },
+    "38563": {
+      "id": "38563",
+      "name": "Voiron",
+      "alternate": "",
+      "center": [
+        5.58243,
+        45.37892
+      ],
+      "difference": 0.02933,
+      "contours": [
+        "Q+0+3j3PScxJtzmNN1VBP1E3TjJjDIIBiBKWG4w5pEymWLFhom2kdLV3yqCsq7G0qMKgz5bRjuV97Xv0ZfZf/g=="
+      ]
+    },
+    "38567": {
+      "id": "38567",
+      "name": "Chamrousse",
+      "alternate": "",
+      "center": [
+        5.89439,
+        45.11936
+      ],
+      "difference": 0.01829,
+      "contours": [
+        "sjPvNvJCiJ9/uHDCZ9VL5knzPP4j/RfrIuAPvBqmFosfdR5oDmINWio2QSZNLUoCUQFjG5gb"
+      ]
+    },
+    "39198": {
+      "id": "39198",
+      "name": "Dole",
+      "alternate": "",
+      "center": [
+        5.50099,
+        47.07551
+      ],
+      "difference": 0.03723,
+      "contours": [
+        "jv16/nz2dfN+0pG9hKd1oXOrdYtlg1qMXrBZt1CxVKVIlzCHQm5FVT1PQEUtOjMtOzU/LEYrUgRVDVkBZANjGWodcQ58II8nlDaNPJdWpFSgY61n0r62yKLrm+g="
+      ]
+    },
+    "40088": {
+      "id": "40088",
+      "name": "Dax",
+      "alternate": "",
+      "center": [
+        -1.05966,
+        43.70092
+      ],
+      "difference": 0.02835,
+      "contours": [
+        "/gfzDOoc9TDrb/xt5Yn6nfql8qz3s+vd0+3d9tD6tuiw7KPnrsimyKm5pa5kuEPULtof6BjmFMsBvSCyEns2RntMhTiULscj1C7uBQ=="
+      ]
+    },
+    "40192": {
+      "id": "40192",
+      "name": "Mont-de-Marsan",
+      "alternate": "",
+      "center": [
+        -0.49049,
+        43.89955
+      ],
+      "difference": 0.02634,
+      "contours": [
+        "WApsBb0IyBDGG7knuzi1QPk//mj6fvOE+Jjln93H8NHv4eDvrPq53ay9maKRq4SjZaBdml+JS35AfzV0L3kBeQxfHWM="
+      ]
+    },
+    "41018": {
+      "id": "41018",
+      "name": "Blois",
+      "alternate": "",
+      "center": [
+        1.30609,
+        47.58154
+      ],
+      "difference": 0.01964,
+      "contours": [
+        "ng3MAco32ETgOuBJ7Vjof92L5pSp0JDBk7yErlX+QPA4/BJ8H3sfXTxd"
+      ]
+    },
+    "42187": {
+      "id": "42187",
+      "name": "Roanne",
+      "alternate": "",
+      "center": [
+        4.07996,
+        46.04527
+      ],
+      "difference": 0.01808,
+      "contours": [
+        "rQazCtYB6wvSNeE94FPnVtV+xY+ljZyThL+I5nzzduhj6Dr+G+UUwhyyJa4mhzR6R3NKZWpOaw+nDA=="
+      ]
+    },
+    "42218": {
+      "id": "42218",
+      "name": "Saint-Étienne",
+      "alternate": "",
+      "center": [
+        4.37889,
+        45.43021
+      ],
+      "difference": 0.05514,
+      "contours": [
+        "hIh3hX92dV93T50zrzeuQr1XuGLhaOiA9orxrv678sLrv+bM0rnSqMypypm2mramr6Kmq5Gi",
+        "NkY2VUJbQo0rjiGIGI4IhAFuEGUIYwxaBFUPSw5D"
+      ]
+    },
+    "43157": {
+      "id": "43157",
+      "name": "Le Puy-en-Velay",
+      "alternate": "",
+      "center": [
+        3.89564,
+        45.02782
+      ],
+      "difference": 0.03222,
+      "contours": [
+        "QA5OFkcfSiZcLXIdhBuNAZcCjwmpOtFJ73XhgNmUtpKW0X3IbctS40n5Hv4Q9iDiEdoiyiKvL7EzqUWnUI1NbVldNlYzUA=="
+      ]
+    },
+    "44109": {
+      "id": "44109",
+      "name": "Nantes",
+      "alternate": "",
+      "center": [
+        -1.54822,
+        47.23203
+      ],
+      "difference": 0.04305,
+      "contours": [
+        "+ZbIrqzLstOr2rTftOXG677+qviR2GXZTeM59QbnKOJAnF2FVH1jcGdcTjKBOYpTn1uhQ7EpqQPLAcsv2jXNS9JT4UvgZO5z7YE="
+      ]
+    },
+    "44184": {
+      "id": "44184",
+      "name": "Saint-Nazaire",
+      "alternate": "",
+      "center": [
+        -2.25125,
+        47.28027
+      ],
+      "difference": 0.02932,
+      "contours": [
+        "gSKLP6ZSplyxZN8y/njng9x2yYXFk7eQmZ+csJC3c7ZmvkzlQOIW8Q7oGN4bryqrIJ4pfiV0G3wBcQtmFEQfNDErNx1JGVQfXhpfD3IQ"
+      ]
+    },
+    "45234": {
+      "id": "45234",
+      "name": "Orléans",
+      "alternate": "",
+      "center": [
+        1.91657,
+        47.88245
+      ],
+      "difference": 0.07244,
+      "contours": [
+        "g9eI1oTMjseOvZytnaKAlISQeXdTcVBoXWRbUE5QTEpaLlkPZwRrG4ceogGsBawPpDmdPaRHhFB/VoBtiG2XkKKUnaussqi5sL6x8Kf8lv2K2g=="
+      ]
+    },
+    "46042": {
+      "id": "46042",
+      "name": "Cahors",
+      "alternate": "",
+      "center": [
+        1.44051,
+        44.45078
+      ],
+      "difference": 0.03796,
+      "contours": [
+        "677Nu8bHs8nB3bDtr/6O7IPWiMmExnH4Y/hS8U7fXMg72DbVN70YtxSvHLAjoR6SLJlDkzuGQnFpbmlRUVNLTE9BSC9UIlUTTg1SB3IBlBmRLKBet1jbf+SL4Zrrnw=="
+      ]
+    },
+    "47001": {
+      "id": "47001",
+      "name": "Agen",
+      "alternate": "",
+      "center": [
+        0.62561,
+        44.2029
+      ],
+      "difference": 0.01853,
+      "contours": [
+        "ETwyHUIBTAdVKI0FjBeoGroxxSjSN9ww7jnhRNBCrmyXdbeTwrWssaDEeMp/2nXhdepl72X5PP4siA=="
+      ]
+    },
+    "49007": {
+      "id": "49007",
+      "name": "Angers",
+      "alternate": "",
+      "center": [
+        -0.55622,
+        47.47665
+      ],
+      "difference": 0.03099,
+      "contours": [
+        "19Hn2Obh0ta37pTzleqJ74L+e/5L2FHVS8E+vz7KN8wwxR7MFr0atSW3La8fnTKZJ5ElbDh0OHpcgll4ZWRhXWtSaUN4NnMkfSB+FagavgHGCMopuE3MX+lq1J7Ts924"
+      ]
+    },
+    "50129": {
+      "id": "50129",
+      "name": "Cherbourg-en-Cotentin",
+      "alternate": "",
+      "center": [
+        -1.62085,
+        49.6317
+      ],
+      "difference": 0.04931,
+      "contours": [
+        "jKNzm1mkUJ5dj1KASHk+fi5uFoAOgBdvJ2gtSgRkA04NPSY2JysvLT0lRipBNU9EaUeFQX5Rh0+NXpZWl2CcWqdapEOrP7tS0UbrS+tU9lP9Yvt87XruhuOR7p7ex+fR19rM18PAsMWutg=="
+      ]
+    },
+    "50218": {
+      "id": "50218",
+      "name": "Granville",
+      "alternate": "",
+      "center": [
+        -1.57654,
+        48.83461
+      ],
+      "difference": 0.07388,
+      "contours": [
+        "75/nndug2qbXndGZz5TIj8SOwZK/jryRt5C6jcSJyYLPhtGC4oLkiOKN9or+mA==",
+        "A1kNYghlBmEDXwFb"
+      ]
+    },
+    "51108": {
+      "id": "51108",
+      "name": "Châlons-en-Champagne",
+      "alternate": "",
+      "center": [
+        4.37853,
+        48.96442
+      ],
+      "difference": 0.01963,
+      "contours": [
+        "2t6l+Z/pl+qB/nf3a95S4kLHJdMYxyDBC6YYjQuFDoAehyWCKYoxhSR0SktzL2ohnAGqJLAix07WRPRvlop6n3OqdLN6xqPRusXL0trJ39PQ3A=="
+      ]
+    },
+    "51230": {
+      "id": "51230",
+      "name": "Épernay",
+      "alternate": "",
+      "center": [
+        3.93179,
+        49.03696
+      ],
+      "difference": 0.04912,
+      "contours": [
+        "AZYBhgR7DHwScQ1sM2tTgFR7ZYNzgH9yl2iqQcBKxGfMadhF7E3qYPZi/nj1jdCwvrG7qpSdfKpfqFi5UL05tCu+Iq0ZsxKsHJkLnA=="
+      ]
+    },
+    "51454": {
+      "id": "51454",
+      "name": "Reims",
+      "alternate": "",
+      "center": [
+        4.04016,
+        49.25173
+      ],
+      "difference": 0.03112,
+      "contours": [
+        "r0qoUK1Yp1uscLlusIbDi7W38tTn58fFw9O6z7PWc75Z3lH+QvxC7THiO80cviG2H6Iykzl+InojcR10HG4hYyBSMT0hKxk3DywbJg0aNgFCD1QPUjFbL2ZCZUx3WotEoEE="
+      ]
+    },
+    "53130": {
+      "id": "53130",
+      "name": "Laval",
+      "alternate": "",
+      "center": [
+        -0.76568,
+        48.06107
+      ],
+      "difference": 0.02799,
+      "contours": [
+        "KM0twBfBPY0nfyVrL1QqUzA9AS8KHBAhHw9fF2UOggaWFakVtBzHC+QU4yLRMNNHwVHEWdNW3WPrZf6G9Jjm1srUsfma457Wi7w="
+      ]
+    },
+    "54395": {
+      "id": "54395",
+      "name": "Nancy",
+      "alternate": "",
+      "center": [
+        6.17518,
+        48.69008
+      ],
+      "difference": 0.02483,
+      "contours": [
+        "UtRjyVirXKY9cSd/A3oBbA5rCEIxJWoujxehK68s0EfhSutX32b+yd63w86rtGTo"
+      ]
+    },
+    "56121": {
+      "id": "56121",
+      "name": "Lorient",
+      "alternate": "",
+      "center": [
+        -3.3788,
+        47.75079
+      ],
+      "difference": 0.01642,
+      "contours": [
+        "qf6Q52zfWOM/2EqhRYtXcVVpRHI9azdNMEUgRhgsHBgrA0cBbRaIHZEVphe0K7xS11rnnNHcxuir7bD0"
+      ]
+    },
+    "56260": {
+      "id": "56260",
+      "name": "Vannes",
+      "alternate": "",
+      "center": [
+        -2.75703,
+        47.65982
+      ],
+      "difference": 0.04995,
+      "contours": [
+        "IDtRGF4jZUV8PoJWjF6rXr5Ox1rPWs5i3l7uUftQ/lv8bMmXx5C6kqmFnIiTpoG5hsiE533mb89zt2ayYslWzUXGR9g2yCCQCoYFiQGDBXojeA=="
+      ]
+    },
+    "59009": {
+      "id": "59009",
+      "name": "Villeneuve-d'Ascq",
+      "alternate": "",
+      "center": [
+        3.15313,
+        50.63239
+      ],
+      "difference": 0.03202,
+      "contours": [
+        "ptuX9IT5cO1d/jzoP+Q01zXMJrwysymsLqEpgx5/MFksUSJWHUYzTTczSCRNAWMKXh15KYVCqUe0eaCHtpe1oL6iw5fLm8uE24niheKi26nKn8SpnsGh3A=="
+      ]
+    },
+    "59178": {
+      "id": "59178",
+      "name": "Douai",
+      "alternate": "",
+      "center": [
+        3.09056,
+        50.38159
+      ],
+      "difference": 0.03402,
+      "contours": [
+        "/i3vQ9xC2lzJVMFcuVjLRMk4tjKnMoNdcHt/hXuwbrt5wWXidPNx+VL5QuAs3zXKMMIWzAe3C6wBmBOTEIwXgBJ0FWIKUxFJKkcyOks+ZzWaNNQD6wb1EQ=="
+      ]
+    },
+    "59183": {
+      "id": "59183",
+      "name": "Dunkerque",
+      "alternate": "",
+      "center": [
+        2.33695,
+        51.03023
+      ],
+      "difference": 0.0532,
+      "contours": [
+        "H0odeyyTIZc8xzfPAXcCVA==",
+        "XqRcnGqVX3JIbUVcVFxOPXwxhjuVOKhOnj25P+ww70P8RP5JuGS4bZxwnoqKnw=="
+      ]
+    },
+    "59350": {
+      "id": "59350",
+      "name": "Lille",
+      "alternate": "",
+      "center": [
+        3.04694,
+        50.63188
+      ],
+      "difference": 0.03609,
+      "contours": [
+        "93X3k/6Z8qLtmt6n1Z/DqL6hpr2Xr4vMg8x5vXbDb8Jes1usYKtTj0qKOYwwhCmJHXoQdgN5AW0KXQE9GTMuP2J1b2tyXYtNnlCtZLlXtVK9P8VAxEzaSstgz3Hfdw=="
+      ]
+    },
+    "59360": {
+      "id": "59360",
+      "name": "Loos",
+      "alternate": "",
+      "center": [
+        3.02025,
+        50.60877
+      ],
+      "difference": 0.014,
+      "contours": [
+        "j8yJ0XC4UKpJly57AyQVHhAKJQIqB1wBdwaKPZ1UjVeVasaU2pbhhvyw9sHiz8z3vvKe/g=="
+      ]
+    },
+    "59368": {
+      "id": "59368",
+      "name": "La Madeleine",
+      "alternate": "",
+      "center": [
+        3.06977,
+        50.65446
+      ],
+      "difference": 0.01287,
+      "contours": [
+        "MZ8meTVhN0dKGmMeeQHDcr2B2ZrFtNbHpuOj/ovpfL9nrA=="
+      ]
+    },
+    "59410": {
+      "id": "59410",
+      "name": "Mons-en-Barœul",
+      "alternate": "",
+      "center": [
+        3.10798,
+        50.64332
+      ],
+      "difference": 0.01302,
+      "contours": [
+        "UA6DDJwks0fuK/5L9mXFq7nZafMu4BfSAZ8DfQ=="
+      ]
+    },
+    "59512": {
+      "id": "59512",
+      "name": "Roubaix",
+      "alternate": "",
+      "center": [
+        3.18187,
+        50.68839
+      ],
+      "difference": 0.01779,
+      "contours": [
+        "/oPopOm3xdGp+JvwffVm4FXuPuBC2C7ME+8I4xzPL6UTigOIAXQUTg1HHjcfKEMIUBVeDIUOlgfCX9Rv"
+      ]
+    },
+    "59599": {
+      "id": "59599",
+      "name": "Tourcoing",
+      "alternate": "",
+      "center": [
+        3.15966,
+        50.72583
+      ],
+      "difference": 0.02579,
+      "contours": [
+        "df5R+nLUaLhguE+POZo1hz17D2gPXD45SCVPLl8icimIJ6wTuQXMAdUm8DfjVqaps7ypw5+5hNGD3Xbpe+4="
+      ]
+    },
+    "59606": {
+      "id": "59606",
+      "name": "Valenciennes",
+      "alternate": "",
+      "center": [
+        3.51624,
+        50.35909
+      ],
+      "difference": 0.02186,
+      "contours": [
+        "CX4RdCF2MVw0ZUBmUXlkcG13gkqTUbgU1QHTJuAk9i3uRdVV1FrfY9SRr+eP3Yb9ePh78WPoXOxX/jPsL+U93kPPLbEoswqb"
+      ]
+    },
+    "60057": {
+      "id": "60057",
+      "name": "Beauvais",
+      "alternate": "",
+      "center": [
+        2.08627,
+        49.4362
+      ],
+      "difference": 0.03185,
+      "contours": [
+        "RkBSQ2wpeAGQG4Irl0aJU7GAv2jYeux57n/ljdSNz9O88q7toPuB/oP0betf8U/kU85KyT7VOs9Exjm3QbEwmxKXHosRfCVtF18jYTFVSE0="
+      ]
+    },
+    "60159": {
+      "id": "60159",
+      "name": "Compiègne",
+      "alternate": "",
+      "center": [
+        2.85284,
+        49.39923
+      ],
+      "difference": 0.01283,
+      "contours": [
+        "/lr9YfBi73fmeM2Rs5u/0y7XGa8BpQmLHHgiZTxZQ1M9TEhDTkpTR3Ephy6HOKc5qTOxOr43xULMMdsq8FE="
+      ]
+    },
+    "62041": {
+      "id": "62041",
+      "name": "Arras",
+      "alternate": "",
+      "center": [
+        2.76607,
+        50.29007
+      ],
+      "difference": 0.02088,
+      "contours": [
+        "iE2XWatUsWK7ZL57zIHOd9d314H0ff6R8a7gpOC52bTJ0tDayt+54LfUsNKps5TElK6DonGwV69ZpUOgLqY7jCxyDHMFbAFOEicOHy0gPCs8MllXcF0="
+      ]
+    },
+    "62108": {
+      "id": "62108",
+      "name": "Berck",
+      "alternate": "",
+      "center": [
+        1.58235,
+        50.41411
+      ],
+      "difference": 0.01267,
+      "contours": [
+        "0JzGqtDNrdyk6pTse/5o+l7lVN8/5TLZL8VLYloBxhs="
+      ]
+    },
+    "62119": {
+      "id": "62119",
+      "name": "Béthune",
+      "alternate": "",
+      "center": [
+        2.64308,
+        50.529
+      ],
+      "difference": 0.01654,
+      "contours": [
+        "ErIzjzR3Q1k6VTdHhAGXFpo7sTDtTtZrs3XEkcWotdmn5anrmP2K/mLZUO5A6zPT"
+      ]
+    },
+    "62160": {
+      "id": "62160",
+      "name": "Boulogne-sur-Mer",
+      "alternate": "",
+      "center": [
+        1.60598,
+        50.72679
+      ],
+      "difference": 0.01958,
+      "contours": [
+        "Nr42pxSLL3k/hEWYWpBnrG2pYY5KgVYmVw1RAWEPZTVuNYUcrEu9ULNownC5is+n66fpsdO4xbTEwLjDwNGq94f+g/Rf9Vby"
+      ]
+    },
+    "62193": {
+      "id": "62193",
+      "name": "Calais",
+      "alternate": "",
+      "center": [
+        1.87453,
+        50.95238
+      ],
+      "difference": 0.02678,
+      "contours": [
+        "zeC7yYi4gbyBy3nNZr41vxq1C6UBlSl6L19KT0c+US1jI4shoT6nP80g2CXgOuuW/sg="
+      ]
+    },
+    "62826": {
+      "id": "62826",
+      "name": "Le Touquet-Paris-Plage",
+      "alternate": "",
+      "center": [
+        1.59889,
+        50.50876
+      ],
+      "difference": 0.02164,
+      "contours": [
+        "1X7OiMJ7soO9jbOrs8KE5IT+KuoxTUQBYAxYGmMxbTh5LYs5"
+      ]
+    },
+    "63113": {
+      "id": "63113",
+      "name": "Clermont-Ferrand",
+      "alternate": "",
+      "center": [
+        3.11531,
+        45.78587
+      ],
+      "difference": 0.0249,
+      "contours": [
+        "6UTjiOyd6a7+yPLU1tPT3avPoduJx3zFb8dh31DaTdE13iXDL7InkhyRFYMBgwN4DXMYX0FDTipcJZIgqyysNrg93TfcRg=="
+      ]
+    },
+    "63236": {
+      "id": "63236",
+      "name": "Mont-Dore",
+      "alternate": "",
+      "center": [
+        2.81003,
+        45.57566
+      ],
+      "difference": 0.03102,
+      "contours": [
+        "pQakM7opyTHDQc1Mz1rNZsFyyH++hLuar6iyuaq+tM6v5qH5kP508HbRbdFYwl+tSZtOezBFNUpLS1REXidlI1oBexKGEpUE"
+      ]
+    },
+    "63300": {
+      "id": "63300",
+      "name": "Riom",
+      "alternate": "",
+      "center": [
+        3.13268,
+        45.89431
+      ],
+      "difference": 0.02726,
+      "contours": [
+        "/rHitN7N18+VyHy3Z7Frz2DEVtVA3D6uOaEso0CaPHQuYApmAU4bVztGMCtKMmQmZDZ0MXcmlSucI7JJw1LeVO9i9HjxmP6X"
+      ]
+    },
+    "64024": {
+      "id": "64024",
+      "name": "Anglet",
+      "alternate": "",
+      "center": [
+        -1.51514,
+        43.49076
+      ],
+      "difference": 0.03423,
+      "contours": [
+        "uPuN+3vkWtpaizxzdQGoBsAavkjDU62PoZmio8Kqw7W0xA=="
+      ]
+    },
+    "64102": {
+      "id": "64102",
+      "name": "Bayonne",
+      "alternate": "",
+      "center": [
+        -1.46587,
+        43.49238
+      ],
+      "difference": 0.02638,
+      "contours": [
+        "LBs5Gz4TWhOEAZILthbQEeQ38j71SPRS21nHbKp6qpagn5Sjg49xn3CwaLNrwlPBSMtL0j3jQek07SX+IL4yrTChK5sjoSCcC5kKjBiBMTw="
+      ]
+    },
+    "64122": {
+      "id": "64122",
+      "name": "Biarritz",
+      "alternate": "",
+      "center": [
+        -1.55208,
+        43.46903
+      ],
+      "difference": 0.01554,
+      "contours": [
+        "j/5l6lvRR7gqqU1pVUlPO2o1lQKcAdEq1YjQs8DVv/0="
+      ]
+    },
+    "64260": {
+      "id": "64260",
+      "name": "Hendaye",
+      "alternate": "",
+      "center": [
+        -1.76633,
+        43.36459
+      ],
+      "difference": 0.02519,
+      "contours": [
+        "/R7+MedJx1LGbLhxoKONrYPPdsduyWjpfeuC8Vj8R/I+2ibXFsQPtBGnKYgVfQFWECgYKxBBQkh3OpkmrQO4CbkYyBjSIeAi7Rg="
+      ]
+    },
+    "64445": {
+      "id": "64445",
+      "name": "Pau",
+      "alternate": "",
+      "center": [
+        -0.35007,
+        43.32007
+      ],
+      "difference": 0.02552,
+      "contours": [
+        "/ITjqNWmybetraezs7qvxJvDieuA4mLqVudN8VX6K+Ul/hT2FtwD1gjQDtUjxCGiKaMiKE0vUSgwGDYITRRPDV0XgAGWE3skkjaJS5lYxGjMcQ=="
+      ]
+    },
+    "64483": {
+      "id": "64483",
+      "name": "Saint-Jean-de-Luz",
+      "alternate": "",
+      "center": [
+        -1.62998,
+        43.39396
+      ],
+      "difference": 0.02074,
+      "contours": [
+        "7yDsMfde34KvpLnntPeq/pP2cvln9GrYXb9fskG4J7AXmxGeCJchiil7JmwZYzFOSUdXS208dSqGKZIfkBKYEqMBuBI="
+      ]
+    },
+    "65059": {
+      "id": "65059",
+      "name": "Bagnères-de-Bigorre",
+      "alternate": "",
+      "center": [
+        0.13286,
+        42.9749
+      ],
+      "difference": 0.06974,
+      "contours": [
+        "b7NgqliuNZk+lzyHR4FLc0pmNE1KXVVaSjVmOGcnkgOaB5sCpQWpAa0EnB2SHpQwiECKS3xPhViDYnNwZItuknOLgY2LmI2Eln+ahZeetqyhv6rFurrCzb7Zxt7K+bf+o+qT6YfMha8="
+      ]
+    },
+    "65138": {
+      "id": "65138",
+      "name": "Cauterets",
+      "alternate": "",
+      "center": [
+        -0.12676,
+        42.85229
+      ],
+      "difference": 0.03532,
+      "contours": [
+        "dD9/NJQ0nAuqAawNphG7GMMT1xzeJskswkvGVrp5x4vDl868xNDM3sTjxey3/Kz8rPWY6of6e/pu2lzrIcwiwDC5QrZLvmKOYX5pcFtlbFc="
+      ]
+    },
+    "65286": {
+      "id": "65286",
+      "name": "Lourdes",
+      "alternate": "",
+      "center": [
+        -0.07703,
+        43.10762
+      ],
+      "difference": 0.05216,
+      "contours": [
+        "k7CFpkjAMrQvoiSaQY9kmVR4YnWGg5N+o2yveMR2z2bPT+ZO+of3nf6i+7Drwd3r1+nV8MvpyMqfwg==",
+        "PSFeSlhQX1ZacFZeM20DXQFNDDgJJBAlEBYYDw=="
+      ]
+    },
+    "65388": {
+      "id": "65388",
+      "name": "Saint-Lary-Soulan",
+      "alternate": "",
+      "center": [
+        0.28756,
+        42.75807
+      ],
+      "difference": 0.06174,
+      "contours": [
+        "4DXVPdhZ6HXtlP2m/rXvyNrQ1u7O7bz8m+Ch15i9pLWdmKiKr3G8ZLpO0jvSMt0o",
+        "HhhWHVkUYyFxJYEblB6+F8UZxSWxLsE6tzywL5sulDqLO3ktZSlbLTojISUBGAMLDAM="
+      ]
+    },
+    "65440": {
+      "id": "65440",
+      "name": "Tarbes",
+      "alternate": "",
+      "center": [
+        0.06614,
+        43.23459
+      ],
+      "difference": 0.01906,
+      "contours": [
+        "wgG7DL5azVfLhNec4dzZ3drz1enJ7MTgoueU4nnleNxk6E7mPv428B7fIbcrqiaJNnQvWYBNfkCVO5gGqgc="
+      ]
+    },
+    "66003": {
+      "id": "66003",
+      "name": "Amélie-les-Bains-Palalda",
+      "alternate": "",
+      "center": [
+        2.68324,
+        42.44404
+      ],
+      "difference": 0.04444,
+      "contours": [
+        "SkRUKEkBaRCJE5gehiSNMYlGgE51TW5VWlJhWGFoeWifg66hxK/LzbzQjPll/mDgZ9leyjbEOKtLj0V/Sm9UZFFD"
+      ]
+    },
+    "66008": {
+      "id": "66008",
+      "name": "Argelès-sur-Mer",
+      "alternate": "",
+      "center": [
+        3.02423,
+        42.53511
+      ],
+      "difference": 0.0408,
+      "contours": [
+        "OxRuDXgDngGpZaRsrGm3dc14s3+opK+tsMXD3bvopvCM7XH+XfF95IjLeqtinj+gPJsyfkh8UFlVWl4+UzNeKFMjTjA="
+      ]
+    },
+    "66017": {
+      "id": "66017",
+      "name": "Le Barcarès",
+      "alternate": "",
+      "center": [
+        3.02784,
+        42.8124
+      ],
+      "difference": 0.02921,
+      "contours": [
+        "XAGjLZSvnq2Z5Irqef5l6WvgYtZqsGKhapY="
+      ]
+    },
+    "66020": {
+      "id": "66020",
+      "name": "Bolquère",
+      "alternate": "",
+      "center": [
+        2.06514,
+        42.52167
+      ],
+      "difference": 0.03936,
+      "contours": [
+        "ATAMCxsISjJqPJJfy3zPjfqb+q7bvrvdsN+v5Y33ieSWyYjIh7J0m25rUVQiSg=="
+      ]
+    },
+    "66037": {
+      "id": "66037",
+      "name": "Canet-en-Roussillon",
+      "alternate": "",
+      "center": [
+        3.01088,
+        42.68389
+      ],
+      "difference": 0.02945,
+      "contours": [
+        "WocpbkhkQlBKK1cdbh6CKZAamRm8K8UhwgzWAdE3xDTEO9NByaLL96/+ivKE1IfElcejv5CecYs="
+      ]
+    },
+    "66124": {
+      "id": "66124",
+      "name": "Font-Romeu-Odeillo-Via",
+      "alternate": "",
+      "center": [
+        2.02702,
+        42.51304
+      ],
+      "difference": 0.02284,
+      "contours": [
+        "agiKIbks1kLccu+J757+n/C79c3v3t7izvC876z3nOWO4oTQjZ+ifX5wNnUVZgFwB0UROEwfWQw="
+      ]
+    },
+    "66136": {
+      "id": "66136",
+      "name": "Perpignan",
+      "alternate": "",
+      "center": [
+        2.89905,
+        42.69642
+      ],
+      "difference": 0.03995,
+      "contours": [
+        "ApQTik1/UG9Dais5Ly5JIUsZVB1pEnQVbSpwLoo+oDqmX8ZSxUrMSelf/l/1au6F85Pcm6qHoZGWjZWcm6OVqKvDodyo44Lsetxx2WXaYuFq52TtT+A/5DbXHswovxe0GKE="
+      ]
+    },
+    "66171": {
+      "id": "66171",
+      "name": "Saint-Cyprien",
+      "alternate": "",
+      "center": [
+        3.0161,
+        42.62144
+      ],
+      "difference": 0.01682,
+      "contours": [
+        "JqwPlh5iHFQkRx47RA5iAWEOoSPSF9Zn0nnehNGN2qbki/Ds3P6j/an1oud12X61cp4/og=="
+      ]
+    },
+    "69034": {
+      "id": "69034",
+      "name": "Caluire-et-Cuire",
+      "alternate": "",
+      "center": [
+        4.85157,
+        45.79765
+      ],
+      "difference": 0.0199,
+      "contours": [
+        "AbQrjkyBX2JmOnkhnAmkErIVtiDRJtAx4FPpWPSJ/pPHwYbOceFl9lDgQeQU1Q/B"
+      ]
+    },
+    "69149": {
+      "id": "69149",
+      "name": "Oullins-Pierre-Bénite",
+      "alternate": "",
+      "center": [
+        4.81535,
+        45.7084
+      ],
+      "difference": 0.01402,
+      "contours": [
+        "8oD+pv3B9NvC1KTEo7qRt3q/ZY5MiU9+QXI8YgE+CS0SKyk4NjQ+JWAqdiSHPIdIpkGsVb9q54I="
+      ]
+    },
+    "69243": {
+      "id": "69243",
+      "name": "Tarare",
+      "alternate": "",
+      "center": [
+        4.42375,
+        45.90364
+      ],
+      "difference": 0.01935,
+      "contours": [
+        "/e32787gyPyh84b+a/NRziDRFcoQnxWRAnsDdB9kDlsDSRIBJxY+H1U4WS5kLn9ZhlbMh9Krz9c="
+      ]
+    },
+    "69259": {
+      "id": "69259",
+      "name": "Vénissieux",
+      "alternate": "",
+      "center": [
+        4.88121,
+        45.70422
+      ],
+      "difference": 0.0239,
+      "contours": [
+        "kxWvJcoq1jeqddy3pcWR/nzUXbRHtjiDU3pQSy9AIzQyMy8FQQFJEJQr"
+      ]
+    },
+    "69264": {
+      "id": "69264",
+      "name": "Villefranche-sur-Saône",
+      "alternate": "",
+      "center": [
+        4.73067,
+        45.98718
+      ],
+      "difference": 0.02016,
+      "contours": [
+        "5AToe/7A+OHr+8Lj1Lasnj2hNJw0hwGWDHwjbzR1M18fUCQ7LDUkE0cVUQ9gGKAb"
+      ]
+    },
+    "69266": {
+      "id": "69266",
+      "name": "Villeurbanne",
+      "alternate": "",
+      "center": [
+        4.88904,
+        45.77103
+      ],
+      "difference": 0.02186,
+      "contours": [
+        "FH8JfQ8uKCtaAWgLaCCAJoswmiupLcE+xFOyhNiU54/21uj+kOBM2U7JQ8ZGvTy5"
+      ]
+    },
+    "69290": {
+      "id": "69290",
+      "name": "Saint-Priest",
+      "alternate": "",
+      "center": [
+        4.94888,
+        45.70179
+      ],
+      "difference": 0.01707,
+      "contours": [
+        "VLpJwTKqKa0BeCVGZSuALa5Cvj3GW9NS/mjwm+Gr6Lfp0cHFtNSKvw=="
+      ]
+    },
+    "69381": {
+      "id": "69381",
+      "name": "Lyon 1er Arrondissement",
+      "alternate": "",
+      "center": [
+        4.82873,
+        45.77003
+      ],
+      "difference": 0.00803,
+      "contours": [
+        "/a7iu6bDjp5kmCykCI8BayFoZUrZPP5Q"
+      ]
+    },
+    "69382": {
+      "id": "69382",
+      "name": "Lyon 2e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.82578,
+        45.74848
+      ],
+      "difference": 0.03284,
+      "contours": [
+        "kgu7AbY+acZd/knVRKlJi1tvb12QHg=="
+      ]
+    },
+    "69383": {
+      "id": "69383",
+      "name": "Lyon 3e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.86938,
+        45.75337
+      ],
+      "difference": 0.02868,
+      "contours": [
+        "/nbiygFfBzaGNY1EmUiWU6JWn2g="
+      ]
+    },
+    "69384": {
+      "id": "69384",
+      "name": "Lyon 4e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.82392,
+        45.779
+      ],
+      "difference": 0.00375,
+      "contours": [
+        "Sx1kM21YvXLZa/6S5s3JvW3IN+Ae4gGzC4c3Ng=="
+      ]
+    },
+    "69385": {
+      "id": "69385",
+      "name": "Lyon 5e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.80292,
+        45.75631
+      ],
+      "difference": 0.02632,
+      "contours": [
+        "GrYBoAaSJIg6bkFNeFGPZaVuo0y7RNBIzzvgNvM5/kr9Xd2ayau5p7WxhZo0yR+0"
+      ]
+    },
+    "69386": {
+      "id": "69386",
+      "name": "Lyon 6e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.85207,
+        45.77298
+      ],
+      "difference": 0.0095,
+      "contours": [
+        "8v0O/g6VOzNiEHYFpQGanq6kwsbj4A=="
+      ]
+    },
+    "69387": {
+      "id": "69387",
+      "name": "Lyon 7e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.83733,
+        45.73339
+      ],
+      "difference": 0.01745,
+      "contours": [
+        "o8R5xYT8ef5V6EPUNpw/b30BySbDSrtUoWOcog=="
+      ]
+    },
+    "69388": {
+      "id": "69388",
+      "name": "Lyon 8e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.86895,
+        45.73394
+      ],
+      "difference": 0.01063,
+      "contours": [
+        "5evA5Va5SJwmoyr7DPwByAljM0w+O0kD/ljhpQ=="
+      ]
+    },
+    "69389": {
+      "id": "69389",
+      "name": "Lyon 9e Arrondissement",
+      "alternate": "",
+      "center": [
+        4.80862,
+        45.78268
+      ],
+      "difference": 0.03673,
+      "contours": [
+        "MFo7YklgRldaVW5jc1SESZohpyKoFcUPzRbWAdwY5hrWNbk/lmB3k3Kog8yY1Jnfh9tz4nb+UOYi40GoM4s1cB91GWo="
+      ]
+    },
+    "71076": {
+      "id": "71076",
+      "name": "Chalon-sur-Saône",
+      "alternate": "",
+      "center": [
+        4.85235,
+        46.79
+      ],
+      "difference": 0.03036,
+      "contours": [
+        "l/5+8nLicsZsv1nDI7IknkOdP31La0ZQUk5fPFwmbh9/AaYXlinaXdx20oSunLK/"
+      ]
+    },
+    "71270": {
+      "id": "71270",
+      "name": "Mâcon",
+      "alternate": "",
+      "center": [
+        4.81861,
+        46.32123
+      ],
+      "difference": 0.05645,
+      "contours": [
+        "qL+d94nrhPVh8l3+LfYw2U/eUuRi3WnUdNKCt46zk6SEnnqIdIiAgIFklHPHgA==",
+        "sEGsT5dKlVaDS3s2kCSVCa0Btge0FcUV0hzGQg=="
+      ]
+    },
+    "72181": {
+      "id": "72181",
+      "name": "Le Mans",
+      "alternate": "",
+      "center": [
+        0.20008,
+        47.98881
+      ],
+      "difference": 0.03407,
+      "contours": [
+        "z27Ked6CwZnKq7G4u9ev2KDkofCs+aH+lPKS2nvXf8pkwFSWOYc6e1ZjTl1LQiEqKAwyFWIbWQlrAYIqmRujG6QnshrFK9Up2jLWO8o70Ua/Ur5gyW8="
+      ]
+    },
+    "73008": {
+      "id": "73008",
+      "name": "Aix-les-Bains",
+      "alternate": "",
+      "center": [
+        5.90395,
+        45.69686
+      ],
+      "difference": 0.02062,
+      "contours": [
+        "H0V2H40BjhCdGZwokDyaQKwxyDnDUMhY4Fzfc9p32YvJlciorrmz16Xgp+yf+of+gqV2gm1/Z5ogmQ=="
+      ]
+    },
+    "73054": {
+      "id": "73054",
+      "name": "Bourg-Saint-Maurice",
+      "alternate": "",
+      "center": [
+        6.76656,
+        45.66496
+      ],
+      "difference": 0.03723,
+      "contours": [
+        "nwKhJKosoz3AYrtws22TmJGzl7KdvbLGrNq908X3v/6q/XLZd8Bpv0ynSoo6fU9nSlBYSnsQ"
+      ]
+    },
+    "73065": {
+      "id": "73065",
+      "name": "Chambéry",
+      "alternate": "",
+      "center": [
+        5.90888,
+        45.58362
+      ],
+      "difference": 0.03157,
+      "contours": [
+        "OLNWpFqtaa1ul32fbrRyv27Vd96D0JfIm9Wm1aflvv7LztrP17PHl8CatXDIP79Atji0JKcYfxtnAkYGXj1ZQFxIUUlXW1JjLnglqg=="
+      ]
+    },
+    "73150": {
+      "id": "73150",
+      "name": "La Plagne Tarentaise",
+      "alternate": "",
+      "center": [
+        6.69599,
+        45.55567
+      ],
+      "difference": 0.05101,
+      "contours": [
+        "w+Sr76HslveC82r+ZP5h81ftXc5Rk1WQT4lZeEhHPDhYAV8JcQdzPINyim+Yd65gpnOVfauPrZulnqyopcK1yA=="
+      ]
+    },
+    "73257": {
+      "id": "73257",
+      "name": "Les Belleville",
+      "alternate": "",
+      "center": [
+        6.49789,
+        45.35581
+      ],
+      "difference": 0.03502,
+      "contours": [
+        "pROOI4w5mF6xi7Wv2cXe3NPvse6W/oDnfdVTylC4Qa89nSeNLXYhXTY8MzZRMG4BeQt+H5AK"
+      ]
+    },
+    "74010": {
+      "id": "74010",
+      "name": "Annecy",
+      "alternate": "",
+      "center": [
+        6.11807,
+        45.90157
+      ],
+      "difference": 0.04885,
+      "contours": [
+        "ukbAWNZk13XceNOBwniaiKKhkqCArnvIaNpl7U/PQNtA+jb+I/gv7SfjKds20TC7O7U2oUqTUntOYVtQcV98SFwfQxZJBlIBYAZnFI8igTuISKw9rUM="
+      ]
+    },
+    "74012": {
+      "id": "74012",
+      "name": "Annemasse",
+      "alternate": "",
+      "center": [
+        6.24342,
+        46.19095
+      ],
+      "difference": 0.04144,
+      "contours": [
+        "TjpjM15IalBxRn1KjkLnSPZE/lD6VeVN2mCNco+TgZhXzD+lK5kdmh+TAYUleSBpMWM="
+      ]
+    },
+    "74056": {
+      "id": "74056",
+      "name": "Chamonix-Mont-Blanc",
+      "alternate": "",
+      "center": [
+        6.92402,
+        45.93129
+      ],
+      "difference": 0.02759,
+      "contours": [
+        "NuxAyByMKIkgcS0uQB8+L1A3YSqBIpcCoAGtD7EjwibSQsVO3V/jh9CQwaTDtLvHk9aL5Xrlc+5h61fjUOhN/g=="
+      ]
+    },
+    "74119": {
+      "id": "74119",
+      "name": "Évian-les-Bains",
+      "alternate": "",
+      "center": [
+        6.58545,
+        46.39252
+      ],
+      "difference": 0.02436,
+      "contours": [
+        "/iD8MdZDn0WdUIdelYuWtG68btBd4DffKsAgvBiFC4UNbgFHdyeQLQ=="
+      ]
+    },
+    "74160": {
+      "id": "74160",
+      "name": "Manigod",
+      "alternate": "",
+      "center": [
+        6.40094,
+        45.85026
+      ],
+      "difference": 0.02218,
+      "contours": [
+        "xci2/q7+mN6PwHSwY61PtkexTZ1BnjOMH4UaVQtVCU4RMBskQx9cCXgBlAaXD6YYqSbYOvRS9l/mceN+7ZQ="
+      ]
+    },
+    "74191": {
+      "id": "74191",
+      "name": "Morzine",
+      "alternate": "",
+      "center": [
+        6.74247,
+        46.17316
+      ],
+      "difference": 0.02254,
+      "contours": [
+        "H6AbbQFIBDEYOSlUNUtHSV8zmx62J7Yz3Vz+bvt+4Jresq29pMyZxITCaOFc00fZ"
+      ]
+    },
+    "75101": {
+      "id": "75101",
+      "name": "Paris 1er Arrondissement",
+      "alternate": "",
+      "center": [
+        2.33643,
+        48.86256
+      ],
+      "difference": 0.00452,
+      "contours": [
+        "Kx49G1Ev/m7husjkjq9mogFz"
+      ]
+    },
+    "75102": {
+      "id": "75102",
+      "name": "Paris 2e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.34283,
+        48.86827
+      ],
+      "difference": 0.01697,
+      "contours": [
+        "/mjevhh3AV90QQ=="
+      ]
+    },
+    "75103": {
+      "id": "75103",
+      "name": "Paris 3e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.35994,
+        48.86285
+      ],
+      "difference": 0.0035,
+      "contours": [
+        "D4pBAbgj2nXw/sT1gM9frQ=="
+      ]
+    },
+    "75104": {
+      "id": "75104",
+      "name": "Paris 4e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.35765,
+        48.85433
+      ],
+      "difference": 0.013,
+      "contours": [
+        "/o7i6s77q9YBgCBMOwR+IZo+0134ZQ=="
+      ]
+    },
+    "75105": {
+      "id": "75105",
+      "name": "Paris 5e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.35081,
+        48.84447
+      ],
+      "difference": 0.00844,
+      "contours": [
+        "L90By0UO01b+hdjIhPE="
+      ]
+    },
+    "75106": {
+      "id": "75106",
+      "name": "Paris 6e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.33301,
+        48.84909
+      ],
+      "difference": 0.00327,
+      "contours": [
+        "kwG7DvZEs/5MzAmhb2GWDg=="
+      ]
+    },
+    "75107": {
+      "id": "75107",
+      "name": "Paris 7e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.31227,
+        48.85612
+      ],
+      "difference": 0.0068,
+      "contours": [
+        "RzOpMfxY/mHjmYzOertowwFiH0E="
+      ]
+    },
+    "75108": {
+      "id": "75108",
+      "name": "Paris 8e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.31257,
+        48.87271
+      ],
+      "difference": 0.00942,
+      "contours": [
+        "NvQn3CC3AXkaRv4F/Hn0q8z6u/I="
+      ]
+    },
+    "75109": {
+      "id": "75109",
+      "name": "Paris 9e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.33749,
+        48.87717
+      ],
+      "difference": 0.00506,
+      "contours": [
+        "DxknB5Qx+hb+R+mx6eaW0QH4DbQ="
+      ]
+    },
+    "75110": {
+      "id": "75110",
+      "name": "Paris 10e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.36074,
+        48.8761
+      ],
+      "difference": 0.01071,
+      "contours": [
+        "jfABxQGZEkIPGZQPsBLEJsRk/rQ="
+      ]
+    },
+    "75111": {
+      "id": "75111",
+      "name": "Paris 11e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.37994,
+        48.8591
+      ],
+      "difference": 0.01486,
+      "contours": [
+        "KcgYXwUxXwGpYreQ2aX13Pr+beQ="
+      ]
+    },
+    "75112": {
+      "id": "75112",
+      "name": "Paris 12e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.42137,
+        48.83496
+      ],
+      "difference": 0.02677,
+      "contours": [
+        "+HH9gvSL9KDpvOTCsL2ZqGyjW5Q+ogFXDD0jR31Wc4KLfYVpi16QZrBqsVy4WONh"
+      ]
+    },
+    "75113": {
+      "id": "75113",
+      "name": "Paris 13e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.36232,
+        48.82845
+      ],
+      "difference": 0.0079,
+      "contours": [
+        "gg3+pM7EeO1P8TvcIPAP8hPUCMUBcwZCOU1rNQ=="
+      ]
+    },
+    "75114": {
+      "id": "75114",
+      "name": "Paris 14e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.32655,
+        48.82929
+      ],
+      "difference": 0.02186,
+      "contours": [
+        "7zPqa/LI/tn6+7Twt+YBqIkE"
+      ]
+    },
+    "75115": {
+      "id": "75115",
+      "name": "Paris 15e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.2928,
+        48.84008
+      ],
+      "difference": 0.02045,
+      "contours": [
+        "btNEuCrVFdQTvx61FKsBsDVgbxm4XsRY0WXeX/5zn+Y="
+      ]
+    },
+    "75116": {
+      "id": "75116",
+      "name": "Paris 16e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.26198,
+        48.86038
+      ],
+      "difference": 0.01804,
+      "contours": [
+        "Rx9lK3EMtxXoLf5g6GjXen/zZu5b21i5PK4yowGSD1cZRDY2"
+      ]
+    },
+    "75117": {
+      "id": "75117",
+      "name": "Paris 17e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.30679,
+        48.88731
+      ],
+      "difference": 0.01936,
+      "contours": [
+        "yxv+F+d/8J1dx03oAcMGoxiNPG9NbA=="
+      ]
+    },
+    "75118": {
+      "id": "75118",
+      "name": "Paris 18e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.34811,
+        48.89256
+      ],
+      "difference": 0.00666,
+      "contours": [
+        "/ir8beqt3sCIxlHVF74LyAGlGjE="
+      ]
+    },
+    "75119": {
+      "id": "75119",
+      "name": "Paris 19e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.38481,
+        48.88701
+      ],
+      "difference": 0.00848,
+      "contours": [
+        "/sjR3IriRP0gyx+kE5cBlg2DHkUgBG4CiAmqIrZAv43Lpfa4"
+      ]
+    },
+    "75120": {
+      "id": "75120",
+      "name": "Paris 20e Arrondissement",
+      "alternate": "",
+      "center": [
+        2.40118,
+        48.86337
+      ],
+      "difference": 0.01731,
+      "contours": [
+        "5f6N8onZc69an099GDRbGp8UygHXKw=="
+      ]
+    },
+    "76217": {
+      "id": "76217",
+      "name": "Dieppe",
+      "alternate": "",
+      "center": [
+        1.08725,
+        49.92197
+      ],
+      "difference": 0.0197,
+      "contours": [
+        "bdxfskTAEX8HhQF/R2h+QoZIjUSHOI4zoD+/Ntwk7iPqL/5a0n+ul6iPnZSDrI68"
+      ]
+    },
+    "76351": {
+      "id": "76351",
+      "name": "Le Havre",
+      "alternate": "",
+      "center": [
+        0.14113,
+        49.49865
+      ],
+      "difference": 0.02674,
+      "contours": [
+        "9v7T+tfybNtMtnDJpdLFxdDN0sbFuLG7ocaPxIW+hbZQqmSgXZpJokGaQIw5jSpuNnA3aStGIkEWSAg+HAFAET4WSRxVH2MXdSeHJYosmSSmL60rsQzDDNMn3y3bPeFS93Hxc++X95g="
+      ]
+    },
+    "76540": {
+      "id": "76540",
+      "name": "Rouen",
+      "alternate": "",
+      "center": [
+        1.09372,
+        49.44157
+      ],
+      "difference": 0.04444,
+      "contours": [
+        "6DP+Tf1T8lLpSO9q5HzVedCD75Tsn6+Xp7KLwYSwdrZrx2XDYcxUxlfAT7pYjEaTKpQRrAGcGYkTgC1XU1BUXGFVZFxxYHRYf16ITpdcp06wT6dWrmXEVdQ7"
+      ]
+    },
+    "76711": {
+      "id": "76711",
+      "name": "Le Tréport",
+      "alternate": "",
+      "center": [
+        1.37223,
+        50.05302
+      ],
+      "difference": 0.03062,
+      "contours": [
+        "v6aqlqGhlpiGqFqfOsAb0B3DA5IBgkxXYzppOXNLeT2SL5M2pDmqSMBMvzzPN9Jb3ljqYf5i7HHwfrRrrHi0ft2KzZA="
+      ]
+    },
+    "77108": {
+      "id": "77108",
+      "name": "Chelles",
+      "alternate": "",
+      "center": [
+        2.59709,
+        48.88394
+      ],
+      "difference": 0.01733,
+      "contours": [
+        "h99k6DznL9ge4ynRH78smRiNFZEBfA5kL1U+V1dJYk1iOGo1WiJdFXUFkRW8Fv5i24XgjN+16bjkx9vUwNO53cr6"
+      ]
+    },
+    "77186": {
+      "id": "77186",
+      "name": "Fontainebleau",
+      "alternate": "",
+      "center": [
+        2.68085,
+        48.40651
+      ],
+      "difference": 0.0328,
+      "contours": [
+        "xSHMJ88h2S3WPMxAwTa9PblTwVy/eqCPq6XAkcmcz5bmnN+f5qbmxP3a9fih75n6ePxm71PsPfQv6CXzGt0B1SCaJ2pBXE5GTEFaP1s3ShhNC2oabQN3G3MkfS+CLIAyk0ieP6cm"
+      ]
+    },
+    "77284": {
+      "id": "77284",
+      "name": "Meaux",
+      "alternate": "",
+      "center": [
+        2.90012,
+        48.95681
+      ],
+      "difference": 0.01689,
+      "contours": [
+        "HsAtpiaSH5EfggGLBXQRdRNpHG4eRDchYhyDLZNBl1KzWcFv0HLPe+146n/+fuyZx7qj14riceZc1zieNcQmyw=="
+      ]
+    },
+    "77288": {
+      "id": "77288",
+      "name": "Melun",
+      "alternate": "",
+      "center": [
+        2.65805,
+        48.54437
+      ],
+      "difference": 0.01556,
+      "contours": [
+        "sw2sNMFE2DbtP+tV94Tnhd2jsZakrL3MwOml8qn9gvJ0/nPyT8RMs22hYolYhlxoTWBRVggzNQpWEVEB"
+      ]
+    },
+    "78551": {
+      "id": "78551",
+      "name": "Saint-Germain-en-Laye",
+      "alternate": "",
+      "center": [
+        2.09619,
+        48.93728
+      ],
+      "difference": 0.02768,
+      "contours": [
+        "VU5RNGgdYQWGDY0LjQOZAbcE3x/kNb0yt0CqSaJkmWaUd5t7k4eNh42RhpNy4mPpWOFM40/mQfY98in+G/co1i7YNMo1ux+fI5IxkjaMQnhAaw=="
+      ]
+    },
+    "78646": {
+      "id": "78646",
+      "name": "Versailles",
+      "alternate": "",
+      "center": [
+        2.11741,
+        48.80231
+      ],
+      "difference": 0.0237,
+      "contours": [
+        "yx/TTOxd5Gfzf+aT7pT+vu7Uy8HFsLeqs7yqto7dfNt24DjUJsoivAG2GVMyJzszQytVM28fdD2rWLYw"
+      ]
+    },
+    "79191": {
+      "id": "79191",
+      "name": "Niort",
+      "alternate": "",
+      "center": [
+        -0.46526,
+        46.32845
+      ],
+      "difference": 0.02623,
+      "contours": [
+        "/oDvkPCy37a0pKLQhMt40W7nZ91T2VqsSrQvrCKxG68bpxGdAZsIjAV8FGcdRTRROEorNjAtPSZUMG0xdSeHKpAYnyCZPbNBrk61SstPuWC/Zd5j"
+      ]
+    },
+    "80021": {
+      "id": "80021",
+      "name": "Amiens",
+      "alternate": "",
+      "center": [
+        2.28976,
+        49.90039
+      ],
+      "difference": 0.03211,
+      "contours": [
+        "KWI3XTtPUE89RGIhWhtjFGAPcgF4GYURkR6WN7sxwCbLKscx1jfKQsxiuGqvic+U3rPYw9/Pwd63/qvzrdGlzqjfkdiex3zUdc17uFi6S8lGxki+WKlQn1ScSI4wjiiGIHY="
+      ]
+    },
+    "81004": {
+      "id": "81004",
+      "name": "Albi",
+      "alternate": "",
+      "center": [
+        2.14758,
+        43.92581
+      ],
+      "difference": 0.04355,
+      "contours": [
+        "Z8Vxvn2jaZc6myWqGL8BxwaxE6M+lziDQH9HbmBuaFlhUl5Cgz6iJagwnzuhT6xFtkjCZtti5W3whuSf/r7t2djH0rLBp6a2js6L2nrJ"
+      ]
+    },
+    "81065": {
+      "id": "81065",
+      "name": "Castres",
+      "alternate": "",
+      "center": [
+        2.23835,
+        43.61559
+      ],
+      "difference": 0.03345,
+      "contours": [
+        "FxgkGSsmOiE6J04wWBtqG3APqC6rWMNewmXaetiA54nlkPCT9ov+kPm35rPdwNC/uKqssJ/GtNW/8LfwqOmj7Jjil++H7nzke9Rt023MTbtDria6HqYklQFsDVsfVxRAAjo="
+      ]
+    },
+    "82121": {
+      "id": "82121",
+      "name": "Montauban",
+      "alternate": "",
+      "center": [
+        1.36407,
+        44.02233
+      ],
+      "difference": 0.02604,
+      "contours": [
+        "dPxg0kvdN9cwziLUHsw/sCiVNIIfdRxfIVsbTCFIGz0wLj8RPAdCC0cBUQhnBG4XhiOhGrEL0DfQS8dT2HzZmuOs27rkxszKxtLL2MjerP6G74foguZ4533z"
+      ]
+    },
+    "83009": {
+      "id": "83009",
+      "name": "Bandol",
+      "alternate": "",
+      "center": [
+        5.74756,
+        43.14804
+      ],
+      "difference": 0.01637,
+      "contours": [
+        "2jzPSdB904vilt6q7a/qv9m/xcnA1azUm9yS6p31kP573jjRItoT0BLEJKMdhyBMSVBQP0krWwF3H4QWjyGkEK0WpymsN74y"
+      ]
+    },
+    "83023": {
+      "id": "83023",
+      "name": "Brignoles",
+      "alternate": "",
+      "center": [
+        6.07728,
+        43.39942
+      ],
+      "difference": 0.04918,
+      "contours": [
+        "CTI/P6YuwEPPQcpI0U3+SfFP9mfvau584ol7eXaekaaRtZ+5nb9zyWnRX7NmqjGfMJg8jVV9VGtCZTRqJWQFZgFgCk8="
+      ]
+    },
+    "83042": {
+      "id": "83042",
+      "name": "Cogolin",
+      "alternate": "",
+      "center": [
+        6.52099,
+        43.24677
+      ],
+      "difference": 0.04112,
+      "contours": [
+        "eNxx21iiQJMwdgNJATQGLisjNClIKG8/e1CLWbBYxEjARc0w1zXkMP5C2EDFVLaCuImqn46vhriHxg=="
+      ]
+    },
+    "83050": {
+      "id": "83050",
+      "name": "Draguignan",
+      "alternate": "",
+      "center": [
+        6.45452,
+        43.53593
+      ],
+      "difference": 0.02695,
+      "contours": [
+        "Rt823iDGDr4PsheyGYkRZwFZCEI0NjEvPyFgH38noj26XMpe2nL+g+6ms6KFuGXT"
+      ]
+    },
+    "83061": {
+      "id": "83061",
+      "name": "Fréjus",
+      "alternate": "",
+      "center": [
+        6.76383,
+        43.47209
+      ],
+      "difference": 0.0437,
+      "contours": [
+        "0APhAvQK5zDbK8YwuyWvK5xCmFhqg2GoTqw+yjzhK/4h5yK3FK8VqQuhFosijiyGH2AiJzYZRyBbHWsLbxKSIaMUyA8="
+      ]
+    },
+    "83062": {
+      "id": "83062",
+      "name": "La Garde",
+      "alternate": "",
+      "center": [
+        6.01958,
+        43.12688
+      ],
+      "difference": 0.02588,
+      "contours": [
+        "49uhr3zKbslG2kLkMekx8AHoBssMvxPBGJ08hVZ9hFiCQIw/lByeDNol4Kr+v/rQ"
+      ]
+    },
+    "83068": {
+      "id": "83068",
+      "name": "Grimaud",
+      "alternate": "",
+      "center": [
+        6.53271,
+        43.28237
+      ],
+      "difference": 0.06873,
+      "contours": [
+        "AZMKikSFc3SRW7dm5FPoXf5qy4zNlcSUtKufq3OPY45Tl02RMpAhlhKSB5w="
+      ]
+    },
+    "83069": {
+      "id": "83069",
+      "name": "Hyères",
+      "alternate": "",
+      "center": [
+        6.18965,
+        43.10188
+      ],
+      "difference": 0.06519,
+      "contours": [
+        "NMs4xT7ER8tNylLEUcFYxFvCXrhjvWXMWs5T1FDSTNlH2kPTMc0wyg==",
+        "s8WzwLjCwrzFvsTEycLBzbrRtc2szarK",
+        "qr2nyKW/",
+        "07rfteWo/KH9qO+r6LfnvuHB273TydDE",
+        "NjU8NUpJRk5KU0RfRWdSZ1trXHBGbzx1MoIqlyqiLK82sSq2JLMhrhmyFa8Psw+1C7YMsQivCascqiCeHI0SiBF+AXAEaAFlBV4XXBdVHU8TRhM3HDAgJjIpLyw="
+      ]
+    },
+    "83070": {
+      "id": "83070",
+      "name": "Le Lavandou",
+      "alternate": "",
+      "center": [
+        6.41281,
+        43.16613
+      ],
+      "difference": 0.03786,
+      "contours": [
+        "72/wieai57Tcw8SvrbOovKC2h7R5vHbEWcRT1EHbN9kq/g7vENQe0xnCLcQtviO+QoF3fIhpjVmgSqU4nSefGcUW0AntA/Et6THeUw=="
+      ]
+    },
+    "83071": {
+      "id": "83071",
+      "name": "La Londe-les-Maures",
+      "alternate": "",
+      "center": [
+        6.24254,
+        43.16898
+      ],
+      "difference": 0.02844,
+      "contours": [
+        "/jn8U8dezm7Egc2KxJfCuLa/rdme2XTpc9xb0TnQOLxDsUidPY9GgyRQE04BOQ0uITI/KUwrfhaOL5oqwjbmKw=="
+      ]
+    },
+    "83107": {
+      "id": "83107",
+      "name": "Roquebrune-sur-Argens",
+      "alternate": "",
+      "center": [
+        6.65183,
+        43.4287
+      ],
+      "difference": 0.04621,
+      "contours": [
+        "nAaESoZbjV6HX4domG2rjLiUt8HF57/twPas/oj5itiA0nu+Y6E7iz9dRFFTTVk2TxtTFHEB"
+      ]
+    },
+    "83112": {
+      "id": "83112",
+      "name": "Saint-Cyr-sur-Mer",
+      "alternate": "",
+      "center": [
+        5.70884,
+        43.17262
+      ],
+      "difference": 0.03521,
+      "contours": [
+        "s/6r357Rk9tk417DQ7hCo2GQZHtNWyxiJVwxMT4rYy5sKG0fugHGD8I7x0vAUbxyyHnNiL+lyq3arNa1wLPC4w=="
+      ]
+    },
+    "83115": {
+      "id": "83115",
+      "name": "Sainte-Maxime",
+      "alternate": "",
+      "center": [
+        6.61163,
+        43.3565
+      ],
+      "difference": 0.02938,
+      "contours": [
+        "WgFqD5QhtUm9Zctux53ootSzz8PV3MbZsOmj55fukv5x7GvgUOdE8T/rPt5G3UbHZJxWfzhzPmgxailhGl4XVhoxLzhTKkcT"
+      ]
+    },
+    "83118": {
+      "id": "83118",
+      "name": "Saint-Raphaël",
+      "alternate": "",
+      "center": [
+        6.84757,
+        43.45772
+      ],
+      "difference": 0.02661,
+      "contours": [
+        "3znhT/5U8Gjqlc2hwrDHs8O7rcOdvJmzj7WR2IbiY9NG3jTcJugBxwO1DaYNlRmQS1xQP2ofeReHJqUfwio="
+      ]
+    },
+    "83119": {
+      "id": "83119",
+      "name": "Saint-Tropez",
+      "alternate": "",
+      "center": [
+        6.66346,
+        43.26236
+      ],
+      "difference": 0.02655,
+      "contours": [
+        "AW80SE1HVFVkV4hylmyfWp09uTDKROJP9mj+afiA5ZzmrdOxts+2uamyerBzqWCqT6A0rBGCA3w="
+      ]
+    },
+    "83123": {
+      "id": "83123",
+      "name": "Sanary-sur-Mer",
+      "alternate": "",
+      "center": [
+        5.79564,
+        43.13884
+      ],
+      "difference": 0.01633,
+      "contours": [
+        "YAGJC5oXzRfRTvFi5NXK1Kzjq+yd65njjfBw/mf1a+s75iLqHuU41DzJMMQwuUunRpMzfSN2JWoaZx1YEk8PRQ4eFxU8DUEE"
+      ]
+    },
+    "83126": {
+      "id": "83126",
+      "name": "La Seyne-sur-Mer",
+      "alternate": "",
+      "center": [
+        5.87086,
+        43.08926
+      ],
+      "difference": 0.03971,
+      "contours": [
+        "kA+NHaAsoDCIK4Q5ikK5PMxJx1PPYrhnp4m+k7+gt6etl5SZi6h3tm+0bsFX3lfxTf4x+C6lQ1s0JzUB"
+      ]
+    },
+    "83129": {
+      "id": "83129",
+      "name": "Six-Fours-les-Plages",
+      "alternate": "",
+      "center": [
+        5.82783,
+        43.08654
+      ],
+      "difference": 0.02916,
+      "contours": [
+        "H5ImiC6KLpFDmEChKbEhsQ==",
+        "xP6w9p/5m++N6onXfcdHs02jYJtqa3ZecVBjS3BEeTdqEH4F0gLRJ99qy6XO+A=="
+      ]
+    },
+    "83137": {
+      "id": "83137",
+      "name": "Toulon",
+      "alternate": "",
+      "center": [
+        5.93277,
+        43.13659
+      ],
+      "difference": 0.02084,
+      "contours": [
+        "6eLe39LqtN2r4o3fdfFs8XXLgM2Au3SzbMVouW60X6pdvVK+UalMqEi5P7pGxynOH8UPwwyWBJcBjgGFC4gDMggsFTAfKTMOQhxgKokjpi22QOBT7WbmhfiL/qk="
+      ]
+    },
+    "83144": {
+      "id": "83144",
+      "name": "La Valette-du-Var",
+      "alternate": "",
+      "center": [
+        5.99191,
+        43.15024
+      ],
+      "difference": 0.02,
+      "contours": [
+        "cvh58nDHaclgvla+YJFNdTZvEFoBNxQpQCJwNXwIhAeOKJoysDTERP5h83LrluCX47Cy1pff"
+      ]
+    },
+    "84007": {
+      "id": "84007",
+      "name": "Avignon",
+      "alternate": "",
+      "center": [
+        4.84113,
+        43.93543
+      ],
+      "difference": 0.04181,
+      "contours": [
+        "kBmbLJtNkluHXoZrxGrJcM2F2ZTXsf7D+M3t0fng9+bc48XNmrgBoBGQNoZKZ2NZZ1FgOmQohC6MKw=="
+      ]
+    },
+    "84031": {
+      "id": "84031",
+      "name": "Carpentras",
+      "alternate": "",
+      "center": [
+        5.06136,
+        44.05939
+      ],
+      "difference": 0.02941,
+      "contours": [
+        "X1hvRGQYehWPJqEYqAHIDso42zzhTLFov4nIjNyn2cfQzNTVzOnQ7rLnhOdc7U3+O+Uzth6JRWc7Uw=="
+      ]
+    },
+    "84035": {
+      "id": "84035",
+      "name": "Cavaillon",
+      "alternate": "",
+      "center": [
+        5.03613,
+        43.85051
+      ],
+      "difference": 0.03317,
+      "contours": [
+        "M4oBGxQVFwgvBDYayzbucvCE3Yjfl8y0+83+1OfU5una9Mjfv96/5670k/t4vg=="
+      ]
+    },
+    "84054": {
+      "id": "84054",
+      "name": "L'Isle-sur-la-Sorgue",
+      "alternate": "",
+      "center": [
+        5.05633,
+        43.91309
+      ],
+      "difference": 0.028,
+      "contours": [
+        "sPyI/TbuI7EpriOgOY4yijx7OXRNYlRRQUY9NGI3hhyVC5MBsA+4G7xOq4e3m8ql3KDVssesurzByKvg"
+      ]
+    },
+    "84087": {
+      "id": "84087",
+      "name": "Orange",
+      "alternate": "",
+      "center": [
+        4.81033,
+        44.12903
+      ],
+      "difference": 0.04243,
+      "contours": [
+        "td+Nz4nWfNV922n+P+lA4VbZZMxfvmafXIkaZhBXIUJZRXYifSF9GJIBmQGcC54xtRjIGr85wUjaVOdu73Drk+SQzaC2uQ=="
+      ]
+    },
+    "84089": {
+      "id": "84089",
+      "name": "Pertuis",
+      "alternate": "",
+      "center": [
+        5.52013,
+        43.68753
+      ],
+      "difference": 0.03545,
+      "contours": [
+        "5sO5vHzCPbEBmQN5DV0vR1s8akd2XolmkXGicqyJsofKmuua/rQ="
+      ]
+    },
+    "85191": {
+      "id": "85191",
+      "name": "La Roche-sur-Yon",
+      "alternate": "",
+      "center": [
+        -1.40787,
+        46.66773
+      ],
+      "difference": 0.03014,
+      "contours": [
+        "HosXgQJ6AW8SahVZIVolSx5GNkQ0Uz5dQj9TPlQuYTNqL3IejhKVHY0gjiitK8VM2EftUO5f52HuZuN+/pvynsjJrtSa7WXJZ75QoQ=="
+      ]
+    },
+    "85194": {
+      "id": "85194",
+      "name": "Les Sables-d'Olonne",
+      "alternate": "",
+      "center": [
+        -1.7639,
+        46.51978
+      ],
+      "difference": 0.03948,
+      "contours": [
+        "4JXusenOzNXG3MfyvP6y/ojha75WvlupU61VxEjFO7YSDx4BMQU+HUUZSiBILV1WeFKIW6hgv4S7ic+NzJk="
+      ]
+    },
+    "85226": {
+      "id": "85226",
+      "name": "Saint-Hilaire-de-Riez",
+      "alternate": "",
+      "center": [
+        -1.96366,
+        46.7435
+      ],
+      "difference": 0.04795,
+      "contours": [
+        "gQ+LD5YCnguXHZolqR+2JMhV4WLmbOh23X7divuV/pvxsOW33LDdw9TKysjF4qXmnP2C4Xu5ATkdMCU/O1E+a1J7W2xqaol8mWCQS34+eSRxIXAbdhR9Fw=="
+      ]
+    },
+    "86194": {
+      "id": "86194",
+      "name": "Poitiers",
+      "alternate": "",
+      "center": [
+        0.35962,
+        46.58358
+      ],
+      "difference": 0.0431,
+      "contours": [
+        "/HPNgMaOsIyilqeYnrKtv6fUntKIuYG/d7FjqF6wVatHtkCxObswuSywJd8T3xjZBtEBxRm3GKoSpiaYJnIbcCVhGlQzPi42Ti9NHlgjWCtsM2FKWUtPbHlrfXeaZqNQqVi1ULVYvFTQXNpX3F7rX+5o/mk="
+      ]
+    },
+    "87085": {
+      "id": "87085",
+      "name": "Limoges",
+      "alternate": "",
+      "center": [
+        1.24877,
+        45.85443
+      ],
+      "difference": 0.04695,
+      "contours": [
+        "2gXeGOkY7CnfJ9075EneS9Zn33LTeNp/1IXej7mvwrLPxdPdyuHO78LxveW06bb1sP6t8pnrndiY1JLSidx+z2vTacJexE+9RcI+tUKhN5IrjSp8H3scdSVgE1sbVCtYOU9IY1FiU3FphXiBfo6IjZ99qG+jbahfpFesS607tzW0IKsZsAU="
+      ]
+    },
+    "88160": {
+      "id": "88160",
+      "name": "Épinal",
+      "alternate": "",
+      "center": [
+        6.47981,
+        48.16316
+      ],
+      "difference": 0.03892,
+      "contours": [
+        "4jT9Sv5h6mzbaNKE2IjNjL+ftpygrY2heKtopkzMMtMuziTTFNEL2QfLAcsEsi6OOnlGeS9fPkZISlEuXCVwPndgqFC6Xc5ezkU="
+      ]
+    },
+    "89024": {
+      "id": "89024",
+      "name": "Auxerre",
+      "alternate": "",
+      "center": [
+        3.58167,
+        47.79381
+      ],
+      "difference": 0.03807,
+      "contours": [
+        "kP5v82rSY9hSxy7AMLM/e0x1YFBaPm4yijWXIbUHuQzAAcgK0THDNqZVqlqjYq9nr369hLuRpaCorpTEh+Q="
+      ]
+    },
+    "90010": {
+      "id": "90010",
+      "name": "Belfort",
+      "alternate": "",
+      "center": [
+        6.84531,
+        47.64697
+      ],
+      "difference": 0.037,
+      "contours": [
+        "KWUbbwtdBGEBVx5MMDZUMmgmcix1S5ZJsmHSadRw33H+X/5o53frgPF98orjmdua36LOtNm4sMurw6LEm9mP04zDfr91s2qUYY1igVp7R31aa3F7d1trWE1p"
+      ]
+    },
+    "91174": {
+      "id": "91174",
+      "name": "Corbeil-Essonnes",
+      "alternate": "",
+      "center": [
+        2.46952,
+        48.6038
+      ],
+      "difference": 0.0402,
+      "contours": [
+        "jtWPrn2JZYRWiVF4VGlgYFBaQUUtQm8OkAGgFqoQ0kXJS89bvn2+p6fZtPqt/qDzodk="
+      ]
+    },
+    "91223": {
+      "id": "91223",
+      "name": "Étampes",
+      "alternate": "",
+      "center": [
+        2.13785,
+        48.42196
+      ],
+      "difference": 0.04264,
+      "contours": [
+        "/r3tyeK/z8CvoYyPfo55mmGjVdVM00faQtU43y/UJtoDygyqAqEGlyWXL4Q9hjVuP2Q4XT1VOEcKMRwkIispIzkgRSJRQYQzlDajQaBew3TJhtSR16Phqeu9"
+      ]
+    },
+    "91228": {
+      "id": "91228",
+      "name": "Évry-Courcouronnes",
+      "alternate": "",
+      "center": [
+        2.4301,
+        48.62684
+      ],
+      "difference": 0.01749,
+      "contours": [
+        "FIolijNiQ15OT1hRXyxvQ5Qet0rWYuB2/o/3ltqdqceVzpHWc8wyyzfSNOEa3B/FAbIEpxyZ"
+      ]
+    },
+    "92004": {
+      "id": "92004",
+      "name": "Asnières-sur-Seine",
+      "alternate": "",
+      "center": [
+        2.28788,
+        48.91593
+      ],
+      "difference": 0.02977,
+      "contours": [
+        "9I6nrlfqTNpE4SrBD9EHzwG1IbUhpEZ4Ml4iOSUVSBpXLVhJaXB4gYd0jKPrbf57"
+      ]
+    },
+    "92012": {
+      "id": "92012",
+      "name": "Boulogne-Billancourt",
+      "alternate": "",
+      "center": [
+        2.23906,
+        48.83641
+      ],
+      "difference": 0.0146,
+      "contours": [
+        "XP5K9TDUJ6UdkhhvJR8eAWwdfS+pQK11v5XnnK3cbPw="
+      ]
+    },
+    "92023": {
+      "id": "92023",
+      "name": "Clamart",
+      "alternate": "",
+      "center": [
+        2.25434,
+        48.79647
+      ],
+      "difference": 0.01697,
+      "contours": [
+        "E+oR2j3CRKg9gk1zWlJlSnJPejeMKokRgAWSAaYX4wvnEtkW7iXTW+Rd4HTMhc6fe8Jq41LeTvQs8CX+"
+      ]
+    },
+    "92024": {
+      "id": "92024",
+      "name": "Clichy",
+      "alternate": "",
+      "center": [
+        2.30603,
+        48.90408
+      ],
+      "difference": 0.01039,
+      "contours": [
+        "yA7+evapffEBhSZqO1ByLg=="
+      ]
+    },
+    "92025": {
+      "id": "92025",
+      "name": "Colombes",
+      "alternate": "",
+      "center": [
+        2.24727,
+        48.92287
+      ],
+      "difference": 0.01613,
+      "contours": [
+        "AYg0VYMTkxm1DMoc/Sj+W+1q4ZDOi8a5gscr8yviH8YJphOb"
+      ]
+    },
+    "92026": {
+      "id": "92026",
+      "name": "Courbevoie",
+      "alternate": "",
+      "center": [
+        2.25578,
+        48.8984
+      ],
+      "difference": 0.02644,
+      "contours": [
+        "EI0BbDpaTGCSPptWrE2qQbJDzzPqVPJN/l6gj27MM7Axlg=="
+      ]
+    },
+    "92035": {
+      "id": "92035",
+      "name": "La Garenne-Colombes",
+      "alternate": "",
+      "center": [
+        2.24502,
+        48.9068
+      ],
+      "difference": 0.00495,
+      "contours": [
+        "AY+gP9Iu9yr0Tv6N6qOYxHa5F9U="
+      ]
+    },
+    "92040": {
+      "id": "92040",
+      "name": "Issy-les-Moulineaux",
+      "alternate": "",
+      "center": [
+        2.26465,
+        48.8231
+      ],
+      "difference": 0.0338,
+      "contours": [
+        "/mDUcdqbvq+uxHrMYrJMtgGRP3uAOJYzoT6VSZdir2PNQg=="
+      ]
+    },
+    "92044": {
+      "id": "92044",
+      "name": "Levallois-Perret",
+      "alternate": "",
+      "center": [
+        2.28693,
+        48.89512
+      ],
+      "difference": 0.0111,
+      "contours": [
+        "/oS6t6C8aekBU38W"
+      ]
+    },
+    "92046": {
+      "id": "92046",
+      "name": "Malakoff",
+      "alternate": "",
+      "center": [
+        2.29604,
+        48.81653
+      ],
+      "difference": 0.02219,
+      "contours": [
+        "JLsBo1eFem6sMf5NpbeXsGfORb4="
+      ]
+    },
+    "92049": {
+      "id": "92049",
+      "name": "Montrouge",
+      "alternate": "",
+      "center": [
+        2.31723,
+        48.81524
+      ],
+      "difference": 0.02669,
+      "contours": [
+        "AbduNP5lyMs="
+      ]
+    },
+    "92050": {
+      "id": "92050",
+      "name": "Nanterre",
+      "alternate": "",
+      "center": [
+        2.20714,
+        48.89614
+      ],
+      "difference": 0.01897,
+      "contours": [
+        "C4g7ZFxYjzbCAc8PyBfhROdw9Izlouar0cHOz5X+VsE="
+      ]
+    },
+    "92051": {
+      "id": "92051",
+      "name": "Neuilly-sur-Seine",
+      "alternate": "",
+      "center": [
+        2.26673,
+        48.8857
+      ],
+      "difference": 0.00782,
+      "contours": [
+        "AeA6jTZ5eiSnB/6G56Lgy9DRVLo8+A=="
+      ]
+    },
+    "92062": {
+      "id": "92062",
+      "name": "Puteaux",
+      "alternate": "",
+      "center": [
+        2.23889,
+        48.88367
+      ],
+      "difference": 0.0167,
+      "contours": [
+        "3FXgaIjiUv5y1FO9b5pLlx98JWNKPUgtYgdfAYoNjS8="
+      ]
+    },
+    "92063": {
+      "id": "92063",
+      "name": "Rueil-Malmaison",
+      "alternate": "",
+      "center": [
+        2.17773,
+        48.8694
+      ],
+      "difference": 0.01769,
+      "contours": [
+        "NVFGRUUuWwHFVuBy7I7gpsycxLbRur7YsdGk5nTpOv4ZzTGOE5A="
+      ]
+    },
+    "92073": {
+      "id": "92073",
+      "name": "Suresnes",
+      "alternate": "",
+      "center": [
+        2.22006,
+        48.87002
+      ],
+      "difference": 0.01102,
+      "contours": [
+        "xbqy+ZXyYPpZ4S3vAeQRsjjFUJY4X3M2pAXUI/sn3E3+Zg=="
+      ]
+    },
+    "92075": {
+      "id": "92075",
+      "name": "Vanves",
+      "alternate": "",
+      "center": [
+        2.28739,
+        48.82159
+      ],
+      "difference": 0.00368,
+      "contours": [
+        "/ky4n4m/Mt4qzwHbHrRTjkdBaSyVIa4x"
+      ]
+    },
+    "93001": {
+      "id": "93001",
+      "name": "Aubervilliers",
+      "alternate": "",
+      "center": [
+        2.38444,
+        48.91248
+      ],
+      "difference": 0.01411,
+      "contours": [
+        "AdwHJhAeJC80JEo2UEV0SoZElC6gNbcvyTXUSOlU123+jOynwYyE4Wna"
+      ]
+    },
+    "93005": {
+      "id": "93005",
+      "name": "Aulnay-sous-Bois",
+      "alternate": "",
+      "center": [
+        2.49352,
+        48.94589
+      ],
+      "difference": 0.0296,
+      "contours": [
+        "Ilc5Lj80Tx9XJGAWcSF7FXUPggGMCt1ryHXJe6+XtJuos8HDvs7L2rvzgP5391z3Yspcw2S7Z6RSmlyNRXpHZg=="
+      ]
+    },
+    "93006": {
+      "id": "93006",
+      "name": "Bagnolet",
+      "alternate": "",
+      "center": [
+        2.42267,
+        48.86903
+      ],
+      "difference": 0.01579,
+      "contours": [
+        "LUA9KmgInwi2AdITxjCkWZ56kYeYpXaubMFz6Dr+"
+      ]
+    },
+    "93045": {
+      "id": "93045",
+      "name": "Les Lilas",
+      "alternate": "",
+      "center": [
+        2.4199,
+        48.88133
+      ],
+      "difference": 0.00819,
+      "contours": [
+        "2LWOtVbiP/4nszGtLm9kZJMxpgG5J7tJp3HReMua"
+      ]
+    },
+    "93048": {
+      "id": "93048",
+      "name": "Montreuil",
+      "alternate": "",
+      "center": [
+        2.44865,
+        48.86344
+      ],
+      "difference": 0.01448,
+      "contours": [
+        "BdIBrx+jHI8hhTOAMHA6V0xBWFR2Sooruy3PQ9Zp72T8bP5995PCk8SnmK1/uXjGTLpJyDfHNdQ="
+      ]
+    },
+    "93051": {
+      "id": "93051",
+      "name": "Noisy-le-Grand",
+      "alternate": "",
+      "center": [
+        2.56449,
+        48.83627
+      ],
+      "difference": 0.03386,
+      "contours": [
+        "ASY5G5MaoxOjCasG4Xfej+Oh85v+7fH57PLP6azTqMawsKqokZ2PkWVvW3RIa0NjS1w9QytLHjEMNg=="
+      ]
+    },
+    "93055": {
+      "id": "93055",
+      "name": "Pantin",
+      "alternate": "",
+      "center": [
+        2.40927,
+        48.89855
+      ],
+      "difference": 0.02401,
+      "contours": [
+        "26LC3qr4jv6H03XZUtBBkCR7WTJ/SY4ybBd7AZUUoC2dQ45XvXXLnA=="
+      ]
+    },
+    "93063": {
+      "id": "93063",
+      "name": "Romainville",
+      "alternate": "",
+      "center": [
+        2.43809,
+        48.88462
+      ],
+      "difference": 0.01023,
+      "contours": [
+        "zbu9yq3ufP5o33LGWbZFvT2rQZUlkDJ2MV8kRjI0ORiPAX4yn0iiXoeCmJK4cduFz6E="
+      ]
+    },
+    "93064": {
+      "id": "93064",
+      "name": "Rosny-sous-Bois",
+      "alternate": "",
+      "center": [
+        2.48573,
+        48.8749
+      ],
+      "difference": 0.01509,
+      "contours": [
+        "AV0gEj0XRAGpI6Y2u1zNZuBk6VP+XemJzonPs8XbsvSZ/pXzYO1n12O8ULEruSB/"
+      ]
+    },
+    "93066": {
+      "id": "93066",
+      "name": "Saint-Denis",
+      "alternate": "",
+      "center": [
+        2.36012,
+        48.9366
+      ],
+      "difference": 0.03393,
+      "contours": [
+        "jrWFroKxf/1g/l3dWN1V0UDORb81skiNQW9GaT1mQ11SYV1ZZzNiMWQedgGWCJEyfzaNX5VdmmilZalrxVfKW6t3ppiblJWjm6s="
+      ]
+    },
+    "93070": {
+      "id": "93070",
+      "name": "Saint-Ouen-sur-Seine",
+      "alternate": "",
+      "center": [
+        2.33349,
+        48.90964
+      ],
+      "difference": 0.00947,
+      "contours": [
+        "KfIwyQFqYjyBDa8xoF7Oat5m5oj2if7o"
+      ]
+    },
+    "93078": {
+      "id": "93078",
+      "name": "Villepinte",
+      "alternate": "",
+      "center": [
+        2.53638,
+        48.95959
+      ],
+      "difference": 0.02539,
+      "contours": [
+        "ASgQGSwSaBOCTZw+pUS9L9dN74Lnl+uq/sP1xv3k0+3Jwb2vta+jnJOYep16l2KdU4Q="
+      ]
+    },
+    "94002": {
+      "id": "94002",
+      "name": "Alfortville",
+      "alternate": "",
+      "center": [
+        2.42139,
+        48.79612
+      ],
+      "difference": 0.03969,
+      "contours": [
+        "ZPeCtIWgfIRUUkw0Ug5OAWkDhC2zzaPXnP4="
+      ]
+    },
+    "94016": {
+      "id": "94016",
+      "name": "Cachan",
+      "alternate": "",
+      "center": [
+        2.33203,
+        48.79157
+      ],
+      "difference": 0.00568,
+      "contours": [
+        "PQFgGcU45TPuZOiNz9+59JXeY95N/kH6R8URsA=="
+      ]
+    },
+    "94018": {
+      "id": "94018",
+      "name": "Charenton-le-Pont",
+      "alternate": "",
+      "center": [
+        2.40665,
+        48.82255
+      ],
+      "difference": 0.01448,
+      "contours": [
+        "/M3b1qTQL4sBXCVEZymjXv5w"
+      ]
+    },
+    "94033": {
+      "id": "94033",
+      "name": "Fontenay-sous-Bois",
+      "alternate": "",
+      "center": [
+        2.47394,
+        48.85119
+      ],
+      "difference": 0.01189,
+      "contours": [
+        "AXkJaClYYlJfOG40ojimLtMz1j3rNOZC71j+WPFe6m3edd+LxpuuuZ69j7Z+ynm7aMRi0VbAOLIFpwWZNaUrlS2F"
+      ]
+    },
+    "94037": {
+      "id": "94037",
+      "name": "Gentilly",
+      "alternate": "",
+      "center": [
+        2.34411,
+        48.81325
+      ],
+      "difference": 0.01887,
+      "contours": [
+        "AWYbOYtKqkXbIv5I6XDLiZXdf8x8ol6PanpOaTB3"
+      ]
+    },
+    "94041": {
+      "id": "94041",
+      "name": "Ivry-sur-Seine",
+      "alternate": "",
+      "center": [
+        2.38763,
+        48.81227
+      ],
+      "difference": 0.00883,
+      "contours": [
+        "+V3+b/eh3aThvsTEqOmY7n3kd8RU3EG2J8YBigyFAV9cM48RrTA="
+      ]
+    },
+    "94046": {
+      "id": "94046",
+      "name": "Maisons-Alfort",
+      "alternate": "",
+      "center": [
+        2.43809,
+        48.80618
+      ],
+      "difference": 0.0106,
+      "contours": [
+        "2DT+UtxlzF6eh4TBb8t75Fr4MFsBDBYHWA1wB7oP"
+      ]
+    },
+    "94052": {
+      "id": "94052",
+      "name": "Nogent-sur-Marne",
+      "alternate": "",
+      "center": [
+        2.48171,
+        48.83667
+      ],
+      "difference": 0.01594,
+      "contours": [
+        "FWcgUjtEQltePHZGj0C2EdAB5of+yI7AVso13SbQCf4B7Qm7Jp0phw=="
+      ]
+    },
+    "94068": {
+      "id": "94068",
+      "name": "Saint-Maur-des-Fossés",
+      "alternate": "",
+      "center": [
+        2.49441,
+        48.79883
+      ],
+      "difference": 0.01767,
+      "contours": [
+        "AUYRNxc+JjM2H08tl0DaRvBU+Wb+me7IyeBo4ErVOcowuR9j"
+      ]
+    },
+    "94076": {
+      "id": "94076",
+      "name": "Villejuif",
+      "alternate": "",
+      "center": [
+        2.35968,
+        48.79238
+      ],
+      "difference": 0.00744,
+      "contours": [
+        "yDG2QLhl3bqz3rvtp/in63P+Yf1U6jfgOMknwy+gJJcoeyJaODpcMnYjcxOmAQ=="
+      ]
+    },
+    "94079": {
+      "id": "94079",
+      "name": "Villiers-sur-Marne",
+      "alternate": "",
+      "center": [
+        2.54509,
+        48.82622
+      ],
+      "difference": 0.00968,
+      "contours": [
+        "DnYrdD1JNEBFKE01bUV+O5taxnbKivSe/qry0OrEwaiuuLXJpc6GwnHBO9cftQa0C58BlQ=="
+      ]
+    },
+    "94080": {
+      "id": "94080",
+      "name": "Vincennes",
+      "alternate": "",
+      "center": [
+        2.43761,
+        48.84749
+      ],
+      "difference": 0.01271,
+      "contours": [
+        "vpa1jZCLfpd5vTu2P5ABhwRpRnBIWWhcbEL0aPF+/pO+gw=="
+      ]
+    },
+    "94081": {
+      "id": "94081",
+      "name": "Vitry-sur-Seine",
+      "alternate": "",
+      "center": [
+        2.39447,
+        48.78821
+      ],
+      "difference": 0.0132,
+      "contours": [
+        "GB8sETswVx1cNnE9fTqTHasYpwS8AcQh7lX3c/SIyOKd6o/eRvI66hj+CfIIwBe4Ea0xkRRQEjQgKA=="
+      ]
+    },
+    "95018": {
+      "id": "95018",
+      "name": "Argenteuil",
+      "alternate": "",
+      "center": [
+        2.24029,
+        48.95148
+      ],
+      "difference": 0.02542,
+      "contours": [
+        "y0PZTdxW81X+ebuPUOBH1UHaNsIVtAmoB2YBYzgfTilSNF0whD2GRatK"
+      ]
+    },
+    "95127": {
+      "id": "95127",
+      "name": "Cergy",
+      "alternate": "",
+      "center": [
+        2.05114,
+        49.03999
+      ],
+      "difference": 0.0268,
+      "contours": [
+        "/bfvytXM09HFzKqwor2JqYyla41vh2R7VoItdRRhGFEBQh8vRThOLoI5gzChN7dD9Hrniu6R6ZvupP6n"
+      ]
+    },
+    "95500": {
+      "id": "95500",
+      "name": "Pontoise",
+      "alternate": "",
+      "center": [
+        2.09464,
+        49.05154
+      ],
+      "difference": 0.03339,
+      "contours": [
+        "xynWJd4tg4ph/mLqTudI3E/PRsdWszifIYUqgzZrMVxBVXINYgFyAogaljCSQKBCuTk="
+      ]
+    },
+    "97101": {
+      "id": "97101",
+      "name": "Les Abymes",
+      "alternate": "",
+      "center": [
+        -61.50167,
+        16.27276
+      ],
+      "difference": 0.02619,
+      "contours": [
+        "BaIKnwqBAk4LRhRRFUQJMhYvJRg4HkstVyxYM2g0ayiPMqQppTSqMLg2vjDSQ9RN6VnzUvxV/WPsZelr7I/ki8WhjrGGvG7CbchWyEfiOecr3DHEJ7E="
+      ]
+    },
+    "97113": {
+      "id": "97113",
+      "name": "Le Gosier",
+      "alternate": "",
+      "center": [
+        -61.46974,
+        16.22528
+      ],
+      "difference": 0.0294,
+      "contours": [
+        "rTfhYv6o06vKr8m3uL+qu5jIZ7Q1sjajLJkUogGWD5gSkwmTCowbhCppM2U6a0JpQ2NcXWNScFJ6SJxB"
+      ]
+    },
+    "97120": {
+      "id": "97120",
+      "name": "Pointe-à-Pitre",
+      "alternate": "",
+      "center": [
+        -61.53659,
+        16.23741
+      ],
+      "difference": 0.03527,
+      "contours": [
+        "Wexe2mzvhO+R/WH6",
+        "mCqzXqSfu6zJvr/YvsCtwJy2oZqXmZCEmYCPboZ5c2Z3VWdRZTg2CToB"
+      ]
+    },
+    "97125": {
+      "id": "97125",
+      "name": "Saint-François",
+      "alternate": "",
+      "center": [
+        -61.2811,
+        16.27297
+      ],
+      "difference": 0.04401,
+      "contours": [
+        "AXMcahhcJ18uUkJaQ1VWWlxCbk5uVXdVjoOdj8ul0qfXoeyo/rX9uuKugKNJtxu9D7UTqg=="
+      ]
+    },
+    "97127": {
+      "id": "97801",
+      "name": "Saint-Martin",
+      "alternate": "",
+      "center": [
+        -63.05633,
+        18.08163
+      ],
+      "difference": 0.07638,
+      "contours": [
+        "AaIJkxaSJZk0kTifVaZAqi+bHqcdrRev",
+        "sayjqJ+rjqB/oHipbqxrtVy5UrVSsFixW59VpVGhXppZmGaMYH5vcnNohGqNYY5Qm1ahVKJIsUe5Sr5avGC0YrhotXC9f8WFu5TAm8abyay2qA==",
+        "/FDnVehO8Uj8Rg=="
+      ]
+    },
+    "97209": {
+      "id": "97209",
+      "name": "Fort-de-France",
+      "alternate": "",
+      "center": [
+        -61.06887,
+        14.64046
+      ],
+      "difference": 0.05276,
+      "contours": [
+        "PRtSAWABbwpxEF4iaDheS2dLjGSWdJR8oX+jhrKEw5LGqbziwPC466/9pv6n7pD0leSP6H7kUuhX02XBZaFai1ZxTXNJYkRiQkE5Kw=="
+      ]
+    },
+    "97213": {
+      "id": "97213",
+      "name": "Le Lamentin",
+      "alternate": "",
+      "center": [
+        -60.99171,
+        14.62788
+      ],
+      "difference": 0.04121,
+      "contours": [
+        "Y+Ve42PeYNdm2g==",
+        "IVE4TWU3aT94N3YafQiDCocBlxKXG6gywjvARMhK23HVeN2dv5y6oradp6WdvHzQdedu6Wz+adhZz13HTcpF0kDEX75sqlmqYZhIjTqdK6IsnCadK3I="
+      ]
+    },
+    "97229": {
+      "id": "97229",
+      "name": "Schœlcher",
+      "alternate": "",
+      "center": [
+        -61.10012,
+        14.64595
+      ],
+      "difference": 0.06184,
+      "contours": [
+        "fhR5GHkmhD+HZYxlkXibdp+TrKyr0pzmlv5wylO0W5ZtfWpwc01tR205YTJZGWADZgF7Cw=="
+      ]
+    },
+    "97231": {
+      "id": "97231",
+      "name": "Les Trois-Îlets",
+      "alternate": "",
+      "center": [
+        -61.03754,
+        14.52679
+      ],
+      "difference": 0.02442,
+      "contours": [
+        "5cjq3s/lzdjC273RpdGk2JjXk+B63XrYcdZwy2HIX9Q12iawCX4QewFfFmMfXjA5RjlKGlYnUCtSOmY4eyaAMndGakdvVXRdlV+UbqFspXSzY75zyHDTddVr3mjmW+5g33frd+uC/n710Q==",
+        "uUDFPcpDuko="
+      ]
+    },
+    "97302": {
+      "id": "97302",
+      "name": "Cayenne",
+      "alternate": "",
+      "center": [
+        -52.31564,
+        4.9314
+      ],
+      "difference": 0.07607,
+      "contours": [
+        "/fr++v78/f37/fj7+Pn7+g==",
+        "n+ef45/hnuGd4J/doNyh26Pcpdum26fbqdut2LHXste017TYttu53bvdvdy/3r7gv+HB47zmu+W66Lnpt+y067Lpsequ7K/ur/Cy86/0rvas96v4qvmp+qv8qvyo+6f6o/me7Zzsnuo="
+      ]
+    },
+    "97309": {
+      "id": "97309",
+      "name": "Remire-Montjoly",
+      "alternate": "",
+      "center": [
+        -52.28159,
+        4.88718
+      ],
+      "difference": 0.02324,
+      "contours": [
+        "ggG1NcI3xkK6QrRMtmDoie+i3sHI2crgveuq8H3ta/5R8D7KJL0isi6fJpAajxh7EHIaYjdSJzA7IFEwYxxkDm0R"
+      ]
+    },
+    "97411": {
+      "id": "97411",
+      "name": "Saint-Denis",
+      "alternate": "",
+      "center": [
+        55.44695,
+        -20.93295
+      ],
+      "difference": 0.01929,
+      "contours": [
+        "m/6N6HbTZdFWxTvGQpcpdyRaFEUOMRApLxJaBXgJigGrF8ka3xTlQvFc3XLQldOcy6LJx8/MvNe35w=="
+      ]
+    }
+  }
+}

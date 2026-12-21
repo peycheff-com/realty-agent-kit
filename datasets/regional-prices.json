@@ -1,0 +1,122 @@
+{
+  "attribution": [
+    "DGFiP DVF and Etalab, Licence Ouverte 2.0. Aggregates only. Excludes Bas-Rhin, Haut-Rhin, Moselle and Mayotte.",
+    "Contains HM Land Registry data © Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.",
+    "Agenzia delle Entrate, Osservatorio del Mercato Immobiliare via Comune di Milano. Derived midpoints of quotation intervals."
+  ],
+  "cohort_rule": "At least 30 sales with strictly less than half on any single day.",
+  "coverage": {
+    "FR": {
+      "annual_published_observations": 46192,
+      "apartment_rows": 752895,
+      "conflicting_codes": [
+        "44162",
+        "45284",
+        "62447",
+        "69096"
+      ],
+      "definition": "Single-row, single-lot apartment sales with built area and a positive consideration. Each sale contributes one price per square metre.",
+      "eligible": 90631,
+      "first_observation": "2025-01-01",
+      "geographies": 358,
+      "invalid_keys": 0,
+      "last_observation": "2026-06-30",
+      "missing_area": 2175278,
+      "missing_price": 66239,
+      "quarantined": 64,
+      "reconciled": 725,
+      "records": 5491055,
+      "transfers": 2003107,
+      "withheld_day_concentration": [
+        {
+          "code": "56078",
+          "observations": 68,
+          "peak": 62,
+          "period": "2025",
+          "segment": "flat"
+        },
+        {
+          "code": "63279",
+          "observations": 35,
+          "peak": 34,
+          "period": "2026-H1",
+          "segment": "flat"
+        }
+      ]
+    },
+    "GB": {
+      "additional_sales": 251785,
+      "annual_published_observations": 770319,
+      "conflicting_codes": [],
+      "definition": "Standard category A resales in England and Wales, by district and property type. Price is for the entire property.",
+      "eligible": 1222864,
+      "first_observation": "2025-01-01",
+      "geographies": 317,
+      "invalid_keys": 0,
+      "last_observation": "2026-10-30",
+      "missing_place": 0,
+      "missing_price": 0,
+      "new_builds": 77247,
+      "quarantined": 0,
+      "reconciled": 3637,
+      "records": 1537197,
+      "transfers": 1537197,
+      "withheld_day_concentration": []
+    },
+    "IT": {
+      "boundary_records": 43,
+      "definition": "Midpoint of OMI purchase interval for civil dwellings by zone and condition. Gross area. No sale count or median.",
+      "geographies": 42,
+      "matched": {
+        "excellent": 42,
+        "normal": 40
+      },
+      "reasons": {},
+      "reconciled": 82,
+      "records": 27284
+    }
+  },
+  "periods": "Annual base and first half comparisons. The more recent half is provisional. OMI uses the second half of the base year.",
+  "publication_minimum": 30,
+  "publications": [
+    "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+    "https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file",
+    "https://dati.comune.milano.it/dataset/ds1996-quotazioni-immobiliari-omi-compravendita-e-locazione-riepilogo",
+    "https://dati.comune.milano.it/dataset/ds3023-zone-e-perimetri-omi-2025-2"
+  ],
+  "rows": 4444,
+  "schema": 1,
+  "sha256": "fd8ff771e89216b14046c1aa010cede777741e3118af3bc1d5136a8c3a88d3ed",
+  "sources": {
+    "fr25.csv.gz": {
+      "bytes": 116267867,
+      "sha256": "85854e21f21151e94748e6bf11657f801951854179f381b7f6abfeb9d80040a9",
+      "url": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114721/full-2025.csv.gz"
+    },
+    "fr26.csv.gz": {
+      "bytes": 51711646,
+      "sha256": "18f4c6a2e7cfe333e3561a6415389099b20d274a7cce5522227f2c9ab8c8afd9",
+      "url": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114825/full-2026-s1.csv.gz"
+    },
+    "gb25.csv": {
+      "bytes": 174982097,
+      "sha256": "97cf4175e3d0ff45e7e989a10b57f97175e36e5f568fe85569b79dea10fabe5e",
+      "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2025.csv"
+    },
+    "gb26.csv": {
+      "bytes": 92646790,
+      "sha256": "3ae110e7e0bbec48770d4a745f704c2a5bc49df91f9ddfd6b5c29e87f96dfc10",
+      "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2026.csv"
+    },
+    "it.csv": {
+      "bytes": 3664073,
+      "sha256": "f8ea14d4ddbb9ab45ff1026da4fcf2fbeeda4d1b2630e6e587ba5a1c6494777f",
+      "url": "https://dati.comune.milano.it/dataset/1ad8ecfd-5d4a-487d-b2e3-7d45fe9e1274/resource/90df91fa-9bc9-4100-9192-cb3a2f46fd44/download/ds1996_quotazioni_omi_compravendita_e_locazione_riepilogo.csv"
+    },
+    "zones.csv": {
+      "bytes": 5690,
+      "sha256": "e6a32be6b8e0d4d8976d3aab0c8dfd495181eddc7477c9343357fb9df0e01bc7",
+      "url": "https://dati.comune.milano.it/dataset/02d8344e-9d79-4048-99bc-a5fbbd68e846/resource/11045f0a-37ba-42ef-8be7-674355b5155a/download/zone_omi_2025_2.csv"
+    }
+  }
+}

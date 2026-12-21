@@ -1,0 +1,558 @@
+{
+  "country": "IT",
+  "source": "https://dati.comune.milano.it/dataset/02d8344e-9d79-4048-99bc-a5fbbd68e846/resource/ad93f018-fa80-4b6f-844f-e07936db1b94/download/zone_omi_2025_2.geojson",
+  "source_sha256": "656a1e1112ac08345bfa4c166ad27654c2721f9ee4ab2764658b0f153841edc5",
+  "publication": "https://dati.comune.milano.it/dataset/ds3023-zone-e-perimetri-omi-2025-2",
+  "license": "https://dati.comune.milano.it/dataset/ds3023-zone-e-perimetri-omi-2025-2",
+  "attribution": "Comune di Milano. Zone e perimetri OMI 2025/2, CC BY. Projected and simplified.",
+  "method": "Simplified diagram in a square. North up. Not a parcel boundary.",
+  "districts": {
+    "B12": {
+      "id": "MI00003228",
+      "name": "Centro Storico / Duomo, Sanbabila, Montenapoleone, Missori, Cairoli",
+      "alternate": "",
+      "center": [
+        9.19227,
+        45.46585
+      ],
+      "difference": 0.02487,
+      "contours": [
+        "A1sQfyJ9KZhJsy/QPONH4UjtT+1P/l3vaPeRy6LKn8Kst8m22cLvofqB/GXyULMBaVxRPgtK"
+      ]
+    },
+    "B13": {
+      "id": "MI00003232",
+      "name": "Centro Storico / Università Statale, San Lorenzo",
+      "alternate": "",
+      "center": [
+        9.18818,
+        45.45922
+      ],
+      "difference": 0.03611,
+      "contours": [
+        "AYknpH68rKbAo/5O8EPVQ8lOzFW9Vph+jneChHpqb2tkXFxlNW8rdyd0"
+      ]
+    },
+    "B15": {
+      "id": "MI00003544",
+      "name": "Centro Storico / Brera",
+      "alternate": "",
+      "center": [
+        9.18501,
+        45.47034
+      ],
+      "difference": 0.04019,
+      "contours": [
+        "/lrDR41RZmBoZl9pW2NTa1hgRkcBhRGWDp8Vlx6hGqUVohanIKZCtk+4ZaVkm6aQvaw="
+      ]
+    },
+    "B16": {
+      "id": "MI00003545",
+      "name": "Centro Storico / Sant’Ambrogio, Cadorna, Via Dante",
+      "alternate": "",
+      "center": [
+        9.17994,
+        45.46349
+      ],
+      "difference": 0.02679,
+      "contours": [
+        "Abk981D7g96J45fXz8nbu+fM3Lr+lNdwy0yzT58djDF7KnkvShk8GjwSQhhHEToDGhkgHzcfMyk3LA=="
+      ]
+    },
+    "B17": {
+      "id": "MI00004767",
+      "name": "Parco Sempione, Arco Della Pace, Corso Magenta",
+      "alternate": "",
+      "center": [
+        9.17282,
+        45.47259
+      ],
+      "difference": 0.03151,
+      "contours": [
+        "P4NIei5ePzlTMFk1XjBZJ2wVeyDFEcwB0QrGN89xxnjAcZKdnKiPs523nb2D/oP5Oto8yjG2"
+      ]
+    },
+    "B18": {
+      "id": "MI00004768",
+      "name": "Turati, Moscova, Corso Venezia",
+      "alternate": "",
+      "center": [
+        9.19166,
+        45.47559
+      ],
+      "difference": 0.03951,
+      "contours": [
+        "CKACVwhQDiVzNnc9hT6HOJpElkz+i/qR9Y7gq9uq3a++2o6nY5xCoQa6CrEBpg=="
+      ]
+    },
+    "B19": {
+      "id": "MI00004769",
+      "name": "Venezia, Porta Vittoria, Porta Romana",
+      "alternate": "",
+      "center": [
+        9.20218,
+        45.46241
+      ],
+      "difference": 0.05683,
+      "contours": [
+        "RsGK/pD8uJ6uUq4OpAKeBaYIowyfCosfdkOBWXl6"
+      ]
+    },
+    "B20": {
+      "id": "MI00004770",
+      "name": "Porta Vigentina, Porta Romana",
+      "alternate": "",
+      "center": [
+        9.19048,
+        45.45389
+      ],
+      "difference": 0.03523,
+      "contours": [
+        "AZENkgyhTKhxtvOz+rD+n/ec86G0YpFJVWIITA=="
+      ]
+    },
+    "B21": {
+      "id": "MI00004771",
+      "name": "Porta Ticinese, Porta Genova, Via San Vittore",
+      "alternate": "",
+      "center": [
+        9.17238,
+        45.45869
+      ],
+      "difference": 0.03248,
+      "contours": [
+        "EVwVaSJsWZ2z9NL40v7s/O7t4enpn5lhk1qUTDMjNhEsASM5GlQ="
+      ]
+    },
+    "C12": {
+      "id": "MI00000307",
+      "name": "Pisani, Buenos Aires, Regina Giovanna",
+      "alternate": "",
+      "center": [
+        9.20186,
+        45.47975
+      ],
+      "difference": 0.04782,
+      "contours": [
+        "DzYGHw8BDBBHJkoiaTZfSFxBTkM+Rj9PNVAuXDJrQHRCaVFuWmRTcWqAdnl4dWFqdEdyPXw9lVSWYZ9ez4DzSPlO+f21/bC7Z5FqjV6FU4gReQhz"
+      ]
+    },
+    "C13": {
+      "id": "MI00003667",
+      "name": "City Life",
+      "alternate": "",
+      "center": [
+        9.15576,
+        45.47767
+      ],
+      "difference": 0.00977,
+      "contours": [
+        "/jXuNNkjZiM3HSwnIRwUGxIoBygB2+Pk+N4="
+      ]
+    },
+    "C14": {
+      "id": "MI00003668",
+      "name": "Porta Nuova",
+      "alternate": "",
+      "center": [
+        9.19256,
+        45.48425
+      ],
+      "difference": 0.03233,
+      "contours": [
+        "/tv31urYr7LPh8RxyWfwOOwXygGpP54mOTk9WBpaAYIQmA64QdVAs1OreMGLrnvBg8J+yM/+"
+      ]
+    },
+    "C15": {
+      "id": "MI00003669",
+      "name": "Stazione Centrale Viale Stelvio",
+      "alternate": "",
+      "center": [
+        9.19682,
+        45.49052
+      ],
+      "difference": 0.05984,
+      "contours": [
+        "AUQJUD9aPGdwdpqNrp+vqreo38X+mPeY133kadZhyHOrXKdQnFSFSoBbe1mBS0g6"
+      ]
+    },
+    "C16": {
+      "id": "MI00004772",
+      "name": "Cenisio, Farini, Sarpi",
+      "alternate": "",
+      "center": [
+        9.16919,
+        45.48862
+      ],
+      "difference": 0.02099,
+      "contours": [
+        "AXFGMkk8SDB0B4MXoyivOvxN8m3+ifyw8sj04rDvouWP+HbecuVNulK1L5Qzjy+DKH8fhQ=="
+      ]
+    },
+    "C17": {
+      "id": "MI00004773",
+      "name": "Sempione, Pagano, Washington",
+      "alternate": "",
+      "center": [
+        9.15474,
+        45.47284
+      ],
+      "difference": 0.03731,
+      "contours": [
+        "O2VFhE2KSJJOrW/+sNyj1aHNt4CpcLJbxFaYLZsqhhaGC30NZwFGJD9FRE09Uw==",
+        "ZmlrR5ZMlGw="
+      ]
+    },
+    "C18": {
+      "id": "MI00004774",
+      "name": "Solari, P.Ta Genova, Ascanio Sforza",
+      "alternate": "",
+      "center": [
+        9.16594,
+        45.45109
+      ],
+      "difference": 0.02053,
+      "contours": [
+        "AlAQR20cyXHXdcbdrtqp46TZVM9CwyKo"
+      ]
+    },
+    "C19": {
+      "id": "MI00004775",
+      "name": "Tabacchi, Sarfatti, Crema",
+      "alternate": "",
+      "center": [
+        9.19015,
+        45.44834
+      ],
+      "difference": 0.03891,
+      "contours": [
+        "AbIEqCWocIz+h/58yk/DWm1cT1ISTg=="
+      ]
+    },
+    "C20": {
+      "id": "MI00004776",
+      "name": "Libia, ,Xxii Marzo, Indipendenza",
+      "alternate": "",
+      "center": [
+        9.21087,
+        45.45823
+      ],
+      "difference": 0.03731,
+      "contours": [
+        "Qb5sWWcEvQa7ho3offhP0g=="
+      ]
+    },
+    "D10": {
+      "id": "MI00000317",
+      "name": "Parco Lambro, Feltre, Udine",
+      "alternate": "",
+      "center": [
+        9.25223,
+        45.49835
+      ],
+      "difference": 0.03574,
+      "contours": [
+        "Abcr5JfalcqlxKmin3qkWuBR227obvFq8mH8Yv5U3EnbN806zS7FLMUenR6KJg=="
+      ]
+    },
+    "D12": {
+      "id": "MI00000319",
+      "name": "Piola, Argonne, Corsica",
+      "alternate": "",
+      "center": [
+        9.22761,
+        45.47369
+      ],
+      "difference": 0.02809,
+      "contours": [
+        "MChQD3YOdwF3DYoHniKXJaNDo4eofaiIqYG2kMyYw5vNmqKmm8Sf4JT4dPZY/i/8"
+      ]
+    },
+    "D13": {
+      "id": "MI00000320",
+      "name": "Lambrate, Rubattino, Rombon",
+      "alternate": "",
+      "center": [
+        9.24989,
+        45.47991
+      ],
+      "difference": 0.02135,
+      "contours": [
+        "AS0UXRPKGMoauRrKHb8x10PgVORV3WTejc+qz9fE16Pjo+CD+4H+Rc5ExxtnJmYg"
+      ]
+    },
+    "D16": {
+      "id": "MI00000323",
+      "name": "Tito Livio, Tertulliano, Longanesi, Ortomercato",
+      "alternate": "",
+      "center": [
+        9.22427,
+        45.45168
+      ],
+      "difference": 0.02019,
+      "contours": [
+        "AbAMsVjvhNeJuc6+u7jStuKs9Yr+N/cd7RG4ELcWkxWJHoUZRBpHJT1KFJg="
+      ]
+    },
+    "D18": {
+      "id": "MI00000325",
+      "name": "Marocchetti, Vigentino, Chiesa Rossa",
+      "alternate": "",
+      "center": [
+        9.20354,
+        45.43133
+      ],
+      "difference": 0.07235,
+      "contours": [
+        "Ap0TchhSGFs8WnFkcFaWTYtQkWCrYMlRxi/pNupM+G/ybvtz/n7eY9iK44/qn+ei3pnantyXzoXDisib0Z7cr8WswLCun7KNqoehiaR/s4Czd6h3pGyJdZOQoZaLoIOqg7iAsXq2aKZjjVqOUJtSkkqHO4w2hyuZK7AytS/QGc4btxK0FK0GrQ=="
+      ]
+    },
+    "D20": {
+      "id": "MI00000327",
+      "name": "Ortles, Spadolini, Bazzi",
+      "alternate": "",
+      "center": [
+        9.19932,
+        45.44159
+      ],
+      "difference": 0.06273,
+      "contours": [
+        "PfZB4WfYmtSy58HhwfGr+5j7lO+A9ID+"
+      ]
+    },
+    "D21": {
+      "id": "MI00000328",
+      "name": "Barona, Famagosta, Faenza",
+      "alternate": "",
+      "center": [
+        9.14979,
+        45.43134
+      ],
+      "difference": 0.01739,
+      "contours": [
+        "AVAHXwNiHIEglzSrLNQ66E/gR9JV0FbZb81/6onmheGQ2pPinNyg87z13KbkruO35a7cpfRr/ijuK+wmwSCeClEgUiU="
+      ]
+    },
+    "D24": {
+      "id": "MI00000331",
+      "name": "Segesta, Aretusa, Vespri Siciliani",
+      "alternate": "",
+      "center": [
+        9.13818,
+        45.46232
+      ],
+      "difference": 0.03585,
+      "contours": [
+        "DxeRFacCpRewNbY1uWDw5rftkf6T6pnnjOeAzYbHe8ldflJJ"
+      ]
+    },
+    "D25": {
+      "id": "MI00000332",
+      "name": "Lorenteggio, Inganni, Bisceglie, San Carlo B.",
+      "alternate": "",
+      "center": [
+        9.1158,
+        45.45678
+      ],
+      "difference": 0.03621,
+      "contours": [
+        "D5orpDS4Q8VNxEm7VsRksHOugNqI2J3+69brwvDA5cDcq+Cm2Ke/a7Y/hxtVAUgNUyBNLWBObk1vYlBuUXw="
+      ]
+    },
+    "D28": {
+      "id": "MI00000335",
+      "name": "Ippodromo, Caprilli, Monte Stella",
+      "alternate": "",
+      "center": [
+        9.12636,
+        45.48346
+      ],
+      "difference": 0.02185,
+      "contours": [
+        "8qf6stPTXNEo0ybXFs4CNyBBR2BTVGFUak2YYpgxsijLOf54"
+      ]
+    },
+    "D31": {
+      "id": "MI00004778",
+      "name": "Bovisa, Bausan, Imbonati",
+      "alternate": "",
+      "center": [
+        9.16486,
+        45.50317
+      ],
+      "difference": 0.02128,
+      "contours": [
+        "AXAdfHK2iaGsurO1/rDYZEJFMUs="
+      ]
+    },
+    "D32": {
+      "id": "MI00004779",
+      "name": "Bovisasca, Affori, P. Rossi , Comasina",
+      "alternate": "",
+      "center": [
+        9.16639,
+        45.52067
+      ],
+      "difference": 0.02376,
+      "contours": [
+        "CIIQlRuaQtj3/uHlzY3TgeCC33bpc99d30DSPMwFuAG5CawJkAFsDG0TXhZYHlQ6TTxRUDtWO2E1YjJ7Q5E1lTSQI5EfhCZ+JHYTeRFuCW8="
+      ]
+    },
+    "D33": {
+      "id": "MI00004780",
+      "name": "Niguarda, Bignami, Parco Nord",
+      "alternate": "",
+      "center": [
+        9.19523,
+        45.52151
+      ],
+      "difference": 0.02291,
+      "contours": [
+        "uPN03VvhWttJ5j7cNt8t1B3QDtwBpAaiCJYXlxWKIYYVbhVNBkgDEQoMEA0SFyQVJh8sHjA4OzY7QktYXVBiUGJXeVJ1Q3xChFeWS5NAmj6cSrhEu1HhTeM9/kA="
+      ]
+    },
+    "D34": {
+      "id": "MI00004781",
+      "name": "Sarca, Bicocca",
+      "alternate": "",
+      "center": [
+        9.21368,
+        45.51806
+      ],
+      "difference": 0.07301,
+      "contours": [
+        "PdVJ2VLzV+9i/ZONwkWtR6oijiKTAQ=="
+      ]
+    },
+    "D35": {
+      "id": "MI00004782",
+      "name": "Monza, Crescenzago, Gorla, Quartiere Adriano",
+      "alternate": "",
+      "center": [
+        9.23434,
+        45.50982
+      ],
+      "difference": 0.02849,
+      "contours": [
+        "AYMVrEXKWOHHat9h/GT+SP1Q4VHcNtQ70zTTPMpCxDKrNZc/hTlqRVohNh8mNQ=="
+      ]
+    },
+    "D36": {
+      "id": "MI00004783",
+      "name": "Maggiolina, Parco Trotter, Leoncavallo",
+      "alternate": "",
+      "center": [
+        9.20334,
+        45.5004
+      ],
+      "difference": 0.02994,
+      "contours": [
+        "A1EdVgxDBiUPHC8sRSR/MphNqXXclf6+7cLtuOzDzMSy2LLjsdip2I7BmbGPqoK5aqZnnV6gS5hHpUiYKIwbjR6J"
+      ]
+    },
+    "D37": {
+      "id": "MI00011747",
+      "name": "Forlanini, Mecenate, Ponte Lambro",
+      "alternate": "",
+      "center": [
+        9.25354,
+        45.45645
+      ],
+      "difference": 0.03603,
+      "contours": [
+        "I6guqTi5SLdHs1O3X8tnu4C9kbSYupjOn86bzpjktv7B78WWvIy1c7lmzmHQU9xS2UyOTa1Mqz+tTNlM1i/XJdwl2wqoEacBZw5fFGcTUhxGHERJO1dDbD+TN6I="
+      ]
+    },
+    "D38": {
+      "id": "MI00011748",
+      "name": "Santa Giulia, Rogoredo",
+      "alternate": "",
+      "center": [
+        9.24792,
+        45.43451
+      ],
+      "difference": 0.02403,
+      "contours": [
+        "DSsRHg0MKQopAj8JVC5jHmMQZRV3DZIRmAeuAr0PvDLBM71c2H3zi5XXpe+N+nTuWv5d+TrDMoceeCp6HVIWVA=="
+      ]
+    },
+    "D39": {
+      "id": "MI00011750",
+      "name": "Cascina Merlata, Expo",
+      "alternate": "",
+      "center": [
+        9.10279,
+        45.51667
+      ],
+      "difference": 0.03466,
+      "contours": [
+        "y5HFgIpSdGRmN1Q6TjJYLUwcVRxYFGgaaARdCVsBRBo3GTUfPCM0NEtKPlREXTRpWued/qPxk+aQ1YfSicqTuay3s6m0lg=="
+      ]
+    },
+    "D40": {
+      "id": "MI00011751",
+      "name": "Musocco, Certosa",
+      "alternate": "",
+      "center": [
+        9.13493,
+        45.49986
+      ],
+      "difference": 0.03285,
+      "contours": [
+        "AT0VVRFeQW5Ff4qlsdX2lPia/oyyW2ZGIyoKLQ=="
+      ]
+    },
+    "E5": {
+      "id": "MI00004784",
+      "name": "Baggio, Q. Romano, Muggiano",
+      "alternate": "",
+      "center": [
+        9.07573,
+        45.46096
+      ],
+      "difference": 0.04013,
+      "contours": [
+        "Er0Wwz3JPeBT+Vr0Xv5j8m38ePuN54DUi8yEu4injq6arK6Z1orXfu127GbhZ9NO10XPN9ktfARlBGIcgDZ+RIhOeVaBdXt4bW9+kXCKZHQ8fy9zJngfaRl0Lp0qnDCt"
+      ]
+    },
+    "E6": {
+      "id": "MI00004785",
+      "name": "Gallaratese, Lampugnano, P. Trenno, Bonola",
+      "alternate": "",
+      "center": [
+        9.09347,
+        45.49404
+      ],
+      "difference": 0.04704,
+      "contours": [
+        "G1AoSilPKEQ+QENlX2d0YHk7gUGEOtNV2GP+ePJ88pPfic2SrX+rkbfFSJJFiUuHQ4pIkjGNNosljyKGHoYijxqMGIEhewplAUoLQg=="
+      ]
+    },
+    "E7": {
+      "id": "MI00004786",
+      "name": "Missaglia, Gratosoglio",
+      "alternate": "",
+      "center": [
+        9.16969,
+        45.41089
+      ],
+      "difference": 0.02643,
+      "contours": [
+        "KOMg1zGuJIBDgXkChA2CHYYehheLIKAenCuvM6pj2Wfmqtus3La/uMDFpryc+4b7h+Rz7Gj+X/5n61jeKucu8SD2GfI="
+      ]
+    },
+    "E8": {
+      "id": "MI00004787",
+      "name": "Quarto Oggiaro, Sacco",
+      "alternate": "",
+      "center": [
+        9.13223,
+        45.51445
+      ],
+      "difference": 0.03897,
+      "contours": [
+        "AUIzaTl4JHwemHa5w8z+pdpt0WjLTbxLvlWlWaRRmVKWRJ44gEN4M3pDX0ReVD1NQWEjUw46DkQ="
+      ]
+    }
+  }
+}
