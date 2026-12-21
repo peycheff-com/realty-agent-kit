@@ -18,6 +18,16 @@ export const AUTOPILOT_DOC_TEMPLATES = Object.freeze({
     body: "Hello, I am verifying this listing for a buyer. Could you confirm current availability, net built area excluding common parts, and any buyer-side agency commission or extra closing charges?",
     greeting: "Hello, I am a digital assistant for Peycheff Realty. Could you confirm current availability, net floor area excluding common parts, and any buyer-side commission?",
   },
+  principal_backchannel_clearing: {
+    subject: "Double opt-in clearing proposal: deed-anchored residential match",
+    body: "Both sides have independently opted in for a confidential back-channel introduction anchored to the official deed benchmark. No private ceiling or reserve has been disclosed. Reply to confirm next steps and document verification.",
+    greeting: "Hello, this is Ari, digital principal assistant at Peycheff Realty. Both sides have completed double opt-in for a deed-anchored residential match. May I share the clearing summary and verification checklist?",
+  },
+  principal_supply_vetting: {
+    subject: "Supply verification & 30s cadastre walkthrough request",
+    body: "Hello, this is Ari at Peycheff Realty. We have pre-read the listing X-Ray, portal duplicate spread, and local deed benchmark. Could you confirm availability, net area, registry status, and complete the 30-second cadastre verification link?",
+    greeting: "Hello, this is Ari, digital principal assistant at Peycheff Realty calling about your residential listing. I have already reviewed the X-Ray and deed benchmark and have three brief verification questions.",
+  },
 });
 
 const COOLDOWN_MS = 24 * 60 * 60 * 1000;

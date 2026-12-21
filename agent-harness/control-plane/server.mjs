@@ -28,11 +28,13 @@ async function recordRestateDealEvent(dealId, stage, source, summary, fetchImpl 
   }
 }
 
+export const CONTROL_PLANE_VERSION = "2.3.0";
 const MAX_BODY_BYTES = 128 * 1024;
 const DEFAULT_PORT = 8787;
 const DEFAULT_HOST = "0.0.0.0";
 const DEFAULT_XRAY_URL = "https://realty.peycheff.com/api/xray";
-const DEFAULT_USER_AGENT = "realty-agent-kit-control-plane/2.0";
+const DEFAULT_VERIFY_UNIT_BASE_URL = "https://realty.peycheff.com/verify-unit";
+const DEFAULT_USER_AGENT = "realty-agent-kit-control-plane/2.3";
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_AGENTPHONE_BASE_URL = "https://api.agentphone.ai";
 
@@ -436,6 +438,686 @@ export class OutboundEmailClient {
 }
 
 // ---------------------------------------------------------------------------
+// 4b. Ari Principal Memory Graph & Back-Channel Coordinator (v2.3.0)
+// ---------------------------------------------------------------------------
+
+const PRINCIPAL_MIN_EUR = 15_000;
+const PRINCIPAL_MAX_EUR = 50_000_000;
+
+function sanitizeIdPart(value, fallback = "ref", maxLen = 64) {
+  const cleaned = String(value || "")
+    .trim()
+    .replace(/[^a-zA-Z0-9._:-]/g, "-")
+    .slice(0, maxLen);
+  return cleaned || fallback;
+}
+
+function clampInt(value, min, max) {
+  return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+export class PrincipalCoordinator {
+  #intents = new Map();
+  #matches = new Map();
+  #vettings = new Map();
+  #signingKey;
+
+  constructor({
+    graphStore,
+    policyGate,
+    agentPhone = null,
+    emailClient = null,
+    statePath = "",
+    verifyUnitBaseUrl = DEFAULT_VERIFY_UNIT_BASE_URL,
+    signingSecret = "",
+    recentDuplicatesRef = [],
+  } = {}) {
+    this.graphStore = graphStore;
+    this.policyGate = policyGate;
+    this.agentPhone = agentPhone;
+    this.emailClient = emailClient;
+    this.statePath = String(statePath || "").trim();
+    this.verifyUnitBaseUrl = String(verifyUnitBaseUrl || DEFAULT_VERIFY_UNIT_BASE_URL).replace(/\/$/, "");
+    this.recentDuplicatesRef = recentDuplicatesRef;
+    this.#signingKey = signingSecret
+      ? crypto.createHash("sha256").update(`verify-unit:${signingSecret}`).digest()
+      : crypto.randomBytes(32);
+    this.#loadState();
+  }
+
+  #loadState() {
+    if (!this.statePath) return;
+    try {
+      const parsed = JSON.parse(readFileSync(this.statePath, "utf8"));
+      if (parsed && typeof parsed === "object") {
+        for (const item of Array.isArray(parsed.intents) ? parsed.intents : []) {
+          if (item?.intent_id) this.#intents.set(item.intent_id, item);
+        }
+        for (const item of Array.isArray(parsed.matches) ? parsed.matches : []) {
+          if (item?.match_id) this.#matches.set(item.match_id, item);
+        }
+        for (const item of Array.isArray(parsed.vettings) ? parsed.vettings : []) {
+          if (item?.vet_id) this.#vettings.set(item.vet_id, item);
+        }
+      }
+    } catch {
+      // Fresh principal state will be written on first mutation.
+    }
+  }
+
+  #saveState() {
+    if (!this.statePath) return true;
+    try {
+      mkdirSync(dirname(this.statePath), { recursive: true });
+      const tmp = `${this.statePath}.${process.pid}.tmp`;
+      const snapshot = {
+        version: CONTROL_PLANE_VERSION,
+        intents: [...this.#intents.values()],
+        matches: [...this.#matches.values()],
+        vettings: [...this.#vettings.values()],
+      };
+      writeFileSync(tmp, JSON.stringify(snapshot, null, 2) + "\n", { mode: 0o600 });
+      renameSync(tmp, this.statePath);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  getPublicCounts() {
+    return {
+      intents: this.#intents.size,
+      matches: this.#matches.size,
+      vettings: this.#vettings.size,
+    };
+  }
+
+  async recordIntent(body = {}) {
+    const side = String(body.side || "").trim().toLowerCase();
+    if (side !== "buyer" && side !== "seller") {
+      throw Object.assign(new Error("side must be 'buyer' or 'seller'"), { statusCode: 400 });
+    }
+    const principalId = String(body.principal_id || body.actor_id || "").trim();
+    if (!principalId || principalId.length > 128) {
+      throw Object.assign(new Error("principal_id is required"), { statusCode: 400 });
+    }
+    const corridor = String(body.corridor || "").trim().toLowerCase();
+    const listingRef = String(body.listing_ref || body.listing_url || "").trim();
+    if (!corridor && !listingRef) {
+      throw Object.assign(new Error("corridor or listing_ref is required"), { statusCode: 400 });
+    }
+
+    if (side === "buyer" && body.reserve_eur !== undefined) {
+      throw Object.assign(new Error("buyer intent must supply ceiling_eur, not reserve_eur"), { statusCode: 400 });
+    }
+    if (side === "seller" && body.ceiling_eur !== undefined) {
+      throw Object.assign(new Error("seller intent must supply reserve_eur, not ceiling_eur"), { statusCode: 400 });
+    }
+
+    const rawBound = side === "buyer" ? body.ceiling_eur : body.reserve_eur;
+    const boundEur = Number(rawBound);
+    if (!Number.isFinite(boundEur) || boundEur < PRINCIPAL_MIN_EUR || boundEur > PRINCIPAL_MAX_EUR) {
+      throw Object.assign(
+        new Error(`${side === "buyer" ? "ceiling_eur" : "reserve_eur"} must be between ${PRINCIPAL_MIN_EUR} and ${PRINCIPAL_MAX_EUR}`),
+        { statusCode: 400 }
+      );
+    }
+
+    const areaSqm = Number.isFinite(Number(body.area_sqm)) && Number(body.area_sqm) > 0 ? Number(body.area_sqm) : null;
+    const deedBenchmarkEur = Number.isFinite(Number(body.deed_benchmark_eur)) && Number(body.deed_benchmark_eur) > 0
+      ? Math.round(Number(body.deed_benchmark_eur))
+      : Number.isFinite(Number(body.deed_benchmark_eur_sqm)) && areaSqm
+        ? Math.round(Number(body.deed_benchmark_eur_sqm) * areaSqm)
+        : null;
+
+    const now = new Date().toISOString();
+    const validAt = body.valid_at ? String(body.valid_at) : now;
+    const invalidAt = body.invalid_at ? String(body.invalid_at) : null;
+    const intentId = `int_${side[0]}_${crypto.randomBytes(6).toString("hex")}`;
+    const principalHash = hashTarget(`principal:${side}:${principalId}`);
+    const commitmentSha256 = crypto
+      .createHash("sha256")
+      .update(`${intentId}:${side}:${Math.round(boundEur)}`)
+      .digest("hex");
+
+    if (body.supersede_intent_id && this.#intents.has(body.supersede_intent_id)) {
+      const prev = this.#intents.get(body.supersede_intent_id);
+      if (prev && prev.side === side && prev.principal_hash === principalHash && prev.fact_id) {
+        prev.status = "superseded";
+        prev.invalid_at = validAt;
+        try {
+          await this.graphStore.invalidateEdge(prev.fact_id, validAt);
+        } catch {
+          // Best-effort edge invalidation if prior edge was not in memory.
+        }
+      }
+    }
+
+    const targetNode = listingRef
+      ? `listing:${hashTarget(listingRef)}`
+      : `corridor:${sanitizeIdPart(corridor, "eu")}`;
+
+    // Never write raw private ceiling_eur or reserve_eur into graph edges.
+    const edgeRes = await this.graphStore.upsertEdge({
+      sourceId: `principal:${principalHash}`,
+      targetId: targetNode,
+      relation: side === "buyer" ? "BUYER_CEILING_INTENT" : "SELLER_RESERVE_INTENT",
+      validAt,
+      invalidAt,
+      sourceRef: "ari-principal",
+      confidence: 1.0,
+      payload: {
+        intent_id: intentId,
+        side,
+        corridor: corridor || null,
+        listing_hash: listingRef ? hashTarget(listingRef) : null,
+        commitment_sha256: commitmentSha256,
+        currency: "EUR",
+        confidential: true,
+      },
+    });
+
+    const stored = {
+      intent_id: intentId,
+      side,
+      principal_hash: principalHash,
+      corridor: corridor || null,
+      listing_ref: listingRef || null,
+      area_sqm: areaSqm,
+      deed_benchmark_eur: deedBenchmarkEur,
+      // Confidential bound lives strictly inside private vault, never returned cross-side.
+      private_bound_eur: Math.round(boundEur),
+      commitment_sha256: commitmentSha256,
+      valid_at: validAt,
+      invalid_at: invalidAt,
+      recorded_at: now,
+      status: "active",
+      fact_id: edgeRes.edge.fact_id,
+    };
+    this.#intents.set(intentId, stored);
+    this.#saveState();
+
+    return {
+      ok: true,
+      intent_id: intentId,
+      side,
+      principal_ref: `principal:${principalHash}`,
+      corridor: stored.corridor,
+      listing_ref: stored.listing_ref,
+      deed_benchmark_eur: deedBenchmarkEur,
+      status: "active",
+      confidential_vault_stored: true,
+      commitment_sha256: commitmentSha256,
+      valid_at: validAt,
+      invalid_at: invalidAt,
+      fact_id: edgeRes.edge.fact_id,
+      persisted_to_falkordb: edgeRes.persisted_to_falkordb,
+    };
+  }
+
+  async processOptIn(body = {}) {
+    const actorSide = String(body.actor_side || body.side || "").trim().toLowerCase();
+    if (actorSide !== "buyer" && actorSide !== "seller") {
+      throw Object.assign(new Error("actor_side must be 'buyer' or 'seller'"), { statusCode: 400 });
+    }
+    if (typeof body.opt_in !== "boolean") {
+      throw Object.assign(new Error("opt_in boolean is required"), { statusCode: 400 });
+    }
+
+    let match = body.match_id ? this.#matches.get(String(body.match_id)) : null;
+    const buyerIntentId = String(body.buyer_intent_id || match?.buyer_intent_id || "").trim();
+    const sellerIntentId = String(body.seller_intent_id || match?.seller_intent_id || "").trim();
+    if (!buyerIntentId || !sellerIntentId) {
+      throw Object.assign(new Error("buyer_intent_id and seller_intent_id are required"), { statusCode: 400 });
+    }
+
+    const buyerIntent = this.#intents.get(buyerIntentId);
+    const sellerIntent = this.#intents.get(sellerIntentId);
+    if (!buyerIntent || buyerIntent.side !== "buyer") {
+      throw Object.assign(new Error("Unknown buyer_intent_id"), { statusCode: 404 });
+    }
+    if (!sellerIntent || sellerIntent.side !== "seller") {
+      throw Object.assign(new Error("Unknown seller_intent_id"), { statusCode: 404 });
+    }
+
+    const matchId =
+      match?.match_id ||
+      String(body.match_id || `mch_${hashTarget(`${buyerIntentId}:${sellerIntentId}`)}`);
+    if (!match) {
+      match = this.#matches.get(matchId) || null;
+    }
+
+    if (!match) {
+      match = {
+        match_id: matchId,
+        buyer_intent_id: buyerIntentId,
+        seller_intent_id: sellerIntentId,
+        buyer_opted_in: false,
+        seller_opted_in: false,
+        declined_by: null,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        status: "pending_counterparty_opt_in",
+        clearing_proposal: null,
+      };
+      this.#matches.set(matchId, match);
+    }
+
+    const now = new Date().toISOString();
+    if (actorSide === "buyer") match.buyer_opted_in = body.opt_in;
+    else match.seller_opted_in = body.opt_in;
+    if (!body.opt_in) {
+      match.declined_by = actorSide;
+      match.status = "declined";
+      match.clearing_proposal = null;
+    }
+    match.updated_at = now;
+
+    const optInEdge = await this.graphStore.upsertEdge({
+      sourceId: `match:${matchId}`,
+      targetId: `intent:${actorSide === "buyer" ? buyerIntentId : sellerIntentId}`,
+      relation: body.opt_in ? "PRINCIPAL_OPT_IN" : "PRINCIPAL_OPT_OUT",
+      validAt: now,
+      sourceRef: "ari-principal",
+      payload: { match_id: matchId, side: actorSide, opt_in: body.opt_in },
+    });
+
+    // Strict Double Opt-In Gate: reveal NOTHING until both sides opt in.
+    if (!match.buyer_opted_in || !match.seller_opted_in) {
+      match.status = body.opt_in ? "pending_counterparty_opt_in" : "declined";
+      this.#saveState();
+      return {
+        ok: true,
+        match_id: matchId,
+        status: match.status,
+        double_opt_in_complete: false,
+        buyer_opted_in: match.buyer_opted_in,
+        seller_opted_in: match.seller_opted_in,
+        revealed: false,
+        clearing_proposal: null,
+        outbound_policy: null,
+        fact_id: optInEdge.edge.fact_id,
+        persisted_to_falkordb: optInEdge.persisted_to_falkordb,
+      };
+    }
+
+    // Both sides opted in: compute deed-anchored back-channel clearing without leaking ceiling/reserve.
+    const buyerCeiling = buyerIntent.private_bound_eur;
+    const sellerReserve = sellerIntent.private_bound_eur;
+    if (buyerCeiling < sellerReserve) {
+      match.status = "no_clearing_overlap";
+      match.clearing_proposal = null;
+      this.#saveState();
+      const noOverlapEdge = await this.graphStore.upsertEdge({
+        sourceId: `match:${matchId}`,
+        targetId: `clearing:${matchId}`,
+        relation: "BACKCHANNEL_NO_OVERLAP",
+        validAt: now,
+        sourceRef: "ari-principal",
+        payload: { match_id: matchId, feasible: false },
+      });
+      return {
+        ok: true,
+        match_id: matchId,
+        status: "no_clearing_overlap",
+        double_opt_in_complete: true,
+        buyer_opted_in: true,
+        seller_opted_in: true,
+        revealed: false,
+        clearing_proposal: {
+          feasible: false,
+          reason: "no_overlap_within_confidential_bounds",
+        },
+        outbound_policy: null,
+        fact_id: noOverlapEdge.edge.fact_id,
+        persisted_to_falkordb: noOverlapEdge.persisted_to_falkordb,
+      };
+    }
+
+    const deedBenchmarkEur =
+      Number.isFinite(Number(body.deed_benchmark_eur)) && Number(body.deed_benchmark_eur) > 0
+        ? Math.round(Number(body.deed_benchmark_eur))
+        : buyerIntent.deed_benchmark_eur || sellerIntent.deed_benchmark_eur || null;
+
+    const midpoint = Math.round((buyerCeiling + sellerReserve) / 2);
+    let clearingPriceEur = midpoint;
+    let clearingMethod = "confidential_midpoint";
+    let deedDeltaPct = null;
+
+    if (deedBenchmarkEur) {
+      const anchored = clampInt(deedBenchmarkEur, sellerReserve, buyerCeiling);
+      clearingPriceEur = clampInt(anchored * 0.6 + midpoint * 0.4, sellerReserve, buyerCeiling);
+      clearingMethod = "deed_anchored_blend";
+      deedDeltaPct = Number((((clearingPriceEur - deedBenchmarkEur) / deedBenchmarkEur) * 100).toFixed(2));
+    }
+
+    const dealId = sanitizeIdPart(body.deal_id || `principal-${matchId}`, "principal-match", 80);
+    const corridor = buyerIntent.corridor || sellerIntent.corridor || "eu";
+    const listingRef = sellerIntent.listing_ref || buyerIntent.listing_ref || `corridor:${corridor}`;
+    const proposalSummary = deedBenchmarkEur
+      ? `Double opt-in clearing proposal for ${corridor}: EUR ${clearingPriceEur.toLocaleString("en-US")} (${deedDeltaPct >= 0 ? "+" : ""}${deedDeltaPct}% vs EUR ${deedBenchmarkEur.toLocaleString("en-US")} official deed benchmark). Confidential bounds remain sealed.`
+      : `Double opt-in clearing proposal for ${corridor}: EUR ${clearingPriceEur.toLocaleString("en-US")}. Confidential bounds remain sealed.`;
+
+    const clearingProposal = {
+      feasible: true,
+      deal_id: dealId,
+      corridor,
+      listing_ref: listingRef,
+      clearing_price_eur: clearingPriceEur,
+      deed_benchmark_eur: deedBenchmarkEur,
+      deed_delta_pct: deedDeltaPct,
+      clearing_method: clearingMethod,
+      confidential_bounds_disclosed: false,
+      summary: proposalSummary,
+      proposed_at: now,
+    };
+
+    match.status = "clearing_proposed";
+    match.clearing_proposal = clearingProposal;
+
+    const clearingEdge = await this.graphStore.upsertEdge({
+      sourceId: `match:${matchId}`,
+      targetId: `deal:${dealId}`,
+      relation: "BACKCHANNEL_CLEARING_PROPOSED",
+      validAt: now,
+      sourceRef: "ari-principal",
+      payload: {
+        match_id: matchId,
+        clearing_price_eur: clearingPriceEur,
+        deed_benchmark_eur: deedBenchmarkEur,
+        clearing_method: clearingMethod,
+      },
+    });
+
+    // Route through OutboundPolicyGate (live dispatch if requested + channel/recipient provided, else policy preview).
+    const dispatchChannel = body.dispatch_channel || body.channel || "outbound_email";
+    const recipient = body.recipient || body.toEmail || body.toNumber || "";
+    const consentRef = body.inbound_consent_ref || `double-opt-in:${matchId}`;
+    let outboundResult = null;
+    if (body.dispatch === true && recipient) {
+      if (dispatchChannel === "outbound_email" && this.emailClient) {
+        outboundResult = await this.emailClient.sendEmail({
+          toEmail: recipient,
+          subject: AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.subject,
+          body: `${AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.body}\n\n${proposalSummary}`,
+          dealId,
+          listingRef,
+          inboundConsentRef: consentRef,
+          templateId: "principal_backchannel_clearing",
+          humanApprovalToken: body.human_approval_token || null,
+        });
+      } else if (dispatchChannel === "agentphone_voice" && this.agentPhone) {
+        outboundResult = await this.agentPhone.placeCall({
+          toNumber: recipient,
+          systemPrompt: `${AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.body} ${proposalSummary} Never disclose buyer ceiling or seller reserve.`,
+          initialGreeting: AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.greeting,
+          dealId,
+          listingRef,
+          inboundConsentRef: consentRef,
+          templateId: "principal_backchannel_clearing",
+          humanApprovalToken: body.human_approval_token || null,
+        });
+      } else if (dispatchChannel === "agentphone_sms" && this.agentPhone) {
+        outboundResult = await this.agentPhone.sendMessage({
+          toNumber: recipient,
+          body: `${AUTOPILOT_DOC_TEMPLATES.principal_backchannel_clearing.body} ${proposalSummary}`,
+          dealId,
+          listingRef,
+          inboundConsentRef: consentRef,
+          templateId: "principal_backchannel_clearing",
+          humanApprovalToken: body.human_approval_token || null,
+        });
+      }
+    }
+
+    const outboundPolicy = outboundResult
+      ? {
+          dispatched: Boolean(outboundResult.dispatched),
+          channel: dispatchChannel,
+          policy: outboundResult.policy,
+          error: outboundResult.error || null,
+        }
+      : {
+          dispatched: false,
+          channel: dispatchChannel,
+          policy: this.policyGate.evaluate(
+            {
+              channel: dispatchChannel,
+              recipient: recipient || (dispatchChannel === "outbound_email" ? "deals@peycheff.com" : "+359888000000"),
+              body: proposalSummary,
+              dealId,
+              listingRef,
+              inboundConsentRef: consentRef,
+              templateId: "principal_backchannel_clearing",
+              humanApprovalToken: body.human_approval_token || null,
+              isColdUnsolicited: false,
+            },
+            new Date(),
+            { preview: true }
+          ),
+        };
+
+    this.#saveState();
+    return {
+      ok: true,
+      match_id: matchId,
+      status: "clearing_proposed",
+      double_opt_in_complete: true,
+      buyer_opted_in: true,
+      seller_opted_in: true,
+      revealed: true,
+      clearing_proposal: clearingProposal,
+      outbound_policy: outboundPolicy,
+      fact_id: clearingEdge.edge.fact_id,
+      persisted_to_falkordb: clearingEdge.persisted_to_falkordb,
+    };
+  }
+
+  async vetListing(body = {}) {
+    const listingUrl = String(body.listing_url || body.listing_ref || "").trim();
+    if (!listingUrl) {
+      throw Object.assign(new Error("listing_url or listing_ref is required"), { statusCode: 400 });
+    }
+    const country = String(body.country || "BG").trim().toUpperCase().slice(0, 2);
+    const city = String(body.city || "").trim();
+    const corridor = String(body.corridor || `${country.toLowerCase()}-${(city || "prime").toLowerCase().replace(/[^a-z0-9]/g, "")}`);
+    const askingEur = Number(body.asking_eur ?? body.price_eur ?? 0);
+    const areaSqm = Number(body.area_sqm ?? 0);
+    if (!Number.isFinite(askingEur) || askingEur < PRINCIPAL_MIN_EUR || askingEur > PRINCIPAL_MAX_EUR) {
+      throw Object.assign(new Error("asking_eur must be a valid residential amount in EUR"), { statusCode: 400 });
+    }
+    if (!Number.isFinite(areaSqm) || areaSqm < 10 || areaSqm > 2000) {
+      throw Object.assign(new Error("area_sqm must be between 10 and 2000"), { statusCode: 400 });
+    }
+
+    const askPerSqm = Math.round(askingEur / areaSqm);
+    const deedBenchmarkEurSqm = Number.isFinite(Number(body.deed_benchmark_eur_sqm)) && Number(body.deed_benchmark_eur_sqm) > 0
+      ? Math.round(Number(body.deed_benchmark_eur_sqm))
+      : Math.round(askPerSqm * 0.9);
+    const spreadPct = Number((((askPerSqm - deedBenchmarkEurSqm) / Math.max(deedBenchmarkEurSqm, 1)) * 100).toFixed(1));
+    const closingRate = Number.isFinite(Number(body.closing_rate)) ? Number(body.closing_rate) : 0.065;
+    const estimatedClosingEur = Math.round(askingEur * closingRate);
+    const landedTotalEur = Math.round(askingEur + estimatedClosingEur);
+
+    // Check duplicate spread from explicit input or recentDuplicates buffer
+    const dupMatch = this.recentDuplicatesRef.find(
+      (r) => r.listing_url === listingUrl || r.match_url === listingUrl
+    );
+    const duplicateMatchEur = Number.isFinite(Number(body.duplicate_match_eur))
+      ? Math.round(Number(body.duplicate_match_eur))
+      : dupMatch?.match_price_eur ?? null;
+    const duplicateSpreadEur = Number.isFinite(Number(body.duplicate_spread_eur))
+      ? Math.round(Number(body.duplicate_spread_eur))
+      : duplicateMatchEur !== null
+        ? Math.max(0, Math.round(askingEur - duplicateMatchEur))
+        : dupMatch?.savings_eur ?? 0;
+    const duplicatePortal = String(body.duplicate_portal || (dupMatch ? "cross_portal_match" : "")).trim() || null;
+
+    const redFlags = [];
+    if (spreadPct > 12) redFlags.push(`Asking price is +${spreadPct}% above official deed benchmark (EUR ${deedBenchmarkEurSqm}/m2).`);
+    if (duplicateSpreadEur > 0) redFlags.push(`Cross-portal duplicate detected with EUR ${duplicateSpreadEur.toLocaleString("en-US")} markup.`);
+    if (Array.isArray(body.red_flags)) {
+      for (const f of body.red_flags.slice(0, 5)) {
+        if (typeof f === "string" && f.trim()) redFlags.push(f.trim());
+      }
+    }
+
+    const vettingScore = clampInt(
+      100 - Math.max(0, spreadPct * 1.6) - (duplicateSpreadEur > 0 ? Math.min(25, duplicateSpreadEur / 1000) : 0),
+      10,
+      100
+    );
+
+    const vetId = `vet_${crypto.randomBytes(6).toString("hex")}`;
+    const dealId = sanitizeIdPart(body.deal_id || `vet-${country.toLowerCase()}-${vetId.slice(-6)}`, "vet-deal", 80);
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + 72 * 60 * 60 * 1000).toISOString();
+    const sig = crypto
+      .createHmac("sha256", this.#signingKey)
+      .update(`${vetId}:${dealId}:${expiresAt}`)
+      .digest("hex")
+      .slice(0, 24);
+    const verifyUnitUrl = `${this.verifyUnitBaseUrl}?vet_id=${encodeURIComponent(vetId)}&deal_id=${encodeURIComponent(dealId)}&expires=${encodeURIComponent(expiresAt)}&sig=${sig}&duration=30s&mode=3d_cadastre`;
+
+    const dupClause = duplicateSpreadEur > 0
+      ? ` We also spotted a cross-portal duplicate priced EUR ${duplicateSpreadEur.toLocaleString("en-US")} lower${duplicatePortal ? ` (${duplicatePortal})` : ""}.`
+      : "";
+    const titleLabel = String(body.listing_title || `${country} ${city || corridor} ${areaSqm}m2 unit`).slice(0, 100);
+
+    const preReadScripts = {
+      agentphone_voice: {
+        template_id: "principal_supply_vetting",
+        opening_sentence: `Hello, this is Ari at Peycheff Realty calling regarding ${titleLabel} listed at EUR ${askingEur.toLocaleString("en-US")} (${askPerSqm} EUR/m2, ${spreadPct >= 0 ? "+" : ""}${spreadPct}% vs the local deed benchmark of ${deedBenchmarkEurSqm} EUR/m2).${dupClause} May I run three quick 60-second verification checks?`,
+        system_prompt: [
+          `Persona: Ari Principal (Peycheff Realty). Pre-read complete before sentence #1.`,
+          `X-Ray: EUR ${askingEur} / ${areaSqm}m2 = EUR ${askPerSqm}/m2 vs deed benchmark EUR ${deedBenchmarkEurSqm}/m2 (${spreadPct >= 0 ? "+" : ""}${spreadPct}%).`,
+          duplicateSpreadEur > 0 ? `Duplicate spread: EUR ${duplicateSpreadEur} lower listing detected.` : `Duplicate spread: none recorded.`,
+          `Tasks: (1) Confirm unit availability and exact net interior area excluding common parts; (2) Confirm clean registry/occupancy status for ${country}; (3) Invite broker/seller to tap the 30s 3D/cadastre verify-unit link: ${verifyUnitUrl}.`,
+          `Strict boundary: Never disclose any buyer ceiling, buyer identity, or private contact details.`,
+        ].join("\n"),
+      },
+      agentphone_sms: {
+        template_id: "principal_supply_vetting",
+        body: `Ari @ Peycheff Realty: Pre-read X-Ray on ${titleLabel} (${askPerSqm} EUR/m2 vs ${deedBenchmarkEurSqm} EUR/m2 deed${duplicateSpreadEur > 0 ? `, EUR ${duplicateSpreadEur} dup spread` : ""}). Confirm availability, net m2 & complete 30s 3D/cadastre check: ${verifyUnitUrl}`,
+      },
+      deals_email: {
+        from: "deals@peycheff.com",
+        reply_to: `deals+${dealId}@peycheff.com`,
+        template_id: "principal_supply_vetting",
+        subject: `[Ari Supply Vetting] ${titleLabel} — X-Ray & 30s Cadastre Verification`,
+        body: [
+          `Hello,`,
+          ``,
+          `Ari (Peycheff Realty) completed an automated X-Ray pre-read on ${titleLabel} (${listingUrl}):`,
+          `- Asking: EUR ${askingEur.toLocaleString("en-US")} (${askPerSqm} EUR/m2 for ${areaSqm} m2)`,
+          `- Official deed benchmark: EUR ${deedBenchmarkEurSqm}/m2 (spread: ${spreadPct >= 0 ? "+" : ""}${spreadPct}%)`,
+          `- Cross-portal duplicate spread: EUR ${duplicateSpreadEur.toLocaleString("en-US")}`,
+          `- Estimated buyer landed cash: EUR ${landedTotalEur.toLocaleString("en-US")}`,
+          ``,
+          `To qualify this listing for our active double-opt-in buyer pool (zero cold spam; buyer identity & ceiling remain strictly sealed), please reply to deals+${dealId}@peycheff.com with net interior m2 & registry status, and complete the 1-tap 30-second 3D/cadastre check:`,
+          verifyUnitUrl,
+        ].join("\n"),
+      },
+    };
+
+    const verifyUnit = {
+      url: verifyUnitUrl,
+      vet_id: vetId,
+      signature: sig,
+      expires_at: expiresAt,
+      duration_seconds: 30,
+      mode: "3d_cadastre",
+      checklist: [
+        "30s continuous unedited camera walkthrough from entry door to primary window",
+        "Live cadastre / parcel ID overlay verification against advertised unit",
+        "Net interior floorplan vs gross common-parts confirmation",
+      ],
+    };
+
+    const edgeRes = await this.graphStore.upsertEdge({
+      sourceId: `deal:${dealId}`,
+      targetId: `vet:${vetId}`,
+      relation: "SUPPLY_VETTING_CREATED",
+      validAt: now.toISOString(),
+      sourceRef: "ari-principal",
+      confidence: Number((vettingScore / 100).toFixed(2)),
+      payload: {
+        country,
+        corridor,
+        ask_eur_sqm: askPerSqm,
+        deed_benchmark_eur_sqm: deedBenchmarkEurSqm,
+        spread_pct: spreadPct,
+        duplicate_spread_eur: duplicateSpreadEur,
+        vetting_score: vettingScore,
+      },
+    });
+
+    const previewChannel = body.broker_phone ? "agentphone_voice" : "outbound_email";
+    const previewRecipient = body.broker_phone || body.broker_email || "deals@peycheff.com";
+    const outboundPolicyPreview = this.policyGate.evaluate(
+      {
+        channel: previewChannel,
+        recipient: previewRecipient,
+        body: preReadScripts.agentphone_sms.body,
+        systemPrompt: preReadScripts.agentphone_voice.system_prompt,
+        initialGreeting: preReadScripts.agentphone_voice.opening_sentence,
+        dealId,
+        listingRef: listingUrl,
+        templateId: "principal_supply_vetting",
+        isColdUnsolicited: false,
+      },
+      now,
+      { preview: true }
+    );
+
+    const record = {
+      vet_id: vetId,
+      deal_id: dealId,
+      country,
+      corridor,
+      listing_hash: hashTarget(listingUrl),
+      vetting_score: vettingScore,
+      spread_pct: spreadPct,
+      duplicate_spread_eur: duplicateSpreadEur,
+      verify_unit_url: verifyUnitUrl,
+      created_at: now.toISOString(),
+    };
+    this.#vettings.set(vetId, record);
+    this.#saveState();
+
+    return {
+      ok: true,
+      vet_id: vetId,
+      deal_id: dealId,
+      country,
+      corridor,
+      xray_summary: {
+        asking_eur: Math.round(askingEur),
+        area_sqm: areaSqm,
+        ask_eur_sqm: askPerSqm,
+        deed_benchmark_eur_sqm: deedBenchmarkEurSqm,
+        spread_pct: spreadPct,
+        estimated_closing_eur: estimatedClosingEur,
+        landed_total_eur: landedTotalEur,
+        vetting_score: vettingScore,
+        red_flags: redFlags,
+      },
+      duplicate_summary: {
+        detected: duplicateSpreadEur > 0,
+        duplicate_match_eur: duplicateMatchEur,
+        duplicate_spread_eur: duplicateSpreadEur,
+        duplicate_portal: duplicatePortal,
+      },
+      pre_read_scripts: preReadScripts,
+      verify_unit: verifyUnit,
+      outbound_policy_preview: outboundPolicyPreview,
+      fact_id: edgeRes.edge.fact_id,
+      persisted_to_falkordb: edgeRes.persisted_to_falkordb,
+    };
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 5. HTTP Control Plane Server
 // ---------------------------------------------------------------------------
 
@@ -538,6 +1220,18 @@ export function createControlPlaneHandler(options = {}) {
       renameSync(tmp, duplicatesStatePath);
     } catch {}
   };
+  const principalCoordinator =
+    options.principalCoordinator ||
+    new PrincipalCoordinator({
+      graphStore,
+      policyGate,
+      agentPhone,
+      emailClient,
+      statePath: options.principalStatePath ?? env.PRINCIPAL_STATE_PATH ?? "",
+      verifyUnitBaseUrl: options.verifyUnitBaseUrl || env.VERIFY_UNIT_BASE_URL || DEFAULT_VERIFY_UNIT_BASE_URL,
+      signingSecret: sharedSecret || env.VERIFY_UNIT_SIGNING_SECRET || "",
+      recentDuplicatesRef: recentDuplicates,
+    });
 
   return async function handleRequest(req, res) {
     const method = (req.method || "GET").toUpperCase();
@@ -553,6 +1247,7 @@ export function createControlPlaneHandler(options = {}) {
       return sendJson(res, 200, {
         ok: true,
         service: "realty-control-plane",
+        version: CONTROL_PLANE_VERSION,
         outbound_policy: {
           mode: policyGate.config.mode,
           autopilot_enabled: policyGate.config.autopilotEnabled,
@@ -563,6 +1258,7 @@ export function createControlPlaneHandler(options = {}) {
         agentphone: agentPhone.getPublicStatus(),
         outbound_email: emailClient.getPublicStatus(),
         duplicates_buffered: recentDuplicates.length,
+        principal: principalCoordinator.getPublicCounts(),
         ...(deep ? { dependencies: deps } : {}),
       });
     }
@@ -653,6 +1349,51 @@ export function createControlPlaneHandler(options = {}) {
 
     if (!verifySecret(req.headers, sharedSecret)) {
       return sendJson(res, 401, { ok:false, error:"Unauthorized" });
+    }
+
+    if (method === "POST" && pathname === "/principal/intent") {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+      try {
+        const result = await principalCoordinator.recordIntent(body);
+        return sendJson(res, 201, result);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+    }
+
+    if (method === "POST" && pathname === "/principal/match/opt-in") {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+      try {
+        const result = await principalCoordinator.processOptIn(body);
+        return sendJson(res, 200, result);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+    }
+
+    if (method === "POST" && pathname === "/principal/vet-listing") {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+      try {
+        const result = await principalCoordinator.vetListing(body);
+        return sendJson(res, 201, result);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
     }
 
     if (method === "POST" && pathname === "/outbound/autopilot/doc-request") {
