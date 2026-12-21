@@ -6,7 +6,7 @@ import {
 import { priceCardUrl } from './public-card.js';
 import {
   buttons, escapeHtml, formatStartHtml, formatXrayHtml, formatCompareHtml,
-  formatBriefHtml, formatPrincipalHtml, principalButtons, message,
+  formatBriefHtml, formatPrincipalHtml, principalButtons, formatAriAgentHtml, ariAgentButtons, message,
 } from './replies.js';
 export * from './intake.js';
 export * from './replies.js';
@@ -31,8 +31,8 @@ export async function callRealtyApi(path,{
 }={}) {
   const u = new URL(apiBase);
   if (!(u.origin === DEFAULT_API_BASE || (u.protocol === 'http:' && ['localhost','127.0.0.1'].includes(u.hostname))) ||
-      !['/a2a','/api/xray','/api/briefs','/api/principal/intake'].includes(path)) throw new Error('Unsupported Realty endpoint');
-  const res = await fetchImpl(u.origin+path,{ method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
+      !['/a2a','/api/xray','/api/briefs','/api/principal/intake','/api/ari/agent'].includes(path)) throw new Error('Unsupported Realty endpoint');
+  const res = await fetchImpl(u.origin+path,{ method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
     headers:{'User-Agent':userAgent,'Content-Type':'application/json',...(path === '/a2a' ? {'A2A-Version':'1.0'} : {})},
     body:JSON.stringify(body) });
   if (!res.ok) throw new Error('Realty request failed');
@@ -53,8 +53,47 @@ function buttonMatch(cq) {
     cq.message.reply_markup?.inline_keyboard?.some(row=>Array.isArray(row) && row.some(b=>b.callback_data === cq.data));
 }
 
+async function tgSessionToken(chatId) {
+  const bytes = new TextEncoder().encode(`tg-ari:${chatId}`);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  return `tg_${hex.slice(0, 24)}`;
+}
+
+async function runAriCallback(cq, opts) {
+  const m = /^ari:(negotiate|mortgage|watch):([a-z0-9-]{2,24})$/i.exec(cq.data || '');
+  if (!m) return null;
+  const [, action, corridorId] = m;
+  const lang = detectLang(cq.from, cq.message?.text || '');
+  const ru = lang === 'ru';
+  const prompts = {
+    negotiate: ru
+      ? `Подготовь план торга и письмо брокеру на местном языке для ${corridorId}`
+      : `Build a negotiation playbook and native-language broker draft for ${corridorId}`,
+    mortgage: ru
+      ? `Посчитай ипотеку с 25% взносом, стресс-тест +1.5% и чистую доходность для ${corridorId}`
+      : `Model a 25% down mortgage with +1.5% stress test and net yield for ${corridorId}`,
+    watch: ru
+      ? `Включи радар отслеживания снижения цен и дублей для ${corridorId}`
+      : `Activate proactive price-drop and duplicate watch for ${corridorId}`,
+  };
+  const sessionToken = await tgSessionToken(cq.from.id);
+  const res = await callRealtyApi('/api/ari/agent', {
+    ...opts,
+    body: { message: prompts[action], lang, sessionToken, context: { corridorId } },
+  });
+  return plan(
+    { method: 'answerCallbackQuery', payload: { callback_query_id: cq.id, text: ru ? 'Готово' : 'Done' } },
+    message(cq.from.id, formatAriAgentHtml(res, lang), ariAgentButtons(res, lang)),
+  );
+}
+
 async function invite(cq,opts) {
   if (!cq?.id || !own(cq.from,cq.message) || !buttonMatch(cq)) return silent();
+  if (typeof cq.data === 'string' && cq.data.startsWith('ari:')) {
+    const ariPlan = await runAriCallback(cq, opts);
+    if (ariPlan) return ariPlan;
+  }
   const body = parseMintBriefCallbackData(cq.data);
   const lang = detectLang(cq.from,cq.message.text);
   const ack = text=>({ method:'answerCallbackQuery',payload:{ callback_query_id:cq.id,text } });
@@ -94,6 +133,20 @@ export async function planUpdateActions(update,opts={}) {
   if (/^\/(?:help|start)(?:\s|$)/i.test(text)) return reply(formatStartHtml(lang));
   const media = extractMediaIntake(msg);
   if (media && opts.mediaIntakeHook) await opts.mediaIntakeHook(media);
+  if (media && opts.mediaPayload && (opts.mediaPayload.imageDataUrl || opts.mediaPayload.audioBase64)) {
+    const sessionToken = await tgSessionToken(id);
+    const res = await callRealtyApi('/api/ari/agent', {
+      ...opts,
+      body: {
+        message: text || (media.kind === 'photo' ? (ru ? 'Проверь фото квартиры на состояние и ремонт' : 'Inspect this home photo for condition and CapEx') : ''),
+        lang,
+        sessionToken,
+        ...(opts.mediaPayload.imageDataUrl ? { imageDataUrl: opts.mediaPayload.imageDataUrl } : {}),
+        ...(opts.mediaPayload.audioBase64 ? { audioBase64: opts.mediaPayload.audioBase64 } : {}),
+      },
+    });
+    return plan(message(id, formatAriAgentHtml(res, lang), ariAgentButtons(res, lang)));
+  }
   if (media && !text) return reply(ru ?
     'Для расчёта нужны город, цена и площадь. Можно прислать ссылку на объявление.' :
     'Send a public listing or type the place, price and area.');
@@ -140,6 +193,21 @@ export async function planUpdateActions(update,opts={}) {
     return plan(message(id,escapeHtml(summary),{inline_keyboard:[[{text:label,url}]]}));
   }
   if (Array.isArray(data?.corridors)) return reply(formatCompareHtml(data,lang));
+  if (data?.complete) return reply(formatXrayHtml(data,lang),data);
+  if (opts.useAriAgent !== false && text.length >= 6 && !/^\/(?:xray|compare)\b/i.test(text)) {
+    try {
+      const sessionToken = await tgSessionToken(id);
+      const ariRes = await callRealtyApi('/api/ari/agent', {
+        ...opts,
+        body: { message: text, lang, sessionToken },
+      });
+      if (ariRes?.ok) {
+        return plan(message(id, formatAriAgentHtml(ariRes, lang), ariAgentButtons(ariRes, lang)));
+      }
+    } catch {
+      // Fall through to deterministic reply if agent endpoint is unreachable
+    }
+  }
   return reply(formatXrayHtml(data,lang),data);
 }
 

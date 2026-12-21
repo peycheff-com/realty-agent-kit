@@ -115,3 +115,59 @@ export function formatBriefHtml(data,lang='en') {
     `<a href="${escapeHtml(b.buyerReceiptUrl)}">${lang === 'ru' ? 'Проверить ответ' : 'Check for a reply'}</a>`,
   ].join('\n');
 }
+
+export function formatAriAgentHtml(res, lang = 'en') {
+  const ru = lang === 'ru';
+  const lines = [];
+  if (res?.transcript) {
+    lines.push(`<i>${ru ? 'Голос:' : 'Voice:'} ${escapeHtml(String(res.transcript).slice(0, 180))}</i>`);
+  }
+  if (res?.answer) {
+    lines.push(escapeHtml(String(res.answer).slice(0, 900)));
+  }
+  const cards = Array.isArray(res?.cards) ? res.cards : [];
+  const neg = cards.find((c) => c.type === 'negotiation')?.playbook;
+  if (neg) {
+    lines.push(
+      `<b>${ru ? 'План торга' : 'Negotiation'}</b>: ${formatEur(neg.anchorOfferEur, lang)} / ${formatEur(neg.targetOfferEur, lang)} / ${formatEur(neg.walkAwayEur, lang)}`,
+    );
+    if (neg.nativeMessage) {
+      lines.push(`<code>${escapeHtml(String(neg.nativeMessage).slice(0, 420))}</code>`);
+    }
+  }
+  const mort = cards.find((c) => c.type === 'mortgage')?.model;
+  if (mort) {
+    lines.push(
+      `<b>${ru ? 'Ипотека и доходность' : 'Mortgage & Yield'}</b>: ${formatEur(mort.cashAtClosingEur, lang)}, ${formatEur(mort.monthlyPaymentEur, lang)}/${ru ? 'мес' : 'mo'} (+1.5%: ${formatEur(mort.stressMonthlyPaymentEur, lang)}), ${mort.netYieldPct}%`,
+    );
+  }
+  const vis = cards.find((c) => c.type === 'vision')?.audit;
+  if (vis) {
+    lines.push(`<b>${ru ? 'Аудит фото' : 'Photo Audit'}</b>: ${escapeHtml(String(vis.conditionTier || 'inferred'))}`);
+    if (vis.estimatedCapexNote) lines.push(escapeHtml(String(vis.estimatedCapexNote).slice(0, 220)));
+  }
+  const deal = cards.find((c) => c.type === 'deal_room');
+  if (deal?.threadUrl) {
+    lines.push(`<a href="${escapeHtml(deal.threadUrl)}">${ru ? 'Открыть приватную комнату сделки Ari' : 'Open Private Ari Deal Room'}</a>`);
+  }
+  return lines.length ? lines.join('\n\n') : formatStartHtml(lang);
+}
+
+export function ariAgentButtons(res, lang = 'en') {
+  const ru = lang === 'ru';
+  const rows = [];
+  const corridorId = String(res?.profile?.corridorId || 'pt-lisbon').replace(/[^a-z0-9-]/gi, '').slice(0, 24) || 'pt-lisbon';
+  const deal = Array.isArray(res?.cards) ? res.cards.find((c) => c.type === 'deal_room') : null;
+  if (deal?.threadUrl && /^https:\/\/realty\.peycheff\.com\/p\/[\w-]{8,64}$/.test(deal.threadUrl)) {
+    rows.push([{ text: ru ? 'Открыть комнату сделки (/p/)' : 'Open Deal Room (/p/)', url: deal.threadUrl }]);
+  }
+  rows.push([
+    { text: ru ? 'План торга' : 'Negotiate', callback_data: `ari:negotiate:${corridorId}` },
+    { text: ru ? 'Ипотека и доход' : 'Mortgage', callback_data: `ari:mortgage:${corridorId}` },
+  ]);
+  rows.push([
+    { text: ru ? 'Радар цен' : 'Watch drops', callback_data: `ari:watch:${corridorId}` },
+    { text: ru ? 'Открыть на Realty' : 'Open Realty', url: `${DEFAULT_API_BASE}/${lang}/` },
+  ]);
+  return { inline_keyboard: rows };
+}
