@@ -3,7 +3,8 @@ import { CAPS, CLASSIC, INFO, PROTOCOL, VERSION, object } from './remote.mjs';
 import { card, execute, tools, verify } from './tools.mjs';
 
 const versions = [PROTOCOL,...CLASSIC];
-const serverInfo = { name:'realty-agent-kit', title:'Peycheff Realty', version:'3.0.0',
+const { version } = JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+const serverInfo = { name:'realty-agent-kit', title:'Peycheff Realty', version,
   websiteUrl:'https://realty.peycheff.com/en/agents/' };
 const capabilities = { tools:{ listChanged:false }, resources:{ listChanged:false, subscribe:false } };
 const instructions = 'Data are scoped by source. Give the buyer the basis and missing facts. Recheck a changing listing before acting. Never share a receipt or contact a broker automatically.';

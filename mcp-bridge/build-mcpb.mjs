@@ -110,7 +110,7 @@ export function buildMcpbManifest() {
     manifest_version: "0.4",
     name: "realty-agent-kit",
     display_name: "Peycheff Realty",
-    version: "2.1.0",
+    version: JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "mcp-bridge/package.json"), "utf8")).version,
     description: "Compare apartment prices and costs in five Balkan markets, check EFEHR area data and keep broker replies private. Includes sixteen research packs.",
     author: {
       name: "Peycheff Realty",

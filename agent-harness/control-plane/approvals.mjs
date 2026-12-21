@@ -1,6 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, appendFileSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { dirname } from "node:path";
+import { OPT_OUT_RE } from "./opt-out.mjs";
+
+export { OPT_OUT_RE };
 
 export const AUTOPILOT_DOC_TEMPLATES = Object.freeze({
   doc_request_act16_cadastre: {
@@ -33,7 +36,6 @@ export const AUTOPILOT_DOC_TEMPLATES = Object.freeze({
 const COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const PHONE_RE = /^\+[1-9]\d{6,14}$/;
 const EMAIL_RE = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[^\s@<>]{2,24}$/;
-export const OPT_OUT_RE = /\b(?:stop|unsubscribe|do not call|do not contact|opt[\s-]?out|remove me)\b|(?:стоп|отпис)/i;
 
 export function loadOutboundPolicyConfig(env = process.env) {
   const rawCap = Number(env.OUTBOUND_MAX_DAILY_CAP ?? 10);
@@ -100,6 +102,7 @@ export class OutboundPolicyGate {
   #daily = new Map();
   #lastContacted = new Map();
   #optOut = new Set();
+  #stateUnreadable = false;
 
   constructor(config = loadOutboundPolicyConfig()) {
     const mode = config.mode === "autopilot" && config.autopilotEnabled ? "autopilot" : config.mode === "live" ? "live" : "dry_run";
@@ -129,13 +132,16 @@ export class OutboundPolicyGate {
           if (typeof h === "string" && h.length > 0) this.#optOut.add(h);
         }
       }
-    } catch {
-      // Fresh state file will be created on first persisted mutation.
+    } catch (error) {
+      // A missing file is a fresh start. A damaged one may hold opt-outs, so
+      // nothing is sent and nothing overwrites it until someone repairs it.
+      if (error?.code !== "ENOENT") this.#stateUnreadable = true;
     }
   }
 
   #savePersistentState() {
     if (!this.config.statePath) return true;
+    if (this.#stateUnreadable) return false;
     try {
       mkdirSync(dirname(this.config.statePath), { recursive: true });
       const tmp = `${this.config.statePath}.${process.pid}.tmp`;
@@ -159,9 +165,14 @@ export class OutboundPolicyGate {
   recordOptOut(recipient) {
     if (!recipient || typeof recipient !== "string") return null;
     const h = hashTarget(recipient.trim().toLowerCase());
-    this.#optOut.add(h);
-    this.#savePersistentState();
+    this.recordOptOutHash(h);
     return h;
+  }
+
+  /** Returns false when the opt-out holds in memory but could not be saved. */
+  recordOptOutHash(hash) {
+    this.#optOut.add(hash);
+    return this.#savePersistentState();
   }
 
   isOptedOut(recipient) {
@@ -200,6 +211,8 @@ export class OutboundPolicyGate {
       reason = recipientNorm ? "invalid_recipient" : "missing_recipient";
     } else if (this.#optOut.has(recipientHash)) {
       reason = "recipient_opted_out";
+    } else if (this.#stateUnreadable) {
+      reason = "state_unreadable";
     } else if (this.config.mode === "autopilot") {
       const ref = inboundConsentRef || listingRef;
       const lastTs = this.#lastContacted.get(recipientHash);

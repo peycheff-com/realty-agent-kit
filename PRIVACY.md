@@ -1,12 +1,16 @@
 # Peycheff Realty data use
 
-The [website](https://realty.peycheff.com/en/) and the plugin's [four MCP tools](https://realty.peycheff.com/mcp/server-card) use the same public service. Ivan Peycheff operates it. To reach the operator, use the contact options on [peycheff.com](https://peycheff.com/). Leave addresses, financial records and private links out of public issues.
+The [website](https://realty.peycheff.com/en/) and the plugin's [MCP tools](https://realty.peycheff.com/mcp/server-card) use the same public service. Ivan Peycheff operates it. To reach the operator, use the contact options on [peycheff.com](https://peycheff.com/). Leave addresses, financial records and private links out of public issues.
 
 ## Price questions
 
 A connected assistant sends the arguments of the tool it calls. Its own chat storage and sharing rules apply. Send just the market, floor area, price and other public facts required for the comparison. The service processes a budget supplied for ranking or an offer limit. A comparison alone creates no invitation. The assistant does not get access to your browser's shortlist.
 
 A link check can fetch a public listing. An apartment search can fetch a results page. The publisher sees the service request. The service records completed, supported listing observations in Cloudflare D1 in the EU to look for comparable offers across portals. Each record contains hashes, market, site domain, measurements, asking price, title stage, counts and times. The observation expires 168 hours after its last match. A match does not establish that two homes are identical.
+
+## Private requests and questions
+
+The server has nine tools. Besides price checks and broker invitations, `submit_principal_brief` stores a private buyer or seller request for 30 days, and `ask_ari_europe` and `ask_ari_autonomous` answer a question in words. Leave names, contact details and addresses out of a question.
 
 ## Private replies
 

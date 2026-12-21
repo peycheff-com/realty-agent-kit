@@ -19,9 +19,11 @@ Protocol: MCP `2025-03-26` (JSON-RPC 2.0 over HTTP POST, supports `application/j
 }
 ```
 
+The remote server has nine tools: `xray_balkan_listing`, `compare_balkan_corridors`, `get_notary_benchmarks`, `create_broker_verification_brief`, `submit_principal_brief`, `get_building_ledger`, `get_action_replay`, `ask_ari_europe` and `ask_ari_autonomous`. `submit_principal_brief` needs `role` (`buyer` or `seller`), `corridorId` and `areaSqm`, with `ceilingEur` for a buyer or `reserveEur` for a seller.
+
 ### Stdio MCP Bridge (Cloudflare Code Mode + SEP-1865 MCP Apps + Local Country Packs)
-Package: `@peycheff/realty-mcp`
-Command: `node mcp-bridge/bin/realty-mcp.mjs` (or `npx -y @peycheff/realty-mcp`)
+Package name: `@peycheff/realty-mcp`. It is not published to npm.
+Command, from a clone of this repository: `node mcp-bridge/bin/realty-mcp.mjs`
 
 The stdio bridge implements Cloudflare Code Mode: instead of exposing dozens of per-country tools, it exposes **8 compact tools**:
 1. `search_realty_capabilities` — Discover supported countries (16 packs + live upstream), portals (35+), closing cost rules, legal red flags, and physical risk datasets.
@@ -47,10 +49,10 @@ The stdio bridge implements Cloudflare Code Mode: instead of exposing dozens of 
 - `POST https://realty.peycheff.com/api/xray` — Body: `{ url?, text?, corridorId?, askingEur?, areaSqm?, titleStage?, walkableOnly? }`
 - `GET https://realty.peycheff.com/api/benchmarks` — Official deed benchmark ranges, statutory taxes, and registry URLs.
 - `GET https://realty.peycheff.com/api/compare?budgetEur=180000&targetAreaSqm=65&walkableOnly=true` — Cross-border corridor purchasing power comparison.
-- `POST https://realty.peycheff.com/api/briefs` — Body: `{ corridorId, budgetEur, askingEur?, areaSqm?, url?, financingMode?, walkableOnly?, mandateAccepted? }`
-- `POST https://realty.peycheff.com/api/principal/intake` — Body: `{ side, summary?, corridorId?, countryCode?, areaSqm?, budgetEur?, askingEur?, lang? }`. Returns private `/p/<token>` receipt.
-- `GET https://realty.peycheff.com/api/building` — Public Building Ledger (deed references and verified demand count, zero PII).
-- `GET https://realty.peycheff.com/api/replay` — Zero-PII Negotiation Action Replay card.
+- `POST https://realty.peycheff.com/api/briefs` — Body: `{ corridorId, areaSqm, budgetEur?, askingEur?, url?, financingMode?, walkableOnly?, mandateAccepted?, inspectionRequested? }`. Give `budgetEur` or `askingEur`.
+- `POST https://realty.peycheff.com/api/principal/intake` — JSON body: `{ role, corridorId, areaSqm, ceilingEur?, reserveEur?, financingMode?, buildingSlug?, contactNote? }`. `role` is `buyer` (send `ceilingEur`) or `seller` (send `reserveEur`). `contactNote` is shown to the other side after both agree. Answers 201 with `intent.threadUrl`, the private pass link. A request with a cross-site `Origin` header is refused.
+- `GET https://realty.peycheff.com/api/building?corridorId=bg-sofia&building=<slug>` — Building ledger: the area price figure and a count of buyer requests.
+- `GET https://realty.peycheff.com/api/replay?corridorId=&areaSqm=&askingEur=` (or `?code=<card code>`) — Negotiation Action Replay card.
 
 ## 2. 3-Tier Truth Architecture
 

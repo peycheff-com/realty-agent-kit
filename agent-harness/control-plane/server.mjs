@@ -1446,6 +1446,9 @@ export function createControlPlaneHandler(options = {}) {
     const pathname = url.pathname;
 
     if (method === "GET" && pathname === "/healthz") {
+      if (!verifySecret(req.headers, sharedSecret)) {
+        return sendJson(res, 200, { ok: true, service: "realty-control-plane", version: CONTROL_PLANE_VERSION });
+      }
       const deep = url.searchParams.get("deep") === "1";
       const deps = {};
       if (deep) {
@@ -1480,6 +1483,9 @@ export function createControlPlaneHandler(options = {}) {
     }
 
     if (method === "GET" && pathname === "/duplicates/public") {
+      if (!verifySecret(req.headers, sharedSecret)) {
+        return sendJson(res, 401, { ok: false, error: "Unauthorized" });
+      }
       const limit = Math.max(1, Math.min(25, Number(url.searchParams.get("limit") || 10)));
       const items = recentDuplicates.slice(-limit).reverse().map((r) => ({
         id: r.id,
@@ -1509,6 +1515,8 @@ export function createControlPlaneHandler(options = {}) {
     }
 
     if (method === "POST" && pathname === "/webhook/agentphone") {
+      const apSecret = env.AGENTPHONE_WEBHOOK_SECRET || "";
+      if (!apSecret) return sendJson(res, 503, { ok: false, error: "AgentPhone webhook is not configured" });
       const chunks = [];
       let total = 0;
       for await (const c of req) {
@@ -1517,14 +1525,11 @@ export function createControlPlaneHandler(options = {}) {
         chunks.push(c);
       }
       const rawBody = Buffer.concat(chunks).toString("utf8");
-      const apSecret = env.AGENTPHONE_WEBHOOK_SECRET || "";
-      if (apSecret) {
-        const ts = String(req.headers["x-webhook-timestamp"] || "");
-        const sig = String(req.headers["x-webhook-signature"] || "");
-        const expected = "sha256=" + crypto.createHmac("sha256", apSecret).update(`${ts}.${rawBody}`).digest("hex");
-        if (!sig || sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
-          return sendJson(res, 401, { ok: false, error: "Invalid AgentPhone webhook signature" });
-        }
+      const ts = String(req.headers["x-webhook-timestamp"] || "");
+      const sig = String(req.headers["x-webhook-signature"] || "");
+      const expected = "sha256=" + crypto.createHmac("sha256", apSecret).update(`${ts}.${rawBody}`).digest("hex");
+      if (!sig || sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
+        return sendJson(res, 401, { ok: false, error: "Invalid AgentPhone webhook signature" });
       }
       let payload = {};
       try { payload = JSON.parse(rawBody || "{}"); } catch {}
@@ -1897,11 +1902,18 @@ export function createControlPlaneHandler(options = {}) {
 
       if (pathname === "/webhook/deal-inbox") {
         const dealId = String(payload.brief_slug || payload.route_key || "inbox-deal").replace(/[^a-zA-Z0-9_-]/g, "-");
-        const textSample = String(payload.subject || "") + " " + String(payload.body_redacted || payload.text || "");
-        let optedOut = false;
-        if (OPT_OUT_RE.test(textSample) && payload.from_email) {
-          policyGate.recordOptOut(String(payload.from_email));
-          optedOut = true;
+        // The deal-inbox worker sends fingerprints of a sender who asked to stop, never the address.
+        const hashes = (Array.isArray(payload.opt_out_hashes) ? payload.opt_out_hashes : [])
+          .filter((hash) => /^[0-9a-f]{16}$/.test(String(hash)))
+          .slice(0, 4);
+        const textSample = String(payload.subject || payload.subject_redacted || "") + " " + String(payload.body_redacted || payload.text || "");
+        if (payload.from_email && OPT_OUT_RE.test(textSample)) {
+          hashes.push(hashTarget(String(payload.from_email).trim().toLowerCase()));
+        }
+        const saved = hashes.map((hash) => policyGate.recordOptOutHash(hash));
+        const optedOut = hashes.length > 0;
+        if (saved.includes(false)) {
+          return sendJson(res, 503, { ok: false, error: "Opt-out could not be saved" });
         }
         const edgeRes = await graphStore.upsertEdge({
           sourceId: `deal:${dealId}`,

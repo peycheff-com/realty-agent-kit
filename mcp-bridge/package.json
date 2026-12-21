@@ -1,6 +1,6 @@
 {
   "name": "@peycheff/realty-mcp",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Balkan apartment price checks, cost estimates, EFEHR area data and private broker invitations. Includes an MCP App and sixteen market research packs.",
   "type": "module",
   "license": "MIT",

@@ -5,9 +5,12 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY control-plane/server.mjs control-plane/approvals.mjs ./
+COPY control-plane/server.mjs control-plane/approvals.mjs control-plane/opt-out.mjs ./
 COPY radar/monid_radar.py ./radar/monid_radar.py
 COPY media/fframes_teardown.mjs ./media/fframes_teardown.mjs
+
+# Holds the opt-out list, the daily count and the cooldowns across restarts.
+RUN mkdir -p /app/state && chown node:node /app/state
 
 USER node
 EXPOSE 8787

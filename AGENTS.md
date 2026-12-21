@@ -7,7 +7,7 @@ Open-source global cross-border real estate intelligence, verification, and auto
 | Surface | Path / URL | Standard |
 |---|---|---|
 | Live MCP Server | `https://realty.peycheff.com/mcp` | MCP Streamable HTTP (`2025-03-26`) |
-| Local MCP Bridge (Code Mode + MCP Apps) | `node mcp-bridge/bin/realty-mcp.mjs` (`@peycheff/realty-mcp`) | MCP stdio + Cloudflare Code Mode (5 tools) + SEP-1865 `ui://realty/xray-card` |
+| Local MCP Bridge (Code Mode + MCP Apps) | `node mcp-bridge/bin/realty-mcp.mjs` (`@peycheff/realty-mcp`) | MCP stdio + Cloudflare Code Mode (8 tools) + SEP-1865 `ui://realty/xray-card` |
 | Official MCP Registry | `server.json` | `2025-12-11` server schema |
 | Docker MCP Registry | `server.yaml` | Docker MCP catalog |
 | Smithery | `smithery.yaml` | Smithery stdio config |

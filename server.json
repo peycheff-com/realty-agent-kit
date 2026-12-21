@@ -3,7 +3,7 @@
   "name": "com.peycheff.realty/balkan-realty",
   "title": "Peycheff Realty",
   "description": "Compare European and global apartment prices and taxes, inspect Building Ledgers, generate Negotiation Action Replays, and submit blind off-market Principal briefs to Ari.",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "websiteUrl": "https://realty.peycheff.com/en/agents/",
   "repository": {
     "url": "https://github.com/peycheff-com/realty-agent-kit",

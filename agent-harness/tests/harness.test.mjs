@@ -379,13 +379,13 @@ test("control-plane: DealStateMachine transitions, BiTemporalGraphStore time-tra
   assert.equal(graph.queryAsOf("2026-07-01T00:00:00Z", "deal:sofia-1").length, 0);
 
   const handler = createControlPlaneHandler({
-    env: { OUTBOUND_MODE: "dry_run", AGENTPHONE_API_KEY: "test-ap-fixture-hidden", AGENTPHONE_PHONE_NUMBER: "+12602022901" },
+    env: { OUTBOUND_MODE: "dry_run", AGENTPHONE_API_KEY: "test-ap-fixture-hidden", AGENTPHONE_PHONE_NUMBER: "+12602022901", WEBHOOK_SHARED_SECRET: "test-shared-fixture" },
     graphStore: graph,
   });
   const req = Readable.from([]);
   req.method = "GET";
   req.url = "/healthz?deep=1";
-  req.headers = {};
+  req.headers = { authorization: "Bearer test-shared-fixture" };
   let status = 0;
   let out = "";
   await handler(req, {

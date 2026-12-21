@@ -13,7 +13,7 @@
 - Negotiation Action Replay API: GET https://realty.peycheff.com/api/replay
 
 ## AAIF Discovery & Machine Interfaces
-- [Official MCP Registry Manifest](server.json): `io.github.peycheff-com/realty-agent-kit` (`@peycheff/realty-mcp`).
+- [Official MCP Registry Manifest](server.json): `com.peycheff.realty/balkan-realty`, the remote server.
 - [Google A2A Agent Card](.well-known/agent-card.json): A2A v1.0 card with `supportedInterfaces`, capabilities, and skills.
 - [MCP Server Card](.well-known/mcp/server-card.json): Remote Streamable HTTP + Code Mode + SEP-1865 MCP App metadata.
 - [RFC 9727 API Catalog](.well-known/api-catalog): Linkset index for MCP, REST API, and Agent Skills.

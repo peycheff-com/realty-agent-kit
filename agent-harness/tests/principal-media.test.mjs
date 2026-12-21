@@ -58,7 +58,7 @@ test("control-plane v3.0.0: Ari Principal double-opt-in, deed-anchored back-chan
   const origin = `http://127.0.0.1:${server.address().port}`;
 
   // 1. Version & EU-33 metadata check on /healthz
-  const health = await (await fetch(`${origin}/healthz`)).json();
+  const health = await (await fetch(`${origin}/healthz`, { headers: { authorization: `Bearer ${secret}` } })).json();
   assert.equal(health.ok, true);
   assert.equal(health.version, "3.0.0");
   assert.equal(CONTROL_PLANE_VERSION, "3.0.0");
@@ -224,7 +224,7 @@ test("control-plane v3.0.0: Ari Principal double-opt-in, deed-anchored back-chan
   s2.listen(0, "127.0.0.1");
   await once(s2, "listening");
   t.after(() => s2.close());
-  const health2 = await (await fetch(`http://127.0.0.1:${s2.address().port}/healthz`)).json();
+  const health2 = await (await fetch(`http://127.0.0.1:${s2.address().port}/healthz`, { headers: { authorization: `Bearer ${secret}` } })).json();
   assert.equal(health2.principal.intents, 3);
   assert.equal(health2.principal.matches, 2);
 });

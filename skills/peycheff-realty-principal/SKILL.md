@@ -26,11 +26,16 @@ npx skills add peycheff-com/realty-agent-kit --skill peycheff-realty-principal
 ```
 
 ### Local stdio MCP bridge (Code Mode + SEP-1865 MCP App)
+The package is not published to npm. Run it from a clone:
+
 ```bash
-npx -y @peycheff/realty-mcp
+git clone https://github.com/peycheff-com/realty-agent-kit
+node realty-agent-kit/mcp-bridge/bin/realty-mcp.mjs
 ```
 
 ## Available Tools
+
+These are the local bridge's tool names. The remote server has nine tools under its own names: `xray_balkan_listing`, `compare_balkan_corridors`, `get_notary_benchmarks`, `create_broker_verification_brief`, `submit_principal_brief`, `get_building_ledger`, `get_action_replay`, `ask_ari_europe` and `ask_ari_autonomous`. A principal brief needs the side (`side` on the bridge, `role` on the remote server), the location, the floor area and the private limit.
 
 | Tool | Purpose | Consent / Privacy Rule |
 |---|---|---|

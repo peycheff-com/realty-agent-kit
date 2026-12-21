@@ -144,7 +144,7 @@ test("control-plane autopilot endpoint, duplicate ingestion, and opt-out webhook
   const origin = `http://127.0.0.1:${server.address().port}`;
   const auth = { "content-type": "application/json", authorization: `Bearer ${secret}` };
 
-  const health = await (await fetch(`${origin}/healthz`)).json();
+  const health = await (await fetch(`${origin}/healthz`, { headers: auth })).json();
   assert.equal(health.outbound_policy.mode, "autopilot");
   assert.equal(health.outbound_policy.autopilot_enabled, true);
 
@@ -226,7 +226,7 @@ test("duplicates survive control-plane restart via DUPLICATES_STATE_PATH", async
   const s2 = await startOne();
   t.after(() => s2.close());
   const origin2 = `http://127.0.0.1:${s2.address().port}`;
-  const pub = await (await fetch(`${origin2}/duplicates/public`)).json();
+  const pub = await (await fetch(`${origin2}/duplicates/public`, { headers: auth })).json();
   assert.equal(pub.count, 1);
   assert.equal(pub.items[0].savings_eur, 15000);
   assert.equal(pub.items[0].vector_mode, "visual_dhash_64");
