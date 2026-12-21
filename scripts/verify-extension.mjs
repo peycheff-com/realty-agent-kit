@@ -200,6 +200,7 @@ try {
       await a11y.click(label);
       const review = await opened;
       await review.locator('main h1').waitFor({timeout:12000});
+      await review.waitForLoadState('load');
       assert.equal(review.url(), site+'/en/prices/'+slug);
       assert.equal(await review.evaluate(()=>document.referrer), '');
       if (amount) {

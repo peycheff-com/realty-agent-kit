@@ -44,7 +44,10 @@ try {
   const result = await page.evaluate(async ()=>{
     const api = document.modelContext;
     const tools = await api.getTools();
-    const run = async (name,obj)=>JSON.parse(await api.executeTool(tools.find(t=>t.name===name),JSON.stringify(obj)));
+    const run = async (name,obj)=>{
+      const out = await api.executeTool(tools.find(t=>t.name===name), obj);
+      return typeof out === 'string' ? JSON.parse(out) : out;
+    };
     const home = { corridorId:'si-ljubljana',askingEur:330000,areaSqm:60 };
     const alt = { corridorId:'gr-athens',askingEur:159000,areaSqm:80 };
     const offer = await run('xray_balkan_listing',{...home,budgetEur:330000});
