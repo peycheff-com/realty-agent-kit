@@ -197,6 +197,7 @@ services:
       AGENTPHONE_AGENT_ID: "${AGENTPHONE_AGENT_ID:-}"
       AGENTPHONE_NUMBER_ID: "${AGENTPHONE_NUMBER_ID:-}"
       AGENTPHONE_PHONE_NUMBER: "${AGENTPHONE_PHONE_NUMBER:-}"
+      AGENTPHONE_WEBHOOK_SECRET: "${AGENTPHONE_WEBHOOK_SECRET:-}"
     volumes:
       - control-plane-state:/app/state
     read_only: true

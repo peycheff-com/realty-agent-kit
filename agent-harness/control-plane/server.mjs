@@ -1509,6 +1509,8 @@ export function createControlPlaneHandler(options = {}) {
     }
 
     if (method === "POST" && pathname === "/webhook/agentphone") {
+      const apSecret = env.AGENTPHONE_WEBHOOK_SECRET || "";
+      if (!apSecret) return sendJson(res, 503, { ok: false, error: "AgentPhone webhook is not configured" });
       const chunks = [];
       let total = 0;
       for await (const c of req) {
@@ -1517,14 +1519,11 @@ export function createControlPlaneHandler(options = {}) {
         chunks.push(c);
       }
       const rawBody = Buffer.concat(chunks).toString("utf8");
-      const apSecret = env.AGENTPHONE_WEBHOOK_SECRET || "";
-      if (apSecret) {
-        const ts = String(req.headers["x-webhook-timestamp"] || "");
-        const sig = String(req.headers["x-webhook-signature"] || "");
-        const expected = "sha256=" + crypto.createHmac("sha256", apSecret).update(`${ts}.${rawBody}`).digest("hex");
-        if (!sig || sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
-          return sendJson(res, 401, { ok: false, error: "Invalid AgentPhone webhook signature" });
-        }
+      const ts = String(req.headers["x-webhook-timestamp"] || "");
+      const sig = String(req.headers["x-webhook-signature"] || "");
+      const expected = "sha256=" + crypto.createHmac("sha256", apSecret).update(`${ts}.${rawBody}`).digest("hex");
+      if (!sig || sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
+        return sendJson(res, 401, { ok: false, error: "Invalid AgentPhone webhook signature" });
       }
       let payload = {};
       try { payload = JSON.parse(rawBody || "{}"); } catch {}

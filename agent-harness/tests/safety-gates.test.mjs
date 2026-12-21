@@ -4,7 +4,7 @@
  * callers learn only that the service is up.
  */
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -127,4 +127,28 @@ test("an unreadable outbound state blocks contact instead of forgetting who said
   const decision = await decisionFor(origin, secret, emailRequest("broker@agency.example"));
   assert.equal(decision.allowed, false);
   assert.equal(decision.reason, "state_unreadable");
+});
+
+test("AgentPhone webhooks are refused until a signing secret is set, and must carry its signature", async (t) => {
+  const secret = randomUUID();
+  const phone = "+359888000111";
+  const sms = { channel: "agentphone_sms", dealId: "d1", listingRef: "r1", recipient: phone, templateId: "doc_request_act16_cadastre" };
+  const stop = JSON.stringify({ from: phone, body: "STOP" });
+  const post = (origin, headers = {}) =>
+    fetch(`${origin}/webhook/agentphone`, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: stop });
+
+  const open = await controlPlane(t, autopilotEnv(secret, stateFile(t)));
+  assert.equal((await post(open)).status, 503);
+  assert.equal((await decisionFor(open, secret, sms)).allowed, true);
+
+  const signingKey = randomUUID();
+  const signed = await controlPlane(t, { ...autopilotEnv(secret, stateFile(t)), AGENTPHONE_WEBHOOK_SECRET: signingKey });
+  assert.equal((await post(signed)).status, 401);
+  const stamp = "1700000000";
+  const res = await post(signed, {
+    "x-webhook-timestamp": stamp,
+    "x-webhook-signature": "sha256=" + createHmac("sha256", signingKey).update(`${stamp}.${stop}`).digest("hex"),
+  });
+  assert.equal(res.status, 200);
+  assert.equal((await decisionFor(signed, secret, sms)).reason, "recipient_opted_out");
 });
