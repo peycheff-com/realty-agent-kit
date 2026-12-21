@@ -30,6 +30,7 @@
   ],
   "scripts": {
     "etl:refresh": "node etl/refresh_deed_index.mjs",
+    "etl:refresh:balkans": "uv run --with pypdf python3 etl/balkan_pdf.py all",
     "etl:parquet": "uv run --with duckdb python3 etl/export_parquet.py",
     "test": "node --test tests/*.test.mjs agent-harness/tests/*.test.mjs",
     "verify:extension": "node scripts/verify-extension.mjs",

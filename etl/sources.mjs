@@ -28,6 +28,10 @@ const SPAIN_MIVAU_URL = "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/C
 const NL_CBS_ODATA_BASE = "https://opendata.cbs.nl/ODataApi/odata/83625ENG";
 const PORTUGAL_INE_URL = "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN";
 const US_FHFA_URL = "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv";
+const GURS_ETN_REPORT_URL =
+  "https://www.e-prostor.gov.si/fileadmin/Podrocja/Trg_vrednosti_nep/Trg_nepremicnin/Porocila_o_trgu_nepremicnin/2025/Letno_porocilo_za_leto_2025.pdf";
+const RGZ_QUARTERLY_REPORT_URL =
+  "https://www.rgz.gov.rs/content/docs/000/000/007/%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%20III%202026.pdf";
 
 const UK_HMLR_SPARQL_TEMPLATE = `PREFIX lrppi: <http://landregistry.data.gov.uk/def/ppi/>
 PREFIX lrcommon: <http://landregistry.data.gov.uk/def/common/>
@@ -547,6 +551,61 @@ async function fetchNetherlandsCbsOdata() {
   }
 }
 
+function fetchBalkanPdfReports() {
+  const scriptPath = path.join(ROOT, "etl", "balkan_pdf.py");
+  try {
+    const raw = execFileSync(
+      "uv",
+      [
+        "run",
+        "--with",
+        "pypdf",
+        "python3",
+        scriptPath,
+        "all",
+        "--gurs-url",
+        GURS_ETN_REPORT_URL,
+        "--rgz-url",
+        RGZ_QUARTERLY_REPORT_URL,
+      ],
+      { encoding: "utf8", timeout: 90000 },
+    );
+    return JSON.parse(raw);
+  } catch (err) {
+    const message = err?.message || "balkan_pdf_failed";
+    return {
+      gursEtn: {
+        country: "SI",
+        name: "GURS ETN Annual Market Report (Preglednica 9)",
+        url: GURS_ETN_REPORT_URL,
+        reachable: false,
+        httpStatus: null,
+        period: null,
+        regionCount: 0,
+        regions: [],
+        corridors: [],
+        confidenceTier: "resale",
+        error: message,
+      },
+      rgzReport: {
+        country: "RS",
+        name: "RGZ Quarterly Real Estate Market Report (Tabela 10 & 11)",
+        url: RGZ_QUARTERLY_REPORT_URL,
+        reachable: false,
+        httpStatus: null,
+        period: null,
+        cityCount: 0,
+        cities: [],
+        belgradeDistrictCount: 0,
+        belgradeDistricts: [],
+        corridors: [],
+        confidenceTier: "resale",
+        error: message,
+      },
+    };
+  }
+}
+
 export async function collect(inputUrl = BENCHMARKS_URL) {
   const [
     benchmarksResp,
@@ -577,6 +636,7 @@ export async function collect(inputUrl = BENCHMARKS_URL) {
     loadRegionalHighlights(),
     loadCountryPacks(),
   ]);
+  const { gursEtn, rgzReport } = fetchBalkanPdfReports();
 
   const eurostatGlobal = parseEurostatCube(eurostatGlobalCube, EUROSTAT_GLOBAL_URL);
   const eurostatBalkan = parseEurostatCube(eurostatBalkanCube, EUROSTAT_BALKAN_URL);
@@ -597,6 +657,8 @@ export async function collect(inputUrl = BENCHMARKS_URL) {
     netherlandsCbs,
     portugalIne,
     usFhfa,
+    gursEtn,
+    rgzReport,
     regionalHighlights,
   };
 

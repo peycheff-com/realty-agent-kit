@@ -1,0 +1,86 @@
+{
+  "schema": "peycheff-realty.lawyer-onboarding.v1",
+  "paidReservationsEnabled": false,
+  "outboundMode": "dry_run",
+  "ownerSignOffRequired": true,
+  "gateRule": "Paid title-inspection reservations remain disabled in every country until at least one independent licensed attorney passes manual bar verification and receives explicit owner sign-off.",
+  "requiredDisclosures": [
+    "Active national bar association license number verifiable in the official register",
+    "Independence pledge confirming zero seller or listing-broker commission share",
+    "Written conflict-of-interest confirmation before accepting each file",
+    "Fixed transparent inspection quote before buyer payment",
+    "Document review scope limited to registry extracts, encumbrances, occupancy permits and unit plans"
+  ],
+  "markets": [
+    {
+      "countryCode": "BG",
+      "countryName": "Bulgaria",
+      "authorityName": "Supreme Bar Council (Vissh Advokatski Savet)",
+      "barRegistryUrl": "https://bar-register.bg/",
+      "cadastreUrl": "https://kais.cadastre.bg/",
+      "requiredChecks": [
+        "Occupancy permit (Act 16) and approved architectural floor plan",
+        "Property Register encumbrance certificate for the exact unit",
+        "Status check confirming residential apartment rather than atelier",
+        "Net built area versus gross area with common parts"
+      ],
+      "paidReservationsEnabled": false
+    },
+    {
+      "countryCode": "GR",
+      "countryName": "Greece",
+      "authorityName": "Plenary of Greek Bar Associations",
+      "barRegistryUrl": "https://olomeleia.gr/",
+      "cadastreUrl": "https://www.ktimatologio.gr/",
+      "requiredChecks": [
+        "KAEK code match against deed and floor plan",
+        "Electronic Building Identity (HTK) completeness via engineer",
+        "Unregistered alterations (afthaireta) legalization receipts",
+        "Encumbrance and tax clearance verification"
+      ],
+      "paidReservationsEnabled": false
+    },
+    {
+      "countryCode": "SI",
+      "countryName": "Slovenia",
+      "authorityName": "Slovenian Bar Association (OZS)",
+      "barRegistryUrl": "https://www.odv-zb.si/",
+      "cadastreUrl": "https://evlozisce.sodisce.si/",
+      "requiredChecks": [
+        "Land register ownership, liens, easements and pending plomba entries",
+        "Building occupancy permit alignment with floor area",
+        "Separate title check for parking space and storage unit",
+        "Verification of seller 2% transfer tax liability in contract"
+      ],
+      "paidReservationsEnabled": false
+    },
+    {
+      "countryCode": "RS",
+      "countryName": "Serbia",
+      "authorityName": "Bar Association of Serbia (AKS)",
+      "barRegistryUrl": "https://www.aks.org.rs/",
+      "cadastreUrl": "https://katastar.rgz.gov.rs/",
+      "requiredChecks": [
+        "Standalone unit entry in RGZ eKatastar",
+        "Mortgages, pre-notations and pending legalization (ozakonjenje) flags",
+        "Chain of title verification back to original investor or privatization",
+        "Seller 2.5% absolute rights transfer tax allocation clause"
+      ],
+      "paidReservationsEnabled": false
+    },
+    {
+      "countryCode": "MK",
+      "countryName": "North Macedonia",
+      "authorityName": "Bar Association of North Macedonia",
+      "barRegistryUrl": "https://www.advokat.org.mk/",
+      "cadastreUrl": "https://ossp.katastar.gov.mk/OSSP/",
+      "requiredChecks": [
+        "AKN property sheet (Imoten List) comparison with actual floor plan",
+        "Registered mortgages, seizures and pending construction notes",
+        "Municipal transfer tax band confirmation (2% to 4%)",
+        "Foreign buyer reciprocity and entity eligibility check"
+      ],
+      "paidReservationsEnabled": false
+    }
+  ]
+}

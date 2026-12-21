@@ -216,6 +216,19 @@ test("G1b: Global & Balkan deed datasets, Eurostat 38 geos, live national probes
   assert.ok(payload.liveFeeds?.spainIne, "Missing Spain INE live feed");
   assert.ok(payload.liveFeeds?.portugalIne, "Missing Portugal INE live feed");
   assert.ok(payload.liveFeeds?.usFhfa, "Missing US FHFA live feed");
+  assert.ok(payload.liveFeeds?.gursEtn, "Missing GURS ETN live feed");
+  assert.ok(payload.liveFeeds?.rgzReport, "Missing RGZ quarterly report live feed");
+  assert.equal(payload.liveFeeds.gursEtn.corridors.length, 3, "GURS ETN must map 3 SI corridors");
+  assert.equal(payload.liveFeeds.rgzReport.corridors.length, 3, "RGZ report must map 3 RS corridors");
+  assert.equal(mdText.includes("[undefined](undefined)"), false, "GLOBAL_DEED_INDEX.md must not emit undefined links");
+  const refreshReceiptPath = path.join(ROOT, "datasets/balkan-registry-refresh.json");
+  assert.equal(fs.existsSync(refreshReceiptPath), true, "Missing balkan-registry-refresh.json");
+  const refreshReceipt = JSON.parse(fs.readFileSync(refreshReceiptPath, "utf8"));
+  assert.equal(refreshReceipt.parity.filter((p) => p.exactMatch).length, 6, "Expected 6/6 exact GURS/RGZ parity matches");
+  const lawyerPolicy = JSON.parse(fs.readFileSync(path.join(ROOT, "agent-harness/lawyer-onboarding.json"), "utf8"));
+  assert.equal(lawyerPolicy.paidReservationsEnabled, false, "Paid reservations must stay gated");
+  assert.equal(lawyerPolicy.outboundMode, "dry_run", "Outbound mode must stay dry_run");
+  assert.equal(lawyerPolicy.markets.length, 5, "Expected 5 Balkan market bar entries");
   assert.ok(Array.isArray(payload.registryProbes) && payload.registryProbes.length >= 10);
   const probedMarkets = new Set(payload.registryProbes.map((p) => p.market || p.iso2 || p.country));
   for (const m of ["IT", "SI", "RS", "BG", "GR", "MK"]) {

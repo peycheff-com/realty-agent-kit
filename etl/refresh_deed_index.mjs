@@ -40,10 +40,25 @@ function summary(payload,places) {
       `The [Eurostat series](${eurostat.sourceUrl}) returned ${eurostat.reportedGeoCount} populated geographies out of ${eurostat.geoCount}. The index measures price change. A release year describes a file, and a bank appraisal describes an appraisal. Neither is a recorded transfer.`,'',
       '| Source | Observation | Read |','|---|---|---|');
     for (const [k,v] of Object.entries(liveFeeds)) {
-      const field = { franceDvf:'Release directory',portugalIne:'Bank appraisals',spainIne:'Price index' }[k] || 'Availability only';
-      const period = v.latestPeriod || v.latestYear;
+      if (!v || !v.url || !v.name) continue;
+      const field = {
+        franceDvf:'Release directory',
+        portugalIne:'Bank appraisals',
+        spainIne:'Price index',
+        spainMivau:'Bank appraisals',
+        netherlandsCbs:'Registered mean home prices',
+        gursEtn:'Official resale medians (Preglednica 9)',
+        rgzReport:'Official resale medians (Tabela 10 & 11)',
+      }[k] || 'Availability only';
+      const period = v.latestPeriod || v.latestYear || v.period;
       const status = v.reachable ? 'Received' : v.retained ? 'Previous sample retained' : 'Unavailable';
       lines.push(`| [${v.name}](${v.url}) | ${field}${period ? ', '+period : ''} | ${status} |`);
+    }
+    if (payload.balkanRegistryParity?.length) {
+      lines.push('','## GURS ETN & RGZ Live Parity','',
+        '| Corridor | Source | Live EUR/m² | Benchmark EUR/m² | Sample | Match |',
+        '|---|---|---:|---:|---:|---|',
+        ...payload.balkanRegistryParity.map(p=>`| ${p.corridorId} | ${p.authority} | ${p.liveMedianEurSqm} | ${p.benchmarkEurSqm} | ${p.liveSampleSize ?? ''} | ${p.exactMatch ? 'Exact' : `Delta ${p.deltaEurSqm}`} |`));
     }
     lines.push('','The French release listing contains no observations about an individual property. The Portuguese series can stop before the current observation period. Check `series_period`. In the United States the file size is transport metadata.','','## Source reachability','',
       'A response to an HTTP HEAD request only describes access to the named endpoint.','',
@@ -59,6 +74,8 @@ function retain(samples,prior) {
     franceDvf:['releaseYears','latestYear'],
     spainIne:['latestYear','latestPeriodCode','nationalIndex','nationalYoyPct','nationalQoqPct'],
     portugalIne:['latestPeriod','municipalityRowsWithValues','portugalMedianEurSqm','lisboaMedianEurSqm','portoMedianEurSqm'],
+    gursEtn:['period','regionCount','regions','corridors','sha256','lastModified'],
+    rgzReport:['period','cityCount','cities','belgradeDistrictCount','belgradeDistricts','corridors','sha256','lastModified'],
   };
   return Object.fromEntries(Object.entries(samples).map(([key,v])=>{
     const old = prior?.[key];
@@ -67,6 +84,30 @@ function retain(samples,prior) {
     for (const k of fields[key]) copy[k]=old[k];
     return [key,copy];
   }));
+}
+
+function computeBalkanRegistryParity(liveFeeds, places) {
+  const byId = new Map(places.map((r) => [r.corridor_id, r]));
+  const items = [];
+  for (const [authority, feed] of [['GURS / ETN', liveFeeds.gursEtn], ['RGZ', liveFeeds.rgzReport]]) {
+    for (const row of feed?.corridors || []) {
+      const bench = byId.get(row.corridorId);
+      if (!bench) continue;
+      const delta = row.medianEurSqm - bench.reference_eur_sqm;
+      items.push({
+        corridorId: row.corridorId,
+        authority,
+        period: row.period || feed.period || null,
+        liveMedianEurSqm: row.medianEurSqm,
+        benchmarkEurSqm: bench.reference_eur_sqm,
+        deltaEurSqm: delta,
+        liveSampleSize: row.sampleSize ?? null,
+        benchmarkSampleSize: bench.sample_size ?? null,
+        exactMatch: delta === 0 && (row.sampleSize ?? null) === (bench.sample_size ?? null),
+      });
+    }
+  }
+  return items;
 }
 
 export async function publish({ benchmarksResp,eurostatGlobal,eurostatBalkan,liveFeeds:feeds,balkanProbes,allRegistryProbes,packBundle }) {
@@ -102,16 +143,30 @@ export async function publish({ benchmarksResp,eurostatGlobal,eurostatBalkan,liv
     spainIne:{latestYear:s.latestYear,nationalIndex:s.nationalIndex,nationalYoyPct:s.nationalYoyPct},
     portugalIne:{latestPeriod:p.latestPeriod,portugalMedianEurSqm:p.portugalMedianEurSqm,lisboaMedianEurSqm:p.lisboaMedianEurSqm,portoMedianEurSqm:p.portoMedianEurSqm},
   },rows });
-  const globalPayload={schemaVersion,provenance:{dataSha256:globalSha256,benchmarksUrl:BENCHMARKS_URL,generatedBy,confidenceTiers:tiers},
-    eurostat:eurostatGlobal,liveFeeds,registryProbes:allRegistryProbes,priorityMarkets,rows};
+  const balkanRegistryParity = computeBalkanRegistryParity(liveFeeds, places);
+  const balkanRegistrySha256 = stamp({
+    gursEtn: { period: liveFeeds.gursEtn?.period, sha256: liveFeeds.gursEtn?.sha256, corridors: liveFeeds.gursEtn?.corridors },
+    rgzReport: { period: liveFeeds.rgzReport?.period, sha256: liveFeeds.rgzReport?.sha256, corridors: liveFeeds.rgzReport?.corridors },
+    parity: balkanRegistryParity,
+  });
+  const globalPayload={schemaVersion,provenance:{dataSha256:globalSha256,balkanRegistrySha256,benchmarksUrl:BENCHMARKS_URL,generatedBy,confidenceTiers:tiers},
+    eurostat:eurostatGlobal,liveFeeds,balkanRegistryParity,registryProbes:allRegistryProbes,priorityMarkets,rows};
   await mkdir(datasets,{recursive:true});
+  await writeFile(new URL('balkan-registry-refresh.json',datasets),JSON.stringify({
+    schema:'peycheff-realty.balkan-registry-refresh.v1',
+    balkanRegistrySha256,
+    gursEtn:liveFeeds.gursEtn,
+    rgzReport:liveFeeds.rgzReport,
+    parity:balkanRegistryParity,
+  },null,2)+'\n');
   for (const [scope,payload,data] of [['global',globalPayload,rows],['balkan',balkan,places]]) {
     const stem=scope+'-deed-benchmarks';
     await writeFile(new URL(stem+'.json',datasets),JSON.stringify(payload,null,2)+'\n');
     await writeFile(new URL(stem+'.csv',datasets),csv(data));
     await writeFile(new URL(scope.toUpperCase()+'_DEED_INDEX.md',datasets),summary(payload,places));
   }
-  return {globalSha256,balkanSha256,eurostatGeoCount:eurostatGlobal.geoCount,eurostatReportedGeoCount:eurostatGlobal.reportedGeoCount,
+  return {globalSha256,balkanSha256,balkanRegistrySha256,balkanParityMatches:balkanRegistryParity.filter(p=>p.exactMatch).length,
+    eurostatGeoCount:eurostatGlobal.geoCount,eurostatReportedGeoCount:eurostatGlobal.reportedGeoCount,
     priorityMarketCount:priorityMarkets.length,globalRowCount:rows.length,balkanCorridorCount:places.length,
     retained:Object.keys(liveFeeds).filter(k=>liveFeeds[k].retained)};
 }

@@ -1,0 +1,1109 @@
+{
+  "schema": "peycheff-realty.balkan-registry-refresh.v1",
+  "balkanRegistrySha256": "9b8da519a909078f9b9fd7e75f43a46d36391df4bc73530b510beea01999189d",
+  "gursEtn": {
+    "country": "SI",
+    "name": "GURS ETN Annual Market Report (Preglednica 9)",
+    "url": "https://www.e-prostor.gov.si/fileadmin/Podrocja/Trg_vrednosti_nep/Trg_nepremicnin/Porocila_o_trgu_nepremicnin/2025/Letno_porocilo_za_leto_2025.pdf",
+    "reachable": true,
+    "period": "2025",
+    "regionCount": 31,
+    "regions": [
+      {
+        "region": "SLOVENIJA",
+        "apartmentSample": 5745,
+        "apartmentMedianEurSqm": 3200,
+        "houseSample": 2895,
+        "houseMedianEur": 182000
+      },
+      {
+        "region": "LJUBLJANA",
+        "apartmentSample": 1365,
+        "apartmentMedianEurSqm": 5050,
+        "houseSample": 181,
+        "houseMedianEur": 460000
+      },
+      {
+        "region": "MARIBOR",
+        "apartmentSample": 785,
+        "apartmentMedianEurSqm": 2670,
+        "houseSample": 104,
+        "houseMedianEur": 204000
+      },
+      {
+        "region": "OBALA",
+        "apartmentSample": 365,
+        "apartmentMedianEurSqm": 4810,
+        "houseSample": 105,
+        "houseMedianEur": 329000
+      },
+      {
+        "region": "GORENJSKO OBMOČJE",
+        "apartmentSample": 333,
+        "apartmentMedianEurSqm": 3050,
+        "houseSample": 108,
+        "houseMedianEur": 226000
+      },
+      {
+        "region": "CELJE",
+        "apartmentSample": 299,
+        "apartmentMedianEurSqm": 2660,
+        "houseSample": 49,
+        "houseMedianEur": 220000
+      },
+      {
+        "region": "SEVERNA OKOLICA LJUBLJANE",
+        "apartmentSample": 288,
+        "apartmentMedianEurSqm": 4060,
+        "houseSample": 152,
+        "houseMedianEur": 350000
+      },
+      {
+        "region": "KRANJ Z OKOLICO",
+        "apartmentSample": 231,
+        "apartmentMedianEurSqm": 3620,
+        "houseSample": 75,
+        "houseMedianEur": 320000
+      },
+      {
+        "region": "KOROŠKA, POHORJE, KOZJAK",
+        "apartmentSample": 180,
+        "apartmentMedianEurSqm": 1730,
+        "houseSample": 112,
+        "houseMedianEur": 170000
+      },
+      {
+        "region": "JUŽNA OKOLICA LJUBLJANE",
+        "apartmentSample": 178,
+        "apartmentMedianEurSqm": 4000,
+        "houseSample": 143,
+        "houseMedianEur": 304000
+      },
+      {
+        "region": "JUŽNA OKOLICA MARIBORA",
+        "apartmentSample": 156,
+        "apartmentMedianEurSqm": 2210,
+        "houseSample": 201,
+        "houseMedianEur": 174000
+      },
+      {
+        "region": "ZASAVJE",
+        "apartmentSample": 154,
+        "apartmentMedianEurSqm": 1810,
+        "houseSample": 47,
+        "houseMedianEur": 122000
+      },
+      {
+        "region": "ŠALEŠKA DOLINA",
+        "apartmentSample": 144,
+        "apartmentMedianEurSqm": 2530,
+        "houseSample": 29,
+        "houseMedianEur": 215000
+      },
+      {
+        "region": "NOVO MESTO IN OKOLICA",
+        "apartmentSample": 144,
+        "apartmentMedianEurSqm": 2930,
+        "houseSample": 129,
+        "houseMedianEur": 155000
+      },
+      {
+        "region": "NOVA GORICA, VIPAVSKA DOLINA, BRDA",
+        "apartmentSample": 138,
+        "apartmentMedianEurSqm": 2870,
+        "houseSample": 115,
+        "houseMedianEur": 175000
+      },
+      {
+        "region": "SLOVENSKE GORICE",
+        "apartmentSample": 118,
+        "apartmentMedianEurSqm": 1830,
+        "houseSample": 202,
+        "houseMedianEur": 140000
+      },
+      {
+        "region": "PREKMURJE",
+        "apartmentSample": 99,
+        "apartmentMedianEurSqm": 1820,
+        "houseSample": 134,
+        "houseMedianEur": 95000
+      },
+      {
+        "region": "NOTRANJSKO OBMOČJE",
+        "apartmentSample": 91,
+        "apartmentMedianEurSqm": 2650,
+        "houseSample": 68,
+        "houseMedianEur": 155000
+      },
+      {
+        "region": "PTUJSKO POLJE",
+        "apartmentSample": 89,
+        "apartmentMedianEurSqm": 2070,
+        "houseSample": 99,
+        "houseMedianEur": 120000
+      },
+      {
+        "region": "SAVINJSKA DOLINA",
+        "apartmentSample": 81,
+        "apartmentMedianEurSqm": 2560,
+        "houseSample": 93,
+        "houseMedianEur": 201000
+      },
+      {
+        "region": "ALPSKO TURISTIČNO OBMOČJE",
+        "apartmentSample": 69,
+        "apartmentMedianEurSqm": 4530,
+        "houseSample": 34,
+        "houseMedianEur": 412000
+      },
+      {
+        "region": "SAVINJSKO HRIBOVJE",
+        "apartmentSample": 64,
+        "apartmentMedianEurSqm": 2140,
+        "houseSample": 131,
+        "houseMedianEur": 140000
+      },
+      {
+        "region": "POSOČJE IN IDRIJSKO OBMOČJE",
+        "apartmentSample": 60,
+        "apartmentMedianEurSqm": 2100,
+        "houseSample": 65,
+        "houseMedianEur": 110000
+      },
+      {
+        "region": "KOČEVSKO OBMOČJE",
+        "apartmentSample": 60,
+        "apartmentMedianEurSqm": 2090,
+        "houseSample": 80,
+        "houseMedianEur": 116000
+      },
+      {
+        "region": "VZHODNA OKOLICA LJUBLJANE",
+        "apartmentSample": 52,
+        "apartmentMedianEurSqm": 2920,
+        "houseSample": 48,
+        "houseMedianEur": 218000
+      },
+      {
+        "region": "KRAS",
+        "apartmentSample": 50,
+        "apartmentMedianEurSqm": 3210,
+        "houseSample": 43,
+        "houseMedianEur": 225000
+      },
+      {
+        "region": "HALOZE, BOČ",
+        "apartmentSample": 50,
+        "apartmentMedianEurSqm": 1640,
+        "houseSample": 91,
+        "houseMedianEur": 75000
+      },
+      {
+        "region": "KRŠKO-BREŽIŠKO POLJE",
+        "apartmentSample": 40,
+        "apartmentMedianEurSqm": 2330,
+        "houseSample": 58,
+        "houseMedianEur": 124000
+      },
+      {
+        "region": "BELA KRAJINA",
+        "apartmentSample": 33,
+        "apartmentMedianEurSqm": 1450,
+        "houseSample": 48,
+        "houseMedianEur": 90000
+      },
+      {
+        "region": "POSAVJE",
+        "apartmentSample": 29,
+        "apartmentMedianEurSqm": 1410,
+        "houseSample": 130,
+        "houseMedianEur": 100000
+      },
+      {
+        "region": "SLOVENSKA ISTRA BREZ OBALE",
+        "apartmentSample": null,
+        "apartmentMedianEurSqm": null,
+        "houseSample": 21,
+        "houseMedianEur": 230000
+      }
+    ],
+    "corridors": [
+      {
+        "corridorId": "si-ljubljana",
+        "region": "LJUBLJANA",
+        "medianEurSqm": 5050,
+        "sampleSize": 1365,
+        "period": "2025"
+      },
+      {
+        "corridorId": "si-maribor",
+        "region": "MARIBOR",
+        "medianEurSqm": 2670,
+        "sampleSize": 785,
+        "period": "2025"
+      },
+      {
+        "corridorId": "si-koper",
+        "region": "OBALA",
+        "medianEurSqm": 4810,
+        "sampleSize": 365,
+        "period": "2025"
+      }
+    ],
+    "confidenceTier": "resale",
+    "httpStatus": 200,
+    "lastModified": "Mon, 02 Nov 2026 10:30:19 GMT",
+    "contentLengthBytes": 11766722,
+    "sha256": "01726db4220e887f29f3a5249d65a04d344ff22766f3a23e24c9b56d3fea081b"
+  },
+  "rgzReport": {
+    "country": "RS",
+    "name": "RGZ Quarterly Real Estate Market Report (Tabela 10 & 11)",
+    "url": "https://www.rgz.gov.rs/content/docs/000/000/007/%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%20III%202026.pdf",
+    "reachable": true,
+    "period": "2026-Q3",
+    "cityCount": 25,
+    "cities": [
+      {
+        "name": "БЕОГРАД",
+        "total": {
+          "medianEurSqm": 3325,
+          "meanEurSqm": 3316,
+          "yoyPct": 12.6,
+          "sampleSize": 2531
+        },
+        "resale": {
+          "medianEurSqm": 3304,
+          "meanEurSqm": 3301,
+          "yoyPct": 12.96,
+          "sampleSize": 1469
+        },
+        "newBuild": {
+          "medianEurSqm": 3335,
+          "meanEurSqm": 3337,
+          "yoyPct": 12,
+          "sampleSize": 1062
+        }
+      },
+      {
+        "name": "НОВИ САД",
+        "total": {
+          "medianEurSqm": 2475,
+          "meanEurSqm": 2447,
+          "yoyPct": 9.15,
+          "sampleSize": 1338
+        },
+        "resale": {
+          "medianEurSqm": 2531,
+          "meanEurSqm": 2536,
+          "yoyPct": 12.78,
+          "sampleSize": 654
+        },
+        "newBuild": {
+          "medianEurSqm": 2400,
+          "meanEurSqm": 2361,
+          "yoyPct": 5.85,
+          "sampleSize": 684
+        }
+      },
+      {
+        "name": "НИШ",
+        "total": {
+          "medianEurSqm": 1850,
+          "meanEurSqm": 1840,
+          "yoyPct": 11.78,
+          "sampleSize": 545
+        },
+        "resale": {
+          "medianEurSqm": 1857,
+          "meanEurSqm": 1860,
+          "yoyPct": 16.41,
+          "sampleSize": 249
+        },
+        "newBuild": {
+          "medianEurSqm": 1825,
+          "meanEurSqm": 1823,
+          "yoyPct": 8.78,
+          "sampleSize": 296
+        }
+      },
+      {
+        "name": "КРАГУЈЕВАЦ",
+        "total": {
+          "medianEurSqm": 1678,
+          "meanEurSqm": 1692,
+          "yoyPct": 14.27,
+          "sampleSize": 323
+        },
+        "resale": {
+          "medianEurSqm": 1701,
+          "meanEurSqm": 1699,
+          "yoyPct": 20.93,
+          "sampleSize": 149
+        },
+        "newBuild": {
+          "medianEurSqm": 1663,
+          "meanEurSqm": 1685,
+          "yoyPct": 8.87,
+          "sampleSize": 174
+        }
+      },
+      {
+        "name": "УЖИЦЕ",
+        "total": {
+          "medianEurSqm": 1695,
+          "meanEurSqm": 1681,
+          "yoyPct": 8.03,
+          "sampleSize": 77
+        },
+        "resale": {
+          "medianEurSqm": 1339,
+          "meanEurSqm": 1380,
+          "yoyPct": 19.83,
+          "sampleSize": 31
+        },
+        "newBuild": {
+          "medianEurSqm": 1760,
+          "meanEurSqm": 1884,
+          "yoyPct": 7.97,
+          "sampleSize": 46
+        }
+      },
+      {
+        "name": "ШАБАЦ",
+        "total": {
+          "medianEurSqm": 1701,
+          "meanEurSqm": 1657,
+          "yoyPct": 15.43,
+          "sampleSize": 94
+        },
+        "resale": {
+          "medianEurSqm": 1700,
+          "meanEurSqm": 1633,
+          "yoyPct": 20.39,
+          "sampleSize": 57
+        },
+        "newBuild": {
+          "medianEurSqm": 1721,
+          "meanEurSqm": 1694,
+          "yoyPct": 8.75,
+          "sampleSize": 37
+        }
+      },
+      {
+        "name": "ПАНЧЕВО",
+        "total": {
+          "medianEurSqm": 1595,
+          "meanEurSqm": 1600,
+          "yoyPct": 11.56,
+          "sampleSize": 265
+        },
+        "resale": {
+          "medianEurSqm": 1562,
+          "meanEurSqm": 1564,
+          "yoyPct": 16.48,
+          "sampleSize": 119
+        },
+        "newBuild": {
+          "medianEurSqm": 1605,
+          "meanEurSqm": 1630,
+          "yoyPct": 7.85,
+          "sampleSize": 146
+        }
+      },
+      {
+        "name": "СУБОТИЦА",
+        "total": {
+          "medianEurSqm": 1473,
+          "meanEurSqm": 1450,
+          "yoyPct": 14.82,
+          "sampleSize": 342
+        },
+        "resale": {
+          "medianEurSqm": 1311,
+          "meanEurSqm": 1351,
+          "yoyPct": 14.14,
+          "sampleSize": 169
+        },
+        "newBuild": {
+          "medianEurSqm": 1538,
+          "meanEurSqm": 1547,
+          "yoyPct": 13.81,
+          "sampleSize": 173
+        }
+      },
+      {
+        "name": "ЧАЧАК",
+        "total": {
+          "medianEurSqm": 1430,
+          "meanEurSqm": 1442,
+          "yoyPct": 11.26,
+          "sampleSize": 145
+        },
+        "resale": {
+          "medianEurSqm": 1373,
+          "meanEurSqm": 1380,
+          "yoyPct": 18.23,
+          "sampleSize": 70
+        },
+        "newBuild": {
+          "medianEurSqm": 1430,
+          "meanEurSqm": 1500,
+          "yoyPct": 1.16,
+          "sampleSize": 75
+        }
+      },
+      {
+        "name": "СРЕМСКА МИТРОВИЦА",
+        "total": {
+          "medianEurSqm": 1550,
+          "meanEurSqm": 1431,
+          "yoyPct": 8.39,
+          "sampleSize": 85
+        },
+        "resale": {
+          "medianEurSqm": 1328,
+          "meanEurSqm": 1235,
+          "yoyPct": 2.61,
+          "sampleSize": 43
+        },
+        "newBuild": {
+          "medianEurSqm": 1600,
+          "meanEurSqm": 1631,
+          "yoyPct": 11.91,
+          "sampleSize": 42
+        }
+      },
+      {
+        "name": "ЗРЕЊАНИН",
+        "total": {
+          "medianEurSqm": 1442,
+          "meanEurSqm": 1397,
+          "yoyPct": 17.48,
+          "sampleSize": 164
+        },
+        "resale": {
+          "medianEurSqm": 1252,
+          "meanEurSqm": 1233,
+          "yoyPct": 23.72,
+          "sampleSize": 78
+        },
+        "newBuild": {
+          "medianEurSqm": 1556,
+          "meanEurSqm": 1546,
+          "yoyPct": 10.99,
+          "sampleSize": 86
+        }
+      },
+      {
+        "name": "ВАЉЕВО",
+        "total": {
+          "medianEurSqm": 1409,
+          "meanEurSqm": 1383,
+          "yoyPct": 21.62,
+          "sampleSize": 108
+        },
+        "resale": {
+          "medianEurSqm": 1359,
+          "meanEurSqm": 1345,
+          "yoyPct": 22.92,
+          "sampleSize": 63
+        },
+        "newBuild": {
+          "medianEurSqm": 1536,
+          "meanEurSqm": 1436,
+          "yoyPct": 17.29,
+          "sampleSize": 45
+        }
+      },
+      {
+        "name": "КРАЉЕВО",
+        "total": {
+          "medianEurSqm": 1430,
+          "meanEurSqm": 1378,
+          "yoyPct": 5.15,
+          "sampleSize": 87
+        },
+        "resale": {
+          "medianEurSqm": 1321,
+          "meanEurSqm": 1272,
+          "yoyPct": 9.3,
+          "sampleSize": 47
+        },
+        "newBuild": {
+          "medianEurSqm": 1471,
+          "meanEurSqm": 1502,
+          "yoyPct": -3.8,
+          "sampleSize": 40
+        }
+      },
+      {
+        "name": "СМЕДЕРЕВО",
+        "total": {
+          "medianEurSqm": 1429,
+          "meanEurSqm": 1367,
+          "yoyPct": 24.24,
+          "sampleSize": 45
+        },
+        "resale": {
+          "medianEurSqm": 1288,
+          "meanEurSqm": 1304,
+          "yoyPct": 27.88,
+          "sampleSize": 35
+        },
+        "newBuild": {
+          "medianEurSqm": 1595,
+          "meanEurSqm": 1587,
+          "yoyPct": 10.41,
+          "sampleSize": 10
+        }
+      },
+      {
+        "name": "КРУШЕВАЦ",
+        "total": {
+          "medianEurSqm": 1290,
+          "meanEurSqm": 1301,
+          "yoyPct": 13.12,
+          "sampleSize": 86
+        },
+        "resale": {
+          "medianEurSqm": 1346,
+          "meanEurSqm": 1342,
+          "yoyPct": 14.19,
+          "sampleSize": 68
+        },
+        "newBuild": {
+          "medianEurSqm": 1103,
+          "meanEurSqm": 1144,
+          "yoyPct": 5.2,
+          "sampleSize": 18
+        }
+      },
+      {
+        "name": "ПОЖАРЕВАЦ",
+        "total": {
+          "medianEurSqm": 1278,
+          "meanEurSqm": 1231,
+          "yoyPct": 5.7,
+          "sampleSize": 98
+        },
+        "resale": {
+          "medianEurSqm": 1086,
+          "meanEurSqm": 1030,
+          "yoyPct": 3.25,
+          "sampleSize": 46
+        },
+        "newBuild": {
+          "medianEurSqm": 1430,
+          "meanEurSqm": 1408,
+          "yoyPct": 12.44,
+          "sampleSize": 52
+        }
+      },
+      {
+        "name": "ЛЕСКОВАЦ",
+        "total": {
+          "medianEurSqm": 1266,
+          "meanEurSqm": 1229,
+          "yoyPct": 13.96,
+          "sampleSize": 67
+        },
+        "resale": {
+          "medianEurSqm": 1132,
+          "meanEurSqm": 1013,
+          "yoyPct": 7.88,
+          "sampleSize": 30
+        },
+        "newBuild": {
+          "medianEurSqm": 1410,
+          "meanEurSqm": 1403,
+          "yoyPct": 12.58,
+          "sampleSize": 37
+        }
+      },
+      {
+        "name": "ЈАГОДИНА",
+        "total": {
+          "medianEurSqm": 1241,
+          "meanEurSqm": 1200,
+          "yoyPct": 12.26,
+          "sampleSize": 96
+        },
+        "resale": {
+          "medianEurSqm": 1130,
+          "meanEurSqm": 1138,
+          "yoyPct": 9.17,
+          "sampleSize": 75
+        },
+        "newBuild": {
+          "medianEurSqm": 1391,
+          "meanEurSqm": 1419,
+          "yoyPct": 19.69,
+          "sampleSize": 21
+        }
+      },
+      {
+        "name": "ПИРОТ",
+        "total": {
+          "medianEurSqm": 1200,
+          "meanEurSqm": 1188,
+          "yoyPct": 10.18,
+          "sampleSize": 31
+        },
+        "resale": {
+          "medianEurSqm": 1195,
+          "meanEurSqm": 1120,
+          "yoyPct": 30.1,
+          "sampleSize": 14
+        },
+        "newBuild": {
+          "medianEurSqm": 1207,
+          "meanEurSqm": 1243,
+          "yoyPct": 0.01,
+          "sampleSize": 17
+        }
+      },
+      {
+        "name": "СОМБОР",
+        "total": {
+          "medianEurSqm": 1204,
+          "meanEurSqm": 1174,
+          "yoyPct": 20.71,
+          "sampleSize": 147
+        },
+        "resale": {
+          "medianEurSqm": 1102,
+          "meanEurSqm": 1062,
+          "yoyPct": 27.3,
+          "sampleSize": 59
+        },
+        "newBuild": {
+          "medianEurSqm": 1246,
+          "meanEurSqm": 1249,
+          "yoyPct": 9.42,
+          "sampleSize": 88
+        }
+      },
+      {
+        "name": "ЛОЗНИЦА",
+        "total": {
+          "medianEurSqm": 1161,
+          "meanEurSqm": 1156,
+          "yoyPct": 0.29,
+          "sampleSize": 182
+        },
+        "resale": {
+          "medianEurSqm": 1104,
+          "meanEurSqm": 1065,
+          "yoyPct": -2.55,
+          "sampleSize": 81
+        },
+        "newBuild": {
+          "medianEurSqm": 1279,
+          "meanEurSqm": 1229,
+          "yoyPct": 4.4,
+          "sampleSize": 101
+        }
+      },
+      {
+        "name": "ВРШАЦ",
+        "total": {
+          "medianEurSqm": 1204,
+          "meanEurSqm": 1137,
+          "yoyPct": 17.78,
+          "sampleSize": 47
+        },
+        "resale": {
+          "medianEurSqm": 1202,
+          "meanEurSqm": 1120,
+          "yoyPct": 22.75,
+          "sampleSize": 38
+        },
+        "newBuild": {
+          "medianEurSqm": 1450,
+          "meanEurSqm": 1207,
+          "yoyPct": 4.37,
+          "sampleSize": 9
+        }
+      },
+      {
+        "name": "ВРАЊЕ",
+        "total": {
+          "medianEurSqm": 1100,
+          "meanEurSqm": 1102,
+          "yoyPct": 26.12,
+          "sampleSize": 35
+        },
+        "resale": {
+          "medianEurSqm": 1138,
+          "meanEurSqm": 1081,
+          "yoyPct": 25,
+          "sampleSize": 14
+        },
+        "newBuild": {
+          "medianEurSqm": 1100,
+          "meanEurSqm": 1117,
+          "yoyPct": 27.01,
+          "sampleSize": 21
+        }
+      },
+      {
+        "name": "НОВИ ПАЗАР",
+        "total": {
+          "medianEurSqm": 1050,
+          "meanEurSqm": 1058,
+          "yoyPct": 7.97,
+          "sampleSize": 160
+        },
+        "resale": {
+          "medianEurSqm": 1000,
+          "meanEurSqm": 966,
+          "yoyPct": 15.97,
+          "sampleSize": 35
+        },
+        "newBuild": {
+          "medianEurSqm": 1100,
+          "meanEurSqm": 1084,
+          "yoyPct": 6.92,
+          "sampleSize": 125
+        }
+      },
+      {
+        "name": "ПРОКУПЉЕ",
+        "total": {
+          "medianEurSqm": 1087,
+          "meanEurSqm": 1001,
+          "yoyPct": 11.9,
+          "sampleSize": 71
+        },
+        "resale": {
+          "medianEurSqm": 923,
+          "meanEurSqm": 856,
+          "yoyPct": 1.31,
+          "sampleSize": 18
+        },
+        "newBuild": {
+          "medianEurSqm": 1128,
+          "meanEurSqm": 1051,
+          "yoyPct": 13.21,
+          "sampleSize": 53
+        }
+      }
+    ],
+    "belgradeDistrictCount": 10,
+    "belgradeDistricts": [
+      {
+        "name": "САВСКИ ВЕНАЦ",
+        "total": {
+          "medianEurSqm": 4259,
+          "meanEurSqm": 4344,
+          "yoyPct": 9.26,
+          "sampleSize": 194
+        },
+        "resale": {
+          "medianEurSqm": 4081,
+          "meanEurSqm": 4130,
+          "yoyPct": 8.92,
+          "sampleSize": 136
+        },
+        "newBuild": {
+          "medianEurSqm": 4640,
+          "meanEurSqm": 4845,
+          "yoyPct": 9.46,
+          "sampleSize": 58
+        }
+      },
+      {
+        "name": "СТАРИ ГРАД",
+        "total": {
+          "medianEurSqm": 4023,
+          "meanEurSqm": 4089,
+          "yoyPct": 10.22,
+          "sampleSize": 106
+        },
+        "resale": {
+          "medianEurSqm": 4032,
+          "meanEurSqm": 4082,
+          "yoyPct": 8.21,
+          "sampleSize": 97
+        },
+        "newBuild": {
+          "medianEurSqm": 3796,
+          "meanEurSqm": 4164,
+          "yoyPct": 29.53,
+          "sampleSize": 9
+        }
+      },
+      {
+        "name": "ВРАЧАР",
+        "total": {
+          "medianEurSqm": 3922,
+          "meanEurSqm": 3843,
+          "yoyPct": 9.73,
+          "sampleSize": 154
+        },
+        "resale": {
+          "medianEurSqm": 3882,
+          "meanEurSqm": 3822,
+          "yoyPct": 8.62,
+          "sampleSize": 114
+        },
+        "newBuild": {
+          "medianEurSqm": 3982,
+          "meanEurSqm": 3902,
+          "yoyPct": 13.08,
+          "sampleSize": 40
+        }
+      },
+      {
+        "name": "НОВИ БЕОГРАД",
+        "total": {
+          "medianEurSqm": 3511,
+          "meanEurSqm": 3470,
+          "yoyPct": 10.83,
+          "sampleSize": 659
+        },
+        "resale": {
+          "medianEurSqm": 3358,
+          "meanEurSqm": 3358,
+          "yoyPct": 12.31,
+          "sampleSize": 311
+        },
+        "newBuild": {
+          "medianEurSqm": 3630,
+          "meanEurSqm": 3569,
+          "yoyPct": 5.33,
+          "sampleSize": 348
+        }
+      },
+      {
+        "name": "ЗВЕЗДАРА",
+        "total": {
+          "medianEurSqm": 3267,
+          "meanEurSqm": 3200,
+          "yoyPct": 11.15,
+          "sampleSize": 258
+        },
+        "resale": {
+          "medianEurSqm": 3278,
+          "meanEurSqm": 3245,
+          "yoyPct": 10.26,
+          "sampleSize": 149
+        },
+        "newBuild": {
+          "medianEurSqm": 3241,
+          "meanEurSqm": 3139,
+          "yoyPct": 13.86,
+          "sampleSize": 109
+        }
+      },
+      {
+        "name": "ЗЕМУН",
+        "total": {
+          "medianEurSqm": 2970,
+          "meanEurSqm": 2942,
+          "yoyPct": 7.91,
+          "sampleSize": 244
+        },
+        "resale": {
+          "medianEurSqm": 3089,
+          "meanEurSqm": 3081,
+          "yoyPct": 16.47,
+          "sampleSize": 138
+        },
+        "newBuild": {
+          "medianEurSqm": 2753,
+          "meanEurSqm": 2760,
+          "yoyPct": -0.8,
+          "sampleSize": 106
+        }
+      },
+      {
+        "name": "ПАЛИЛУЛА",
+        "total": {
+          "medianEurSqm": 2972,
+          "meanEurSqm": 2988,
+          "yoyPct": 15,
+          "sampleSize": 138
+        },
+        "resale": {
+          "medianEurSqm": 2892,
+          "meanEurSqm": 2989,
+          "yoyPct": 15.78,
+          "sampleSize": 123
+        },
+        "newBuild": {
+          "medianEurSqm": 3189,
+          "meanEurSqm": 2974,
+          "yoyPct": 13.03,
+          "sampleSize": 15
+        }
+      },
+      {
+        "name": "ВОЖДОВАЦ",
+        "total": {
+          "medianEurSqm": 2970,
+          "meanEurSqm": 3016,
+          "yoyPct": 11.49,
+          "sampleSize": 416
+        },
+        "resale": {
+          "medianEurSqm": 2974,
+          "meanEurSqm": 2951,
+          "yoyPct": 12.33,
+          "sampleSize": 197
+        },
+        "newBuild": {
+          "medianEurSqm": 2970,
+          "meanEurSqm": 3074,
+          "yoyPct": 9.79,
+          "sampleSize": 219
+        }
+      },
+      {
+        "name": "ЧУКАРИЦА",
+        "total": {
+          "medianEurSqm": 2865,
+          "meanEurSqm": 2890,
+          "yoyPct": 11.55,
+          "sampleSize": 206
+        },
+        "resale": {
+          "medianEurSqm": 2898,
+          "meanEurSqm": 2851,
+          "yoyPct": 17.81,
+          "sampleSize": 135
+        },
+        "newBuild": {
+          "medianEurSqm": 2860,
+          "meanEurSqm": 2965,
+          "yoyPct": 5.62,
+          "sampleSize": 71
+        }
+      },
+      {
+        "name": "СТАРА РАКОВИЦА",
+        "total": {
+          "medianEurSqm": 2833,
+          "meanEurSqm": 2774,
+          "yoyPct": 10.66,
+          "sampleSize": 156
+        },
+        "resale": {
+          "medianEurSqm": 2509,
+          "meanEurSqm": 2449,
+          "yoyPct": 3.88,
+          "sampleSize": 69
+        },
+        "newBuild": {
+          "medianEurSqm": 3100,
+          "meanEurSqm": 3032,
+          "yoyPct": 14.61,
+          "sampleSize": 87
+        }
+      }
+    ],
+    "corridors": [
+      {
+        "corridorId": "rs-belgrade",
+        "city": "БЕОГРАД",
+        "medianEurSqm": 3304,
+        "meanEurSqm": 3301,
+        "yoyPct": 12.96,
+        "sampleSize": 1469,
+        "period": "2026-Q3"
+      },
+      {
+        "corridorId": "rs-novisad",
+        "city": "НОВИ САД",
+        "medianEurSqm": 2531,
+        "meanEurSqm": 2536,
+        "yoyPct": 12.78,
+        "sampleSize": 654,
+        "period": "2026-Q3"
+      },
+      {
+        "corridorId": "rs-nis",
+        "city": "НИШ",
+        "medianEurSqm": 1857,
+        "meanEurSqm": 1860,
+        "yoyPct": 16.41,
+        "sampleSize": 249,
+        "period": "2026-Q3"
+      }
+    ],
+    "confidenceTier": "resale",
+    "httpStatus": 200,
+    "lastModified": "Wed, 02 Dec 2026 10:03:43 GMT",
+    "contentLengthBytes": 1909037,
+    "sha256": "6efc1d25d8364b0bfd014af22d3fe9a6b311d069f64718ab51ce166f929d36ae"
+  },
+  "parity": [
+    {
+      "corridorId": "si-ljubljana",
+      "authority": "GURS / ETN",
+      "period": "2025",
+      "liveMedianEurSqm": 5050,
+      "benchmarkEurSqm": 5050,
+      "deltaEurSqm": 0,
+      "liveSampleSize": 1365,
+      "benchmarkSampleSize": 1365,
+      "exactMatch": true
+    },
+    {
+      "corridorId": "si-maribor",
+      "authority": "GURS / ETN",
+      "period": "2025",
+      "liveMedianEurSqm": 2670,
+      "benchmarkEurSqm": 2670,
+      "deltaEurSqm": 0,
+      "liveSampleSize": 785,
+      "benchmarkSampleSize": 785,
+      "exactMatch": true
+    },
+    {
+      "corridorId": "si-koper",
+      "authority": "GURS / ETN",
+      "period": "2025",
+      "liveMedianEurSqm": 4810,
+      "benchmarkEurSqm": 4810,
+      "deltaEurSqm": 0,
+      "liveSampleSize": 365,
+      "benchmarkSampleSize": 365,
+      "exactMatch": true
+    },
+    {
+      "corridorId": "rs-belgrade",
+      "authority": "RGZ",
+      "period": "2026-Q3",
+      "liveMedianEurSqm": 3304,
+      "benchmarkEurSqm": 3304,
+      "deltaEurSqm": 0,
+      "liveSampleSize": 1469,
+      "benchmarkSampleSize": 1469,
+      "exactMatch": true
+    },
+    {
+      "corridorId": "rs-novisad",
+      "authority": "RGZ",
+      "period": "2026-Q3",
+      "liveMedianEurSqm": 2531,
+      "benchmarkEurSqm": 2531,
+      "deltaEurSqm": 0,
+      "liveSampleSize": 654,
+      "benchmarkSampleSize": 654,
+      "exactMatch": true
+    },
+    {
+      "corridorId": "rs-nis",
+      "authority": "RGZ",
+      "period": "2026-Q3",
+      "liveMedianEurSqm": 1857,
+      "benchmarkEurSqm": 1857,
+      "deltaEurSqm": 0,
+      "liveSampleSize": 249,
+      "benchmarkSampleSize": 249,
+      "exactMatch": true
+    }
+  ]
+}

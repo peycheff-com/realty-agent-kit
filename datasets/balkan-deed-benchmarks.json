@@ -226,61 +226,61 @@
       "country": "BG",
       "name": "NSI Housing Price Index",
       "url": "https://www.nsi.bg/en/statistical-data/99",
-      "httpStatus": 429,
+      "httpStatus": null,
       "reachable": false,
-      "latencyMs": 2177,
+      "latencyMs": 20459,
       "contentLengthBytes": null,
       "lastModified": null,
       "confidenceTier": "source_link",
-      "note": "access_limited"
+      "note": "timeout"
     },
     {
       "country": "BG",
       "name": "AGKK Cadastre (KAIS)",
       "url": "https://kais.cadastre.bg/",
-      "httpStatus": 200,
-      "reachable": true,
-      "latencyMs": 2042,
+      "httpStatus": null,
+      "reachable": false,
+      "latencyMs": 20458,
       "contentLengthBytes": null,
       "lastModified": null,
       "confidenceTier": "source_link",
-      "note": "reachable"
+      "note": "timeout"
     },
     {
       "country": "GR",
       "name": "Bank of Greece Residential Index",
       "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
-      "httpStatus": 403,
+      "httpStatus": null,
       "reachable": false,
-      "latencyMs": 2219,
-      "contentLengthBytes": 542,
+      "latencyMs": 20457,
+      "contentLengthBytes": null,
       "lastModified": null,
       "confidenceTier": "source_link",
-      "note": "access_limited"
+      "note": "timeout"
     },
     {
       "country": "SI",
       "name": "GURS ETN / e-Prostor",
       "url": "https://www.e-prostor.gov.si/",
-      "httpStatus": 200,
-      "reachable": true,
-      "latencyMs": 2157,
-      "contentLengthBytes": 40673,
+      "httpStatus": null,
+      "reachable": false,
+      "latencyMs": 20456,
+      "contentLengthBytes": null,
       "lastModified": null,
       "confidenceTier": "source_link",
-      "note": "reachable"
+      "note": "timeout"
     },
     {
       "country": "RS",
       "name": "RGZ Republic Geodetic Authority",
       "url": "https://www.rgz.gov.rs/",
-      "httpStatus": 200,
-      "reachable": true,
-      "latencyMs": 2477,
+      "httpStatus": null,
+      "reachable": false,
+      "latencyMs": 20456,
       "contentLengthBytes": null,
       "lastModified": null,
       "confidenceTier": "source_link",
-      "note": "reachable"
+      "note": "timeout"
     },
     {
       "country": "MK",
@@ -288,11 +288,11 @@
       "url": "https://ossp.katastar.gov.mk/",
       "httpStatus": null,
       "reachable": false,
-      "latencyMs": 12521,
+      "latencyMs": 20455,
       "contentLengthBytes": null,
       "lastModified": null,
       "confidenceTier": "source_link",
-      "note": "error:fetch failed"
+      "note": "timeout"
     }
   ],
   "markets": [

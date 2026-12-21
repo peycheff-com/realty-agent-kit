@@ -23,8 +23,11 @@ jobs:
       - name: Setup uv
         uses: astral-sh/setup-uv@v5
 
-      - name: Run global and Balkan deed ETL
+      - name: Run global and Balkan deed ETL (includes GURS ETN & RGZ PDFs)
         run: node etl/refresh_deed_index.mjs
+
+      - name: Verify Balkan registry parity receipt
+        run: node -e "const fs=require('node:fs');const r=JSON.parse(fs.readFileSync('datasets/balkan-registry-refresh.json','utf8'));console.log({gurs:r.gursEtn.reachable,rgz:r.rgzReport.reachable,parity:r.parity.length,exact:r.parity.filter(x=>x.exactMatch).length});"
 
       - name: Run physical risk open-data smoke probe
         run: node etl/enrich_physical_risk.mjs
