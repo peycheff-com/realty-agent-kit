@@ -4,13 +4,16 @@
   "currency": "EUR",
   "eurostatGeo": "PT",
   "closingCosts": {
-    "transferTaxPct": 6,
-    "notaryRegistryPct": 1.3,
-    "legalTechEur": 1800,
-    "buyerBrokerTypicalPct": 0,
-    "notes": "IMT is progressive up to 6%-7.5% plus 0.8% Imposto do Selo (stamp duty). Seller typically pays AMI-licensed broker fee."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "Autoridade Tributária e Aduaneira, IMT and stamp duty",
+    "sourceUrl": "https://info.portaldasfinancas.gov.pt/pt/apoio_ao_contribuinte/Cidadaos/Casa_e_propriedades/Compra_da_casa/Paginas/default.aspx"
   },
-  "foreignBuyerRule": "No nationality restrictions on residential ownership. Foreign buyers need a Portuguese NIF (tax number) and fiscal representative if resident outside the EU/EEA without digital notification enrollment.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Certidao Permanente do Registo Predial (Conservatoria) confirming ownership and absence of mortgages or liens",
     "Caderneta Predial Urbana (Autoridade Tributaria) verifying tax value (VPT) and registered areas",
@@ -23,13 +26,13 @@
       "name": "INE Portugal Bank Valuation Survey (0010042)",
       "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0010042&lang=EN",
       "accessType": "open_json_api",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "bank_valuation"
     },
     {
       "name": "Eurostat prc_hpi_q (PT)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PT",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -39,5 +42,6 @@
     "supercasa.pt"
   ],
   "brokerLocale": "pt-PT",
-  "brokerOutreachTemplate": "Ola, tenho interesse no imovel {{listingUrl}}. Antes da visita, pode partilhar a Caderneta Predial, a Licenca de Utilizacao, o Certificado Energetico e o valor mensal de condominio? Segue o meu resumo de comprador (link temporario): {{briefUrl}}"
+  "brokerOutreachTemplate": "Olá, o imóvel deste anúncio continua disponível? {{listingUrl}} Antes da visita, agradecia que confirmasse a área útil e o valor das despesas de condomínio.",
+  "pricingCoverage": "sources_only"
 }

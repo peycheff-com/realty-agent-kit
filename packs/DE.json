@@ -4,13 +4,16 @@
   "currency": "EUR",
   "eurostatGeo": "DE",
   "closingCosts": {
-    "transferTaxPct": 5.5,
-    "notaryRegistryPct": 2,
-    "legalTechEur": 1800,
-    "buyerBrokerTypicalPct": 3.57,
-    "notes": "Grunderwerbsteuer varies by state (3.5% Bavaria to 6.5% NRW/Brandenburg/Schleswig-Holstein). Residential broker commission is split 50/50 by law (typically 3.57% incl. VAT each)."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "German notaries, buying an apartment",
+    "sourceUrl": "https://www.notar.de/themen/immobilien/wohnungskauf"
   },
-  "foreignBuyerRule": "No nationality or residency restrictions on buying German residential real estate. Notarization before a German Notar and strict Geldwaschegesetz (GwG) AML verification apply.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Grundbuchauszug (Land Register) Divisions I, II, and III for ownership, easements (Wegerecht/Nießbrauch), and mortgages (Grundschulden)",
     "Teilungserklarung (Declaration of Division) and Aufteilungsplan for condominiums (WEG)",
@@ -23,13 +26,13 @@
       "name": "Eurostat prc_hpi_q (DE)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=DE",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     },
     {
       "name": "Destatis Hauserpreisindex & Gutachterausschusse BORIS",
       "url": "https://www.destatis.de/EN/Themes/Economy/Prices/Construction-Prices-And-Real-Property-Prices/_node.html",
       "accessType": "open_portal",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -38,5 +41,6 @@
     "kleinanzeigen.de"
   ],
   "brokerLocale": "de-DE",
-  "brokerOutreachTemplate": "Guten Tag, ich interessiere mich fur das Objekt {{listingUrl}}. Konnten Sie mir vorab die Teilungserklarung, den Energieausweis, die letzten drei Eigentumerversammlungsprotokolle sowie Hausgeld und Instandhaltungsrucklage zusenden? Mein Kauferprofil (zeitlich begrenzt): {{briefUrl}}"
+  "brokerOutreachTemplate": "Guten Tag, ist die Wohnung aus {{listingUrl}} noch verfügbar? Könnten Sie mir vorab die Teilungserklärung, den Energieausweis und die Höhe des Hausgelds nennen?",
+  "pricingCoverage": "sources_only"
 }

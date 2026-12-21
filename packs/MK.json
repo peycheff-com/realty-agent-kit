@@ -4,14 +4,20 @@
   "currency": "MKD",
   "eurostatGeo": "MK",
   "closingCosts": {
-    "transferTaxPct": 3,
-    "notaryRegistryPct": 0.8,
-    "legalTechEur": 900,
-    "buyerBrokerTypicalPct": 2,
-    "notes": "Municipal property transfer tax is 2%-4% (3% standard in Skopje/Ohrid). New-build first sales carry 5% VAT."
+    "enabled": true,
+    "transferTaxPct": 0,
+    "payer": "seller",
+    "sellerRateNotePct": 4,
+    "notaryRegistryPct": 0.65,
+    "legalTechEur": 700,
+    "buyerBrokerTypicalPct": null,
+    "notes": "The municipal rate is 2% to 4%. The seller usually pays. If you cover it, confirm the local rate and assessed value. Notary, registration and professional fees are planning allowances. Agency fees require a quote.",
+    "sourceUrl": "https://arhiva.finance.gov.mk/wp-content/uploads/2024/06/%D0%97%D0%90%D0%9A%D0%9E%D0%9D-%D0%97%D0%90-%D0%94%D0%90%D0%9D%D0%9E%D0%A6%D0%98-%D0%9D%D0%90-%D0%98%D0%9C%D0%9E%D0%A2.pdf#page=8"
   },
-  "foreignBuyerRule": "EU and OECD citizens may buy apartments and construction land under the same terms as locals; non-EU/OECD citizens require bilateral reciprocity confirmation from the Ministry of Justice. Foreign individuals cannot own agricultural land directly.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
+    "Compare the floor plan with the AKN property sheet.",
+    "Ask about registered charges and any pending construction entries.",
     "Fresh AKN Imoten list (Property Sheet from ossp.katastar.gov.mk) verifying owner, exact m2, and clean Section G (encumbrances)",
     "Verification of building permit (Odobrenie za gradba) and occupancy/commissioning status",
     "Screening for denationalization / restitution claims and unresolved co-ownership",
@@ -20,10 +26,22 @@
   ],
   "officialDeedSources": [
     {
-      "name": "AKN Agency for Real Estate Cadastre (OSSP)",
-      "url": "https://ossp.katastar.gov.mk/",
-      "accessType": "portal_timeout_crawl4ai",
-      "confidenceTier": "official_deed"
+      "name": "National Bank of North Macedonia",
+      "url": "https://www.nbrm.mk/",
+      "accessType": "source_link",
+      "confidenceTier": "market_source"
+    },
+    {
+      "name": "MK register",
+      "url": "https://www.katastar.gov.mk/registar-ceni-zakupnini-nedviznostite/",
+      "accessType": "source_link",
+      "confidenceTier": "registry_link"
+    },
+    {
+      "name": "AKN cadastre",
+      "url": "https://ossp.katastar.gov.mk/OSSP/",
+      "accessType": "source_link",
+      "confidenceTier": "cadastre_link"
     }
   ],
   "portals": [
@@ -31,5 +49,6 @@
     "reklama5.mk"
   ],
   "brokerLocale": "mk-MK",
-  "brokerOutreachTemplate": "Здраво, заинтересиран сум за имотот {{listingUrl}}. Пред разгледување дали можете да потврдите чист Имотен лист во АКН без товари/хипотеки и точна квадратура? Мојот привремен профил на купувач: {{briefUrl}}"
+  "brokerOutreachTemplate": "Здраво, дали станот од огласот {{listingUrl}} е сè уште достапен? Ве молам потврдете ја површината и состојбата во имотниот лист. {{briefUrl}}",
+  "pricingCoverage": "resale_estimate"
 }

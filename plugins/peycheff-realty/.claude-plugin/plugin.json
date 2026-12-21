@@ -1,0 +1,19 @@
+{
+  "name": "peycheff-realty",
+  "version": "2.1.0",
+  "description": "Check an apartment price, compare purchase costs in five Balkan countries and draft a private invitation on request.",
+  "author": {
+    "name": "Ivan Peycheff",
+    "url": "https://peycheff.com"
+  },
+  "homepage": "https://realty.peycheff.com/en/agents/",
+  "repository": "https://github.com/peycheff-com/realty-agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "apartments",
+    "real-estate",
+    "balkans",
+    "closing-costs"
+  ],
+  "privacyPolicyUrl": "https://github.com/peycheff-com/realty-agent-kit/blob/main/PRIVACY.md"
+}

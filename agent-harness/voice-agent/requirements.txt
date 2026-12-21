@@ -1,5 +1,2 @@
-httpx>=0.27.2,<0.29
-livekit-agents>=1.0.0,<2.0.0
-livekit-plugins-silero>=1.0.0,<2.0.0
-pipecat-ai>=0.0.60,<1.0.0
-pydantic>=2.9.0,<3.0.0
+# Inbound keypad sessions only. The offline checklist uses the standard library.
+livekit>=1.0,<2

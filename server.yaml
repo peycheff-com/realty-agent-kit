@@ -1,32 +1,12 @@
-name: realty-agent-kit
-image: ghcr.io/peycheff-com/realty-mcp:2.0.0
-type: server
+name: peycheff-realty
+type: remote
 meta:
-  category: real-estate
-  tags:
-    - real-estate
-    - deed-benchmarks
-    - cross-border
-    - mcp-apps
-    - code-mode
-    - x402
-    - due-diligence
+  category: productivity
+  tags: [real-estate, apartments, balkans, remote]
 about:
-  title: Peycheff Realty Global MCP
-  description: >-
-    Global cross-border residential real estate X-Ray, official deed benchmarks
-    across 16 countries (EU, UK, UAE, US, Balkans), physical risk checks,
-    SEP-1865 MCP Apps visual cards, and 168h zero-PII broker verification briefs.
-  icon: https://realty.peycheff.com/favicon.ico
-source:
-  project: https://github.com/peycheff-com/realty-agent-kit
-  directory: mcp-bridge
-config:
-  description: Zero-auth by default. Optional REALTY_MCP_URL override for self-hosted deployments.
-  env:
-    - name: REALTY_MCP_URL
-      example: https://realty.peycheff.com/mcp
-      value: https://realty.peycheff.com/mcp
-remotes:
-  - type: streamable-http
-    url: https://realty.peycheff.com/mcp
+  title: Peycheff Realty
+  description: Compare apartment prices and purchase costs in five Balkan markets.
+  icon: https://realty.peycheff.com/favicon.svg
+remote:
+  transport_type: streamable-http
+  url: https://realty.peycheff.com/mcp

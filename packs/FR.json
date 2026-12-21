@@ -4,13 +4,16 @@
   "currency": "EUR",
   "eurostatGeo": "FR",
   "closingCosts": {
-    "transferTaxPct": 5.8,
-    "notaryRegistryPct": 1.9,
-    "legalTechEur": 1200,
-    "buyerBrokerTypicalPct": 4.5,
-    "notes": "Frais de notaire average 7.5%-8% on resale (droits de mutation + emoluments), 2%-3% on VEFA new-build."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "Paris notaries, purchase costs",
+    "sourceUrl": "https://paris.notaires.fr/fr/outils-et-services/calcul-de-frais-d-achat"
   },
-  "foreignBuyerRule": "No nationality restrictions on residential ownership. Non-residents must declare source of funds under TRACFIN AML rules and hold an EU/SEPA or notaire escrow transfer path.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Releve de propriete and Etat Hypothecaire (Service de la Publicite Fonciere) for 30-year title chain and mortgages",
     "Dossier de Diagnostic Technique (DDT): DPE energy rating, asbestos, lead, gas, electrical, termites, ERP natural risks",
@@ -23,13 +26,13 @@
       "name": "DGFiP DVF (Demandes de Valeurs Foncieres)",
       "url": "https://files.data.gouv.fr/geo-dvf/latest/csv/",
       "accessType": "open_bulk_csv",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "transaction_source"
     },
     {
       "name": "Eurostat prc_hpi_q (FR)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=FR",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -40,5 +43,6 @@
     "logic-immo.com"
   ],
   "brokerLocale": "fr-FR",
-  "brokerOutreachTemplate": "Bonjour, je suis interesse(e) par le bien {{listingUrl}}. Avant de planifier une visite, pouvez-vous transmettre le DPE complet, la surface Loi Carrez, les 3 derniers PV d AG de copropriete et le montant des charges annuelles ? Voici mon dossier acheteur verifiable (lien temporaire) : {{briefUrl}}"
+  "brokerOutreachTemplate": "Bonjour, le bien de cette annonce est-il toujours disponible ? {{listingUrl}} Pourriez-vous me préciser le montant des charges et me transmettre le DPE avant la visite ?",
+  "pricingCoverage": "sources_only"
 }

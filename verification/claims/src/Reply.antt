@@ -1,0 +1,65 @@
+-- The D1 conditional update is the serialization point shared by the form
+-- and the email handler. A rejection includes revoked or expired links,
+-- wrong credentials and invalid input. Payloads are opaque natural IDs.
+from Prim.Native.Nat use ℕ
+from std.Path use refl, ◌≡◌
+from std.List use List, [], ◌∷◌
+from std.Bool use Bool, false, true
+
+pub data Status : Type 0 where
+    pending : Status
+    replied : ℕ → Status
+
+pub data Attempt : Type 0 where
+    refused : Attempt
+    form : ℕ → Attempt
+    mail : ℕ → Attempt
+
+abbrev pub transition : Status → Attempt → Status
+transition (replied id) _ = replied id
+transition pending refused = pending
+transition pending (form id) = replied id
+transition pending (mail id) = replied id
+
+pub run : Status → List Attempt → Status
+run s [] = s
+run s (x ∷ xs) = run (transition s x) xs
+
+pub final : (id : ℕ) (xs : List Attempt) → run (replied id) xs ≡ replied id
+unfolding run
+final id [] = refl
+final id (x ∷ xs) = final id xs
+
+pub form-wins : (id : ℕ) (xs : List Attempt) → run pending (form id ∷ xs) ≡ replied id
+unfolding run
+form-wins id xs = final id xs
+
+pub mail-wins : (id : ℕ) (xs : List Attempt) → run pending (mail id ∷ xs) ≡ replied id
+unfolding run
+mail-wins id xs = final id xs
+
+pub rejection-inert : (s : Status) (xs : List Attempt) → run s (refused ∷ xs) ≡ run s xs
+unfolding run
+rejection-inert pending xs = refl
+rejection-inert (replied id) xs = refl
+
+-- Use different constructors for no disclosure and a disclosed contact.
+pub data Disclosure : Type 0 where
+    withheld : Disclosure
+    revealed : ℕ → Disclosure
+
+abbrev pub disclosure : Bool → Bool → Status → Disclosure
+disclosure false _ _ = withheld
+disclosure true false _ = withheld
+disclosure true true pending = withheld
+disclosure true true (replied id) = revealed id
+
+pub no-receipt : (consent : Bool) (s : Status) → disclosure false consent s ≡ withheld
+no-receipt consent s = refl
+
+pub no-consent : (receipt : Bool) (s : Status) → disclosure receipt false s ≡ withheld
+no-consent false s = refl
+no-consent true s = refl
+
+pub confirmed-only : (id : ℕ) → disclosure true true (replied id) ≡ revealed id
+confirmed-only id = refl

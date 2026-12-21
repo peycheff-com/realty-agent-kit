@@ -1,0 +1,32 @@
+-- An unverified page can be blocked, unavailable or a different offer.
+-- Only a newly confirmed observation can replace the last known price.
+from Prim.Native.Nat use ℕ, suc, zero
+from std.Path use refl, ◌≡◌
+from std.List use List, [], ◌∷◌
+
+pub data Observation : Type 0 where
+    missing : Observation
+    observed : ℕ → Observation
+
+pub update : ℕ → List Observation → ℕ
+update old [] = old
+update old (missing ∷ rest) = update old rest
+update old (observed price ∷ rest) = update price rest
+
+pub unchanged : (old : ℕ) (rest : List Observation) → update old (missing ∷ rest) ≡ update old rest
+unfolding update
+unchanged old rest = refl
+
+pub replacement : (a b price : ℕ) (rest : List Observation)
+    → update a (observed price ∷ rest) ≡ update b (observed price ∷ rest)
+unfolding update
+replacement a b price rest = refl
+
+pub losses : ℕ → List Observation
+losses zero = []
+losses (suc n) = missing ∷ losses n
+
+pub preserve : (p n : ℕ) → update p (losses n) ≡ p
+unfolding losses update
+preserve p zero = refl
+preserve p (suc n) = preserve p n

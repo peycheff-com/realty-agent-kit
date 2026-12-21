@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scenario SYSTEM "sipp.dtd">
+<scenario name="Loopback price enquiry">
+  <recv request="INVITE" />
+  <send><![CDATA[
+    SIP/2.0 200 OK
+    [last_Via:]
+    [last_From:]
+    [last_To:];tag=[call_number]
+    [last_Call-ID:]
+    [last_CSeq:]
+    Contact: <sip:quote@[local_ip]:[local_port]>
+    Content-Type: application/sdp
+    Content-Length: [len]
+
+    v=0
+    o=agent 1 1 IN IP4 127.0.0.1
+    s=Private test
+    c=IN IP4 127.0.0.1
+    t=0 0
+    m=audio [rtpstream_audio_port] RTP/AVP 0 101
+    a=rtpmap:0 PCMU/8000
+    a=rtpmap:101 telephone-event/8000
+    a=fmtp:101 0-15
+  ]]></send>
+  <recv request="ACK"/>
+  <nop><action>
+    <exec rtp_stream="prompt.ulaw,1,0,PCMU/8000" />
+    <exec rtp_stream="wait" timeout="8000" />
+  </action></nop>
+  <recv request="BYE" timeout="12000"><action>
+    <rtp_dtmf assign_to="digits" payload_type="101"/>
+    <strcmp assign_to="cmp" variable="digits" value="159000*80#" />
+    <test assign_to="ok" variable="cmp" compare="equal" value="0" check_it="true" />
+    <log message="Quote [$digits]"/>
+  </action></recv>
+  <send><![CDATA[
+    SIP/2.0 200 OK
+    [last_Via:]
+    [last_From:]
+    [last_To:]
+    [last_Call-ID:]
+    [last_CSeq:]
+    Content-Length: 0
+
+  ]]></send>
+  <Reference variables="ok"/>
+</scenario>

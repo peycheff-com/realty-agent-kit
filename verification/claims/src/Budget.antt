@@ -1,0 +1,56 @@
+-- Monetary inputs are whole euros, rates are basis points. A quoted or
+-- fixed-base line contributes to fixed. Each variable line rounds once.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Nat use mul-le-mul_right
+from std.Path use ◌≡◌
+
+abbrev pub charge : ℕ → ℕ → ℕ
+charge base rate = (base * rate + 5000) / 10000
+
+abbrev pub total : ℕ → ℕ → ℕ → ℕ → ℕ
+total price tax registry fixed = price + charge price tax + charge price registry + fixed
+
+-- An independent interval specification. In particular, changing the
+-- denominator or the direction of a tie in both producers cannot pass.
+pub rounded : (base rate : ℕ)
+    → (charge base rate * 10000 ≤ base * rate + 5000)
+    × (base * rate + 5000 < (charge base rate + 1) * 10000)
+rounded base rate = omega
+
+pub exact-half : (base rate n : ℕ) → base * rate ≡ n * 10000 + 5000
+    → charge base rate ≡ n + 1
+exact-half base rate n tie = omega
+
+pub nondecreasing : (a b rate : ℕ) → a ≤ b → charge a rate ≤ charge b rate
+nondecreasing a b rate order = omega (mul-le-mul_right rate order)
+
+pub more : (a b tax registry fixed : ℕ) → a ≤ b →
+    total a tax registry fixed + b ≤ total b tax registry fixed + a
+more a b tax registry fixed order =
+    omega (nondecreasing a b tax order, nondecreasing a b registry order)
+
+-- Two adjacent totals suffice to prove the result for every offer.
+-- Neither half assumes a correct search algorithm.
+pub maximal : (budget cap tax registry fixed : ℕ)
+    → total cap tax registry fixed ≤ budget
+    → budget < total (cap + 1) tax registry fixed
+    → (offer : ℕ)
+    → (offer ≤ cap → total offer tax registry fixed ≤ budget)
+    × (cap < offer → budget < total offer tax registry fixed)
+maximal budget cap tax registry fixed fits crossed offer =
+    (λ h. omega (more offer cap tax registry fixed h),
+     λ h. omega (more (cap + 1) offer tax registry fixed (omega h)))
+
+pub empty : (budget floor tax registry fixed : ℕ)
+    → budget < total floor tax registry fixed
+    → (offer : ℕ) → floor ≤ offer → budget < total offer tax registry fixed
+empty budget floor tax registry fixed below offer lower =
+    omega (more floor offer tax registry fixed lower)
+-- The required cut in the asking price can be smaller than the shortfall
+-- in total cost. Express both differences by addition, including zero.
+pub reduction-bounded : (budget cap price tax registry fixed : ℕ)
+    → budget < total (cap + 1) tax registry fixed
+    → cap < price
+    → price + budget ≤ total price tax registry fixed + cap
+reduction-bounded budget cap price tax registry fixed crossed above =
+    omega (more (cap + 1) price tax registry fixed (omega above))

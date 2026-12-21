@@ -4,14 +4,20 @@
   "currency": "EUR",
   "eurostatGeo": "SI",
   "closingCosts": {
-    "transferTaxPct": 2,
-    "notaryRegistryPct": 0.7,
-    "legalTechEur": 1500,
-    "buyerBrokerTypicalPct": 2,
-    "notes": "2% DPN transfer tax (traditionally paid by seller, negotiable); 9.5% VAT on new-builds. Statutory total broker cap is 4% (often split 2%/2%)."
+    "enabled": true,
+    "transferTaxPct": 0,
+    "payer": "seller",
+    "sellerRateNotePct": 2,
+    "notaryRegistryPct": 0.45,
+    "legalTechEur": 1100,
+    "buyerBrokerTypicalPct": null,
+    "notes": "The seller normally pays the 2% transfer tax. Include it if your contract makes you pay. Notary, registration and professional fees are planning allowances. Agency fees require a quote.",
+    "sourceUrl": "https://www.fu.gov.si/en/life_events_individuals/purchase_and_sale_of_real_estate"
   },
-  "foreignBuyerRule": "EU/EEA/OECD citizens buy freely. Non-EU/OECD citizens require bilateral reciprocity approval from the Ministry of Justice or purchase via a Slovenian d.o.o. company.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
+    "Check ownership and charges in the land register.",
+    "Match the apartment to the occupancy permit.",
     "Zemljiska knjiga (eSodstvo Land Registry) extract confirming clean title, ownership shares, and zero mortgages or plombe",
     "GURS Kataster nepremicnin and ETN (Evidenca trga nepremicnin) realized transaction comparables",
     "Gradbeno dovoljenje (building permit) and Uporabno dovoljenje (mandatory occupancy/use permit)",
@@ -20,16 +26,28 @@
   ],
   "officialDeedSources": [
     {
-      "name": "GURS ETN / e-Prostor",
+      "name": "GURS market register",
       "url": "https://www.e-prostor.gov.si/",
-      "accessType": "open_portal_csv",
-      "confidenceTier": "official_deed"
+      "accessType": "source_link",
+      "confidenceTier": "market_source"
+    },
+    {
+      "name": "SI register",
+      "url": "https://www.e-prostor.gov.si/fileadmin/Podrocja/Trg_vrednosti_nep/Trg_nepremicnin/Porocila_o_trgu_nepremicnin/2025/Letno_porocilo_za_leto_2025.pdf#page=26",
+      "accessType": "source_link",
+      "confidenceTier": "registry_link"
+    },
+    {
+      "name": "Land register",
+      "url": "https://evlozisce.sodisce.si/",
+      "accessType": "source_link",
+      "confidenceTier": "cadastre_link"
     },
     {
       "name": "Eurostat prc_hpi_q (SI)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=SI",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -37,5 +55,6 @@
     "bolha.com"
   ],
   "brokerLocale": "sl-SI",
-  "brokerOutreachTemplate": "Pozdravljeni, zanima me nepremicnina {{listingUrl}}. Prosim za potrditev stevilke parc./dela stavbe za vpogled v Zemljisko knjigo, uporabnega dovoljenja in energetske izkaznice. Moj zacasni povzetek kupca: {{briefUrl}}"
+  "brokerOutreachTemplate": "Pozdravljeni, ali je stanovanje iz oglasa {{listingUrl}} še na voljo? Prosim, potrdite vpis v zemljiško knjigo in status uporabnega dovoljenja. {{briefUrl}}",
+  "pricingCoverage": "resale_estimate"
 }

@@ -3,100 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peycheff Realty X-Ray</title>
+  <title>Peycheff Realty</title>
   <link rel="stylesheet" href="popup.css">
+  <script defer src="lib/reading.js"></script>
+  <script defer src="popup.js"></script>
 </head>
-<body>
-  <main class="popup">
-    <header class="header">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">PR</span>
-        <div>
-          <h1 class="title">Peycheff Realty X-Ray</h1>
-          <p class="subtitle">Official deed audit for BG, GR, SI, RS, MK</p>
-        </div>
-      </div>
-      <a class="site-link" href="https://realty.peycheff.com" target="_blank" rel="noopener noreferrer">Open app</a>
-    </header>
-
-    <form id="xray-form" class="form" novalidate>
-      <label class="field">
-        <span class="label">Corridor</span>
-        <select id="corridor" name="corridorId" class="control">
-          <optgroup label="Bulgaria (BG)">
-            <option value="bg-sofia">Sofia metro</option>
-            <option value="bg-plovdiv">Plovdiv center</option>
-            <option value="bg-varna">Varna sea garden</option>
-            <option value="bg-burgas">Burgas Lazur</option>
-            <option value="bg-sandanski">Sandanski spa town</option>
-            <option value="bg-bansko">Bansko mountain</option>
-          </optgroup>
-          <optgroup label="Greece (GR)">
-            <option value="gr-athens">Athens metro</option>
-            <option value="gr-thessaloniki">Thessaloniki metro</option>
-            <option value="gr-kavala">Kavala coast</option>
-            <option value="gr-halkidiki">Halkidiki towns</option>
-          </optgroup>
-          <optgroup label="Slovenia (SI)">
-            <option value="si-ljubljana">Ljubljana ring</option>
-            <option value="si-koper">Koper &amp; Obala</option>
-            <option value="si-maribor">Maribor center</option>
-          </optgroup>
-          <optgroup label="Serbia (RS)">
-            <option value="rs-belgrade">Belgrade core</option>
-            <option value="rs-novisad">Novi Sad</option>
-            <option value="rs-nis">Nis center</option>
-          </optgroup>
-          <optgroup label="North Macedonia (MK)">
-            <option value="mk-skopje">Skopje Karpos &amp; Centar</option>
-            <option value="mk-ohrid">Ohrid lakefront</option>
-          </optgroup>
-        </select>
-      </label>
-
-      <div class="row">
-        <label class="field grow">
-          <span class="label">Asking price</span>
-          <input id="price" name="price" type="number" min="10000" step="500" value="185000" class="control num" required>
-        </label>
-        <label class="field currency-field">
-          <span class="label">Currency</span>
-          <select id="currency" name="currency" class="control">
-            <option value="EUR">EUR</option>
-            <option value="BGN">BGN</option>
-            <option value="RSD">RSD</option>
-            <option value="MKD">MKD</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="row">
-        <label class="field grow">
-          <span class="label">Area (m²)</span>
-          <input id="area" name="areaSqm" type="number" min="14" max="1500" step="1" value="82" class="control num" required>
-        </label>
-        <label class="field grow">
-          <span class="label">Title stage</span>
-          <select id="title-stage" name="titleStage" class="control">
-            <option value="clean_deed">Clean deed / Act 16</option>
-            <option value="unverified_stage">Unverified</option>
-            <option value="offplan_or_act14">Off-plan / Act 14</option>
-          </select>
-        </label>
-      </div>
-
-      <label class="field">
-        <span class="label">Listing URL (optional)</span>
-        <input id="listing-url" name="url" type="url" placeholder="https://www.imot.bg/..." class="control">
-      </label>
-
-      <button id="submit-btn" type="submit" class="btn btn-primary">Run X-Ray audit</button>
-    </form>
-
-    <section id="result" class="result" aria-live="polite" hidden></section>
-  </main>
-
-  <script src="lib/parser.js"></script>
-  <script src="popup.js"></script>
-</body>
+<body><main></main></body>
 </html>

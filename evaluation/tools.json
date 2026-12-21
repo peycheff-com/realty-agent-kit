@@ -1,0 +1,384 @@
+[
+  {
+    "name": "xray_balkan_listing",
+    "title": "Check an apartment price",
+    "description": "Compare a Balkan listing with nearby published sales or asking prices. Return source, scope, cost estimate and missing facts. Complete portal checks contribute anonymous candidate prices. To check for a change, set refresh and pass the previous facts.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://realty/xray-card"
+      }
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Public HTTPS listing. Supported hosts include imot.bg, alo.bg, homes.bg, spitogatos.gr, xe.gr, nepremicnine.net, 4zida.rs, halooglasi.com, pazar3.mk, reklama5.mk."
+        },
+        "corridorId": {
+          "type": "string",
+          "enum": [
+            "bg-sofia",
+            "bg-sandanski",
+            "bg-plovdiv",
+            "bg-varna",
+            "bg-burgas",
+            "bg-bansko",
+            "gr-thessaloniki",
+            "gr-kavala",
+            "gr-halkidiki",
+            "gr-athens",
+            "si-ljubljana",
+            "si-koper",
+            "si-maribor",
+            "rs-belgrade",
+            "rs-novisad",
+            "rs-nis",
+            "mk-skopje",
+            "mk-ohrid"
+          ]
+        },
+        "askingEur": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 12000000,
+          "description": "Total asking price, EUR."
+        },
+        "areaSqm": {
+          "type": "number",
+          "minimum": 14,
+          "maximum": 900,
+          "description": "Floor area in square metres."
+        },
+        "walkableOnly": {
+          "type": "boolean",
+          "description": "Optional rough area filter. Check the actual route before relying on it."
+        },
+        "budgetEur": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 12000000,
+          "multipleOf": 1,
+          "description": "Optional buyer limit in whole euros. Returns the maximum offer with estimated costs and the next euro over budget. Keep it private."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 1600,
+          "description": "Public price, floor area and location only."
+        },
+        "titleStage": {
+          "type": "string",
+          "enum": [
+            "clean_deed",
+            "offplan_or_act14",
+            "unverified_stage"
+          ]
+        },
+        "refresh": {
+          "type": "boolean",
+          "description": "Re-read the page. Requires url, corridorId, areaSqm and previous askingEur. Keep the prior price on unverified results."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compare_balkan_corridors",
+    "title": "Compare buying power",
+    "description": "Find locations in Bulgaria, Greece, Slovenia, Serbia and North Macedonia where a budget covers the target area with estimated purchase costs. Results identify the kind of reference and source.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "homes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "description": "Compare supplied apartments only. Send three public figures per apartment and an optional common budget. No lookups or storage.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "corridorId",
+              "askingEur",
+              "areaSqm"
+            ],
+            "properties": {
+              "corridorId": {
+                "type": "string",
+                "enum": [
+                  "bg-sofia",
+                  "bg-sandanski",
+                  "bg-plovdiv",
+                  "bg-varna",
+                  "bg-burgas",
+                  "bg-bansko",
+                  "gr-thessaloniki",
+                  "gr-kavala",
+                  "gr-halkidiki",
+                  "gr-athens",
+                  "si-ljubljana",
+                  "si-koper",
+                  "si-maribor",
+                  "rs-belgrade",
+                  "rs-novisad",
+                  "rs-nis",
+                  "mk-skopje",
+                  "mk-ohrid"
+                ]
+              },
+              "askingEur": {
+                "type": "number",
+                "minimum": 15000,
+                "maximum": 12000000,
+                "multipleOf": 1
+              },
+              "areaSqm": {
+                "type": "number",
+                "minimum": 14,
+                "maximum": 900
+              }
+            }
+          }
+        },
+        "listingPlaces": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "bg-sofia",
+              "bg-sandanski",
+              "bg-plovdiv",
+              "bg-varna",
+              "bg-burgas",
+              "bg-bansko",
+              "gr-thessaloniki",
+              "gr-kavala",
+              "gr-halkidiki",
+              "gr-athens",
+              "si-ljubljana",
+              "si-koper",
+              "si-maribor",
+              "rs-belgrade",
+              "rs-novisad",
+              "rs-nis",
+              "mk-skopje",
+              "mk-ohrid"
+            ]
+          },
+          "description": "Sample one public results page per area where supported. Rank up to twelve matches by estimated total with costs. Alternatives include direct portal links."
+        },
+        "listingPlace": {
+          "type": "string",
+          "enum": [
+            "bg-sofia",
+            "bg-sandanski",
+            "bg-plovdiv",
+            "bg-varna",
+            "bg-burgas",
+            "bg-bansko",
+            "gr-thessaloniki",
+            "gr-kavala",
+            "gr-halkidiki",
+            "gr-athens",
+            "si-ljubljana",
+            "si-koper",
+            "si-maribor",
+            "rs-belgrade",
+            "rs-novisad",
+            "rs-nis",
+            "mk-skopje",
+            "mk-ohrid"
+          ],
+          "description": "Optional location for a one-page sample of advertised flats in BG or RS, or a direct link to the portal elsewhere. Availability is unknown."
+        },
+        "coastOnly": {
+          "type": "boolean",
+          "description": "Limit to locations on the coast."
+        },
+        "budgetEur": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 12000000,
+          "description": "Total budget including fees. Defaults to 150000."
+        },
+        "targetAreaSqm": {
+          "type": "number",
+          "minimum": 14,
+          "maximum": 900,
+          "description": "Minimum desired area. Defaults to 65."
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "BG",
+              "GR",
+              "SI",
+              "RS",
+              "MK"
+            ]
+          },
+          "maxItems": 5
+        },
+        "walkableOnly": {
+          "type": "boolean",
+          "description": "Optional rough area filter. Check the actual route before relying on it."
+        },
+        "fitsOnly": {
+          "type": "boolean",
+          "description": "Return only locations within the budget."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_notary_benchmarks",
+    "title": "Read market sources",
+    "description": "Look up scoped price references, samples, tax assumptions, title checks and registry links. Some sources cover advertisements or agency sales. This tool cannot verify a particular deed.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "countryCode": {
+          "type": "string",
+          "enum": [
+            "BG",
+            "GR",
+            "SI",
+            "RS",
+            "MK"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_broker_verification_brief",
+    "title": "Prepare a private invitation",
+    "description": "After the buyer requests it, create two private links valid for 168 hours. Send nothing. Only portalInquiryMessage is for the broker, who keeps 100% of seller commission. Keep buyerReceiptUrl private. Include askingEur or budgetEur.",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Public HTTPS listing. Supported hosts include imot.bg, alo.bg, homes.bg, spitogatos.gr, xe.gr, nepremicnine.net, 4zida.rs, halooglasi.com, pazar3.mk, reklama5.mk."
+        },
+        "corridorId": {
+          "type": "string",
+          "enum": [
+            "bg-sofia",
+            "bg-sandanski",
+            "bg-plovdiv",
+            "bg-varna",
+            "bg-burgas",
+            "bg-bansko",
+            "gr-thessaloniki",
+            "gr-kavala",
+            "gr-halkidiki",
+            "gr-athens",
+            "si-ljubljana",
+            "si-koper",
+            "si-maribor",
+            "rs-belgrade",
+            "rs-novisad",
+            "rs-nis",
+            "mk-skopje",
+            "mk-ohrid"
+          ]
+        },
+        "askingEur": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 12000000,
+          "description": "Total asking price, EUR."
+        },
+        "areaSqm": {
+          "type": "number",
+          "minimum": 14,
+          "maximum": 900,
+          "description": "Floor area in square metres."
+        },
+        "walkableOnly": {
+          "type": "boolean",
+          "description": "Optional rough area filter. Check the actual route before relying on it."
+        },
+        "budgetEur": {
+          "type": "number",
+          "minimum": 15000,
+          "maximum": 12000000,
+          "description": "Private budget. Defaults to the ask and stays off the broker page."
+        },
+        "financingMode": {
+          "type": "string",
+          "enum": [
+            "cash_ready",
+            "mortgage_preapproved",
+            "exploring"
+          ]
+        },
+        "mandateAccepted": {
+          "type": "boolean",
+          "description": "Only record an explicit request for a fee preview."
+        },
+        "inspectionRequested": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "corridorId",
+        "areaSqm"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "convert_currency",
+    "description": "Convert a single amount between currencies using daily foreign exchange rates."
+  },
+  {
+    "name": "rental_history",
+    "description": "Read historic residential rent listings in London and Austin by area."
+  },
+  {
+    "name": "mortgage_schedule",
+    "description": "Estimate monthly mortgage instalments and interest given principal, fixed rate and duration."
+  },
+  {
+    "name": "compare_destinations",
+    "description": "Compare two European destinations as a tourist by hotel cost, weather and things to do."
+  }
+]

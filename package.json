@@ -1,7 +1,7 @@
 {
   "name": "realty-agent-kit",
-  "version": "2.0.0",
-  "description": "Open-source global AI-agent traffic, data, and execution kit for cross-border residential real estate (EU, UK, UAE, US, Balkans): 16 country packs, ZSTD Parquet deed index, 32+ portal Chrome MV3 X-Ray extension, multimodal AI auditor, Cloudflare Code Mode + SEP-1865 MCP Apps bridge, x402 monetization, Telegram bot, and sovereign deal harness.",
+  "version": "2.2.0",
+  "description": "Balkan apartment price checks, cost estimates, EFEHR area data and private broker invitations. Includes an MCP App and sixteen market research packs.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://realty.peycheff.com",
@@ -14,8 +14,6 @@
     "mcp-apps",
     "a2a",
     "webmcp",
-    "x402",
-    "code-mode",
     "real-estate",
     "ai-agents",
     "cross-border",
@@ -33,11 +31,14 @@
   "scripts": {
     "etl:refresh": "node etl/refresh_deed_index.mjs",
     "etl:parquet": "uv run --with duckdb python3 etl/export_parquet.py",
-    "test": "node --test tests/kit.test.mjs",
+    "test": "node --test tests/*.test.mjs agent-harness/tests/*.test.mjs",
     "verify:extension": "node scripts/verify-extension.mjs",
-    "build:mcpb": "node mcp-bridge/build-mcpb.mjs"
+    "build:mcpb": "node mcp-bridge/build-mcpb.mjs",
+    "verify:claims": "node verification/check.mjs",
+    "verify:webmcp": "node scripts/verify-webmcp.mjs"
   },
   "engines": {
     "node": ">=22.0.0"
-  }
+  },
+  "private": true
 }

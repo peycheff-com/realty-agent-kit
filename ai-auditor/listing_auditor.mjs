@@ -1,22 +1,8 @@
 #!/usr/bin/env node
-/**
- * Server-Side Zero-Friction Multimodal Listing AI Auditor.
- *
- * Security & Zero-Friction Contract:
- * - NEVER requests or accepts API keys from visitors/clients. Any client-supplied
- *   key field is stripped and ignored.
- * - Uses server-side Cloudflare Workers AI (CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN)
- *   or server-side Gemini API (GEMINI_API_KEY) when configured on the server; otherwise
- *   runs the full deterministic multi-country semantic trap extractor, CapEx estimator,
- *   and NOCA/Street-View photo-geolocation planner with zero external calls.
- * - Every finding carries a strict 3-tier confidence tag:
- *     - verified_fact
- *     - inferred_signal
- *     - unverified_claim
- */
-
+// Local questions raised by listing text. A matched phrase establishes
+// only what was written. It cannot verify the property or its legal status.
 const CONFIDENCE = Object.freeze({
-  VERIFIED_FACT: 'verified_fact',
+  QUOTED_TEXT: 'quoted_text',
   INFERRED_SIGNAL: 'inferred_signal',
   UNVERIFIED_CLAIM: 'unverified_claim'
 });
@@ -49,91 +35,91 @@ const TRAP_RULES = [
     id: 'atelier_status',
     countries: ['BG'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Atelier (non-residential) legal status',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Recorded use',
     re: /(статут\s+(на\s+)?ателие|ателие\s+за\s+творческа\s+дейност|\batelier\s+status\b|промишлен\s+ток)/i,
-    impact: 'Commercial electricity tariff risk, lower mortgage LTV, and restricted permanent address registration.'
+    impact: 'Check the registered use, tariff and loan terms before treating this as a home.'
   },
   {
     id: 'gross_vs_net_haircut',
     countries: null,
     severity: 'medium',
     confidence: CONFIDENCE.INFERRED_SIGNAL,
-    title: 'Gross-vs-net area inflation (common parts included)',
+    title: 'Area including common parts',
     re: /(общи\s+части|идеални\s+части|брутна\s+площ|gross\s+area|superficie\s+construida|superficie\s+commerciale|common\s+parts)/i,
-    impact: 'Advertised m² includes shared stairwells/walls; true net usable m² is typically 14–18% smaller.'
+    impact: 'Ask for a plan and the private floor area. Confirm whether the percentage is a share of the total or an addition to it.'
   },
   {
     id: 'greek_afthaireta',
     countries: ['GR'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Αυθαίρετα (unauthorized construction / semi-open enclosure)',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Construction and permits',
     re: /(αυθαίρετ[αοη]|αυθαιρετ[αοη]|ημιυπαίθρι[οα]|τακτοποίηση\s+αυθαιρέτων|unauthorized\s+structure)/i,
-    impact: 'Blocks notary transfer and HTK issuance until civil engineer legalization (N.4495/2017) is paid and filed.'
+    impact: 'Ask an engineer to compare the approved plan, building records and current layout.'
   },
   {
     id: 'italian_abuso_edilizio',
     countries: ['IT'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Abuso edilizio / urban planning non-conformity',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Planning compliance',
     re: /(abuso\s+edilizio|abusi\s+edilizi|difformit[àa]\s+urbanistic|sanatoria\s+in\s+corso|non\s+mutuabile)/i,
-    impact: 'Mortgage bankability blocked and notary deed voidability risk until sanatoria is completed.'
+    impact: 'Request the planning history and an independent inspection before paying a deposit.'
   },
   {
     id: 'spanish_okupas',
     countries: ['ES'],
     severity: 'critical',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Okupas / occupied property without vacant possession',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Occupancy',
     re: /(\bokupas?\b|vivienda\s+ocupada|inmueble\s+ocupado|sin\s+posesi[oó]n|ocupado\s+ilegalmente)/i,
-    impact: 'Buyer cannot inspect interior or take possession; eviction litigation typically takes 12–24 months.'
+    impact: 'Confirm who occupies the property and when the seller can give vacant possession.'
   },
   {
     id: 'serbian_ozakonjenje',
     countries: ['RS'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Neuknjiženo / Ozakonjenje (unregistered title)',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Registration',
     re: /(neuknjižen[oa]?|neuknjizen[oa]?|неукњижен[оа]?|predato\s+za\s+legalizaciju|ozakonjenje|озакоњење)/i,
-    impact: 'No clean RGZ cadastre registration; bank mortgage ineligible and title transfer carries legal risk.'
+    impact: 'Request a current RGZ extract and verify the status of any registration proceedings.'
   },
   {
     id: 'uk_leasehold_trap',
     countries: ['GB'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Leasehold tenure / service charge & ground rent exposure',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Lease terms',
     re: /(\bleasehold\b|short\s+lease|ground\s+rent|service\s+charge|marriage\s+value)/i,
-    impact: 'Verify remaining lease years (>85y), annual service charge escalation, and Section 20 major works.'
+    impact: 'Request the unexpired lease term, ground rent, service charge history and planned works.'
   },
   {
     id: 'french_dpe_passoire',
     countries: ['FR'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'DPE F/G (Passoire thermique rental ban)',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Energy performance',
     re: /(dpe\s*[:\-]?\s*[fg]\b|classe\s+[eé]nergie\s*[:\-]?\s*[fg]\b|passoire\s+thermique)/i,
-    impact: 'Statutory rental freeze/ban under Loi Climat & Résilience; mandatory thermal retrofit CapEx required.'
+    impact: 'Obtain a current DPE and ask which restrictions or works apply to this home.'
   },
   {
     id: 'slovenian_no_uporabno',
     countries: ['SI'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Missing uporabno dovoljenje (occupancy permit)',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Occupancy permit',
     re: /(brez\s+uporabnega\s+dovoljenja|neurejena\s+zk)/i,
-    impact: 'Financing and lawful residential occupancy restricted until occupancy permit is obtained.'
+    impact: 'Check the occupancy permit and any exclusions with the issuing office.'
   },
   {
     id: 'macedonian_no_imoten',
     countries: ['MK'],
     severity: 'high',
-    confidence: CONFIDENCE.VERIFIED_FACT,
-    title: 'Missing Imoten list (AKN Cadastre Deed)',
+    confidence: CONFIDENCE.UNVERIFIED_CLAIM,
+    title: 'Ownership record',
     re: /(без\s+имотен\s+лист|bez\s+imoten\s+list|во\s+градба|vo\s+gradba)/i,
-    impact: 'Unit not yet registered in AKN cadastre; verify developer pre-contract and completion guarantees.'
+    impact: 'Ask for a current AKN extract and check whether any work remains unfinished.'
   }
 ];
 
@@ -143,7 +129,7 @@ export function extractDeterministicTraps(text, countryCode, areaSqm = null, ask
   const traps = [];
 
   for (const rule of TRAP_RULES) {
-    if (rule.countries && cc && !rule.countries.includes(cc)) continue;
+    if (rule.countries && !rule.countries.includes(cc)) continue;
     const match = safeText.match(rule.re);
     if (!match) continue;
 
@@ -152,13 +138,19 @@ export function extractDeterministicTraps(text, countryCode, areaSqm = null, ask
       severity: rule.severity,
       confidence: rule.confidence,
       title: rule.title,
+      evidence:{ type:CONFIDENCE.QUOTED_TEXT, propertyVerified:false },
       matchedPhrase: match[0],
       impact: rule.impact
     };
 
     if (rule.id === 'gross_vs_net_haircut' && Number.isFinite(areaSqm) && areaSqm > 0) {
       const pctMatch = safeText.match(/(\d{1,2}(?:[.,]\d)?)\s*%\s*(?:общи|common|идеални)/i);
-      const haircutPct = pctMatch ? Math.min(30, Math.max(8, Number.parseFloat(pctMatch[1].replace(',', '.')))) : 16;
+      const haircutPct = pctMatch ? Number(pctMatch[1].replace(',', '.')) : null;
+      if (!(haircutPct > 0 && haircutPct < 100)) {
+        traps.push(entry);
+        continue;
+      }
+      entry.assumption = 'The stated share is a percentage of the total. Confirm that denominator.';
       const estimatedNetSqm = Math.round(areaSqm * (1 - haircutPct / 100));
       entry.haircutPct = haircutPct;
       entry.estimatedNetSqm = estimatedNetSqm;
@@ -175,47 +167,50 @@ export function extractDeterministicTraps(text, countryCode, areaSqm = null, ask
 
 export function estimateCapex(text, countryCode, areaSqm) {
   const safeText = String(text || '');
-  const cc = String(countryCode || 'BG').toUpperCase();
-  const mult = COUNTRY_CAPEX_INDEX[cc] || 1.0;
+  const cc = countryCode ? String(countryCode).toUpperCase() : null;
+  const mult = COUNTRY_CAPEX_INDEX[cc];
   const sqm = Number.isFinite(areaSqm) && areaSqm > 0 ? areaSqm : null;
 
   let tier = 'unknown_inspect';
-  let baseRange = [280, 550];
+  let baseRange = null;
   let confidence = CONFIDENCE.UNVERIFIED_CLAIM;
-  let rationale = 'Condition not explicitly verified in listing text; budget mid-tier contingency pending physical inspection.';
+  let rationale = 'Ask for a condition survey before estimating repairs.';
 
   if (/(на\s+шпакловка\s+и\s+замазка|груб\s+строеж|shell\s+and\s+core|raw\s+shell|rohbau|en\s+brut|siva\s+faza|сива\s+фаза)/i.test(safeText)) {
     tier = 'shell_and_core';
     baseRange = [650, 1050];
-    confidence = CONFIDENCE.VERIFIED_FACT;
-    rationale = 'Shell-and-core / plaster-and-screed handover requires full MEP, flooring, kitchen, and bath fit-out.';
+    confidence = CONFIDENCE.UNVERIFIED_CLAIM;
+    rationale = 'Confirm which services, flooring and fittings the handover includes.';
   } else if (/(за\s+основен\s+ремонт|needs\s+full\s+renovation|full\s+gut|a\s+reformar|da\s+ristrutturare|[àa]\s+r[eé]nover|renovierungsbed[üu]rftig|za\s+kompletno\s+renoviranje|χρήζει\s+ανακαίνισης)/i.test(safeText)) {
     tier = 'full_gut';
     baseRange = [750, 1250];
-    confidence = CONFIDENCE.VERIFIED_FACT;
-    rationale = 'Full gut renovation stated: strip-out, rewiring, plumbing risers, windows, and finishes.';
+    confidence = CONFIDENCE.UNVERIFIED_CLAIM;
+    rationale = 'Request separate quotes for removal, wiring, plumbing and finishes.';
   } else if (/(освежителен\s+ремонт|cosmetic|light\s+refresh|partially\s+renovated|parzialmente\s+ristrutturato|rafra[îi]chissement)/i.test(safeText)) {
     tier = 'cosmetic';
     baseRange = [220, 420];
     confidence = CONFIDENCE.INFERRED_SIGNAL;
-    rationale = 'Cosmetic refresh indicated: paint, flooring polish, lighting, and minor fixtures.';
+    rationale = 'Verify the condition of finishes, lighting and fixtures.';
   } else if (/(луксозно\s+обзаведен|turnkey|newly\s+renovated|completely\s+renovated|reformado\s+a\s+estrenar|ristrutturato\s+a\s+nuovo|refait\s+[àa]\s+neuf|ανακαινισμένο)/i.test(safeText)) {
     tier = 'turnkey_modern';
     baseRange = [60, 160];
     confidence = CONFIDENCE.UNVERIFIED_CLAIM;
-    rationale = 'Seller claims turnkey/renovated condition; reserve snagging & hidden-defect buffer until technical survey.';
+    rationale = 'Ask for the work records and an independent inspection.';
   }
 
-  const lowPerSqm = Math.round(baseRange[0] * mult);
-  const highPerSqm = Math.round(baseRange[1] * mult);
+  const lowPerSqm = mult && baseRange ? Math.round(baseRange[0] * mult) : null;
+  const highPerSqm = mult && baseRange ? Math.round(baseRange[1] * mult) : null;
 
   return {
     conditionTier: tier,
+    scenarioOnly:true,
+    basis:'Illustrative assumptions in this kit. No cost survey or quote.',
+    allowance:baseRange && mult ? { eurosPerSqm:baseRange,multiplier:mult } : null,
     countryCode: cc,
     eurPerSqmLow: lowPerSqm,
     eurPerSqmHigh: highPerSqm,
-    totalCapexEurLow: sqm ? lowPerSqm * sqm : null,
-    totalCapexEurHigh: sqm ? highPerSqm * sqm : null,
+    totalCapexEurLow: sqm && lowPerSqm ? Math.round(lowPerSqm * sqm) : null,
+    totalCapexEurHigh: sqm && highPerSqm ? Math.round(highPerSqm * sqm) : null,
     confidence,
     rationale
   };
@@ -232,97 +227,12 @@ export function buildGeolocationTask(input) {
   );
 
   const masked = !hasExactStreetNumber || explicitlyMasked;
-  if (!masked) {
-    return {
-      required: false,
-      confidence: CONFIDENCE.VERIFIED_FACT,
-      reason: 'Street-level address appears disclosed in listing metadata.'
-    };
-  }
-
   return {
-    required: true,
-    confidence: CONFIDENCE.INFERRED_SIGNAL,
-    method: 'NOCA_STREET_VIEW_PHOTO_GEOLOCATION',
-    corridorId: input.corridorId || null,
-    city: input.city || null,
-    photoCount: photoUrls.length,
-    targetPhotoUrls: photoUrls.slice(0, 6),
-    visualCuesToInspect: [
-      'Exterior facade material, window mullion grid, and balcony railing geometry',
-      'Opposite-street rooflines, church domes, transit poles, or shopfront signage visible from balcony',
-      'Solar shadow azimuth vs stated exposure (south/east/west) to constrain street orientation',
-      'Floor-level horizon height against neighboring building storey count'
-    ],
-    workflowSteps: [
-      'Filter candidate blocks within stated neighborhood/corridor polygon',
-      'Match exterior/balcony photo features against Google Street View & satellite oblique imagery',
-      'Cross-check resolved parcel against official cadastre / notary deed corridor'
-    ]
+    required:masked, confidence:CONFIDENCE.UNVERIFIED_CLAIM,
+    method:'REQUEST_PARCEL_REFERENCE',photoCount:photoUrls.length,
+    reason:masked ? 'Ask for the parcel reference with the owner’s permission.' :
+      'Check the supplied address against the register.',
   };
-}
-
-async function runServerSideLlmAugmentation(input, deterministicSummary) {
-  const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const cfToken = process.env.CLOUDFLARE_API_TOKEN;
-  const geminiKey = process.env.GEMINI_API_KEY;
-
-  if (cfAccount && cfToken) {
-    const model = process.env.CLOUDFLARE_AI_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(cfAccount)}/ai/run/${model}`;
-    const prompt = [
-      'Return strict JSON with key "additionalSignals" (array of {title, severity, confidence, rationale}).',
-      'Confidence MUST be one of: verified_fact, inferred_signal, unverified_claim.',
-      `Listing summary: ${JSON.stringify(deterministicSummary).slice(0, 1800)}`
-    ].join('\n');
-
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${cfToken}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        messages: [
-          { role: 'system', content: 'You are a European real estate legal & technical due-diligence auditor.' },
-          { role: 'user', content: prompt }
-        ],
-        max_tokens: 450
-      })
-    });
-    if (res.ok) {
-      const json = await res.json().catch(() => null);
-      return { provider: 'cloudflare_workers_ai', model, raw: json?.result?.response || null };
-    }
-  }
-
-  if (geminiKey) {
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              {
-                text: `Audit this property listing for hidden legal/CapEx traps. Use 3-tier confidence tags (verified_fact, inferred_signal, unverified_claim): ${JSON.stringify(deterministicSummary).slice(0, 1800)}`
-              }
-            ]
-          }
-        ]
-      })
-    });
-    if (res.ok) {
-      const json = await res.json().catch(() => null);
-      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-      return { provider: 'gemini_server_api', model, raw: text };
-    }
-  }
-
-  return { provider: 'deterministic_local_engine', model: 'rules-v1', raw: null };
 }
 
 export async function auditListing(rawInput = {}, options = {}) {
@@ -336,8 +246,8 @@ export async function auditListing(rawInput = {}, options = {}) {
   delete input.cloudflareApiToken;
   delete input.token;
 
-  const text = String(input.descriptionText || input.text || input.snippet || '');
-  const countryCode = String(input.countryCode || 'BG').toUpperCase();
+  const text = [input.title,input.descriptionText || input.text || input.snippet].filter(v=>typeof v==='string').join(' ').slice(0,20000);
+  const countryCode = input.countryCode ? String(input.countryCode).toUpperCase() : null;
   const areaSqm = Number.isFinite(Number(input.areaSqm)) ? Number(input.areaSqm) : null;
   const askingEur = Number.isFinite(Number(input.askingEur)) ? Number(input.askingEur) : null;
 
@@ -345,25 +255,14 @@ export async function auditListing(rawInput = {}, options = {}) {
   const capex = estimateCapex(text, countryCode, areaSqm);
   const geolocationTask = buildGeolocationTask(input);
 
-  const deterministicSummary = {
-    url: input.url || null,
-    countryCode,
-    corridorId: input.corridorId || null,
-    askingEur,
-    areaSqm,
-    traps,
-    capex,
-    geolocationTask
-  };
-
-  let aiAugmentation = { provider: 'deterministic_local_engine', model: 'rules-v1', raw: null };
-  if (options.enableServerAi !== false) {
-    try {
-      aiAugmentation = await runServerSideLlmAugmentation(input, deterministicSummary);
-    } catch (_) {
-      aiAugmentation = { provider: 'deterministic_local_engine', model: 'rules-v1', raw: null };
-    }
-  }
+  // Host-selected adapters receive topic IDs only. No raw text, links,
+  // photos, contacts, keys or monetary inputs are sent to a provider.
+  const adapter = options.enableServerAi === true && typeof options.suggestChecks === 'function'
+    ? options.suggestChecks : null;
+  const suggestions = adapter ? await adapter({countryCode:COUNTRY_CAPEX_INDEX[countryCode] ? countryCode : null,
+    topics:traps.map(t=>t.id),condition:capex.conditionTier}) : null;
+  const aiAugmentation = { provider:adapter ? 'host_adapter' : 'deterministic_local_engine',
+    model:adapter ? null : 'rules-v2',raw:typeof suggestions==='string' ? suggestions.slice(0,1600) : null };
 
   return {
     ok: true,
@@ -417,8 +316,8 @@ async function runSelfTest() {
   if (bgAudit.capex.conditionTier !== 'shell_and_core' || !bgAudit.capex.totalCapexEurLow) {
     throw new Error(`Unexpected BG CapEx: ${JSON.stringify(bgAudit.capex)}`);
   }
-  if (!bgAudit.geolocationTask.required || bgAudit.geolocationTask.method !== 'NOCA_STREET_VIEW_PHOTO_GEOLOCATION') {
-    throw new Error(`Expected NOCA geolocation task: ${JSON.stringify(bgAudit.geolocationTask)}`);
+  if (!bgAudit.geolocationTask.required || bgAudit.geolocationTask.method !== 'REQUEST_PARCEL_REFERENCE') {
+    throw new Error(`Expected parcel request: ${JSON.stringify(bgAudit.geolocationTask)}`);
   }
 
   // Test 2: ES okupas + GR afthaireta + IT abuso + UK leasehold + RS ozakonjenje

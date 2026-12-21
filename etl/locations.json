@@ -1,0 +1,182 @@
+[
+  {
+    "id": "bg-sofia",
+    "name": {
+      "en": "Sofia",
+      "ru": "София"
+    },
+    "nativeName": "София",
+    "lat": 42.698,
+    "lon": 23.322
+  },
+  {
+    "id": "bg-sandanski",
+    "name": {
+      "en": "Sandanski",
+      "ru": "Сандански"
+    },
+    "nativeName": "Сандански",
+    "lat": 41.567,
+    "lon": 23.275
+  },
+  {
+    "id": "bg-plovdiv",
+    "name": {
+      "en": "Plovdiv",
+      "ru": "Пловдив"
+    },
+    "nativeName": "Пловдив",
+    "lat": 42.135,
+    "lon": 24.745
+  },
+  {
+    "id": "bg-varna",
+    "name": {
+      "en": "Varna",
+      "ru": "Варна"
+    },
+    "nativeName": "Варна",
+    "lat": 43.214,
+    "lon": 27.915
+  },
+  {
+    "id": "bg-burgas",
+    "name": {
+      "en": "Burgas",
+      "ru": "Бургас"
+    },
+    "nativeName": "Бургас",
+    "lat": 42.505,
+    "lon": 27.463
+  },
+  {
+    "id": "bg-bansko",
+    "name": {
+      "en": "Bansko",
+      "ru": "Банско"
+    },
+    "nativeName": "Банско",
+    "lat": 41.84,
+    "lon": 23.489
+  },
+  {
+    "id": "gr-thessaloniki",
+    "name": {
+      "en": "Thessaloniki",
+      "ru": "Салоники"
+    },
+    "nativeName": "Θεσσαλονίκη",
+    "lat": 40.64,
+    "lon": 22.944
+  },
+  {
+    "id": "gr-kavala",
+    "name": {
+      "en": "Kavala",
+      "ru": "Кавала"
+    },
+    "nativeName": "Καβάλα",
+    "lat": 40.937,
+    "lon": 24.413
+  },
+  {
+    "id": "gr-halkidiki",
+    "name": {
+      "en": "Halkidiki",
+      "ru": "Халкидики"
+    },
+    "nativeName": "Χαλκιδική",
+    "lat": 40.15,
+    "lon": 23.44
+  },
+  {
+    "id": "gr-athens",
+    "name": {
+      "en": "Athens",
+      "ru": "Афины"
+    },
+    "nativeName": "Αθήνα",
+    "lat": 37.984,
+    "lon": 23.728
+  },
+  {
+    "id": "si-ljubljana",
+    "name": {
+      "en": "Ljubljana",
+      "ru": "Любляна"
+    },
+    "nativeName": "Ljubljana",
+    "lat": 46.057,
+    "lon": 14.506
+  },
+  {
+    "id": "si-koper",
+    "name": {
+      "en": "Koper & coast",
+      "ru": "Копер и побережье"
+    },
+    "nativeName": "Koper in Obala",
+    "lat": 45.548,
+    "lon": 13.73
+  },
+  {
+    "id": "si-maribor",
+    "name": {
+      "en": "Maribor",
+      "ru": "Марибор"
+    },
+    "nativeName": "Maribor",
+    "lat": 46.555,
+    "lon": 15.646
+  },
+  {
+    "id": "rs-belgrade",
+    "name": {
+      "en": "Belgrade",
+      "ru": "Белград"
+    },
+    "nativeName": "Београд",
+    "lat": 44.813,
+    "lon": 20.461
+  },
+  {
+    "id": "rs-novisad",
+    "name": {
+      "en": "Novi Sad",
+      "ru": "Нови-Сад"
+    },
+    "nativeName": "Нови Сад",
+    "lat": 45.267,
+    "lon": 19.834
+  },
+  {
+    "id": "rs-nis",
+    "name": {
+      "en": "Niš",
+      "ru": "Ниш"
+    },
+    "nativeName": "Ниш",
+    "lat": 43.321,
+    "lon": 21.895
+  },
+  {
+    "id": "mk-skopje",
+    "name": {
+      "en": "Skopje",
+      "ru": "Скопье"
+    },
+    "nativeName": "Скопје",
+    "lat": 41.998,
+    "lon": 21.425
+  },
+  {
+    "id": "mk-ohrid",
+    "name": {
+      "en": "Ohrid",
+      "ru": "Охрид"
+    },
+    "nativeName": "Охрид",
+    "lat": 41.123,
+    "lon": 20.802
+  }
+]

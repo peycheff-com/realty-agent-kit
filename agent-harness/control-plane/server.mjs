@@ -1,9 +1,30 @@
 import crypto from "node:crypto";
-import fs from "node:fs";
+import {
+  AUTOPILOT_DOC_TEMPLATES,
+  OPT_OUT_RE,
+  hashTarget,
+  OutboundPolicyGate,
+  loadOutboundPolicyConfig,
+} from "./approvals.mjs";
+export { AUTOPILOT_DOC_TEMPLATES, OutboundPolicyGate, loadOutboundPolicyConfig };
 import http from "node:http";
 import net from "node:net";
-import path from "node:path";
 import { pathToFileURL } from "node:url";
+
+async function recordRestateDealEvent(dealId, stage, source, summary, fetchImpl = globalThis.fetch, env = process.env) {
+  const restateBase = (env.RESTATE_INGRESS_URL || "http://restate:8080").replace(/\/$/, "");
+  try {
+    const r = await fetchImpl(`${restateBase}/DealWorkflow/${encodeURIComponent(dealId)}/recordEvent`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ stage, source, summary: String(summary || "").slice(0, 240) }),
+      signal: AbortSignal.timeout(4000),
+    });
+    return r.ok ? await r.json() : { ok: false, status: r.status };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
 
 const MAX_BODY_BYTES = 128 * 1024;
 const DEFAULT_PORT = 8787;
@@ -12,156 +33,6 @@ const DEFAULT_XRAY_URL = "https://realty.peycheff.com/api/xray";
 const DEFAULT_USER_AGENT = "realty-agent-kit-control-plane/2.0";
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_AGENTPHONE_BASE_URL = "https://api.agentphone.ai";
-
-// ---------------------------------------------------------------------------
-// 1. Hard Steve-Yegge OUTBOUND_POLICY_GATE (fail-closed)
-// ---------------------------------------------------------------------------
-
-export function loadOutboundPolicyConfig(env = process.env) {
-  const rawMode = String(env.OUTBOUND_MODE || "dry_run").trim().toLowerCase();
-  const mode = rawMode === "live" ? "live" : "dry_run";
-  const requireHumanApproval =
-    String(env.OUTBOUND_REQUIRE_HUMAN_APPROVAL ?? "true").trim().toLowerCase() !== "false";
-  const parsedCap = Number(env.OUTBOUND_MAX_DAILY_CAP ?? 10);
-  const maxDailyCap =
-    Number.isFinite(parsedCap) && parsedCap >= 0 ? Math.min(Math.floor(parsedCap), 500) : 10;
-  const allowlistRaw = String(env.OUTBOUND_ALLOWED_RECIPIENTS || "").trim();
-  const allowedRecipients = allowlistRaw
-    ? new Set(
-        allowlistRaw
-          .split(",")
-          .map((s) => s.trim().toLowerCase())
-          .filter(Boolean)
-      )
-    : null;
-  const approvalSecret = String(env.OUTBOUND_APPROVAL_SECRET || "").trim();
-  const auditLogPath = String(env.OUTBOUND_AUDIT_LOG_PATH || "").trim();
-
-  return {
-    mode,
-    requireHumanApproval,
-    maxDailyCap,
-    allowedRecipients,
-    approvalSecret,
-    auditLogPath,
-  };
-}
-
-function hashTarget(value) {
-  return crypto.createHash("sha256").update(String(value || "")).digest("hex").slice(0, 16);
-}
-
-function utcDayKey(now = new Date()) {
-  return now.toISOString().slice(0, 10);
-}
-
-export class OutboundPolicyGate {
-  constructor(config = loadOutboundPolicyConfig()) {
-    this.config = config;
-    this.dailyCounts = new Map();
-    this.auditLog = [];
-    this.approvedIds = new Set();
-  }
-
-  registerHumanApproval(approvalId) {
-    if (typeof approvalId === "string" && approvalId.trim().length >= 8) {
-      this.approvedIds.add(approvalId.trim());
-      return true;
-    }
-    return false;
-  }
-
-  getDailyCount(now = new Date()) {
-    return this.dailyCounts.get(utcDayKey(now)) || 0;
-  }
-
-  _recordAudit(entry) {
-    this.auditLog.push(entry);
-    if (this.auditLog.length > 500) {
-      this.auditLog.shift();
-    }
-    if (this.config.auditLogPath) {
-      try {
-        fs.mkdirSync(path.dirname(this.config.auditLogPath), { recursive: true });
-        fs.appendFileSync(this.config.auditLogPath, `${JSON.stringify(entry)}\n`, {
-          encoding: "utf8",
-          mode: 0o600,
-        });
-      } catch {
-        // Non-fatal in read-only test containers
-      }
-    }
-  }
-
-  verifyApprovalToken(token) {
-    if (typeof token !== "string" || !token.trim()) return false;
-    const trimmed = token.trim();
-    if (this.approvedIds.has(trimmed)) return true;
-    if (this.config.approvalSecret) {
-      const a = Buffer.from(trimmed, "utf8");
-      const b = Buffer.from(this.config.approvalSecret, "utf8");
-      if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  evaluate(request, now = new Date()) {
-    const channel = String(request?.channel || "unknown").toLowerCase();
-    const recipient = String(request?.recipient || "").trim();
-    const dealId = request?.dealId ? String(request.dealId) : null;
-    const isColdUnsolicited = request?.isColdUnsolicited !== false && !request?.inboundConsentRef;
-    const day = utcDayKey(now);
-    const currentCount = this.dailyCounts.get(day) || 0;
-
-    let allowed = false;
-    let reason = "blocked";
-
-    if (!recipient) {
-      reason = "missing_recipient";
-    } else if (isColdUnsolicited) {
-      reason = "cold_unsolicited_outbound_forbidden";
-    } else if (this.config.mode !== "live") {
-      reason = "outbound_mode_dry_run";
-    } else if (this.config.requireHumanApproval && !this.verifyApprovalToken(request?.humanApprovalToken)) {
-      reason = "human_approval_required";
-    } else if (currentCount >= this.config.maxDailyCap) {
-      reason = `daily_cap_exceeded (${currentCount}/${this.config.maxDailyCap})`;
-    } else if (
-      this.config.allowedRecipients &&
-      !this.config.allowedRecipients.has(recipient.toLowerCase())
-    ) {
-      reason = "recipient_not_in_allowlist";
-    } else {
-      allowed = true;
-      reason = "approved_live_dispatch";
-      this.dailyCounts.set(day, currentCount + 1);
-    }
-
-    const auditEntry = {
-      ts: now.toISOString(),
-      gate: "OUTBOUND_POLICY_GATE",
-      mode: this.config.mode,
-      channel,
-      deal_id: dealId,
-      recipient_sha256_16: hashTarget(recipient),
-      allowed,
-      reason,
-      daily_count: this.dailyCounts.get(day) || 0,
-      daily_cap: this.config.maxDailyCap,
-      require_human_approval: this.config.requireHumanApproval,
-    };
-    this._recordAudit(auditEntry);
-
-    return {
-      allowed,
-      mode: this.config.mode,
-      reason,
-      audit: auditEntry,
-    };
-  }
-}
 
 // ---------------------------------------------------------------------------
 // 2. Restate Durable Deal State-Machine
@@ -420,11 +291,8 @@ export class AgentPhoneClient {
 
   getPublicStatus() {
     return {
-      configured: Boolean(this.apiKey),
-      agent_id: this.agentId || null,
-      number_id: this.numberId || null,
-      phone_number: this.phoneNumber || null,
-      base_url: this.baseUrl,
+      configured: Boolean(this.apiKey && this.agentId),
+      number_configured: Boolean(this.numberId || this.phoneNumber),
     };
   }
 
@@ -432,20 +300,22 @@ export class AgentPhoneClient {
     if (!this.apiKey) return { ok: false, error: "AGENTPHONE_API_KEY not configured" };
     const res = await this.fetchImpl(`${this.baseUrl}/v1/usage`, {
       headers: { Authorization: `Bearer ${this.apiKey}`, Accept: "application/json" },
-      signal: AbortSignal.timeout(10_000),
+      redirect: "error", signal: AbortSignal.timeout(10_000),
     });
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok, status: res.status, data };
   }
 
-  async sendMessage({ toNumber, body, dealId = null, humanApprovalToken = null, inboundConsentRef = null }) {
+  async sendMessage({ toNumber, body, dealId = null, humanApprovalToken = null, inboundConsentRef = null, listingRef = null, templateId = null }) {
     const decision = this.policyGate.evaluate({
-      channel: "agentphone_sms",
+      channel: "agentphone_sms", body,
       recipient: toNumber,
       dealId,
       humanApprovalToken,
       inboundConsentRef,
-      isColdUnsolicited: !inboundConsentRef,
+      listingRef,
+      templateId,
+      isColdUnsolicited: !(inboundConsentRef || listingRef),
     });
     if (!decision.allowed) {
       return { dispatched: false, policy: decision };
@@ -460,20 +330,22 @@ export class AgentPhoneClient {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ agent_id: this.agentId, to_number: toNumber, body }),
-      signal: AbortSignal.timeout(15_000),
+      redirect: "error", signal: AbortSignal.timeout(15_000),
     });
     const data = await res.json().catch(() => ({}));
     return { dispatched: res.ok, status: res.status, policy: decision, data };
   }
 
-  async placeCall({ toNumber, systemPrompt, initialGreeting, dealId = null, humanApprovalToken = null, inboundConsentRef = null }) {
+  async placeCall({ toNumber, systemPrompt, initialGreeting, dealId = null, humanApprovalToken = null, inboundConsentRef = null, listingRef = null, templateId = null }) {
     const decision = this.policyGate.evaluate({
-      channel: "agentphone_voice",
+      channel: "agentphone_voice", systemPrompt, initialGreeting,
       recipient: toNumber,
       dealId,
       humanApprovalToken,
       inboundConsentRef,
-      isColdUnsolicited: !inboundConsentRef,
+      listingRef,
+      templateId,
+      isColdUnsolicited: !(inboundConsentRef || listingRef),
     });
     if (!decision.allowed) {
       return { dispatched: false, policy: decision };
@@ -493,10 +365,71 @@ export class AgentPhoneClient {
         systemPrompt,
         initialGreeting,
       }),
-      signal: AbortSignal.timeout(15_000),
+      redirect: "error", signal: AbortSignal.timeout(15_000),
     });
     const data = await res.json().catch(() => ({}));
     return { dispatched: res.ok, status: res.status, policy: decision, data };
+  }
+}
+
+export class OutboundEmailClient {
+  constructor({ resendApiKey = "", webhookUrl = "", fromAddress = "deals@peycheff.com", policyGate, fetchImpl = globalThis.fetch }) {
+    this.resendApiKey = resendApiKey;
+    this.webhookUrl = webhookUrl;
+    this.fromAddress = fromAddress;
+    this.policyGate = policyGate;
+    this.fetchImpl = fetchImpl;
+  }
+
+  getPublicStatus() {
+    return {
+      configured: Boolean(this.resendApiKey || this.webhookUrl),
+      transport: this.resendApiKey ? "resend" : this.webhookUrl ? "webhook" : "unconfigured",
+      from: this.fromAddress,
+    };
+  }
+
+  async sendEmail({ toEmail, subject, body, dealId = null, listingRef = null, inboundConsentRef = null, templateId = null, humanApprovalToken = null }) {
+    const decision = this.policyGate.evaluate({
+      channel: "outbound_email",
+      recipient: toEmail,
+      body,
+      dealId,
+      listingRef,
+      inboundConsentRef,
+      templateId,
+      humanApprovalToken,
+      isColdUnsolicited: !(inboundConsentRef || listingRef),
+    });
+    if (!decision.allowed) {
+      return { dispatched: false, policy: decision };
+    }
+    if (this.resendApiKey) {
+      const res = await this.fetchImpl("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${this.resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ from: this.fromAddress, to: [toEmail], subject, text: body }),
+        redirect: "error",
+        signal: AbortSignal.timeout(15_000),
+      });
+      const data = await res.json().catch(() => ({}));
+      return { dispatched: res.ok, status: res.status, policy: decision, data };
+    }
+    if (this.webhookUrl) {
+      const res = await this.fetchImpl(this.webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from: this.fromAddress, to: toEmail, subject, text: body, dealId }),
+        redirect: "error",
+        signal: AbortSignal.timeout(15_000),
+      });
+      const data = await res.json().catch(() => ({}));
+      return { dispatched: res.ok, status: res.status, policy: decision, data };
+    }
+    return { dispatched: false, policy: decision, error: "Outbound email transport not configured" };
   }
 }
 
@@ -505,7 +438,7 @@ export class AgentPhoneClient {
 // ---------------------------------------------------------------------------
 
 function verifySecret(headers, expectedSecret) {
-  if (!expectedSecret) return true;
+  if (!expectedSecret) return false;
   const direct = typeof headers["x-webhook-secret"] === "string" ? headers["x-webhook-secret"] : "";
   const auth = typeof headers.authorization === "string" ? headers.authorization : "";
   const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
@@ -529,7 +462,9 @@ async function readJsonBody(req) {
   const raw = Buffer.concat(chunks).toString("utf8").trim();
   if (!raw) throw Object.assign(new Error("Empty request body"), { statusCode: 400 });
   try {
-    return JSON.parse(raw);
+    const value = JSON.parse(raw);
+    if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("Invalid object");
+    return value;
   } catch {
     throw Object.assign(new Error("Invalid JSON body"), { statusCode: 400 });
   }
@@ -573,6 +508,18 @@ export function createControlPlaneHandler(options = {}) {
       policyGate,
       fetchImpl,
     });
+  const emailClient =
+    options.emailClient ||
+    new OutboundEmailClient({
+      resendApiKey: env.RESEND_API_KEY || "",
+      webhookUrl: env.OUTBOUND_EMAIL_WEBHOOK_URL || "",
+      fromAddress: env.OUTBOUND_EMAIL_FROM || "deals@peycheff.com",
+      policyGate,
+      fetchImpl,
+    });
+  const qdrantUrl = (options.qdrantUrl || env.QDRANT_URL || "http://qdrant:6333").replace(/\/$/, "");
+  const qdrantCollection = env.QDRANT_COLLECTION || "realty_listing_photos";
+  const recentDuplicates = [];
 
   return async function handleRequest(req, res) {
     const method = (req.method || "GET").toUpperCase();
@@ -590,11 +537,14 @@ export function createControlPlaneHandler(options = {}) {
         service: "realty-control-plane",
         outbound_policy: {
           mode: policyGate.config.mode,
+          autopilot_enabled: policyGate.config.autopilotEnabled,
           require_human_approval: policyGate.config.requireHumanApproval,
           max_daily_cap: policyGate.config.maxDailyCap,
           daily_count: policyGate.getDailyCount(),
         },
         agentphone: agentPhone.getPublicStatus(),
+        outbound_email: emailClient.getPublicStatus(),
+        duplicates_buffered: recentDuplicates.length,
         ...(deep ? { dependencies: deps } : {}),
       });
     }
@@ -605,6 +555,222 @@ export function createControlPlaneHandler(options = {}) {
         states: Object.keys(DEAL_TRANSITIONS),
         transitions: DEAL_TRANSITIONS,
       });
+    }
+
+    if (method === "POST" && pathname === "/outbound/approve") {
+      const key = policyGate.config.approvalSecret;
+      if (!sharedSecret || !key || key.length < 32 || key === sharedSecret || !verifySecret(req.headers, key)) {
+        return sendJson(res, 401, { ok:false, error:"Reviewer authorization required" });
+      }
+      let request;
+      try { request = await readJsonBody(req); }
+      catch { return sendJson(res,400,{ ok:false, error:"Expected a reviewed action" }); }
+      const token = policyGate.registerHumanApproval(request);
+      if (!token) return sendJson(res,403,{ ok:false, error:"Approval unavailable" });
+      return sendJson(res,200,{ ok:true, humanApprovalToken:token, expiresInSeconds:300 });
+    }
+
+    if (method === "POST" && pathname === "/webhook/agentphone") {
+      const chunks = [];
+      let total = 0;
+      for await (const c of req) {
+        total += c.length;
+        if (total > MAX_BODY_BYTES) return sendJson(res, 413, { ok: false, error: "Payload too large" });
+        chunks.push(c);
+      }
+      const rawBody = Buffer.concat(chunks).toString("utf8");
+      const apSecret = env.AGENTPHONE_WEBHOOK_SECRET || "";
+      if (apSecret) {
+        const ts = String(req.headers["x-webhook-timestamp"] || "");
+        const sig = String(req.headers["x-webhook-signature"] || "");
+        const expected = "sha256=" + crypto.createHmac("sha256", apSecret).update(`${ts}.${rawBody}`).digest("hex");
+        if (!sig || sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
+          return sendJson(res, 401, { ok: false, error: "Invalid AgentPhone webhook signature" });
+        }
+      }
+      let payload = {};
+      try { payload = JSON.parse(rawBody || "{}"); } catch {}
+      const eventType = String(req.headers["x-webhook-event"] || payload.event || "agent.message");
+      const dealId = String(payload.conversationId || payload.callId || "agentphone-inbound").replace(/[^a-zA-Z0-9_-]/g, "-");
+      const inboundText = String(payload.body || payload.text || payload.transcript || "");
+      let optedOut = false;
+      if (OPT_OUT_RE.test(inboundText) && (payload.from || payload.fromNumber)) {
+        policyGate.recordOptOut(String(payload.from || payload.fromNumber));
+        optedOut = true;
+      }
+      const edgeRes = await graphStore.upsertEdge({
+        sourceId: `deal:${dealId}`,
+        targetId: `agentphone:${String(req.headers["x-webhook-id"] || Date.now())}`,
+        relation: eventType.toUpperCase().replace(/[^A-Z0-9_]/g, "_"),
+        sourceRef: "agentphone",
+        payload: { event: eventType, opted_out: optedOut },
+      });
+      const restateRes = await recordRestateDealEvent(dealId, "AGENTPHONE_EVENT", "agentphone", eventType, fetchImpl, env);
+      return sendJson(res, 200, {
+        ok: true,
+        event: eventType,
+        deal_id: dealId,
+        opted_out: optedOut,
+        fact_id: edgeRes.edge.fact_id,
+        persisted_to_falkordb: edgeRes.persisted_to_falkordb,
+        restate: restateRes,
+      });
+    }
+
+    if (!verifySecret(req.headers, sharedSecret)) {
+      return sendJson(res, 401, { ok:false, error:"Unauthorized" });
+    }
+
+    if (method === "POST" && pathname === "/outbound/autopilot/doc-request") {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+      const tpl = AUTOPILOT_DOC_TEMPLATES[body.templateId];
+      if (!tpl) {
+        return sendJson(res, 422, { ok: false, error: "Unsupported autopilot document template" });
+      }
+      const channel = body.channel;
+      if (!["agentphone_sms", "agentphone_voice", "outbound_email"].includes(channel)) {
+        return sendJson(res, 422, { ok: false, error: "Unsupported channel" });
+      }
+      const refLine = body.listingRef ? ` Listing: ${String(body.listingRef).slice(0, 180)}` : "";
+      try {
+        let result;
+        if (channel === "outbound_email") {
+          result = await emailClient.sendEmail({
+            toEmail: body.recipient || body.toEmail,
+            subject: tpl.subject,
+            body: `${tpl.body}${refLine}`,
+            dealId: body.dealId,
+            listingRef: body.listingRef,
+            inboundConsentRef: body.inboundConsentRef,
+            templateId: body.templateId,
+          });
+        } else if (channel === "agentphone_voice") {
+          result = await agentPhone.placeCall({
+            toNumber: body.recipient || body.toNumber,
+            systemPrompt: `${tpl.body}${refLine} Never disclose buyer budget or personal contact details.`,
+            initialGreeting: tpl.greeting,
+            dealId: body.dealId,
+            listingRef: body.listingRef,
+            inboundConsentRef: body.inboundConsentRef,
+            templateId: body.templateId,
+          });
+        } else {
+          result = await agentPhone.sendMessage({
+            toNumber: body.recipient || body.toNumber,
+            body: `${tpl.body}${refLine}`,
+            dealId: body.dealId,
+            listingRef: body.listingRef,
+            inboundConsentRef: body.inboundConsentRef,
+            templateId: body.templateId,
+          });
+        }
+        if (result.dispatched) {
+          await graphStore.upsertEdge({
+            sourceId: `deal:${String(body.dealId || "autopilot").replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+            targetId: `outbound:${result.data?.id || Date.now()}`,
+            relation: "OUTBOUND_DOC_REQUEST",
+            sourceRef: `autopilot:${channel}`,
+            payload: { template_id: body.templateId },
+          });
+          await recordRestateDealEvent(
+            String(body.dealId || "autopilot"),
+            "BROKER_DOC_REQUESTED",
+            `autopilot:${channel}`,
+            body.templateId,
+            fetchImpl,
+            env
+          );
+        }
+        const status = result.dispatched ? 200 : result.status ? 502 : result.policy?.allowed ? 503 : 403;
+        return sendJson(res, status, {
+          ok: result.dispatched,
+          dispatched: result.dispatched,
+          policy: result.policy,
+          providerStatus: result.status,
+          error: result.error || null,
+          id: result.data?.id || null,
+        });
+      } catch {
+        return sendJson(res, 502, { ok: false, dispatched: null, error: "Delivery unknown. Check the provider before retrying." });
+      }
+    }
+
+    if (method === "GET" && pathname === "/duplicates/recent") {
+      const limit = Math.max(1, Math.min(100, Number(url.searchParams.get("limit") || 25)));
+      return sendJson(res, 200, { ok: true, count: recentDuplicates.length, items: recentDuplicates.slice(-limit).reverse() });
+    }
+
+    if (method === "POST" && pathname === "/duplicates/ingest") {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+      if (!body.listing_url || !body.match_url) {
+        return sendJson(res, 400, { ok: false, error: "listing_url and match_url are required" });
+      }
+      const record = {
+        id: `dup_${crypto.randomBytes(6).toString("hex")}`,
+        observed_at: new Date().toISOString(),
+        country: String(body.country || "EU").toUpperCase(),
+        city: String(body.city || ""),
+        listing_url: String(body.listing_url),
+        match_url: String(body.match_url),
+        listing_price_eur: Number.isFinite(Number(body.listing_price_eur)) ? Number(body.listing_price_eur) : null,
+        match_price_eur: Number.isFinite(Number(body.match_price_eur)) ? Number(body.match_price_eur) : null,
+        savings_eur: Number.isFinite(Number(body.savings_eur)) ? Number(body.savings_eur) : null,
+        score: Number.isFinite(Number(body.score)) ? Number(body.score) : null,
+        vector_mode: String(body.vector_mode || "visual_hash"),
+      };
+      recentDuplicates.push(record);
+      if (recentDuplicates.length > 200) recentDuplicates.shift();
+      const edgeRes = await graphStore.upsertEdge({
+        sourceId: `listing:${hashTarget(record.listing_url)}`,
+        targetId: `listing:${hashTarget(record.match_url)}`,
+        relation: "POTENTIAL_DUPLICATE_LISTING",
+        sourceRef: "realty-crawler",
+        confidence: record.score ?? 0.9,
+        payload: { savings_eur: record.savings_eur, country: record.country },
+      });
+      return sendJson(res, 201, { ok: true, duplicate: record, fact_id: edgeRes.edge.fact_id, persisted_to_falkordb: edgeRes.persisted_to_falkordb });
+    }
+
+    if (method === "POST" && pathname === "/duplicates/search") {
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
+      }
+      if (!Array.isArray(body.vector) || body.vector.length !== 64) {
+        return sendJson(res, 400, { ok: false, error: "vector must be a 64-element numeric array" });
+      }
+      const filter = body.country
+        ? { must: [{ key: "country", match: { value: String(body.country).toUpperCase() } }] }
+        : undefined;
+      try {
+        const qRes = await fetchImpl(`${qdrantUrl}/collections/${encodeURIComponent(qdrantCollection)}/points/search`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            vector: body.vector,
+            limit: Math.max(1, Math.min(20, Number(body.limit || 5))),
+            with_payload: true,
+            ...(filter ? { filter } : {}),
+          }),
+          signal: AbortSignal.timeout(5000),
+        });
+        const qData = await qRes.json().catch(() => ({}));
+        return sendJson(res, qRes.ok ? 200 : 502, { ok: qRes.ok, matches: qData.result || [] });
+      } catch {
+        return sendJson(res, 502, { ok: false, error: "Qdrant search unavailable" });
+      }
     }
 
     if (method === "GET" && pathname === "/agentphone/status") {
@@ -626,9 +792,6 @@ export function createControlPlaneHandler(options = {}) {
     }
 
     if (method === "POST" && (pathname === "/outbound/simulate" || pathname === "/outbound/request")) {
-      if (!verifySecret(req.headers, sharedSecret)) {
-        return sendJson(res, 401, { ok: false, error: "Unauthorized" });
-      }
       let body;
       try {
         body = await readJsonBody(req);
@@ -636,22 +799,29 @@ export function createControlPlaneHandler(options = {}) {
         return sendJson(res, err.statusCode || 400, { ok: false, error: err.message });
       }
       if (pathname === "/outbound/simulate") {
-        const decision = policyGate.evaluate(body);
+        const decision = policyGate.evaluate(body, new Date(), { preview:true });
         return sendJson(res, decision.allowed ? 200 : 403, { ok: decision.allowed, decision });
       }
-      if (body.channel === "agentphone_voice") {
-        const result = await agentPhone.placeCall(body);
-        return sendJson(res, result.dispatched ? 200 : 403, { ok: result.dispatched, ...result });
+      if (!["agentphone_sms","agentphone_voice"].includes(body.channel) || body.isColdUnsolicited === true ||
+          (body.recipient && body.recipient !== body.toNumber)) {
+        return sendJson(res,422,{ ok:false, error:"Unsupported action" });
       }
-      const result = await agentPhone.sendMessage(body);
-      return sendJson(res, result.dispatched ? 200 : 403, { ok: result.dispatched, ...result });
+      try {
+        const result = body.channel === "agentphone_voice" ? await agentPhone.placeCall(body) : await agentPhone.sendMessage(body);
+        const status = result.dispatched ? 200 : result.status ? 502 : 403;
+        return sendJson(res,status,{
+          ok:result.dispatched, dispatched:result.dispatched, policy:result.policy,
+          providerStatus:result.status, id:result.data?.id,
+        });
+      } catch {
+        // The provider may already have accepted the action. Never retry
+        // automatically or return a raw upstream error with credentials.
+        return sendJson(res,502,{ ok:false, dispatched:null, error:"Delivery unknown. Check the provider before retrying." });
+      }
     }
 
     const dealMatch = pathname.match(/^\/deals\/([a-zA-Z0-9_-]{1,80})\/transition$/);
     if (method === "POST" && dealMatch) {
-      if (!verifySecret(req.headers, sharedSecret)) {
-        return sendJson(res, 401, { ok: false, error: "Unauthorized" });
-      }
       let body;
       try {
         body = await readJsonBody(req);
@@ -681,9 +851,6 @@ export function createControlPlaneHandler(options = {}) {
     }
 
     if (method === "POST" && pathname === "/graph/edges") {
-      if (!verifySecret(req.headers, sharedSecret)) {
-        return sendJson(res, 401, { ok: false, error: "Unauthorized" });
-      }
       let body;
       try {
         body = await readJsonBody(req);
@@ -709,9 +876,6 @@ export function createControlPlaneHandler(options = {}) {
 
     const invalidateMatch = pathname.match(/^\/graph\/edges\/([a-zA-Z0-9_-]+)\/invalidate$/);
     if (method === "POST" && invalidateMatch) {
-      if (!verifySecret(req.headers, sharedSecret)) {
-        return sendJson(res, 401, { ok: false, error: "Unauthorized" });
-      }
       let body = {};
       try {
         body = await readJsonBody(req);
@@ -740,9 +904,6 @@ export function createControlPlaneHandler(options = {}) {
       method === "POST" &&
       (pathname === "/webhook/changedetection" || pathname === "/webhook/deal-inbox" || pathname === "/webhook")
     ) {
-      if (!verifySecret(req.headers, sharedSecret)) {
-        return sendJson(res, 401, { ok: false, error: "Unauthorized webhook secret" });
-      }
       let payload;
       try {
         payload = await readJsonBody(req);
@@ -752,19 +913,35 @@ export function createControlPlaneHandler(options = {}) {
 
       if (pathname === "/webhook/deal-inbox") {
         const dealId = String(payload.brief_slug || payload.route_key || "inbox-deal").replace(/[^a-zA-Z0-9_-]/g, "-");
+        const textSample = String(payload.subject || "") + " " + String(payload.body_redacted || payload.text || "");
+        let optedOut = false;
+        if (OPT_OUT_RE.test(textSample) && payload.from_email) {
+          policyGate.recordOptOut(String(payload.from_email));
+          optedOut = true;
+        }
         const edgeRes = await graphStore.upsertEdge({
           sourceId: `deal:${dealId}`,
           targetId: `receipt:${payload.receipt?.receipt_id || payload.message_id || Date.now()}`,
           relation: "RECEIVED_BROKER_DOC",
           sourceRef: "realty-deal-inbox",
-          payload: { legal_signals: payload.legal_signals || null },
+          payload: { legal_signals: payload.legal_signals || null, opted_out: optedOut },
         });
+        const restateRes = await recordRestateDealEvent(
+          dealId,
+          "BROKER_EMAIL_RECEIVED",
+          "realty-deal-inbox",
+          JSON.stringify(payload.legal_signals || payload.subject || "broker email"),
+          fetchImpl,
+          env
+        );
         return sendJson(res, 200, {
           ok: true,
           ingested: true,
           deal_id: dealId,
+          opted_out: optedOut,
           fact_id: edgeRes.edge.fact_id,
           persisted_to_falkordb: edgeRes.persisted_to_falkordb,
+          restate: restateRes,
         });
       }
 
@@ -786,7 +963,7 @@ export function createControlPlaneHandler(options = {}) {
             url: watchUrl,
             notes: `control-plane changedetection trigger: ${String(payload.watch_title || "").slice(0, 120)}`,
           }),
-          signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
+          redirect: "error", signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
         });
         if (xrayRes.ok) {
           xrayResult = await xrayRes.json();

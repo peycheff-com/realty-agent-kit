@@ -1,0 +1,17 @@
+{
+  "name": "peycheff-realty-tools",
+  "owner": {
+    "name": "Ivan Peycheff",
+    "url": "https://peycheff.com"
+  },
+  "plugins": [
+    {
+      "name": "peycheff-realty",
+      "source": "./plugins/peycheff-realty",
+      "description": "Check an apartment price, compare purchase costs in five Balkan countries and draft a private invitation on request."
+    }
+  ],
+  "metadata": {
+    "description": "Independent apartment comparisons and cost checks for the Balkans."
+  }
+}

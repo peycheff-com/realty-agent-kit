@@ -1,56 +1,23 @@
 ---
 name: global-realty
-description: Audit global residential property listings across 16 markets (EU, UK, UAE, US, Balkans) against official notarized deed benchmarks, landed closing costs, physical hazard risks (EFEHR seismic/flood), legal title traps, and 168h expiring zero-PII broker verification briefs via Peycheff Realty MCP.
+description: Use when a buyer needs a cross-border register, a country guide or a local cost source from one of the sixteen Realty Agent Kit packs. Route Balkan apartment math to balkan-realty.
 ---
 
-# Global Realty Due-Diligence Skill
+# Cross-border home review
 
-Use this skill whenever a user evaluates, compares, or negotiates residential real estate across Europe, the Balkans, the UK, UAE, or the US, or shares a listing URL from any supported portal (`imot.bg`, `spitogatos.gr`, `nepremicnine.net`, `4zida.rs`, `pazar3.mk`, `idealista.com`, `idealista.pt`, `idealista.it`, `immobiliare.it`, `seloger.com`, `leboncoin.fr`, `immobilienscout24.de`, `funda.nl`, `rightmove.co.uk`, `zoopla.co.uk`, `propertyfinder.ae`, `bayut.com`, `zillow.com`, `redfin.com`, and more).
+Start with the buyer’s own question. A location and a floor area may be enough. Keep names, identity documents, contract text and seller messages out of requests.
 
-## Zero-Auth Live MCP Endpoint
+## Establish the market
 
-Connect directly to the public Streamable HTTP MCP server (no API key required):
+Use the local [country index](https://github.com/peycheff-com/realty-agent-kit/blob/main/packs/index.json) and the pack for the exact country. Check the jurisdiction inside the pack. The UK tax link, for example, has a narrower scope than the country code. Open each original publisher when a decision depends on its current text. A national trend cannot price a specific home.
 
-```json
-{
-  "mcpServers": {
-    "realty-agent-kit": {
-      "url": "https://realty.peycheff.com/mcp"
-    }
-  }
-}
-```
+In Bulgaria, Greece, Slovenia, Serbia and North Macedonia, [Balkan Realty](https://realty.peycheff.com/.well-known/agent-skills/balkan-realty/SKILL.md) supports 18 areas. For those places, use the four tools at [Peycheff Realty](https://realty.peycheff.com/mcp). In other locations provide the available registry link, the open questions and the source of each number. Leave the local comparison blank when no matching evidence exists.
 
-For stdio-only desktop clients (Claude Desktop, Cursor, Windsurf, Zed, Codex) with Cloudflare Code Mode (5 compact tools, ~1,000 schema tokens) and SEP-1865 MCP Apps (`ui://realty/xray-card`):
+## Compare the same thing
 
-```bash
-npx -y @peycheff/realty-mcp
-# or from a local checkout:
-node mcp-bridge/bin/realty-mcp.mjs
-```
+1. Confirm the currency, the type of floor area, any parking or storage bundled in the price and the period covered by the comparison.
+2. Keep the advertised price, the seller’s written quote, terms agreed and payments made in separate fields. Check what each total already includes before adding fees. Identify deposits that reduce the balance. Flag a charge with conflicting evidence and withhold the disputed total.
+3. Identify who pays transfer costs and who earns each fee. An illustrative allowance needs a local quote. A regional seismic hazard indicator cannot establish the safety of a building.
+4. Give the buyer the comparison, the largest open question and a way to resolve it. Keep the original URL and source scope with each public fact.
 
-## Code Mode Tool Surface (5 Tools)
-
-1. **`search_realty_capabilities`** — Inspect supported countries (16 packs + live upstream), portal allowlists, statutory tax frameworks, legal red-flag checklists, and deed registries.
-2. **`xray_property_url`** — Audit a listing URL or structured parameters (`url`, `countryCode`, `corridorId`, `askingEur`, `areaSqm`, `text`, `titleStage`). Returns ask-to-deed spread, full landed closing cost breakdown, legal title blockers, 3-tier truth tags, and SEP-1865 MCP App card metadata (`ui://realty/xray-card`).
-3. **`execute_realty_audit`** — Run cross-border purchasing power comparisons (`compare_corridors`), official deed benchmark queries (`get_benchmarks`), or country-pack landed closing-cost simulations (`closing_cost_audit`).
-4. **`audit_physical_risk`** — Evaluate seismic hazard (EFEHR/ESHM20 PGA), flood/coastal exposure, and building-era retrofit risk for a city, corridor, or latitude/longitude pair.
-5. **`mint_verified_broker_brief`** — Mint a 168-hour expiring, zero-PII buyer verification link (`/b/<token>`) + private buyer receipt (`/r/<token>`) so buyers can request official title proof (Act 16, HTK, Nota Simple, DPE, Zemljiška knjiga, RGZ, Imoten list, Grundbuch, Oqood) before sharing personal phone or email.
-
-## Direct REST Equivalents (Zero Auth)
-
-- `POST https://realty.peycheff.com/api/xray`
-- `GET https://realty.peycheff.com/api/benchmarks`
-- `GET https://realty.peycheff.com/api/compare?budgetEur=180000&targetAreaSqm=65&walkableOnly=true`
-- `POST https://realty.peycheff.com/api/briefs`
-
-## Operating Rules
-
-1. **Always tag provenance with 3-tier truth**:
-   - `T1_OFFICIAL_DEED`: Official notarized deed registry or statistical index (Eurostat, DVF, HM Land Registry, Registradores, GURS, RGZ, NSI, DLD).
-   - `T2_VERIFIED_LISTING`: Extracted portal asking price, area, or declared document status.
-   - `T3_AI_ESTIMATE`: Modelled CapEx, seismic/flood heuristic, or inferred net-area adjustment.
-2. **Never treat portal asking prices as market value**: Always report the ask-to-deed spread and all-in landed closing cost.
-3. **Flag hard title blockers before any deposit**: Missing occupancy permit (Act 16 in BG, HTK in GR, uporabno dovoljenje in SI, neuknjiženo / ozakonjenje in RS, missing Imoten list in MK, illegal `αυθαίρετα`, Spanish `okupas` / missing Nota Simple, BG `atelie` non-residential zoning, French DPE F/G rental ban).
-4. **Zero unsolicited outreach**: Never send cold messages or calls. Use the opt-in 168h `/b/<token>` broker brief link so the selling broker initiates contact.
-5. **Independent counsel**: Recommend independent buyer-side title counsel, never the seller's or broker's lawyer.
+Only the buyer can request an introduction. Give the buyer the local-language message to forward. Keep the reply capability private. Never contact an owner, make an offer, reserve a property or handle funds on the strength of a price check.

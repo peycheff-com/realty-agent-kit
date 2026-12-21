@@ -1,52 +1,19 @@
 {
-  "$schema": "https://agentskills.io/schemas/index-v1.json",
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   "skills": [
     {
-      "name": "global-realty",
-      "description": "Audit global residential property listings across 16 countries (EU, UK, UAE, US, Balkans) against official notarized deed benchmarks, landed closing costs, physical hazard risks (EFEHR/flood), legal title traps, and 168h expiring zero-PII broker briefs via Peycheff Realty MCP.",
-      "path": "skills/global-realty/SKILL.md",
-      "mcp": {
-        "transport": "streamable-http",
-        "url": "https://realty.peycheff.com/mcp",
-        "stdio": "npx -y @peycheff/realty-mcp"
-      },
-      "tags": [
-        "real-estate",
-        "global",
-        "cross-border",
-        "due-diligence",
-        "mcp",
-        "mcp-apps",
-        "a2a",
-        "x402",
-        "europe",
-        "balkans",
-        "uk",
-        "uae",
-        "usa"
-      ]
+      "name": "balkan-realty",
+      "type": "skill-md",
+      "description": "Use when a buyer asks to compare apartments, check a price, revisit an offer or invite a broker in Bulgaria, Greece, Slovenia, Serbia or North Macedonia.",
+      "url": "https://raw.githubusercontent.com/peycheff-com/realty-agent-kit/main/skills/balkan-realty/SKILL.md",
+      "digest": "sha256:51b32caa91081990de907b8ae51726fc0fae578a6bb55e955e288df9c1b9dde2"
     },
     {
-      "name": "balkan-realty",
-      "description": "Alias for global-realty focused on Bulgaria (BG), Greece (GR), Slovenia (SI), Serbia (RS), and North Macedonia (MK) residential real estate due diligence.",
-      "path": "skills/balkan-realty/SKILL.md",
-      "aliasOf": "global-realty",
-      "mcp": {
-        "transport": "streamable-http",
-        "url": "https://realty.peycheff.com/mcp",
-        "stdio": "npx -y @peycheff/realty-mcp"
-      },
-      "tags": [
-        "real-estate",
-        "balkans",
-        "due-diligence",
-        "mcp",
-        "bulgaria",
-        "greece",
-        "slovenia",
-        "serbia",
-        "north-macedonia"
-      ]
+      "name": "global-realty",
+      "type": "skill-md",
+      "description": "Use when a buyer needs a cross-border register, a country guide or a local cost source from one of the sixteen Realty Agent Kit packs. Route Balkan apartment math to balkan-realty.",
+      "url": "https://raw.githubusercontent.com/peycheff-com/realty-agent-kit/main/skills/global-realty/SKILL.md",
+      "digest": "sha256:cc449107e7c941b4c7ae3912a39c10bc7cb590d8e29ab2d490e4e563a537b1a2"
     }
   ]
 }

@@ -4,14 +4,20 @@
   "currency": "EUR",
   "eurostatGeo": "EL",
   "closingCosts": {
+    "enabled": true,
     "transferTaxPct": 3.09,
-    "notaryRegistryPct": 2.2,
-    "legalTechEur": 2200,
-    "buyerBrokerTypicalPct": 2,
-    "notes": "3.09% transfer tax (3% + 3% municipal surcharge) on objective or contract value (whichever is higher). 24% VAT on new-builds suspended through statutory extensions."
+    "payer": "buyer",
+    "sellerRateNotePct": null,
+    "notaryRegistryPct": 1.45,
+    "legalTechEur": 1400,
+    "buyerBrokerTypicalPct": null,
+    "notes": "The standard rate is 3% of taxable value plus a municipal levy of 3% of that tax. Check eligibility for relief. Notary, registration and professional fees are planning allowances. Agency fees require a quote.",
+    "sourceUrl": "https://www.aade.gr/en/greeks-abroad-non-residents/property-taxation/real-estate-transfer-tax"
   },
-  "foreignBuyerRule": "EU/EEA citizens buy freely. Non-EU citizens can buy freely except in designated border regions (requires local committee clearance). Golden Visa thresholds are EUR 800k in Attica/Thessaloniki/large islands, EUR 400k elsewhere, and EUR 250k for commercial-to-residential conversions or listed restorations.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
+    "Match the KAEK code to the title and floor plan.",
+    "Ask an engineer to check the electronic building record.",
     "20+ year title search at the Hellenic Cadastre (Ktimatologio) and Mortgage Registry (Ypothikofylakeio) by an independent Greek lawyer",
     "Electronic Building ID (HTK, Ilektroniki Taftotita Ktiriou) issued by a licensed civil engineer (politikos michanikos)",
     "Verification that all illegal constructions (afthaireta) are fully legalized and paid",
@@ -20,10 +26,22 @@
   ],
   "officialDeedSources": [
     {
-      "name": "Bank of Greece Residential Property Price Index",
+      "name": "Bank of Greece index",
       "url": "https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices",
-      "accessType": "portal_bot_protected",
-      "confidenceTier": "official_deed"
+      "accessType": "source_link",
+      "confidenceTier": "market_source"
+    },
+    {
+      "name": "GR register",
+      "url": "https://minfin.gov.gr/e-ypiresies/mitroo-axion-metavivaseon-akiniton/",
+      "accessType": "source_link",
+      "confidenceTier": "registry_link"
+    },
+    {
+      "name": "Hellenic Cadastre",
+      "url": "https://www.ktimatologio.gr/",
+      "accessType": "source_link",
+      "confidenceTier": "cadastre_link"
     }
   ],
   "portals": [
@@ -32,5 +50,6 @@
     "plot.gr"
   ],
   "brokerLocale": "el-GR",
-  "brokerOutreachTemplate": "Γεια σας, ενδιαφέρομαι για το ακίνητο {{listingUrl}}. Πριν την επίσκεψη μπορείτε να επιβεβαιώσετε αν υπάρχει Ηλεκτρονική Ταυτότητα Κτιρίου (ΗΤΚ), ΚΑΕΚ Κτηματολογίου και πλήρης τακτοποίηση αυθαιρέτων; Προσωρινό προφίλ αγοραστή: {{briefUrl}}"
+  "brokerOutreachTemplate": "Καλησπέρα, είναι ακόμη διαθέσιμο το ακίνητο στην αγγελία {{listingUrl}}; Μπορείτε να επιβεβαιώσετε το εμβαδόν και αν υπάρχει ηλεκτρονική ταυτότητα κτιρίου; {{briefUrl}}",
+  "pricingCoverage": "resale_estimate"
 }

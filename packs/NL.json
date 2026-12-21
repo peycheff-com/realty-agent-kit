@@ -4,13 +4,16 @@
   "currency": "EUR",
   "eurostatGeo": "NL",
   "closingCosts": {
-    "transferTaxPct": 2,
-    "notaryRegistryPct": 1.2,
-    "legalTechEur": 1600,
-    "buyerBrokerTypicalPct": 1.25,
-    "notes": "Overdrachtsbelasting is 2% for owner-occupiers (0% first-time buyers under 35 below cap) and 10.4% for investors/second homes."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "Belastingdienst, residential transfer tax",
+    "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/overdrachtsbelasting-betalen-bij-koop-huis"
   },
-  "foreignBuyerRule": "No nationality restrictions on residential ownership. Municipalities in major cities enforce zelfbewoningsplicht (owner-occupancy rules) and opkoopbescherming (buy-to-let bans below WOZ thresholds).",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Kadaster Eigendomsinformatie verifying legal title, erfpacht (ground lease) terms, and mortgages",
     "For apartments: VvE (Vereniging van Eigenaren) MJOP multi-year maintenance plan, reserve balance, and AGM minutes",
@@ -23,13 +26,13 @@
       "name": "Kadaster / CBS Existing Own Homes Price Index",
       "url": "https://opendata.cbs.nl/statline/#/CBS/en/",
       "accessType": "open_odata_api",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "source_link"
     },
     {
       "name": "Eurostat prc_hpi_q (NL)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=NL",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -38,5 +41,6 @@
     "jaap.nl"
   ],
   "brokerLocale": "nl-NL",
-  "brokerOutreachTemplate": "Goedendag, ik heb interesse in {{listingUrl}}. Kunt u vooraf het NEN 2580 meetrapport, het energielabel, de VvE-stukken (MJOP en reservefonds) en eventuele erfpachtvoorwaarden delen? Mijn kopersprofiel (tijdelijke link): {{briefUrl}}"
+  "brokerOutreachTemplate": "Goedendag, is de woning uit deze advertentie nog beschikbaar? {{listingUrl}} Ik ontvang graag het meetrapport, het energielabel en de maandelijkse VvE-bijdrage.",
+  "pricingCoverage": "sources_only"
 }

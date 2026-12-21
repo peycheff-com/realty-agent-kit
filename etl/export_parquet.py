@@ -52,7 +52,11 @@ def export_parquet() -> dict:
                 CAST(national_metric_value AS VARCHAR) AS national_metric_value,
                 CAST(confidence_tier AS VARCHAR) AS confidence_tier,
                 CAST(primary_source_url AS VARCHAR) AS primary_source_url,
-                CAST(authority AS VARCHAR) AS authority
+                CAST(authority AS VARCHAR) AS authority,
+                reference_kind, CAST(reference_eur_sqm AS DOUBLE) AS reference_eur_sqm,
+                reference_method, reference_scope, CAST(sample_size AS INTEGER) AS sample_size,
+                CAST(individual_title_verified AS BOOLEAN) AS individual_title_verified,
+                transfer_payer, fee_source_url, series_period
             FROM read_csv('{csv_sql}', header=true, all_varchar=true)
         ) TO '{parquet_sql}' (FORMAT PARQUET, COMPRESSION ZSTD)
         """

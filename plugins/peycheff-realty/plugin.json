@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "peycheff-realty",
+  "version": "2.1.0",
+  "description": "Check an apartment price, compare purchase costs in five Balkan countries and draft a private invitation on request.",
+  "author": {
+    "name": "Ivan Peycheff",
+    "url": "https://peycheff.com"
+  },
+  "homepage": "https://realty.peycheff.com/en/agents/",
+  "repository": "https://github.com/peycheff-com/realty-agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "apartments",
+    "real-estate",
+    "balkans",
+    "closing-costs"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Peycheff Realty",
+        "shortDescription": "Check Balkan apartment prices",
+        "developerName": "Ivan Peycheff",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "longDescription": "Check an apartment price, compare purchase costs in five Balkan countries and draft a private invitation on request.",
+        "defaultPrompt": [
+          "Where on the coast could I buy 60 m² for €180,000 including costs?",
+          "Is €330,000 for 60 m² in Ljubljana above the local median?",
+          "Compare the total for two homes in Varna and Burgas."
+        ],
+        "brandColor": "#F1D9A7",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "websiteURL": "https://realty.peycheff.com/en/agents/",
+        "privacyPolicyURL": "https://github.com/peycheff-com/realty-agent-kit/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/peycheff-com/realty-agent-kit/blob/main/SERVICE.md"
+      }
+    }
+  }
+}

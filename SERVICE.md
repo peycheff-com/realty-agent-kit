@@ -1,0 +1,9 @@
+# Using Peycheff Realty
+
+The hosted service helps a buyer compare apartment prices in 18 areas across Bulgaria, Greece, Slovenia, Serbia and North Macedonia. The open source software has a separate [MIT license](LICENSE). Original data and third-party portals retain their own attribution, access and reuse rules.
+
+- **Questions and estimates.** Use public property facts that you can share. An area comparison describes a sample. It cannot certify an appraisal, a safe building, clear title, the availability of an apartment or a right to buy it. A broker reply records what the respondent said. Check originals with the relevant local professionals before committing money.
+- **Costs.** Public price checks, links and comparisons do not collect a service payment. Selecting the optional flat fee changes a calculation. It places no order and authorizes no transaction. A lender, agent, professional or authority may quote different fees. Check which party pays each fee.
+- **Introductions.** Ask for a private broker invitation only for a buyer who wants one. Forward the buyer-approved invitation through the original listing channel. Protect the reply link. A broker can decline. No automated message, purchase or negotiation follows from sending the request to the service.
+- **Agent access.** Use the [public tools](https://realty.peycheff.com/en/agents/) for individual decisions with the same privacy and consent boundaries as the website. Do not send sensitive records, spam contacts or bulk-copy listing text, media or contact data. Respect rate limits. If a listing cannot be read, use the public source or enter the missing figures and identify them as supplied.
+- **Information handling.** Read [how the service uses data](PRIVACY.md). For questions use the operator’s [contact page](https://peycheff.com/).

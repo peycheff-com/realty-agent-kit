@@ -4,13 +4,16 @@
   "currency": "PLN",
   "eurostatGeo": "PL",
   "closingCosts": {
-    "transferTaxPct": 2,
-    "notaryRegistryPct": 1.2,
-    "legalTechEur": 1200,
-    "buyerBrokerTypicalPct": 2.5,
-    "notes": "PCC transfer tax is 2% on secondary market (0% for first-time residential buyers); primary market developer sales carry 8% VAT included in price."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "Polish tax service, civil transactions",
+    "sourceUrl": "https://podatki.gov.pl/podatki-osobiste/pcc/informacje-podstawowe"
   },
-  "foreignBuyerRule": "EU/EEA and Swiss citizens buy freely. Non-EU citizens may buy apartments (lokal mieszkalny) without a permit, but buying detached houses with land or border-zone properties requires a Ministry of Interior (MSWiA) permit.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Ksiega Wieczysta (ekw.ms.gov.pl) Sections I-IV for ownership, usable area, easements, and mortgages (hipoteka)",
     "Verification of legal title type: pelna wlasnosc (full ownership) vs spoldzielcze wlasnosciowe prawo (co-op right)",
@@ -23,13 +26,13 @@
       "name": "Eurostat prc_hpi_q (PL)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=PL",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     },
     {
       "name": "NBP & GUS Residential Property Price Indices",
       "url": "https://nbp.pl/en/publications/real-estate-market-reports/",
       "accessType": "open_portal",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -39,5 +42,6 @@
     "gratka.pl"
   ],
   "brokerLocale": "pl-PL",
-  "brokerOutreachTemplate": "Dzien dobry, jestem zainteresowany/a nieruchomoscia {{listingUrl}}. Przed spotkaniem prosze o numer Ksiegi Wieczystej, stan prawny (pelna wlasnosc czy spoldzielcze), wysokosc czynszu oraz swiadectwo energetyczne. Moj profil kupujacego (link tymczasowy): {{briefUrl}}"
+  "brokerOutreachTemplate": "Dzień dobry, czy mieszkanie z ogłoszenia {{listingUrl}} jest nadal dostępne? Proszę o informację o stanie prawnym i miesięcznych opłatach.",
+  "pricingCoverage": "sources_only"
 }

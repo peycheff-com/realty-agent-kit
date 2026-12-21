@@ -1,112 +1,58 @@
 {
-  "protocolVersion": "1.0",
-  "name": "Peycheff Realty Global Agent",
-  "description": "Autonomous cross-border residential real estate due-diligence agent covering 16 markets (EU, UK, UAE, US, Balkans): notarized deed benchmarks, landed closing costs, legal title red flags, physical hazard audits (EFEHR seismic/flood), and 168h expiring zero-PII broker verification briefs.",
-  "url": "https://realty.peycheff.com",
+  "name": "Peycheff Realty",
   "version": "2.0.0",
   "provider": {
-    "organization": "Peycheff Realty",
-    "url": "https://realty.peycheff.com"
+    "organization": "Peycheff",
+    "url": "https://peycheff.com"
   },
-  "documentationUrl": "https://github.com/peycheff-com/realty-agent-kit",
+  "description": "Answer one apartment price or budget question in English or Russian. Public evidence only. No contact or message delivery.",
   "supportedInterfaces": [
     {
-      "protocol": "mcp-streamable-http",
-      "version": "2025-03-26",
-      "url": "https://realty.peycheff.com/mcp",
-      "auth": "none"
-    },
-    {
-      "protocol": "rest-json",
-      "version": "1.0",
-      "url": "https://realty.peycheff.com/api",
-      "auth": "none"
-    },
-    {
-      "protocol": "mcp-stdio",
-      "version": "2025-03-26",
-      "command": "npx -y @peycheff/realty-mcp",
-      "auth": "none"
-    },
-    {
-      "protocol": "webmcp",
-      "version": "0.1",
-      "module": "https://raw.githubusercontent.com/peycheff-com/realty-agent-kit/main/mcp-app/webmcp-bridge.js",
-      "auth": "none"
+      "url": "https://realty.peycheff.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
     }
   ],
+  "documentationUrl": "https://realty.peycheff.com/en/agents/",
+  "iconUrl": "https://realty.peycheff.com/favicon.svg",
   "capabilities": {
-    "streaming": true,
+    "streaming": false,
     "pushNotifications": false,
-    "stateTransitionHistory": false,
-    "mcpApps": true,
-    "codeMode": true,
-    "x402Payments": true
+    "extendedAgentCard": false
   },
   "defaultInputModes": [
     "text/plain",
     "application/json"
   ],
   "defaultOutputModes": [
-    "application/json",
-    "text/markdown",
-    "text/html;profile=mcp-app"
+    "text/plain",
+    "application/json"
   ],
   "skills": [
     {
-      "id": "xray-property-url",
-      "name": "Global Property Listing X-Ray",
-      "description": "Audit any residential property listing URL or structured parameters against official notarized deed benchmarks, ask-to-deed spread, full buyer landed closing costs, and country-specific legal title traps.",
+      "id": "price",
+      "name": "Check an asking price",
+      "description": "Compare a price in euros with the local published figure. Include scope, source and estimated fees.",
       "tags": [
-        "real-estate",
-        "deed-benchmarks",
-        "closing-costs",
-        "due-diligence"
+        "apartments",
+        "evidence"
       ],
       "examples": [
-        "X-Ray https://www.imot.bg/obiava-1a123 185000 EUR 82 m2 Sofia Lozenets",
-        "Audit 245000 EUR 88 m2 Kolonaki Athens against notarized deed medians"
+        "Ljubljana 60 m² €330000",
+        "Любляна 60 м² 330000 евро"
       ]
     },
     {
-      "id": "audit-physical-risk",
-      "name": "Physical Hazard & Climate Audit",
-      "description": "Evaluate seismic hazard (EFEHR/ESHM20 PGA), coastal/fluvial flood exposure, and building-code era risk for a coordinate pair or corridor.",
+      "id": "compare",
+      "name": "Compare locations",
+      "description": "Identify areas where the purchase fits the budget after estimated costs.",
       "tags": [
-        "seismic",
-        "flood",
-        "efehr",
-        "climate-risk"
+        "budget",
+        "property"
       ],
       "examples": [
-        "Audit physical seismic and flood risk for 42.6977, 23.3219 in Sofia"
-      ]
-    },
-    {
-      "id": "compare-cross-border-corridors",
-      "name": "Cross-Border Purchasing Power Comparison",
-      "description": "Compare total landed cash needed, statutory taxes, walkability, and gross yield across residential corridors for a buyer budget.",
-      "tags": [
-        "cross-border",
-        "comparison",
-        "yield",
-        "tax"
-      ],
-      "examples": [
-        "Compare walkable corridors for a 180000 EUR all-in budget targeting 65 m2"
-      ]
-    },
-    {
-      "id": "mint-verified-broker-brief",
-      "name": "Zero-PII 168h Broker Verification Brief",
-      "description": "Mint an expiring 168-hour opt-in broker verification link (/b/<token>) localized in the selling broker's language so buyers request title proofs (Act 16, HTK, Nota Simple, DPE, ZK, Imoten list) without exposing personal phone or email.",
-      "tags": [
-        "zero-pii",
-        "broker-brief",
-        "privacy"
-      ],
-      "examples": [
-        "Mint a 168h broker brief for bg-sofia with 185000 EUR budget and 82 m2"
+        "By the sea, 60 m² up to €180k",
+        "У моря, 60 м² до 180 тыс. евро"
       ]
     }
   ]

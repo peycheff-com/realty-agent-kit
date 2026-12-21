@@ -1,52 +1,24 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server-card.schema.json",
-  "serverInfo": {
-    "name": "io.github.peycheff-com/realty-agent-kit",
-    "title": "Peycheff Realty Global MCP",
-    "version": "2.0.0"
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.peycheff.realty/balkan-realty",
+  "title": "Peycheff Realty",
+  "description": "Compare Balkan apartment prices and costs, recheck listings and prepare private broker invitations.",
+  "version": "2.2.0",
+  "websiteUrl": "https://realty.peycheff.com/en/agents/",
+  "repository": {
+    "url": "https://github.com/peycheff-com/realty-agent-kit",
+    "source": "github"
   },
-  "description": "Global cross-border real estate X-Ray, official deed benchmarks, physical hazard audit, SEP-1865 MCP Apps interactive cards, and 168h expiring zero-PII broker briefs.",
-  "homepage": "https://realty.peycheff.com",
-  "repository": "https://github.com/peycheff-com/realty-agent-kit",
-  "transport": {
-    "type": "streamable-http",
-    "url": "https://realty.peycheff.com/mcp",
-    "protocolVersions": [
-      "2025-03-26",
-      "2024-11-05"
-    ]
-  },
-  "authentication": {
-    "required": false,
-    "schemes": []
-  },
-  "monetization": {
-    "protocol": "x402",
-    "openTier": "free",
-    "deepComputeAsset": "USDC",
-    "network": "eip155:8453"
-  },
-  "capabilities": {
-    "tools": {
-      "listChanged": false,
-      "codeModeSurface": [
-        "search_realty_capabilities",
-        "execute_realty_audit",
-        "xray_property_url",
-        "audit_physical_risk",
-        "mint_verified_broker_brief"
-      ]
-    },
-    "resources": {
-      "subscribe": false,
-      "listChanged": false,
-      "mcpApps": [
-        {
-          "uri": "ui://realty/xray-card",
-          "mimeType": "text/html;profile=mcp-app",
-          "description": "Interactive CSP-safe SVG deed-range gauge, 3-tier truth badge, and physical risk chips."
-        }
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://realty.peycheff.com/mcp",
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
       ]
     }
-  }
+  ]
 }

@@ -169,10 +169,17 @@ test("G1a: 16 Global Country Packs are schema-valid and indexed", () => {
     assert.equal(pack.iso2, iso2);
     assert.ok(typeof pack.name === "string" && pack.name.length > 1);
     assert.ok(typeof pack.currency === "string" && pack.currency.length === 3);
-    assert.ok(pack.closingCosts && typeof pack.closingCosts.transferTaxPct === "number");
-    assert.ok(typeof pack.closingCosts.notaryRegistryPct === "number");
-    assert.ok(typeof pack.closingCosts.legalTechEur === "number");
-    assert.ok(typeof pack.closingCosts.buyerBrokerTypicalPct === "number");
+    const market = ['BG','GR','SI','MK','RS'].includes(iso2);
+    const rates = pack.closingCosts;
+    assert.equal(rates.enabled,market);
+    for(const k of ['transferTaxPct','notaryRegistryPct','legalTechEur']) {
+      if(market) assert.ok(Number.isFinite(rates[k]) && rates[k]>=0);
+      else assert.equal(rates[k],null);
+    }
+    assert.equal(rates.buyerBrokerTypicalPct,null);
+    assert.match(rates.sourceUrl,/^https:\/\//);
+    assert.ok(pack.officialDeedSources.every(s=>s.confidenceTier !== 'official_deed'));
+    assert.equal(pack.pricingCoverage,market ? 'resale_estimate' : 'sources_only');
     assert.ok(pack.foreignBuyerRule, `${iso2} missing foreignBuyerRule`);
     assert.ok(Array.isArray(pack.mandatoryTitleChecks) && pack.mandatoryTitleChecks.length >= 1);
     assert.ok(Array.isArray(pack.officialDeedSources) && pack.officialDeedSources.length >= 1);
@@ -217,6 +224,23 @@ test("G1b: Global & Balkan deed datasets, Eurostat 38 geos, live national probes
 
   // Row count consistency
   assert.equal(csvLines.length - 1, payload.rows.length, "Global CSV row count must match JSON rows");
+
+  const scoped=payload.rows.filter(r=>r.reference_kind && r.reference_kind!=='bank_valuation');
+  assert.ok(scoped.length>=35, `Expected >=35 scoped global rows, got ${scoped.length}`);
+  assert.ok(scoped.filter(r=>r.deed_median_eur_sqm!==null).length>=17);
+  for(const r of payload.rows){
+    assert.equal(r.individual_title_verified,false);
+    assert.notEqual(r.confidence_tier,'official_deed');
+    if(!['transfer','resale','registered_sales'].includes(r.reference_kind)) assert.equal(r.deed_median_eur_sqm,null);
+    if(r.reference_kind) {
+      const hasMeasure = r.reference_eur_sqm > 0 || (r.currency === 'GBP' && Number(r.national_metric_value) > 0);
+      assert.ok(hasMeasure && r.reference_method && r.reference_scope && r.primary_source_url, `Invalid scoped row ${r.corridor_id}`);
+    }
+    if(r.record_type==='eurostat_fallback'){
+      assert.equal(r.transfer_tax_pct,null);
+      assert.equal(r.reference_eur_sqm,null);
+    }
+  }
 
   // Recompute core SHA-256 independently
   const globalCoreData = {
@@ -267,7 +291,7 @@ test("G1c: ZSTD datasets/global-deed-benchmarks.parquet is readable by DuckDB an
     [
       "run",
       "--with",
-      "duckdb",
+      "duckdb==1.5.6",
       "python3",
       "-c",
       `import duckdb, json
@@ -281,14 +305,14 @@ print(json.dumps({"rows": rows, "cols": len(cols), "compression": [c[0] for c in
   );
   const meta = JSON.parse(out.trim());
   assert.equal(meta.rows, globalPayload.rows.length, "Parquet row count must match JSON rows");
-  assert.ok(meta.cols >= 20, `Expected >=20 Parquet columns, got ${meta.cols}`);
+  assert.ok(meta.cols >= 32, `Expected >=32 Parquet columns, got ${meta.cols}`);
   assert.ok(meta.compression.includes("ZSTD"), `Expected ZSTD compression, got ${JSON.stringify(meta.compression)}`);
 });
 
 test("G1d: etl/enrich_physical_risk.mjs EFEHR, EEA Discomap, and Overture Maps helpers work", () => {
   const efehrUrl = buildEfehrHazardCurveUrl({ lat: 42.6977, lon: 23.3219 });
   assert.ok(efehrUrl.startsWith("https://efehr-services.ethz.ch/hazard/api/v1/curves?"));
-  assert.ok(efehrUrl.includes("model_id=ESHM20") && efehrUrl.includes("lat=42.6977"));
+  assert.ok(efehrUrl.includes("modelid=81") && efehrUrl.includes("lat=42.6977") && efehrUrl.includes("soiltype=rock_vs30_800ms-1"));
 
   const eeaUrl = buildEeaDiscomapIdentifyUrl({ lat: 48.8566, lon: 2.3522 });
   assert.ok(eeaUrl.startsWith("https://noise.discomap.eea.europa.eu/arcgis/rest/services/"));
@@ -311,7 +335,12 @@ test("G2a: Extension manifest permissions are strictly scoped (32+ portals, no <
   for (const forbidden of ["<all_urls>", "http://*/*", "https://*/*", "*://*/*"]) {
     assert.equal(hosts.includes(forbidden), false, `Forbidden broad host permission: ${forbidden}`);
   }
-  assert.ok(hosts.length >= 33, `Expected >=33 host_permissions (32+ portals + API), got ${hosts.length}`);
+  assert.deepEqual(hosts, ['https://realty.peycheff.com/*']);
+  const matches = manifest.content_scripts[0].matches;
+  const portalHosts = loadExtensionParser().PORTALS.map(p => `https://*.${p.domain}/*`);
+  assert.ok(matches.length >= 32);
+  assert.deepEqual(matches.sort(), [...portalHosts].sort());
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting']);
 
   const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   for (const size of [16, 48, 128]) {
@@ -319,7 +348,7 @@ test("G2a: Extension manifest permissions are strictly scoped (32+ portals, no <
     assert.equal(buf.subarray(0, 8).equals(pngMagic), true, `icon-${size}.png is not a valid PNG`);
   }
 
-  for (const rel of ["extension/content.js", "extension/background.js", "extension/popup.js", "extension/lib/parser.js"]) {
+  for (const rel of ["extension/content.js", "extension/background.js", "extension/popup.js", "extension/lib/parser.js", "extension/lib/reading.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     assert.equal(/\binnerHTML\b/.test(src), false, `${rel} must not use innerHTML`);
     assert.equal(/\beval\s*\(/.test(src), false, `${rel} must not use eval()`);
@@ -428,10 +457,38 @@ test("G2b: Extension parser supports 32+ global portals, multi-currency, sqft->m
   assert.ok(Array.isArray(universalParsed.photoUrls) && universalParsed.photoUrls.length === 2);
 });
 
+test("An advert cannot verify title, invent a city or silently pick a candidate", () => {
+  const parser = loadExtensionParser();
+  const read = (title, bodyText = "€123000 64.5 m²") =>
+    parser.parseListing(makeFakeDoc({ title, bodyText }), "https://imot.bg/property/123?location=Sofia");
+  assert.equal(read("No location").corridorId, null);
+  assert.equal(read("Vienna").corridorId, null);
+  assert.equal(read("София или Варна").corridorId, null);
+  assert.equal(read("София, Акт 16").titleStage, "unverified_stage");
+  assert.equal(read("Sofia, Act 16").legalCues[0].status, "mentioned");
+  assert.equal(read("Sofia, leasehold, застроена площ").titleStage, "unverified_stage");
+  assert.equal(read("Sofia, В строеж").titleStage, "offplan_or_act14");
+  assert.equal(read("Варна").areaSqm, 64.5);
+  assert.equal(read("Варна").askingEur, 123000);
+  assert.equal(read("София", "EUR 100000 120 m² | EUR 130000 130 m²").askingEur, null);
+  assert.equal(read("София", "EUR 100000 120 m² | EUR 130000 130 m²").areaSqm, null);
+  assert.equal(read("София", "€150000/m²").askingEur, null);
+  assert.equal(read("Под наем София").askingEur, null);
+  assert.equal(parser.convertToEur(200000, "XYZ"), null);
+  assert.equal(parser.detectPortal("https://imot.bg.evil.example"), null);
+  assert.equal(parser.detectPortal("https://owner@imot.bg"), null);
+  assert.equal(parser.detectCorridor("Novi Sad", "", null).corridorId, "rs-novisad");
+  assert.equal(parser.detectCorridor("Niš", "", null).corridorId, "rs-nis");
+  assert.equal(parser.detectCorridor("κέντρο Θεσσαλονίκης", "", null).corridorId, "gr-thessaloniki");
+});
+
 test("G2c: ai-auditor/dedupe_engine.py passes py_compile and 3-stage self-test (watermarked crop matches, distinct rejected)", () => {
   const dedupePath = path.join(ROOT, "ai-auditor/dedupe_engine.py");
   execFileSync("python3", ["-m", "py_compile", dedupePath], { stdio: ["ignore", "ignore", "pipe"] });
-  const raw = execFileSync("python3", [dedupePath, "--self-test"], { encoding: "utf8" });
+  const raw = execFileSync("uv", [
+    "run", "--no-project", "--python", "3.12", "--with", "pillow==13.0.0",
+    "python", dedupePath, "--self-test",
+  ], { encoding: "utf8" });
   const res = JSON.parse(raw);
   assert.equal(res.ok, true);
   assert.equal(res.tests.exact_repost.verdict, "exact_repost");
@@ -457,8 +514,9 @@ test("G3: ai-auditor/listing_auditor.mjs catches legal traps across markets with
   assert.equal(bg.ok, true);
   assert.equal(bg.zeroFrictionServerManaged, true);
   assert.equal(bg.clientKeyRejected, true);
-  assert.ok(bg.traps.some((t) => t.id === "atelier_status" && t.confidence === "verified_fact"));
+  assert.ok(bg.traps.some((t) => t.id === "atelier_status" && t.confidence === "unverified_claim" && !t.evidence.propertyVerified && t.evidence.type === "quoted_text"));
   assert.ok(bg.traps.some((t) => t.id === "gross_vs_net_haircut" && t.confidence === "inferred_signal"));
+  assert.equal(bg.capex.scenarioOnly,true);
   assert.ok(bg.capex && bg.capex.totalCapexEurLow > 0 && bg.capex.totalCapexEurHigh > bg.capex.totalCapexEurLow);
 
   const gr = await auditListing({
@@ -535,7 +593,15 @@ test("G4a: MCP stdio bridge Code Mode + MCP Apps ui://realty/xray-card live roun
   assert.equal(xrayTool._meta?.ui?.resourceUri, "ui://realty/xray-card");
 
   assert.ok(!lines[2].error, `xray_property_url failed: ${JSON.stringify(lines[2].error)}`);
-  assert.ok(Array.isArray(lines[2].result?.content) && lines[2].result.content.length > 0);
+  const xray = lines[2].result;
+  assert.equal(xray.isError,false,'An MCP tool error is not a successful quote');
+  assert.deepEqual(JSON.parse(xray.content[0].text),xray.structuredContent);
+  const quote = xray.structuredContent;
+  assert.equal(quote.input.corridorId,'bg-sofia');
+  assert.equal(quote.reference.kind,'agency');
+  assert.equal(quote.metrics.deedMedianPerSqm,null);
+  assert.equal(quote.closing.allInEur,192888);
+  assert.deepEqual(quote.checked,['default_fee_schedule','whole_euro_lines']);
 
   const resource = lines[3].result?.contents?.[0];
   assert.ok(resource, "resources/read ui://realty/xray-card returned no content");
@@ -583,7 +649,8 @@ test("G4b: AAIF discovery manifests, A2A v1.0, x402 402 flow, and .mcpb bundle b
   assert.equal(isFreeTierRoute("/api/deep-title-ocr"), false);
 
   const payReq = buildPaymentRequiredResponse({
-    resource: "https://realty.peycheff.com/api/deep-title-ocr",
+    resource: "https://fixture.invalid/example",
+    payTo: "0x" + "12".repeat(20),
     maxAmountRequired: "250000",
   });
   assert.equal(payReq.status, 402);
@@ -593,7 +660,15 @@ test("G4b: AAIF discovery manifests, A2A v1.0, x402 402 flow, and .mcpb bundle b
   assert.equal(missingPayment.valid, false);
 
   const bazaar = bazaarManifest();
-  assert.ok(Array.isArray(bazaar.items) ? bazaar.items.length >= 1 : Object.keys(bazaar).length >= 1);
+  assert.deepEqual(bazaar.paidResources, []);
+  assert.throws(() => buildPaymentRequiredResponse({resource:"https://fixture.invalid/a",amount:"1"}),/recipient/);
+  assert.throws(() => buildPaymentRequiredResponse({resource:"https://realty.peycheff.com/api/xray"}),/own HTTPS/);
+  for (const header of ["e30=", payReq.headers["PAYMENT-REQUIRED"]]) {
+    const result = await validateX402Payment({ "PAYMENT-SIGNATURE": header },payReq.body.accepts[0],
+      { verifyFn: async () => ({ valid:true }) });
+    assert.equal(result.valid,false);
+    assert.equal(result.reason,"settlement_unavailable");
+  }
 
   // .mcpb build script
   const tmpMcpb = path.join(os.tmpdir(), `realty-kit-test-${Date.now()}.mcpb`);

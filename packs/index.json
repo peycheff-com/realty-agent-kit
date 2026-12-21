@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "packCount": 16,
   "priorityMarkets": [
     {
@@ -10,7 +10,8 @@
       "brokerLocale": "fr-FR",
       "file": "packs/FR.json",
       "portalsCount": 5,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "GB",
@@ -20,7 +21,8 @@
       "brokerLocale": "en-GB",
       "file": "packs/GB.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "IT",
@@ -30,7 +32,8 @@
       "brokerLocale": "it-IT",
       "file": "packs/IT.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "ES",
@@ -40,7 +43,8 @@
       "brokerLocale": "es-ES",
       "file": "packs/ES.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "PT",
@@ -50,7 +54,8 @@
       "brokerLocale": "pt-PT",
       "file": "packs/PT.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "DE",
@@ -60,7 +65,8 @@
       "brokerLocale": "de-DE",
       "file": "packs/DE.json",
       "portalsCount": 3,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "NL",
@@ -70,7 +76,8 @@
       "brokerLocale": "nl-NL",
       "file": "packs/NL.json",
       "portalsCount": 3,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "PL",
@@ -80,7 +87,8 @@
       "brokerLocale": "pl-PL",
       "file": "packs/PL.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "SI",
@@ -90,7 +98,8 @@
       "brokerLocale": "sl-SI",
       "file": "packs/SI.json",
       "portalsCount": 2,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 4,
+      "pricingCoverage": "resale_estimate"
     },
     {
       "iso2": "BG",
@@ -100,7 +109,8 @@
       "brokerLocale": "bg-BG",
       "file": "packs/BG.json",
       "portalsCount": 3,
-      "officialDeedSourcesCount": 3
+      "officialDeedSourcesCount": 4,
+      "pricingCoverage": "resale_estimate"
     },
     {
       "iso2": "GR",
@@ -110,7 +120,8 @@
       "brokerLocale": "el-GR",
       "file": "packs/GR.json",
       "portalsCount": 3,
-      "officialDeedSourcesCount": 1
+      "officialDeedSourcesCount": 3,
+      "pricingCoverage": "resale_estimate"
     },
     {
       "iso2": "RS",
@@ -120,7 +131,8 @@
       "brokerLocale": "sr-Latn-RS",
       "file": "packs/RS.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 1
+      "officialDeedSourcesCount": 3,
+      "pricingCoverage": "resale_estimate"
     },
     {
       "iso2": "MK",
@@ -130,7 +142,8 @@
       "brokerLocale": "mk-MK",
       "file": "packs/MK.json",
       "portalsCount": 2,
-      "officialDeedSourcesCount": 1
+      "officialDeedSourcesCount": 3,
+      "pricingCoverage": "resale_estimate"
     },
     {
       "iso2": "HR",
@@ -140,7 +153,8 @@
       "brokerLocale": "hr-HR",
       "file": "packs/HR.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "AE",
@@ -150,7 +164,8 @@
       "brokerLocale": "en-AE",
       "file": "packs/AE.json",
       "portalsCount": 3,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     },
     {
       "iso2": "US",
@@ -160,7 +175,8 @@
       "brokerLocale": "en-US",
       "file": "packs/US.json",
       "portalsCount": 4,
-      "officialDeedSourcesCount": 2
+      "officialDeedSourcesCount": 2,
+      "pricingCoverage": "sources_only"
     }
   ],
   "panEuEurostatFallback": {
@@ -207,13 +223,6 @@
       "UK",
       "TR"
     ],
-    "defaultClosingCostsEstimate": {
-      "transferTaxPct": 4,
-      "notaryRegistryPct": 1.5,
-      "legalTechEur": 1800,
-      "buyerBrokerTypicalPct": 2.5,
-      "notes": "Fallback estimate for Eurostat geos without a dedicated country pack; always confirm municipal transfer tax and notary tariff with local independent counsel."
-    },
-    "defaultConfidenceTier": "official_deed"
+    "defaultConfidenceTier": "index_only"
   }
 }

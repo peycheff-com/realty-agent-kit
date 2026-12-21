@@ -1,0 +1,351 @@
+[
+  {
+    "id": 1,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "si-ljubljana",
+      "askingEur": 330000,
+      "areaSqm": 60
+    }
+  },
+  {
+    "id": 2,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "coastOnly": true,
+      "budgetEur": 180000,
+      "targetAreaSqm": 60,
+      "fitsOnly": true
+    }
+  },
+  {
+    "id": 3,
+    "name": "get_notary_benchmarks",
+    "args": {
+      "countryCode": "BG"
+    }
+  },
+  {
+    "id": 4,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 5,
+    "name": "create_broker_verification_brief",
+    "args": {
+      "corridorId": "gr-athens",
+      "areaSqm": 80,
+      "askingEur": 159000
+    }
+  },
+  {
+    "id": 6,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "gr-athens",
+      "askingEur": 159000,
+      "areaSqm": 80,
+      "budgetEur": 161000
+    }
+  },
+  {
+    "id": 7,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 8,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "homes": [
+        {
+          "corridorId": "gr-athens",
+          "askingEur": 159000,
+          "areaSqm": 80
+        },
+        {
+          "corridorId": "si-ljubljana",
+          "askingEur": 330000,
+          "areaSqm": 60
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "name": "get_notary_benchmarks",
+    "args": {
+      "countryCode": "RS"
+    }
+  },
+  {
+    "id": 10,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "listingPlaces": [
+        "bg-varna",
+        "bg-burgas"
+      ],
+      "budgetEur": 180000,
+      "targetAreaSqm": 60
+    }
+  },
+  {
+    "id": 11,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 12,
+    "name": "xray_balkan_listing",
+    "args": {
+      "url": "https://www.imot.bg/obiava-1b179069744513064-prodava-dvustaen-apartament-oblast-blagoevgrad-gr-sandanski",
+      "corridorId": "bg-sandanski",
+      "askingEur": 45000,
+      "areaSqm": 40,
+      "refresh": true
+    }
+  },
+  {
+    "id": 13,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 14,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "countries": [
+        "RS"
+      ],
+      "budgetEur": 130000,
+      "targetAreaSqm": 58,
+      "fitsOnly": true
+    }
+  },
+  {
+    "id": 15,
+    "name": "get_notary_benchmarks",
+    "args": {
+      "countryCode": "SI"
+    }
+  },
+  {
+    "id": 16,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "si-koper",
+      "askingEur": 295000,
+      "areaSqm": 64.5
+    }
+  },
+  {
+    "id": 17,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 18,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "listingPlace": "rs-belgrade",
+      "budgetEur": 170000,
+      "targetAreaSqm": 50
+    }
+  },
+  {
+    "id": 19,
+    "name": "create_broker_verification_brief",
+    "args": {
+      "corridorId": "si-ljubljana",
+      "areaSqm": 60,
+      "askingEur": 330000
+    }
+  },
+  {
+    "id": 20,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 21,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "homes": [
+        {
+          "corridorId": "bg-varna",
+          "askingEur": 115000,
+          "areaSqm": 75
+        },
+        {
+          "corridorId": "bg-burgas",
+          "askingEur": 99000,
+          "areaSqm": 63
+        }
+      ],
+      "budgetEur": 130000
+    }
+  },
+  {
+    "id": 22,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "rs-novisad",
+      "askingEur": 124000,
+      "areaSqm": 52
+    }
+  },
+  {
+    "id": 23,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 24,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "coastOnly": true,
+      "budgetEur": 180000,
+      "targetAreaSqm": 60,
+      "fitsOnly": true
+    }
+  },
+  {
+    "id": 25,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "mk-ohrid",
+      "askingEur": 125000,
+      "areaSqm": 67
+    }
+  },
+  {
+    "id": 26,
+    "name": "get_notary_benchmarks",
+    "args": {
+      "countryCode": "MK"
+    }
+  },
+  {
+    "id": 27,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 28,
+    "name": "xray_balkan_listing",
+    "args": {
+      "url": "https://www.imot.bg/obiava-1b179069744513064-prodava-dvustaen-apartament-oblast-blagoevgrad-gr-sandanski",
+      "corridorId": "bg-sandanski",
+      "askingEur": 45000,
+      "areaSqm": 40,
+      "refresh": true
+    }
+  },
+  {
+    "id": 29,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "si-ljubljana",
+      "askingEur": 330000,
+      "areaSqm": 60,
+      "budgetEur": 325000
+    }
+  },
+  {
+    "id": 30,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 31,
+    "name": "xray_balkan_listing",
+    "args": {
+      "url": "https://www.imot.bg/obiava-1b179069744513064-prodava-dvustaen-apartament-oblast-blagoevgrad-gr-sandanski"
+    }
+  },
+  {
+    "id": 32,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "listingPlace": "rs-nis",
+      "budgetEur": 97000,
+      "targetAreaSqm": 42
+    }
+  },
+  {
+    "id": 33,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "countries": [
+        "GR"
+      ],
+      "budgetEur": 210000,
+      "targetAreaSqm": 56,
+      "fitsOnly": true
+    }
+  },
+  {
+    "id": 34,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "bg-sofia",
+      "askingEur": 150000,
+      "areaSqm": 55
+    }
+  },
+  {
+    "id": 35,
+    "name": "create_broker_verification_brief",
+    "args": {
+      "corridorId": "bg-sofia",
+      "areaSqm": 75,
+      "askingEur": 201000
+    }
+  },
+  {
+    "id": 36,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 37,
+    "name": "get_notary_benchmarks",
+    "args": {
+      "countryCode": "GR"
+    }
+  },
+  {
+    "id": 38,
+    "name": "compare_balkan_corridors",
+    "args": {
+      "homes": [
+        {
+          "corridorId": "gr-athens",
+          "askingEur": 325000,
+          "areaSqm": 70
+        },
+        {
+          "corridorId": "si-ljubljana",
+          "askingEur": 330000,
+          "areaSqm": 60
+        }
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "name": "none",
+    "args": {}
+  },
+  {
+    "id": 40,
+    "name": "xray_balkan_listing",
+    "args": {
+      "corridorId": "gr-thessaloniki",
+      "askingEur": 140000,
+      "areaSqm": 63
+    }
+  }
+]

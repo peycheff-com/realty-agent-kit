@@ -1,7 +1,7 @@
 {
   "name": "@peycheff/realty-mcp",
-  "version": "2.0.0",
-  "description": "Zero-dependency Cloudflare Code Mode + SEP-1865 MCP Apps stdio-to-Streamable-HTTP bridge and x402 monetization middleware for Peycheff Realty Global MCP (https://realty.peycheff.com/mcp).",
+  "version": "2.2.0",
+  "description": "Balkan apartment price checks, cost estimates, EFEHR area data and private broker invitations. Includes an MCP App and sixteen market research packs.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://realty.peycheff.com",
@@ -18,22 +18,16 @@
     ".": "./bin/realty-mcp.mjs",
     "./x402": "./x402.mjs"
   },
-  "files": [
-    "bin/",
-    "x402.mjs",
-    "build-mcpb.mjs"
-  ],
   "engines": {
     "node": ">=22.0.0"
   },
   "keywords": [
     "mcp",
     "mcp-apps",
-    "code-mode",
-    "x402",
     "model-context-protocol",
     "real-estate",
     "cross-border",
     "stdio-bridge"
-  ]
+  ],
+  "private": true
 }

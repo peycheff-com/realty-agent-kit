@@ -4,13 +4,16 @@
   "currency": "USD",
   "eurostatGeo": null,
   "closingCosts": {
-    "transferTaxPct": 0.5,
-    "notaryRegistryPct": 1,
-    "legalTechEur": 2500,
-    "buyerBrokerTypicalPct": 2.5,
-    "notes": "Transfer tax varies widely by state/county (0% in TX to ~2%+ in NYC/DC). Buyer closing costs average 2%-4% including title insurance, escrow, and inspections. Post-NAR settlement, buyer broker fees are explicitly negotiated."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "CFPB mortgage closing guide",
+    "sourceUrl": "https://www.consumerfinance.gov/owning-a-home/mortgage-closing/"
   },
-  "foreignBuyerRule": "Foreign nationals may purchase US residential real estate without citizenship or residency. Foreign sellers face FIRPTA withholding (15% of gross sale price) on exit, and all-cash LLC purchases trigger FinCEN residential real estate reporting.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Preliminary Title Report and Owner Title Insurance commitment (liens, HOA assessments, easements, tax arrears)",
     "Licensed home inspection, sewer scope, roof/HVAC review, and state-mandated Seller Property Disclosure",
@@ -23,13 +26,13 @@
       "name": "FHFA House Price Index Master CSV",
       "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
       "accessType": "open_bulk_csv",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     },
     {
       "name": "County Recorder / Assessor Public Rolls",
       "url": "https://www.fhfa.gov/data/hpi",
       "accessType": "county_public_records",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     }
   ],
   "portals": [
@@ -39,5 +42,6 @@
     "streeteasy.com"
   ],
   "brokerLocale": "en-US",
-  "brokerOutreachTemplate": "Hi, I am evaluating {{listingUrl}}. Before touring, could you share the Seller Property Disclosure, HOA budget/reserve study (if applicable), annual property taxes, and any known roof/HVAC or insurance claims? Here is my buyer summary: {{briefUrl}}"
+  "brokerOutreachTemplate": "Hi, is {{listingUrl}} still available? Could you share the seller disclosures and any association fees before a tour?",
+  "pricingCoverage": "sources_only"
 }

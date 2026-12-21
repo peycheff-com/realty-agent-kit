@@ -303,7 +303,7 @@ test("control-plane: OUTBOUND_POLICY_GATE fails closed (dry_run, cold unsolicite
     mode: "live",
     requireHumanApproval: true,
     maxDailyCap: 1,
-    allowedRecipients: null,
+    allowedRecipients: new Set(["+15550001111"]),
     approvalSecret: "approve-me",
     auditLogPath: "",
   });
@@ -325,24 +325,15 @@ test("control-plane: OUTBOUND_POLICY_GATE fails closed (dry_run, cold unsolicite
   assert.equal(noApproval.allowed, false);
   assert.equal(noApproval.reason, "human_approval_required");
 
-  // Approved + consent within cap succeeds
-  const ok = liveGate.evaluate({
-    channel: "agentphone_sms",
-    recipient: "+15550001111",
-    inboundConsentRef: "consent-1",
-    humanApprovalToken: "approve-me",
-  });
-  assert.equal(ok.allowed, true);
-
-  // Second attempt exceeds daily cap of 1
-  const capped = liveGate.evaluate({
-    channel: "agentphone_sms",
-    recipient: "+15550001111",
-    inboundConsentRef: "consent-2",
-    humanApprovalToken: "approve-me",
-  });
-  assert.equal(capped.allowed, false);
-  assert.match(capped.reason, /daily_cap_exceeded/);
+  const action = { channel:"agentphone_sms", recipient:"+15550001111", inboundConsentRef:"consent-1",
+    dealId:"unit-1", body:"Please confirm the area", humanApproved:true };
+  assert.equal(liveGate.evaluate({ ...action, humanApprovalToken:"approve-me" }).allowed,false);
+  const review = { ...action, humanApprovalToken:liveGate.registerHumanApproval(action) };
+  assert.equal(liveGate.evaluate(review).allowed,true);
+  const second = { ...action, inboundConsentRef:"consent-2" };
+  const capped = liveGate.evaluate({ ...second, humanApprovalToken:liveGate.registerHumanApproval(second) });
+  assert.equal(capped.allowed,false);
+  assert.match(capped.reason,/daily_cap_exceeded/);
 
   // AgentPhoneClient never leaks API key and respects gate
   let fetched = false;

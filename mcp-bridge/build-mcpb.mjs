@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Builds and validates a desktop MCP Bundle (.mcpb) archive for Peycheff Realty Global MCP.
+ * Builds and validates a desktop MCP Bundle (.mcpb) archive for Peycheff Realty.
  * Uses zero runtime npm dependencies (pure-Node ZIP builder with CRC32 + manifest validation).
  *
  * Usage:
  *   node mcp-bridge/build-mcpb.mjs [--out /tmp/realty-agent-kit.mcpb]
  */
 
+import { tools } from './lib/tools.mjs';
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -106,12 +107,11 @@ function createZipBuffer(entries) {
 
 export function buildMcpbManifest() {
   return {
-    manifest_version: "0.2",
+    manifest_version: "0.4",
     name: "realty-agent-kit",
-    display_name: "Peycheff Realty Global MCP",
-    version: "2.0.0",
-    description:
-      "Global cross-border real estate X-Ray, official deed benchmarks, physical hazard checks (EFEHR/flood), SEP-1865 MCP Apps cards, and 168h expiring zero-PII broker briefs.",
+    display_name: "Peycheff Realty",
+    version: "2.1.0",
+    description: "Compare apartment prices and costs in five Balkan markets, check EFEHR area data and keep broker replies private. Includes sixteen research packs.",
     author: {
       name: "Peycheff Realty",
       url: "https://realty.peycheff.com",
@@ -124,22 +124,16 @@ export function buildMcpbManifest() {
     license: "MIT",
     server: {
       type: "node",
-      entry_point: "server/realty-mcp.mjs",
+      entry_point: "mcp-bridge/bin/realty-mcp.mjs",
       mcp_config: {
         command: "node",
-        args: ["${__dirname}/server/realty-mcp.mjs"],
+        args: ["${__dirname}/mcp-bridge/bin/realty-mcp.mjs"],
         env: {
           REALTY_MCP_URL: "https://realty.peycheff.com/mcp",
         },
       },
     },
-    tools: [
-      { name: "search_realty_capabilities", description: "Discover 16 country packs, 32+ portals, and deed registries." },
-      { name: "execute_realty_audit", description: "Compare corridors, query official benchmarks, or compute closing costs." },
-      { name: "xray_property_url", description: "Audit any listing URL against notarized deeds with MCP App card." },
-      { name: "audit_physical_risk", description: "Evaluate EFEHR seismic, flood, and building-era risk." },
-      { name: "mint_verified_broker_brief", description: "Mint 168h expiring zero-PII broker verification link." },
-    ],
+    tools: tools.map(({ name,description })=>({ name,description })),
     compatibility: {
       claude_desktop: ">=0.10.0",
       platforms: ["darwin", "win32", "linux"],
@@ -157,15 +151,25 @@ export function buildMcpbBundle({ outPath } = {}) {
     path.join(os.tmpdir(), "realty-agent-kit.mcpb");
 
   const manifest = buildMcpbManifest();
-  const bridgeSrc = fs.readFileSync(path.join(REPO_ROOT, "mcp-bridge/bin/realty-mcp.mjs"));
-  const x402Src = fs.readFileSync(path.join(REPO_ROOT, "mcp-bridge/x402.mjs"));
-  const cardHtml = fs.readFileSync(path.join(REPO_ROOT, "mcp-app/xray-card.html"));
-
+  const files = [
+    "LICENSE",
+    "mcp-bridge/package.json",
+    "mcp-bridge/bin/realty-mcp.mjs",
+    "mcp-bridge/bin/balkan-realty-mcp.mjs",
+    "mcp-bridge/lib/remote.mjs",
+    "mcp-bridge/lib/tools.mjs",
+    "mcp-bridge/lib/catalog.mjs",
+    "mcp-bridge/lib/protocol.mjs",
+    "mcp-bridge/lib/certificate.js",
+    "mcp-app/xray-card.html",
+    "datasets/ground-motion.json",
+    "ai-auditor/listing_auditor.mjs",
+    "packs/index.json",
+    ...fs.readdirSync(path.join(REPO_ROOT,"packs")).filter(f=>/^[A-Z]{2}\.json$/.test(f)).sort().map(f=>"packs/"+f),
+  ];
   const entries = [
-    { name: "manifest.json", data: Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8") },
-    { name: "server/realty-mcp.mjs", data: bridgeSrc },
-    { name: "server/x402.mjs", data: x402Src },
-    { name: "mcp-app/xray-card.html", data: cardHtml },
+    { name:"manifest.json",data:Buffer.from(JSON.stringify(manifest,null,2)+"\n","utf8") },
+    ...files.map(name=>({ name,data:fs.readFileSync(path.join(REPO_ROOT,name)) })),
   ];
 
   const zipBuf = createZipBuffer(entries);

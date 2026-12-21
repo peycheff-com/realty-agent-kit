@@ -5,7 +5,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY control-plane/server.mjs ./server.mjs
+COPY control-plane/server.mjs control-plane/approvals.mjs ./
 COPY radar/monid_radar.py ./radar/monid_radar.py
 COPY media/fframes_teardown.mjs ./media/fframes_teardown.mjs
 

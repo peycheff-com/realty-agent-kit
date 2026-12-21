@@ -4,13 +4,16 @@
   "currency": "EUR",
   "eurostatGeo": "HR",
   "closingCosts": {
-    "transferTaxPct": 3,
-    "notaryRegistryPct": 0.6,
-    "legalTechEur": 1800,
-    "buyerBrokerTypicalPct": 3,
-    "notes": "3% Porez na promet nekretnina (RETT) on resale; 25% VAT included in new-build developer price (0% RETT)."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "Croatian Government, transfer tax",
+    "sourceUrl": "https://gov.hr/en/real-estate-transfer-tax/1464"
   },
-  "foreignBuyerRule": "EU/EEA and Swiss citizens buy residential property on the same terms as Croatian citizens. Non-EU citizens require reciprocity approval from the Ministry of Justice and cannot buy agricultural or protected coastal land as individuals.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Zemljisne knjige (oss.uredjenazemlja.hr) Vlasnicki list (Sheets A, B, C) verifying clean 1/1 ownership and zero encumbrances (teretovnica)",
     "Katastar alignment check — ensure cadastral parcel matches Land Registry (uskladjenost katastra i zemljisnih knjiga)",
@@ -23,13 +26,13 @@
       "name": "Eurostat prc_hpi_q (HR)",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?geo=HR",
       "accessType": "open_json_stat",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "index_only"
     },
     {
       "name": "DZS Croatia & eNekretnine",
       "url": "https://oss.uredjenazemlja.hr/",
       "accessType": "national_registry",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "source_link"
     }
   ],
   "portals": [
@@ -39,5 +42,6 @@
     "indomio.hr"
   ],
   "brokerLocale": "hr-HR",
-  "brokerOutreachTemplate": "Pozdrav, zanima me nekretnina {{listingUrl}}. Mozete li prije obilaska poslati broj cestice za provjeru u zemljisnim knjigama, potvrdu uporabne dozvole i energetski certifikat? Moj privremeni profil kupca: {{briefUrl}}"
+  "brokerOutreachTemplate": "Dobar dan, je li nekretnina iz oglasa {{listingUrl}} još dostupna? Molim vas da prije razgledavanja potvrdite broj čestice i status uporabne dozvole.",
+  "pricingCoverage": "sources_only"
 }

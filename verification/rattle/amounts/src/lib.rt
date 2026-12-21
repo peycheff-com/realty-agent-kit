@@ -1,0 +1,60 @@
+#![targets("x86_64-linux")]
+
+/// EUR per item. One rate unit is one basis point.
+/// Either bound can reject an incorrect rounding direction.
+#[total]
+pub fn fee(price: u32, rate: u16) -> u64
+    ensures lower { result * 10000 ≤ price * rate + 5000 }
+    ensures upper { price * rate + 5000 < (result + 1) * 10000 }
+    ensures exact { result ≡ (price * rate + 5000) / 10000 }
+{
+    (price as u64 * rate as u64 + 5000) / 10000
+}
+
+/// All charges are buyer-side. The seller's rate contributes zero.
+/// A fixed quote belongs in fixed and sets the corresponding rate to zero.
+#[total]
+pub fn total(price: u32, tax: u16, registry: u16, fixed: u32) -> u64
+    ensures { result ≡ price + (price * tax + 5000) / 10000 + (price * registry + 5000) / 10000 + fixed }
+{
+    price as u64 + fee(price, tax) + fee(price, registry) + fixed as u64
+}
+
+/// Given two adjacent prices with the same fee policy, check the boundary.
+#[total]
+pub fn within(budget: u32, current: u64, next: u64) -> u8
+    ensures accepted { result ≡ 1 → (current ≤ budget) × (budget < next) }
+    ensures complete { current ≤ budget → budget < next → result ≡ 1 }
+{
+    if current <= budget as u64 && (budget as u64) < next { 1 } else { 0 }
+}
+
+/// State zero is pending. A rejected or repeated attempt cannot become
+/// the first accepted reply.
+#[total]
+pub fn claim(previous: u32, candidate: u32, accepted: u8) -> u32
+    ensures once { 0 < previous → result ≡ previous }
+    ensures refused { accepted ≢ 1 → result ≡ previous }
+    ensures first { previous ≡ 0 → accepted ≡ 1 → result ≡ candidate }
+{
+    if previous == 0 && accepted == 1 { candidate } else { previous }
+}
+
+#[total]
+pub fn watch(known: u32, candidate: u32, same_home: u8, observed: u8) -> u32
+    ensures stale { observed ≢ 1 → result ≡ known }
+    ensures different { same_home ≢ 1 → result ≡ known }
+    ensures refreshed { observed ≡ 1 → same_home ≡ 1 → result ≡ candidate }
+{
+    if same_home == 1 && observed == 1 { candidate } else { known }
+}
+
+#[test]
+fn example() {
+    assert_eq!(fee(20500, 230), 472);
+    assert_eq!(total(327427, 0, 45, 1100), 330000);
+    assert_eq!(total(327428, 0, 45, 1100), 330001);
+    assert_eq!(within(330000, 330000, 330001), 1);
+    assert_eq!(claim(7, 9, 1), 7);
+    assert_eq!(watch(105000, 0, 1, 0), 105000);
+}

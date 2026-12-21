@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "realty": {
+      "type": "http",
+      "url": "https://realty.peycheff.com/mcp"
+    }
+  }
+}

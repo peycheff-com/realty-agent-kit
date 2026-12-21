@@ -1,20 +1,13 @@
+# Local compatibility file for clients that still support stdio launch descriptions.
 startCommand:
   type: stdio
   configSchema:
     type: object
-    properties:
-      mcpUrl:
-        type: string
-        title: Upstream MCP URL
-        description: Optional Streamable HTTP MCP endpoint override (defaults to https://realty.peycheff.com/mcp).
-        default: https://realty.peycheff.com/mcp
+    properties: {}
+    additionalProperties: false
   commandFunction: |-
-    (config) => ({
+    () => ({
       command: "node",
-      args: [
-        "mcp-bridge/bin/realty-mcp.mjs",
-        ...(config?.mcpUrl ? ["--url", config.mcpUrl] : [])
-      ]
+      args: ["mcp-bridge/bin/realty-mcp.mjs"]
     })
-  exampleConfig:
-    mcpUrl: https://realty.peycheff.com/mcp
+  exampleConfig: {}

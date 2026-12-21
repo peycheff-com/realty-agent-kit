@@ -4,13 +4,16 @@
   "currency": "AED",
   "eurostatGeo": null,
   "closingCosts": {
-    "transferTaxPct": 4,
-    "notaryRegistryPct": 0.4,
-    "legalTechEur": 1500,
-    "buyerBrokerTypicalPct": 2,
-    "notes": "Dubai Land Department (DLD) transfer fee is 4% + AED 4,200 trustee fee + AED 580 title deed issuance. Agency fee is typically 2% + 5% VAT."
+    "enabled": false,
+    "transferTaxPct": null,
+    "notaryRegistryPct": null,
+    "legalTechEur": null,
+    "buyerBrokerTypicalPct": null,
+    "notes": "Ask for an itemized local quote. The linked guide may cover only one jurisdiction or purchase type.",
+    "sourceName": "Dubai Land Department, sale registration",
+    "sourceUrl": "https://dubailand.gov.ae/en/eservices/property-sale-registration"
   },
-  "foreignBuyerRule": "Foreign individuals of any nationality may own 100% freehold residential property in designated Dubai freehold zones (e.g., Dubai Marina, Downtown, Palm Jumeirah, JVC, Business Bay, Creek Harbour).",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
     "Dubai REST / DLD Title Deed verification (or Oqood registration for off-plan) confirming owner, unit area, and zero blocks",
     "RERA Trakheesi listing permit number and broker BRN (Broker Registration Number) verification",
@@ -23,13 +26,13 @@
       "name": "Dubai Land Department (DLD) Open Data",
       "url": "https://dubailand.gov.ae/en/open-data/real-estate-data/",
       "accessType": "open_portal_csv",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "source_link"
     },
     {
       "name": "Dubai Pulse Real Estate Transactions",
       "url": "https://www.dubaipulse.gov.ae/organisation/dld",
       "accessType": "open_portal_api",
-      "confidenceTier": "official_deed"
+      "confidenceTier": "source_link"
     }
   ],
   "portals": [
@@ -38,5 +41,6 @@
     "dubizzle.com"
   ],
   "brokerLocale": "en-AE",
-  "brokerOutreachTemplate": "Hi, I am interested in {{listingUrl}}. Before viewing, please share the RERA Trakheesi permit number, your BRN, the exact net sqft on the Title Deed (or Oqood), and the latest Mollak service charge rate per sqft. Buyer brief: {{briefUrl}}"
+  "brokerOutreachTemplate": "Hello, is {{listingUrl}} still available? Please confirm the listing permit, ownership type and annual service charges before a viewing.",
+  "pricingCoverage": "sources_only"
 }

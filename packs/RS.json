@@ -4,14 +4,20 @@
   "currency": "RSD",
   "eurostatGeo": "RS",
   "closingCosts": {
-    "transferTaxPct": 2.5,
-    "notaryRegistryPct": 0.7,
-    "legalTechEur": 1200,
-    "buyerBrokerTypicalPct": 2,
-    "notes": "2.5% absolute rights transfer tax on resale; 10% VAT on developer first sale. Residential listings in Belgrade/Novi Sad are quoted in EUR."
+    "enabled": true,
+    "transferTaxPct": 0,
+    "payer": "seller",
+    "sellerRateNotePct": 2.5,
+    "notaryRegistryPct": 0.4,
+    "legalTechEur": 850,
+    "buyerBrokerTypicalPct": null,
+    "notes": "The seller is liable for 2.5%. Check who covers it in the contract and whether a first home qualifies for relief. Notary, registration and professional fees are planning allowances. Agency fees require a quote.",
+    "sourceUrl": "https://purs.gov.rs/en/Contact/contact-center/frequently-asked-questions.html"
   },
-  "foreignBuyerRule": "Foreign individuals may acquire residential apartments and houses under bilateral reciprocity (which covers EU, US, UK, Russia, and most countries). Foreign individuals cannot own agricultural land directly.",
+  "foreignBuyerRule": "Confirm purchase eligibility, residency, ownership structure and land restrictions with an independent local adviser before paying a deposit.",
   "mandatoryTitleChecks": [
+    "Confirm that the unit appears separately in eKatastar.",
+    "Check the title for mortgages and pending entries.",
     "RGZ eKatastar (ekatastar.rgz.gov.rs) extract confirming Uknjizeno (fully registered) legal status",
     "List G (Tereti i zabelezbe) check for mortgages, court disputes, restitution notices, and pre-emption rights",
     "Upotrebna dozvola (occupancy/use permit) and building permit chain — avoid unlegalized (neuknjizeno / u procesu ozakonjenja) units",
@@ -20,10 +26,22 @@
   ],
   "officialDeedSources": [
     {
-      "name": "RGZ Republic Geodetic Authority Market Index & eKatastar",
+      "name": "RGZ price register",
       "url": "https://www.rgz.gov.rs/",
-      "accessType": "national_registry",
-      "confidenceTier": "official_deed"
+      "accessType": "source_link",
+      "confidenceTier": "market_source"
+    },
+    {
+      "name": "RS register",
+      "url": "https://www.rgz.gov.rs/content/docs/000/000/007/%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%20III%202026.pdf#page=20",
+      "accessType": "source_link",
+      "confidenceTier": "registry_link"
+    },
+    {
+      "name": "RGZ eKatastar",
+      "url": "https://katastar.rgz.gov.rs/",
+      "accessType": "source_link",
+      "confidenceTier": "cadastre_link"
     }
   ],
   "portals": [
@@ -33,5 +51,6 @@
     "nekretnine.rs"
   ],
   "brokerLocale": "sr-Latn-RS",
-  "brokerOutreachTemplate": "Pozdrav, zanima me nekretnina {{listingUrl}}. Pre obilaska mozete li potvrditi da li je stan 1/1 uknjizen u RGZ eKatastru, broj parcele i da li zgrada ima upotrebnu dozvolu? Moj privremeni profil kupca: {{briefUrl}}"
+  "brokerOutreachTemplate": "Dobar dan, da li je stan iz oglasa {{listingUrl}} i dalje dostupan? Molim vas da potvrdite upis u katastar i uknjiženu površinu. {{briefUrl}}",
+  "pricingCoverage": "resale_estimate"
 }

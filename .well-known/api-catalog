@@ -1,47 +1,167 @@
 {
   "linkset": [
     {
-      "anchor": "https://realty.peycheff.com/mcp",
-      "service-desc": [
+      "anchor": "https://realty.peycheff.com/.well-known/api-catalog",
+      "item": [
         {
-          "href": "https://realty.peycheff.com/.well-known/mcp/server-card.json",
-          "type": "application/json"
-        }
-      ],
-      "service-doc": [
-        {
-          "href": "https://github.com/peycheff-com/realty-agent-kit/blob/main/llms-full.txt",
-          "type": "text/plain"
-        }
-      ],
-      "status": [
+          "href": "https://realty.peycheff.com/mcp",
+          "title": "Stateless MCP"
+        },
         {
           "href": "https://realty.peycheff.com/api/benchmarks",
-          "type": "application/json"
+          "title": "Reference prices"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/compare",
+          "title": "Purchase estimates"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/offers",
+          "title": "Public listing samples"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/xray",
+          "title": "Listing checks"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/watch",
+          "title": "Price changes"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/briefs",
+          "title": "Buyer-approved broker invitations"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/reply",
+          "title": "Private replies"
         }
       ]
     },
     {
-      "anchor": "https://realty.peycheff.com/api",
-      "service-desc": [
-        {
-          "href": "https://realty.peycheff.com/.well-known/agent-card.json",
-          "type": "application/json"
-        }
-      ],
+      "anchor": "https://realty.peycheff.com/mcp",
       "service-doc": [
         {
-          "href": "https://github.com/peycheff-com/realty-agent-kit/blob/main/llms.txt",
-          "type": "text/plain"
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/mcp/server-card"
         }
       ]
     },
     {
-      "anchor": "https://realty.peycheff.com/skills",
+      "anchor": "https://realty.peycheff.com/api/benchmarks",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
       "service-desc": [
         {
-          "href": "https://realty.peycheff.com/.well-known/agent-skills/index.json",
-          "type": "application/json"
+          "href": "https://realty.peycheff.com/openapi.json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api/compare",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/openapi.json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api/offers",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/openapi.json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api/xray",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/openapi.json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api/watch",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/openapi.json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api/briefs",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/openapi.json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://realty.peycheff.com/api/reply",
+      "service-doc": [
+        {
+          "href": "https://realty.peycheff.com/en/agents/"
+        },
+        {
+          "href": "https://realty.peycheff.com/ru/agents/"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://realty.peycheff.com/openapi.json"
         }
       ]
     }

@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 dns.setDefaultResultOrder("ipv4first");
 
-const UA = "realty-agent-kit/2.0 (+https://github.com/peycheff-com/balkan-realty-agent-kit)";
+const UA = "realty-agent-kit/2.1 (+https://github.com/peycheff-com/realty-agent-kit)";
 
 export const EFEHR_OPENAPI_URL = "https://efehr-services.ethz.ch/hazard/api/openapi.json";
 export const EFEHR_BASE_URL = "https://efehr-services.ethz.ch/hazard/api";
@@ -58,13 +58,14 @@ async function fetchJson(url, timeoutMs = 12000) {
 /**
  * Build an EFEHR ESHM20 seismic hazard curve query URL for a WGS84 coordinate.
  */
-export function buildEfehrHazardCurveUrl({ lat, lon, modelId = "ESHM20", imt = "PGA", soilType = "rock" }) {
+export function buildEfehrHazardCurveUrl({ lat, lon, modelId = 81, imt = "PGA", soilType = "rock_vs30_800ms-1" }) {
   const params = new URLSearchParams({
-    model_id: modelId,
+    modelid: String(modelId),
     lon: String(lon),
     lat: String(lat),
     imt,
-    soil_type: soilType,
+    soiltype: soilType,
+    aggregationtype: "arithmetic",
   });
   return `${EFEHR_BASE_URL}/v1/curves?${params.toString()}`;
 }

@@ -1,52 +1,28 @@
-# Official Balkan Residential Deed & House Price Index
+# Apartment prices in five Balkan markets
 
-> Generated automatically by `etl/refresh_deed_index.mjs` from live Eurostat Dissemination API (`prc_hpi_q`), national registry reachability probes, and Peycheff Realty corridor deed benchmarks (`https://realty.peycheff.com/api/benchmarks`).
+The filenames are kept for existing readers. The table covers area references. It cannot verify the sale price, title or availability of a particular home. A blank column means that measurement is unavailable.
 
-- **Provenance SHA-256 (core data):** `3ab8ddaaf5ec54c169dfc4f4765b19cd2a7957139745d6e149b09d02d0335eba`
-- **Eurostat `prc_hpi_q` updated:** `2026-10-01T11:00:00+0200`
-- **Markets covered:** BG, GR, SI, RS, MK
-- **Corridor rows:** 18
+Each row below links to its source. Use `reference_eur_sqm` with `reference_method` and `reference_scope`. Only a published median of registered sales can populate the legacy `deed_median_eur_sqm` field. Fees describe a cash resale scenario. Check the actual contract, municipality and quotes.
 
-## Live Eurostat House Price Index (`prc_hpi_q`, 2015=100)
+| Area | EUR/m² | Observation | Scope | Sample | Source |
+|---|---:|---|---|---:|---|
+| Sofia | 2680 | Average sale price in one agency sample | Sofia |  | [Bulgarian Properties](https://www.bulgarianproperties.com/Newsletter_archive/sofia-housing-market-Q1-2026-market-report_711.html) |
+| Sandanski | 1556 | Median asking price for two-room flats | Sandanski | 26 | [imot.bg](https://www.imot.bg/obiavi/prodazhbi/oblast-blagoevgrad/gr-sandanski/dvustaen) |
+| Plovdiv | 1370 | Median asking price for two-room flats | Plovdiv |  | [imot.bg](https://www.imot.bg/obiavi/prodazhbi/grad-plovdiv/dvustaen) |
+| Varna | 1969 | Median asking price for two-room flats | Varna |  | [imot.bg](https://www.imot.bg/obiavi/prodazhbi/grad-varna/dvustaen) |
+| Burgas | 1851 | Median asking price for two-room flats | Burgas |  | [imot.bg](https://www.imot.bg/obiavi/prodazhbi/grad-burgas/dvustaen) |
+| Bansko | 1333 | Median asking price for two-room flats | Bansko | 473 | [imot.bg](https://www.imot.bg/obiavi/prodazhbi/oblast-blagoevgrad/gr-bansko/dvustaen) |
+| Thessaloniki | 1562 | Median registered apartment price, full ownership over 24 months | Municipality of Thessaloniki | 2350 | [AxiesAkiniton / AADE](https://www.axiesakiniton.gr/en/times-akiniton/thessalonikis/thessalonikis) |
+| Kavala | 1239 | Median registered apartment price, full ownership over 24 months | Municipality of Kavala | 281 | [AxiesAkiniton / AADE](https://www.axiesakiniton.gr/en/times-akiniton/kavalas/kavalas) |
+| Halkidiki | 1377 | Median registered apartment price, full ownership over 24 months | Chalkidiki regional unit | 566 | [AxiesAkiniton / AADE](https://www.axiesakiniton.gr/en/times-akiniton/chalkidikis) |
+| Athens | 1544 | Median registered apartment price, full ownership over 24 months | Municipality of Athens | 5652 | [AxiesAkiniton / AADE](https://www.axiesakiniton.gr/en/times-akiniton/athinon/athinaion) |
+| Ljubljana | 5050 | Median price of resold apartments | Ljubljana | 1365 | [GURS / ETN](https://www.e-prostor.gov.si/fileadmin/Podrocja/Trg_vrednosti_nep/Trg_nepremicnin/Porocila_o_trgu_nepremicnin/2025/Letno_porocilo_za_leto_2025.pdf#page=26) |
+| Koper & coast | 4810 | Median price of resold apartments | The Obala coastal region | 365 | [GURS / ETN](https://www.e-prostor.gov.si/fileadmin/Podrocja/Trg_vrednosti_nep/Trg_nepremicnin/Porocila_o_trgu_nepremicnin/2025/Letno_porocilo_za_leto_2025.pdf#page=26) |
+| Maribor | 2670 | Median price of resold apartments | Maribor | 785 | [GURS / ETN](https://www.e-prostor.gov.si/fileadmin/Podrocja/Trg_vrednosti_nep/Trg_nepremicnin/Porocila_o_trgu_nepremicnin/2025/Letno_porocilo_za_leto_2025.pdf#page=26) |
+| Belgrade | 3304 | Median price of resold apartments | Ten urban cadastral areas | 1469 | [RGZ](https://www.rgz.gov.rs/content/docs/000/000/007/%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%20III%202026.pdf#page=20) |
+| Novi Sad | 2531 | Median price of resold apartments | Novi Sad | 654 | [RGZ](https://www.rgz.gov.rs/content/docs/000/000/007/%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%20III%202026.pdf#page=20) |
+| Niš | 1857 | Median price of resold apartments | Niš | 249 | [RGZ](https://www.rgz.gov.rs/content/docs/000/000/007/%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%20III%202026.pdf#page=20) |
+| Skopje | 1936 | Average apartment sale price | Centar municipality only | 93 | [Kvadrat / AKN](https://kvadrat.house/opstini/centar) |
+| Ohrid | 1283 | Average apartment sale price | Ohrid | 42 | [Kvadrat / AKN](https://kvadrat.house/opstini/ohrid) |
 
-| Country | Status | Latest Quarter | Index (2015=100) | YoY Change (%) |
-| --- | --- | --- | ---: | ---: |
-| BG (Bulgaria) | Live Eurostat API | 2026-Q2 | 284.8 | +15.5% |
-| GR (Greece) | National registry / Crawl4AI (not in Eurostat prc_hpi_q) | n/a | n/a | n/a |
-| SI (Slovenia) | Live Eurostat API | 2026-Q2 | 234.23 | +9.1% |
-| RS (Serbia) | National registry / Crawl4AI (not in Eurostat prc_hpi_q) | n/a | n/a | n/a |
-| MK (North Macedonia) | National registry / Crawl4AI (not in Eurostat prc_hpi_q) | n/a | n/a | n/a |
-
-## Corridor Deed Benchmarks (EUR/m2)
-
-| Country | Corridor | Deed P25 | Deed Median | Deed P75 | Ask Markup | Gross Yield | Transfer Tax |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BG | Sofia metro | EUR 1620 | EUR 1980 | EUR 2590 | +19% | 4.3% | 3% |
-| BG | Sandanski spa town | EUR 760 | EUR 940 | EUR 1180 | +16% | 5.1% | 3% |
-| BG | Plovdiv center | EUR 990 | EUR 1240 | EUR 1620 | +17% | 4.8% | 3% |
-| BG | Varna sea garden | EUR 1180 | EUR 1460 | EUR 1920 | +21% | 4.6% | 3% |
-| BG | Burgas Lazur | EUR 1030 | EUR 1290 | EUR 1680 | +16% | 4.7% | 3% |
-| BG | Bansko mountain | EUR 690 | EUR 890 | EUR 1190 | +22% | 5.4% | 3% |
-| GR | Thessaloniki metro | EUR 1680 | EUR 2180 | EUR 2850 | +18% | 4.9% | 3.09% |
-| GR | Kavala coast | EUR 1160 | EUR 1520 | EUR 1980 | +17% | 5.2% | 3.09% |
-| GR | Halkidiki towns | EUR 1790 | EUR 2340 | EUR 3150 | +24% | 5.6% | 3.09% |
-| GR | Athens metro | EUR 1860 | EUR 2420 | EUR 3380 | +20% | 4.8% | 3.09% |
-| SI | Ljubljana ring | EUR 3680 | EUR 4350 | EUR 5240 | +11% | 3.7% | 0% |
-| SI | Koper & Obala | EUR 3160 | EUR 3820 | EUR 4650 | +14% | 3.9% | 0% |
-| SI | Maribor center | EUR 1940 | EUR 2380 | EUR 2860 | +12% | 4.5% | 0% |
-| RS | Belgrade core | EUR 1880 | EUR 2480 | EUR 3450 | +18% | 4.7% | 2.5% |
-| RS | Novi Sad | EUR 1560 | EUR 1960 | EUR 2480 | +15% | 4.6% | 2.5% |
-| RS | Nis center | EUR 1090 | EUR 1390 | EUR 1780 | +14% | 5% | 2.5% |
-| MK | Skopje Karpos & Centar | EUR 1310 | EUR 1680 | EUR 2220 | +16% | 4.8% | 3% |
-| MK | Ohrid lakefront | EUR 1160 | EUR 1490 | EUR 1980 | +19% | 5.3% | 3% |
-
-## National Registry Direct HTTP Probe
-
-| Country | Registry / Portal | HTTP Status | Note |
-| --- | --- | ---: | --- |
-| BG | [NSI Housing Price Index](https://www.nsi.bg/en/content/3170/housing-price-statistics) | 429 | `bot_or_rate_limited_use_crawl4ai` |
-| BG | [AGKK Cadastre (KAIS)](https://kais.cadastre.bg/) | 200 | `direct_ok` |
-| GR | [Bank of Greece Residential Index](https://www.bankofgreece.gr/en/statistics/real-estate-market/residential-and-commercial-property-price-indices-and-other-short-term-indices) | 403 | `bot_or_rate_limited_use_crawl4ai` |
-| SI | [GURS ETN / e-Prostor](https://www.e-prostor.gov.si/) | 200 | `direct_ok` |
-| RS | [RGZ Republic Geodetic Authority](https://www.rgz.gov.rs/) | 200 | `direct_ok` |
-| MK | [AKN Cadastre OSSP](https://ossp.katastar.gov.mk/) | timeout | `timeout_use_crawl4ai` |
+Core SHA-256 `89e751c2f283fe381cde3b4685b3819e566845218df1b48c9c8d3f7164aefb7d`. See the JSON for coverage and provenance.

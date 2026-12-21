@@ -1,0 +1,28 @@
+graphhopper:
+  datareader.file: bg.osm.pbf
+  graph.location: graph-cache
+  profiles:
+   - name: foot
+     custom_model_files: [foot.json]
+  profiles_ch:
+    - profile: foot
+  profiles_lm: []
+  graph.encoded_values: foot_access, foot_average_speed, foot_priority, foot_network, road_class, road_environment, road_access, roundabout, country, hike_rating, foot_road_access, mtb_rating
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 1
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  routing.non_ch.max_waypoint_distance: 1000000
+  import.osm.ignored_highways: motorway, motorway_link, construction
+  graph.dataaccess.default_type: RAM_STORE
+server:
+  application_connectors:
+  - type: http
+    port: 39889
+    bind_host: 127.0.0.1
+    max_request_header_size: 50k
+  request_log:
+      appenders: []
+  admin_connectors:
+  - type: http
+    port: 39890
+    bind_host: 127.0.0.1

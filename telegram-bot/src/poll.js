@@ -12,6 +12,10 @@ import {
   handleUpdate,
 } from "./handler.js";
 
+if (process.env.OUTBOUND_MODE !== "live") {
+  console.error("Dry run. Polling and replies are off.");
+  process.exit(0);
+}
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token) {
   console.error("[realty-telegram-bot] Missing TELEGRAM_BOT_TOKEN environment variable.");
@@ -19,7 +23,7 @@ if (!token) {
 }
 
 const apiBase = process.env.REALTY_API_BASE || DEFAULT_API_BASE;
-const telegramApiBase = process.env.TELEGRAM_API_BASE || DEFAULT_TELEGRAM_API_BASE;
+const telegramApiBase = DEFAULT_TELEGRAM_API_BASE;
 const outboundMode = process.env.OUTBOUND_MODE || "dry_run";
 const pollTimeoutSec = Math.max(5, Math.min(50, Number(process.env.POLL_TIMEOUT_SEC || 30)));
 const healthPort = Number(process.env.PORT || process.env.HEALTH_PORT || 0);
@@ -78,7 +82,7 @@ async function sleep(ms, signal) {
 }
 
 async function pollLoop() {
-  console.error(`[realty-telegram-bot] polling started (api=${apiBase}, portals=${ALLOWED_PORTALS.length}, outbound=${outboundMode})`);
+  console.error(`[realty-telegram-bot] polling started (portals=${ALLOWED_PORTALS.length}, outbound=${outboundMode})`);
   const env = {
     TELEGRAM_BOT_TOKEN: token,
     REALTY_API_BASE: apiBase,
@@ -90,12 +94,13 @@ async function pollLoop() {
     try {
       const url = new URL(`${telegramApiBase.replace(/\/$/, "")}/bot${token}/getUpdates`);
       url.searchParams.set("timeout", String(pollTimeoutSec));
-      url.searchParams.set("allowed_updates", JSON.stringify(["message", "callback_query", "inline_query"]));
+      url.searchParams.set("allowed_updates", JSON.stringify(["message", "callback_query"]));
       if (offset > 0) {
         url.searchParams.set("offset", String(offset));
       }
 
       const res = await fetch(url, {
+        redirect:"error",
         headers: { "User-Agent": DEFAULT_USER_AGENT },
         signal: AbortSignal.any([
           controller.signal,
@@ -117,12 +122,12 @@ async function pollLoop() {
         try {
           await handleUpdate(update, env);
         } catch (err) {
-          console.error(`[realty-telegram-bot] failed update ${update.update_id}:`, err?.message ?? err);
+          console.error("Realty update failed");
         }
       }
     } catch (err) {
       if (controller.signal.aborted) break;
-      console.error(`[realty-telegram-bot] poll error (retrying in ${backoffMs}ms):`, err?.message ?? err);
+      console.error("Polling failed. Retrying.");
       await sleep(backoffMs, controller.signal);
       backoffMs = Math.min(30000, backoffMs * 2);
     }
