@@ -2,11 +2,11 @@ import '../../extension/lib/area-names.js';
 import '../../extension/lib/areas.js';
 
 export const DEFAULT_API_BASE = "https://realty.peycheff.com";
-export const DEFAULT_USER_AGENT = "realty-agent-kit/2.1";
+export const DEFAULT_USER_AGENT = "realty-agent-kit/2.3";
 export const DEFAULT_TELEGRAM_API_BASE = "https://api.telegram.org";
 
 export const ALLOWED_PORTALS = Object.freeze([
-  // Balkans (12)
+  // Balkans (14)
   "imot.bg",
   "alo.bg",
   "homes.bg",
@@ -18,8 +18,10 @@ export const ALLOWED_PORTALS = Object.freeze([
   "pazar3.mk",
   "reklama5.mk",
   "njuskalo.hr",
+  "realitica.com",
   "imobiliare.ro",
-  // Western & Southern Europe (16)
+  "storia.ro",
+  // Western, Central & Southern Europe (18)
   "idealista.com",
   "idealista.pt",
   "idealista.it",
@@ -31,9 +33,11 @@ export const ALLOWED_PORTALS = Object.freeze([
   "leboncoin.fr",
   "bienici.com",
   "immobilienscout24.de",
+  "immobilienscout24.at",
   "immowelt.de",
   "funda.nl",
   "willhaben.at",
+  "homegate.ch",
   "immoweb.be",
   "otodom.pl",
   // United Kingdom (3)
@@ -117,7 +121,7 @@ export function isSafePublicHttpUrl(raw) {
 
 const host = value=>new URL(value).hostname.replace(/^www\./,'');
 export const isAllowedPortalUrl = raw=>isSafePublicHttpUrl(raw) && ALLOWED_PORTALS.includes(host(raw));
-export const hasMarket = raw=>isAllowedPortalUrl(raw) && ALLOWED_PORTALS.slice(0,10).includes(host(raw));
+export const hasMarket = raw=>isAllowedPortalUrl(raw);
 const links = (text,entities)=>[
   ...(entities || []).filter(e=>e.type === 'text_link').map(e=>e.url),
   ...((text || '').match(/https?:\/\/[^\s<>()[\]"']+/gi) || []).map(s=>s.replace(/[.,!?]+$/,'')),
@@ -153,6 +157,71 @@ export function buildMintBriefCallbackData(q) {
   const v = q.input;
   const data = `invite/${v.corridorId}/${v.askingEur}/${v.areaSqm}`;
   return parseMintBriefCallbackData(data) ? data : null;
+}
+
+export function extractPrincipalBrief(text, lang = 'en') {
+  if (typeof text !== 'string') return null;
+  const trimmed = text.trim();
+  const isCommand = /^\/principal(?:\s+|$)/i.test(trimmed);
+  const naturalTrigger = /\b(?:off[- ]?market|pocket listing|principal brief|private mandate|sell off[- ]?market|buy off[- ]?market|direct owner)\b|(?:без посредников|закрыт(?:ая|ой)\s+продаж|офф[- ]?маркет|прям(?:ой|ая)\s+сделк|принципал)/i.test(trimmed);
+  if (!isCommand && !naturalTrigger) return null;
+
+  const rawBody = isCommand ? trimmed.replace(/^\/principal\s*/i, '').trim() : trimmed;
+  if (!rawBody) return { empty: true, lang };
+
+  // Strip accidental personal contact info before leaving Telegram.
+  const sanitized = rawBody
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[redacted-email]')
+    .replace(/(?:\+\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?){2,4}\d{2,4}/g, (m) =>
+      m.replace(/\D/g, '').length >= 9 ? '[redacted-phone]' : m)
+    .slice(0, 600);
+
+  const side = /\b(?:sell|selling|seller|owner|vendor)\b|(?:прода[юём]|продать|собственник|владелец)/i.test(sanitized)
+    ? 'seller' : 'buyer';
+
+  const areaMatch = /(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:m2|m²|sqm|кв\.?\s*м|м2|м²)/i.exec(sanitized);
+  const areaSqm = areaMatch ? Number(areaMatch[1].replace(',', '.')) : undefined;
+
+  const kMatch = /(?:€|eur|евро)?\s*(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:k|тыс\.?)/i.exec(sanitized);
+  const fullMatch = /(?:€|eur|евро)?\s*(\d{5,8})\b/i.exec(sanitized.replace(/(\d{1,3})[ ,.](\d{3})(?!\d)/g, '$1$2'));
+  let amountEur;
+  if (kMatch) amountEur = Math.round(Number(kMatch[1].replace(',', '.')) * 1000);
+  else if (fullMatch) amountEur = Number(fullMatch[1]);
+  if (amountEur && (amountEur < 15000 || amountEur > 12000000)) amountEur = undefined;
+
+  const cityPatterns = [
+    ['bg-sofia', 'BG', /\b(?:sofia|lozenets|iztok|oborishte)\b|(?:софи[яи]|лозенец)/i],
+    ['bg-varna', 'BG', /\bvarna\b|варн[аеу]/i],
+    ['bg-plovdiv', 'BG', /\bplovdiv\b|пловдив/i],
+    ['bg-burgas', 'BG', /\bburgas\b|бургас/i],
+    ['gr-athens', 'GR', /\b(?:athens|kolonaki|glyfada)\b|афин/i],
+    ['gr-thessaloniki', 'GR', /\bthessaloniki\b|салоник/i],
+    ['si-ljubljana', 'SI', /\bljubljana\b|люблян/i],
+    ['rs-belgrade', 'RS', /\b(?:belgrade|beograd)\b|белград/i],
+    ['mk-skopje', 'MK', /\bskopje\b|скопье/i],
+    ['it-milan', 'IT', /\b(?:milan|milano|brera)\b|милан/i],
+    ['fr-paris', 'FR', /\bparis\b|париж/i],
+    ['es-madrid', 'ES', /\bmadrid\b|мадрид/i],
+    ['es-barcelona', 'ES', /\bbarcelona\b|барселон/i],
+    ['pt-lisbon', 'PT', /\b(?:lisbon|lisboa)\b|лиссабон/i],
+    ['de-berlin', 'DE', /\bberlin\b|берлин/i],
+    ['gb-london', 'GB', /\blondon\b|лондон/i],
+    ['ae-dubai', 'AE', /\bdubai\b|дуба[йея]/i],
+  ];
+  const matched = cityPatterns.find(([, , re]) => re.test(sanitized));
+  const corridorId = matched?.[0];
+  const countryCode = matched?.[1];
+
+  return {
+    side,
+    summary: sanitized,
+    lang: lang === 'ru' ? 'ru' : 'en',
+    source: 'telegram',
+    ...(corridorId ? { corridorId } : {}),
+    ...(countryCode ? { countryCode } : {}),
+    ...(areaSqm && areaSqm >= 14 && areaSqm <= 900 ? { areaSqm } : {}),
+    ...(amountEur ? (side === 'seller' ? { askingEur: amountEur } : { budgetEur: amountEur }) : {}),
+  };
 }
 
 export function ask(text,lang) {

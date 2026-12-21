@@ -34,6 +34,18 @@
         {
           "href": "https://realty.peycheff.com/api/reply",
           "title": "Private replies"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/principal/intake",
+          "title": "Blind off-market Principal briefs"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/building",
+          "title": "Public Building Ledgers"
+        },
+        {
+          "href": "https://realty.peycheff.com/api/replay",
+          "title": "Negotiation Action Replays"
         }
       ]
     },

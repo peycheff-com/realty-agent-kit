@@ -1,10 +1,13 @@
 // Private replies only. A dry run performs no network I/O.
 import {
   ask, DEFAULT_API_BASE, DEFAULT_TELEGRAM_API_BASE, DEFAULT_USER_AGENT,
-  detectLang, extractMediaIntake, extractPortalUrl, hasMarket, parseMintBriefCallbackData,
+  detectLang, extractMediaIntake, extractPortalUrl, extractPrincipalBrief, hasMarket, parseMintBriefCallbackData,
 } from './intake.js';
 import { priceCardUrl } from './public-card.js';
-import { buttons, escapeHtml, formatStartHtml, formatXrayHtml, formatCompareHtml, formatBriefHtml, message } from './replies.js';
+import {
+  buttons, escapeHtml, formatStartHtml, formatXrayHtml, formatCompareHtml,
+  formatBriefHtml, formatPrincipalHtml, principalButtons, message,
+} from './replies.js';
 export * from './intake.js';
 export * from './replies.js';
 
@@ -28,7 +31,7 @@ export async function callRealtyApi(path,{
 }={}) {
   const u = new URL(apiBase);
   if (!(u.origin === DEFAULT_API_BASE || (u.protocol === 'http:' && ['localhost','127.0.0.1'].includes(u.hostname))) ||
-      !['/a2a','/api/xray','/api/briefs'].includes(path)) throw new Error('Unsupported Realty endpoint');
+      !['/a2a','/api/xray','/api/briefs','/api/principal/intake'].includes(path)) throw new Error('Unsupported Realty endpoint');
   const res = await fetchImpl(u.origin+path,{ method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
     headers:{'User-Agent':userAgent,'Content-Type':'application/json',...(path === '/a2a' ? {'A2A-Version':'1.0'} : {})},
     body:JSON.stringify(body) });
@@ -94,15 +97,35 @@ export async function planUpdateActions(update,opts={}) {
   if (media && !text) return reply(ru ?
     'Для расчёта нужны город, цена и площадь. Можно прислать ссылку на объявление.' :
     'Send a public listing or type the place, price and area.');
+  const principal = extractPrincipalBrief(text, lang);
+  if (principal) {
+    if (principal.empty) {
+      return reply(ru
+        ? 'Напишите параметры после /principal: роль (куплю/продам), город, площадь и бюджет.\nПример: <code>/principal куплю София Лозенец 80 м² до 220000 евро</code>'
+        : 'Add your brief after /principal: buy or sell, city, floor area and budget.\nExample: <code>/principal buy Sofia Lozenets 80 m² up to €220000</code>');
+    }
+    const res = await callRealtyApi('/api/principal/intake', { ...opts, body: principal });
+    const rawReceipt = res?.receiptUrl || (typeof res?.token === 'string' && /^[\w-]{8,64}$/.test(res.token)
+      ? `${DEFAULT_API_BASE}/p/${res.token}` : null);
+    if (!rawReceipt || !/^https:\/\/realty\.peycheff\.com\/p\/[\w-]{8,64}$/.test(rawReceipt)) {
+      throw new Error('Invalid principal receipt');
+    }
+    const normalized = {
+      receiptUrl: rawReceipt,
+      side: res?.side || principal.side,
+      dealStatus: res?.dealStatus || res?.status || 'Qualified Active Dealmaking',
+    };
+    return plan(message(id, formatPrincipalHtml(normalized, lang), principalButtons(normalized, lang), true));
+  }
   const url = extractPortalUrl(text,msg.entities || msg.caption_entities);
   if (url && hasMarket(url)) {
     const data = await callRealtyApi('/api/xray',{ ...opts,body:{url,fetchMeta:true} });
     return reply(formatXrayHtml(data,lang),data.xray);
   }
   if (url || /https?:|www\./i.test(text)) return reply(ru ?
-    'Для этой ссылки нет сравнения. Проверяю объявления Болгарии, Греции, Словении, Сербии и Северной Македонии.' :
-    'I can’t compare this link. I cover Bulgaria, Greece, Slovenia, Serbia and North Macedonia.');
-  if (!text || (/^\//.test(text) && !/^\/(?:xray|compare)\b/i.test(text))) return silent();
+    'Эта ссылка не входит в 35 поддерживаемых порталов. Пришлите ссылку с поддерживаемого портала или напишите город, площадь и цену.' :
+    'This link is outside the 35 supported portals. Send a supported portal link or type the city, area and price.');
+  if (!text || (/^\//.test(text) && !/^\/(?:xray|compare|principal)\b/i.test(text))) return silent();
   const {data,summary} = await question(text,lang,opts);
   if(data?.area || data?.report || data?.options){
     if(!summary)return reply(formatStartHtml(lang));

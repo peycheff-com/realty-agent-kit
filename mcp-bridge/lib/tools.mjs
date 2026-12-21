@@ -45,6 +45,35 @@ export const tools = [
     { ...home, buyerRequested:{ ...flag, description:'The buyer explicitly asked to create an invitation.' },
       financingMode:{ ...string,enum:['cash_ready','mortgage_preapproved','exploring'] } },
     ['corridorId','areaSqm','buyerRequested'],false,false),
+  make('submit_principal_brief','Submit an off-market Principal brief to Ari',
+    'Only after the buyer or seller explicitly asks. Registers a blind off-market brief and returns a private /p/<token> receipt. Counterparties connect only on mutual opt-in. Never include personal contact details in notes.',
+    { side:{ ...string, enum:['buyer','seller'], description:'Principal role: buyer or seller.' },
+      countryCode:code,
+      corridorId:place,
+      city:{ ...string, maxLength:80, description:'Public city or district name.' },
+      areaSqm:floor,
+      budgetEur:currency,
+      askingEur:currency,
+      financingMode:{ ...string, enum:['cash_ready','mortgage_preapproved','exploring'] },
+      notes:{ ...string, maxLength:600, description:'Public property preferences or terms only. No emails, phones, or private links.' },
+      lang:{ ...string, enum:['en','ru'] },
+      principalRequested:{ ...flag, description:'The user explicitly asked to submit a Principal brief.' } },
+    ['side','principalRequested'],false,true),
+  make('get_building_ledger','Read a public Building Ledger',
+    'Retrieve public building-level deed references, verified demand count, and structural signals for a district or building slug. Never exposes private ceilings, reserves, or PII.',
+    { countryCode:code,
+      district:{ ...string, maxLength:80, description:'Public district slug or name, e.g. lozenets, paris-11, brera.' },
+      buildingSlug:{ ...string, maxLength:80, pattern:'^[a-z0-9-]+$', description:'Optional lowercase ASCII building slug.' },
+      lang:{ ...string, enum:['en','ru'] } },
+    ['countryCode','district'],true,true),
+  make('get_action_replay','Fetch a Negotiation Action Replay card',
+    'Retrieve or build a zero-PII shareable Negotiation Action Replay (/{lang}/replay/...) comparing asking price, reference deeds, closing taxes, and talking points for a seller or broker.',
+    { replayId:{ ...string, pattern:'^a[a-z0-9]{8,11}$', description:'Optional existing short replay card ID.' },
+      corridorId:place,
+      askingEur:currency,
+      areaSqm:floor,
+      lang:{ ...string, enum:['en','ru'] } },
+    [],true,true),
 ];
 
 export function verify(data,args) {
@@ -119,6 +148,33 @@ export async function execute(tool,args,remote) {
   if (tool.name === 'search_realty_capabilities') return capabilities(args);
   if (tool.name === 'audit_physical_risk') return ground(args);
   if (tool.name === 'execute_realty_audit') return audit(args,remote);
+  if (tool.name === 'submit_principal_brief') {
+    const { principalRequested, ...facts } = args;
+    if (!principalRequested) throw new Error('principal_consent_required');
+    const freeText = [facts.notes, facts.city].filter(Boolean).join(' ');
+    if (freeText && /@|https?:|www\.|\+\d{7}|\/[brp]\//i.test(freeText)) throw new Error('public_facts_only');
+    if (!facts.corridorId && !facts.countryCode && !facts.city) throw new Error('missing_price_inputs');
+    return remote.call('submit_principal_brief', {
+      ...facts,
+      ...(facts.countryCode ? { countryCode: country(facts.countryCode) } : {}),
+    });
+  }
+  if (tool.name === 'get_building_ledger') {
+    const code = country(args.countryCode);
+    if (/@|https?:|www\.|\+\d{7}|\/[brp]\//i.test(args.district)) throw new Error('public_facts_only');
+    return remote.call('get_building_ledger', {
+      countryCode: code,
+      district: args.district.trim(),
+      ...(args.buildingSlug ? { buildingSlug: args.buildingSlug } : {}),
+      ...(args.lang ? { lang: args.lang } : {}),
+    });
+  }
+  if (tool.name === 'get_action_replay') {
+    if (!args.replayId && (!args.corridorId || !args.askingEur || !args.areaSqm)) {
+      throw new Error('missing_replay_inputs');
+    }
+    return remote.call('get_action_replay', args);
+  }
   const { code,supported } = classify(args);
   if (tool.name === 'mint_verified_broker_brief') {
     const { buyerRequested,...facts } = args;

@@ -3,7 +3,7 @@ import { CAPS, CLASSIC, INFO, PROTOCOL, VERSION, object } from './remote.mjs';
 import { card, execute, tools, verify } from './tools.mjs';
 
 const versions = [PROTOCOL,...CLASSIC];
-const serverInfo = { name:'realty-agent-kit', title:'Peycheff Realty', version:'2.1.0',
+const serverInfo = { name:'realty-agent-kit', title:'Peycheff Realty', version:'2.3.0',
   websiteUrl:'https://realty.peycheff.com/en/agents/' };
 const capabilities = { tools:{ listChanged:false }, resources:{ listChanged:false, subscribe:false } };
 const instructions = 'Data are scoped by source. Give the buyer the basis and missing facts. Recheck a changing listing before acting. Never share a receipt or contact a broker automatically.';
@@ -13,6 +13,7 @@ const errors = {
   unknown_market:'Use a supported country code. Search the country packs first.',
   unsupported_host:'Use a supported public portal or supply the location, price and area.',
   consent_required:'Create links only at the buyer’s explicit request.',
+  principal_consent_required:'Submit a Principal brief only at the user’s explicit request.',
   invalid_arguments:'Check the fields and units against the tool schema.',
   input_rejected:'Check the public listing, location and amounts.',
   rate_limited:'Request limit reached. Try later.',
@@ -21,6 +22,7 @@ const errors = {
   watch_facts:'Send the previous location, area, price and listing URL only.',
   missing_shortlist_inputs:'Provide listingPlace, targetAreaSqm and budgetEur.',
   missing_price_inputs:'Provide the location, price and floor area.',
+  missing_replay_inputs:'Provide replayId, or corridorId together with askingEur and areaSqm.',
   public_facts_only:'Remove contact details and private links from the text.',
   url:'Use a public HTTPS listing without credentials.',
   coordinates:'Provide both coordinates or a city name.',
@@ -72,7 +74,7 @@ export async function dispatch(msg,remote,legacy=false) {
   if (!object(args) || typeof name !== 'string') return fail(-32602,'Invalid tool call.');
   try {
     if (legacy) {
-      if (!['xray_balkan_listing','compare_balkan_corridors','get_notary_benchmarks','create_broker_verification_brief'].includes(name)) {
+      if (!['xray_balkan_listing','compare_balkan_corridors','get_notary_benchmarks','create_broker_verification_brief','submit_principal_brief','get_building_ledger','get_action_replay'].includes(name)) {
         return fail(-32602,'Unknown public tool.');
       }
       const result = await remote.call(name,args);

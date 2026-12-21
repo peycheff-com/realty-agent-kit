@@ -23,6 +23,12 @@
     home.target = '_blank';
     home.rel = 'noopener noreferrer';
     home.textContent = 'Peycheff Realty';
-    root.append(home);
+    const ari = document.createElement('a');
+    ari.href = 'https://realty.peycheff.com/' + lang + '/principal/';
+    ari.target = '_blank';
+    ari.rel = 'noopener noreferrer';
+    ari.className = 'secondary';
+    ari.textContent = lang === 'ru' ? 'Спросить Ари (личный канал)' : 'Ask Ari (Back-Channel)';
+    root.append(home, ari);
   }
 })();

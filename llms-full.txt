@@ -23,12 +23,15 @@ Protocol: MCP `2025-03-26` (JSON-RPC 2.0 over HTTP POST, supports `application/j
 Package: `@peycheff/realty-mcp`
 Command: `node mcp-bridge/bin/realty-mcp.mjs` (or `npx -y @peycheff/realty-mcp`)
 
-The stdio bridge implements Cloudflare Code Mode: instead of exposing dozens of per-country tools, it exposes **5 compact tools** (~1,000 schema tokens total):
-1. `search_realty_capabilities` — Discover supported countries (16 packs + live upstream), portals (32+), closing cost rules, legal red flags, and physical risk datasets.
+The stdio bridge implements Cloudflare Code Mode: instead of exposing dozens of per-country tools, it exposes **8 compact tools**:
+1. `search_realty_capabilities` — Discover supported countries (16 packs + live upstream), portals (35+), closing cost rules, legal red flags, and physical risk datasets.
 2. `execute_realty_audit` — Run structured cross-border comparisons, country pack closing-cost & tax calculations, or upstream benchmark lookups.
 3. `xray_property_url` — Audit any residential listing URL or structured parameters (`url`, `countryCode`, `corridorId`, `askingEur`, `areaSqm`, `text`, `titleStage`). Returns 3-tier truth tags, ask-to-deed spread, landed closing costs, legal red flags, and SEP-1865 `_meta.ui.resourceUri: "ui://realty/xray-card"`.
 4. `audit_physical_risk` — Assess seismic hazard (EFEHR/ESHM20 PGA), flood/coastal exposure, and building-era structural risk for a location or coordinate pair.
 5. `mint_verified_broker_brief` — Mint an expiring 168-hour zero-PII broker verification link (`/b/<token>`) + private buyer receipt (`/r/<token>`) localized for the selling broker.
+6. `submit_principal_brief` — Submit a blind off-market buyer or seller brief to Ari (requires explicit `principalRequested: true` consent) and receive a private `/p/<token>` receipt. Counterparties connect only on mutual opt-in.
+7. `get_building_ledger` — Read public building-level deed references, verified demand count, and structural signals for a district or building slug (zero PII, zero private ceilings).
+8. `get_action_replay` — Fetch or build a zero-PII shareable Negotiation Action Replay (`/{lang}/replay/...`) comparing asking price, reference deeds, closing taxes, and talking points.
 
 ### SEP-1865 MCP Apps Resource
 - Resource URI: `ui://realty/xray-card`
@@ -45,6 +48,9 @@ The stdio bridge implements Cloudflare Code Mode: instead of exposing dozens of 
 - `GET https://realty.peycheff.com/api/benchmarks` — Official deed benchmark ranges, statutory taxes, and registry URLs.
 - `GET https://realty.peycheff.com/api/compare?budgetEur=180000&targetAreaSqm=65&walkableOnly=true` — Cross-border corridor purchasing power comparison.
 - `POST https://realty.peycheff.com/api/briefs` — Body: `{ corridorId, budgetEur, askingEur?, areaSqm?, url?, financingMode?, walkableOnly?, mandateAccepted? }`
+- `POST https://realty.peycheff.com/api/principal/intake` — Body: `{ side, summary?, corridorId?, countryCode?, areaSqm?, budgetEur?, askingEur?, lang? }`. Returns private `/p/<token>` receipt.
+- `GET https://realty.peycheff.com/api/building` — Public Building Ledger (deed references and verified demand count, zero PII).
+- `GET https://realty.peycheff.com/api/replay` — Zero-PII Negotiation Action Replay card.
 
 ## 2. 3-Tier Truth Architecture
 

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Peycheff Realty X-Ray",
-  "version": "2.2.0",
-  "description": "Read listings privately across 35 portals. Compare prices and costs across 736 official districts in Europe and share private price cards.",
+  "version": "2.3.0",
+  "description": "Read listings privately across 35 portals. Compare prices, landed taxes, building ledgers, negotiation replays, and Ari Principal back-channel.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",

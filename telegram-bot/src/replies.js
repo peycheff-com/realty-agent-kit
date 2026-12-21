@@ -1,4 +1,4 @@
-import { priceCardUrl } from './public-card.js';
+import { buildingLedgerUrl, priceCardUrl, principalDeepLink, replayCardUrl } from './public-card.js';
 import { buildMintBriefCallbackData, DEFAULT_API_BASE } from './intake.js';
 
 export const escapeHtml = value=>String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -8,8 +8,8 @@ export function formatEur(amount,lang='en') {
 }
 export function formatStartHtml(lang) {
   return lang === 'ru' ?
-    'Пришлите ссылку на объявление или цену и площадь.\n\n<code>Любляна 60 м² 330000 евро</code>\n<code>У моря, 60 м² до 180 тыс. евро</code>\n\nКонтакты и документы оставьте у себя.' :
-    'Send a public listing or a price and floor area.\n\n<code>Ljubljana 60 m² €330000</code>\n<code>By the sea, 60 m² up to €180k</code>\n\nKeep contacts and documents private.';
+    'Пришлите ссылку с любого из 35 порталов или цену и площадь.\n\n<code>Любляна 60 м² 330000 евро</code>\n<code>/principal куплю София Лозенец 80 м² до 220000 евро</code>\n\nКонтакты и документы оставьте у себя.' :
+    'Send a public listing from any of 35 portals, or a price and floor area.\n\n<code>Ljubljana 60 m² €330000</code>\n<code>/principal buy Sofia Lozenets 80 m² up to €220000</code>\n\nKeep contacts and documents private.';
 }
 export function formatXrayHtml(data,lang='en') {
   const x = data?.xray || data;
@@ -58,10 +58,56 @@ export function buttons(q,lang) {
   const review = data ? new URLSearchParams({review:q.input.corridorId,area:String(q.input.areaSqm),eur:String(q.input.askingEur)}) : null;
   const url = DEFAULT_API_BASE + '/' + lang + '/' + (review ? '#'+review : '');
   const rows = [[{ text:ru ? 'Проверить на Realty' : 'Review on Realty',url }]];
-  if (data) rows.push([{ text:ru ? 'Создать приглашение брокеру' : 'Create broker invitation',callback_data:data }]);
+  const replay = q?.complete ? (q.replayUrl || replayCardUrl(q.input, lang)) : null;
+  const ledger = q?.complete ? (q.buildingLedgerUrl || buildingLedgerUrl({
+    countryCode: q.country?.code,
+    corridorId: q.input?.corridorId,
+    city: q.corridor?.name?.en,
+  }, lang)) : null;
+  const viralRow = [];
+  if (replay) viralRow.push({ text: ru ? 'Карта торга' : 'Negotiation Replay Card', url: replay });
+  if (ledger) viralRow.push({ text: ru ? 'История дома' : 'Building Ledger', url: ledger });
+  if (viralRow.length) rows.push(viralRow);
+  if (data) {
+    rows.push([{ text:ru ? 'Личное приглашение брокеру / собственнику' : 'Private Broker/Owner Invitation', callback_data:data }]);
+  } else if (q?.country?.code || q?.input?.corridorId) {
+    rows.push([{ text:ru ? 'Личный канал Ари (брокер / собственник)' : 'Private Broker/Owner Invitation', url: principalDeepLink({
+      countryCode: q.country?.code,
+      corridorId: q.input?.corridorId,
+      askingEur: q.input?.askingEur,
+      areaSqm: q.input?.areaSqm,
+    }, lang) }]);
+  }
   const link=q?.complete && priceCardUrl(q.input,lang);
   if(link) rows.push([{text:ru?'Скопировать ссылку на карточку':'Copy price card link',copy_text:{text:link}}]);
   return { inline_keyboard:rows };
+}
+
+export function formatPrincipalHtml(data, lang = 'en') {
+  const ru = lang === 'ru';
+  const receiptUrl = data?.receiptUrl;
+  const status = data?.dealStatus || 'Qualified Active Dealmaking';
+  const sideLabel = data?.side === 'seller'
+    ? (ru ? 'Продавец (off-market)' : 'Seller (off-market)')
+    : (ru ? 'Покупатель (off-market)' : 'Buyer (off-market)');
+  return [
+    ru ? '<b>Личный кабинет Ари</b>' : '<b>Ari Principal Receipt</b>',
+    `${ru ? 'Роль' : 'Role'}: ${escapeHtml(sideLabel)}`,
+    `${ru ? 'Статус' : 'Status'}: <b>${escapeHtml(status)}</b>`,
+    ru
+      ? 'Эту ссылку никому не пересылайте. Раскрытие контактов происходит только при взаимном согласии сторон.'
+      : 'Keep this receipt private. Counterparties connect only after mutual opt-in.',
+    ...(receiptUrl ? [`<a href="${escapeHtml(receiptUrl)}">${ru ? 'Открыть личный бриф' : 'Open private receipt'}</a>`] : []),
+  ].join('\n');
+}
+
+export function principalButtons(data, lang = 'en') {
+  const ru = lang === 'ru';
+  const rows = [];
+  if (data?.receiptUrl) {
+    rows.push([{ text: ru ? 'Открыть личный кабинет (/p/)' : 'Open Private Receipt (/p/)', url: data.receiptUrl }]);
+  }
+  return rows.length ? { inline_keyboard: rows } : undefined;
 }
 
 export function formatBriefHtml(data,lang='en') {

@@ -4,8 +4,27 @@ import { object } from './remote.mjs';
 const read = file => JSON.parse(readFileSync(new URL('../../'+file,import.meta.url), 'utf8'));
 export const markets = ['BG','GR','SI','RS','MK'];
 const publicHosts = new Map([
-  ['imot.bg','BG'], ['alo.bg','BG'], ['homes.bg','BG'], ['xe.gr','GR'], ['spitogatos.gr','GR'],
-  ['nepremicnine.net','SI'], ['4zida.rs','RS'], ['halooglasi.com','RS'], ['pazar3.mk','MK'], ['reklama5.mk','MK'],
+  // Balkans
+  ['imot.bg','BG'], ['alo.bg','BG'], ['homes.bg','BG'],
+  ['xe.gr','GR'], ['spitogatos.gr','GR'],
+  ['nepremicnine.net','SI'],
+  ['4zida.rs','RS'], ['halooglasi.com','RS'],
+  ['pazar3.mk','MK'], ['reklama5.mk','MK'],
+  ['njuskalo.hr','HR'], ['realitica.com','ME'],
+  ['imobiliare.ro','RO'], ['storia.ro','RO'],
+  // Southern, Western & Central Europe
+  ['idealista.com','ES'], ['fotocasa.es','ES'],
+  ['idealista.pt','PT'],
+  ['idealista.it','IT'], ['immobiliare.it','IT'], ['casa.it','IT'],
+  ['seloger.com','FR'], ['leboncoin.fr','FR'], ['bienici.com','FR'],
+  ['immobilienscout24.de','DE'],
+  ['immobilienscout24.at','AT'], ['willhaben.at','AT'],
+  ['homegate.ch','CH'],
+  ['funda.nl','NL'], ['otodom.pl','PL'],
+  // UK, UAE, US
+  ['rightmove.co.uk','GB'], ['zoopla.co.uk','GB'],
+  ['propertyfinder.ae','AE'], ['bayut.com','AE'],
+  ['zillow.com','US'], ['redfin.com','US'],
 ]);
 const packs = new Map(read('packs/index.json').priorityMarkets.map(({ iso2 })=>[iso2,read('packs/'+iso2+'.json')]));
 const hazard = read('datasets/ground-motion.json');

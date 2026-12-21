@@ -8,6 +8,9 @@
 - Deed Benchmarks API: GET https://realty.peycheff.com/api/benchmarks
 - Country Comparison API: GET https://realty.peycheff.com/api/compare
 - Expiring 168h Broker Brief Mint: POST https://realty.peycheff.com/api/briefs
+- Blind Off-Market Principal Intake: POST https://realty.peycheff.com/api/principal/intake
+- Public Building Ledger API: GET https://realty.peycheff.com/api/building
+- Negotiation Action Replay API: GET https://realty.peycheff.com/api/replay
 
 ## AAIF Discovery & Machine Interfaces
 - [Official MCP Registry Manifest](server.json): `io.github.peycheff-com/realty-agent-kit` (`@peycheff/realty-mcp`).
@@ -18,10 +21,10 @@
 
 ## Repository Modules
 - [Global Country Packs & ETL](etl/refresh_deed_index.mjs): 16 country packs, live Eurostat `prc_hpi_q` across 38 geos, national deed registry probes, EFEHR seismic/flood enrichment, and ZSTD Parquet dataset.
-- [Cloudflare Code Mode MCP Bridge & x402](mcp-bridge/bin/realty-mcp.mjs): Zero-dependency stdio bridge exposing 5 lean tools (~1,000 schema tokens), SEP-1865 MCP Apps (`ui://realty/xray-card`), x402 USDC/Base gating (`mcp-bridge/x402.mjs`), and `.mcpb` packager (`mcp-bridge/build-mcpb.mjs`).
+- [Cloudflare Code Mode MCP Bridge & x402](mcp-bridge/bin/realty-mcp.mjs): Zero-dependency stdio bridge exposing 8 lean tools (`search_realty_capabilities`, `execute_realty_audit`, `xray_property_url`, `audit_physical_risk`, `mint_verified_broker_brief`, `submit_principal_brief`, `get_building_ledger`, `get_action_replay`), SEP-1865 MCP Apps (`ui://realty/xray-card`), x402 USDC/Base gating (`mcp-bridge/x402.mjs`), and `.mcpb` packager (`mcp-bridge/build-mcpb.mjs`).
 - [MCP Apps & W3C WebMCP](mcp-app/): Self-contained CSP-safe SVG deed-range gauge (`xray-card.html`) and browser `modelContext.registerTool` bridge (`webmcp-bridge.js`).
-- [32+ Portal Chrome MV3 Extension](extension/): Shadow-DOM X-Ray overlay across EU, UK, UAE, US, and Balkan portals plus universal fallback.
+- [35-Portal Chrome MV3 Extension](extension/): Closed-Shadow-DOM HUD capsule across 35 EU, UK, UAE, US, and Balkan portals with instant deed delta, landed cash with taxes, cross-portal spread alert, Negotiation Replay copy, Building Ledger, and Ask Ari deep-link.
 - [Multimodal AI Auditor & Dedupe](ai-auditor/): 3-stage image deduplication and legal/CapEx trap detector with 3-tier truth tags.
-- [Global Telegram Bot](telegram-bot/): Zero-dependency Node 22+ / Cloudflare Workers bot with 32+ portal allowlist, universal `/xray`, voice/photo intake hooks, outbound policy guard, and strict group silence.
-- [Agent Skill](skills/global-realty/SKILL.md): Installable `SKILL.md` for Claude Code, Codex, Cursor, OpenClaw, and Antigravity (`npx skills add peycheff-com/realty-agent-kit`).
+- [Global Telegram Bot](telegram-bot/): Zero-dependency Node 22+ / Cloudflare Workers bot with 35+ portal routing, `/principal` off-market intake, 1-tap Negotiation Replay / Building Ledger / Broker Invitation buttons, strict group silence, and hard outbound policy guard.
+- [Agent Skills](skills/peycheff-realty-principal/SKILL.md): Installable `SKILL.md` for Claude Code, Codex, Cursor, OpenClaw, and Antigravity (`npx skills add peycheff-com/realty-agent-kit --skill peycheff-realty-principal`).
 - [Sovereign Agent Harness](agent-harness/): Docker Compose control plane (Restate, FalkorDB, Qdrant, SearXNG, changedetection.io), Cloudflare Email Worker (`deals@peycheff.com`), and hard outbound policy gate.

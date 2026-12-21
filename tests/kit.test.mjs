@@ -600,7 +600,7 @@ test("G4a: MCP stdio bridge Code Mode + MCP Apps ui://realty/xray-card live roun
   assert.ok(lines[0].result?.serverInfo?.name);
 
   const tools = lines[1].result?.tools || [];
-  assert.equal(tools.length, 5, `Expected 5 Code Mode tools, got ${tools.length}`);
+  assert.equal(tools.length, 8, `Expected 8 Code Mode tools, got ${tools.length}`);
   const xrayTool = tools.find((t) => t.name === "xray_property_url");
   assert.ok(xrayTool, "Missing xray_property_url tool");
   assert.equal(xrayTool._meta?.ui?.resourceUri, "ui://realty/xray-card");

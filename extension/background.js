@@ -1,7 +1,7 @@
 import './lib/parser.js';
 import './lib/area-names.js';
 import './lib/areas.js';
-import { priceCardUrl } from './lib/public-card.js';
+import { buildingLedgerUrl, priceCardUrl, principalDeepLink, replayCardUrl } from './lib/public-card.js';
 
 const origin = 'https://realty.peycheff.com';
 const version = '2026-07-28';
@@ -46,22 +46,66 @@ async function compare(args, lang) {
   if (packet.id !== 1 || packet.result.isError || !result?.complete ||
       Object.keys(args).some(key => result.input?.[key] !== args[key])) return null;
   const { reference, metrics, closing } = result;
-  return { shareUrl: priceCardUrl(args, lang), delta: metrics.deltaPct, rate: reference.value, method: reference.method,
-    publisher: reference.publisher, allInEur: closing.allInEur };
+  const duplicateSpread = result.duplicateSpread && Number.isFinite(result.duplicateSpread.spreadEur)
+    ? {
+        spreadEur: Math.round(result.duplicateSpread.spreadEur),
+        portalCount: Number(result.duplicateSpread.portalCount || 2),
+      }
+    : null;
+  return {
+    shareUrl: priceCardUrl(args, lang),
+    replayUrl: replayCardUrl(args, lang),
+    delta: metrics.deltaPct,
+    rate: reference.value,
+    method: reference.method,
+    publisher: reference.publisher,
+    allInEur: closing.allInEur,
+    ...(duplicateSpread ? { duplicateSpread } : {}),
+  };
 }
 
-async function run(message, sender) {
-  if (message?.action === 'district') {
-    if (sender.id !== chrome.runtime.id || sender.frameId > 0) return null;
+export async function run(message, sender) {
+  if (!message || sender.id !== chrome.runtime.id || sender.frameId > 0) return null;
+  const popup = sender.url === chrome.runtime.getURL('popup.html');
+  const portal = parser.detectPortal(sender.url);
+  if (message.action === 'district') {
     const cc = message.countryCode;
     if (!['GB','FR','IT'].includes(cc)) return null;
-    if (sender.url !== chrome.runtime.getURL('popup.html') && parser.detectPortal(sender.url)?.countryCode !== cc) return null;
+    if (!popup && portal?.countryCode !== cc) return null;
     const district = globalThis.RealtyAreas.select(cc,message.code);
     if (message.code && !district) return null;
     const lang = message.lang === 'ru' ? 'ru' : 'en';
     const target = district ? district.country+'/'+district.code+'/' : '#'+cc.toLowerCase();
     await chrome.tabs.create({url:`${origin}/${lang}/prices/${target}`});
     return {opened:true};
+  }
+  if (message.action === 'building') {
+    if (!popup && !portal) return null;
+    const cc = message.countryCode || portal?.countryCode;
+    if (!cc || (portal && cc !== portal.countryCode)) return null;
+    const lang = message.lang === 'ru' ? 'ru' : 'en';
+    const target = buildingLedgerUrl({
+      countryCode: cc,
+      corridorId: typeof message.corridorId === 'string' ? message.corridorId : undefined,
+      city: typeof message.city === 'string' ? message.city : undefined,
+    }, lang);
+    if (!target) return null;
+    await chrome.tabs.create({ url: target });
+    return { opened: true, url: target };
+  }
+  if (message.action === 'principal') {
+    if (!popup && !portal) return null;
+    const cc = message.countryCode || portal?.countryCode;
+    if (cc && portal && cc !== portal.countryCode) return null;
+    const lang = message.lang === 'ru' ? 'ru' : 'en';
+    const target = principalDeepLink({
+      countryCode: cc,
+      corridorId: typeof message.corridorId === 'string' ? message.corridorId : undefined,
+      askingEur: Number.isSafeInteger(message.askingEur) ? message.askingEur : undefined,
+      areaSqm: Number.isFinite(message.areaSqm) ? message.areaSqm : undefined,
+    }, lang);
+    await chrome.tabs.create({ url: target });
+    return { opened: true, url: target };
   }
   const args = draft(message, sender);
   if (!args) return null;
@@ -75,7 +119,9 @@ async function run(message, sender) {
   return { opened: true };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  run(message, sender).then(respond, () => respond(null));
-  return true;
-});
+if (globalThis.chrome?.runtime?.onMessage) {
+  chrome.runtime.onMessage.addListener((message, sender, respond) => {
+    run(message, sender).then(respond, () => respond(null));
+    return true;
+  });
+}

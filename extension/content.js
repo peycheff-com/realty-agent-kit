@@ -42,6 +42,7 @@
     for (const [name, value] of Object.entries({
       position: 'fixed', bottom: 'max(14px, env(safe-area-inset-bottom))',
       left: '14px', 'z-index': '2147483000', 'max-width': 'calc(100vw - 28px)',
+      contain: 'layout style',
     })) container.style.setProperty(name, value, 'important');
     document.documentElement.append(container);
 

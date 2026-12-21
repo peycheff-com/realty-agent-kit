@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "com.peycheff.realty/balkan-realty",
   "title": "Peycheff Realty",
-  "description": "Compare Balkan apartment prices and costs, recheck listings and prepare private broker invitations.",
-  "version": "2.2.0",
+  "description": "Compare European and global apartment prices and taxes, inspect Building Ledgers, generate Negotiation Action Replays, and submit blind off-market Principal briefs to Ari.",
+  "version": "2.3.0",
   "websiteUrl": "https://realty.peycheff.com/en/agents/",
   "repository": {
     "url": "https://github.com/peycheff-com/realty-agent-kit",
