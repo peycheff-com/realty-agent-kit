@@ -52,10 +52,11 @@ export const tools = [
       corridorId:place,
       city:{ ...string, maxLength:80, description:'Public city or district name.' },
       areaSqm:floor,
-      budgetEur:currency,
-      askingEur:currency,
+      budgetEur:{ ...currency, description:'Buyer only: the private ceiling in whole euros. Required for a buyer.' },
+      reserveEur:{ ...currency, description:'Seller only: the private minimum in whole euros. Required for a seller.' },
+      askingEur:{ ...currency, description:'Not sent. A public asking price is not the private minimum.' },
       financingMode:{ ...string, enum:['cash_ready','mortgage_preapproved','exploring'] },
-      notes:{ ...string, maxLength:600, description:'Public property preferences or terms only. No emails, phones, or private links.' },
+      notes:{ ...string, maxLength:600, description:'Checked for contact details and not sent: the service has no field for notes.' },
       lang:{ ...string, enum:['en','ru'] },
       principalRequested:{ ...flag, description:'The user explicitly asked to submit a Principal brief.' } },
     ['side','principalRequested'],false,true),
@@ -65,7 +66,7 @@ export const tools = [
       district:{ ...string, maxLength:80, description:'Public district slug or name, e.g. lozenets, paris-11, brera.' },
       buildingSlug:{ ...string, maxLength:80, pattern:'^[a-z0-9-]+$', description:'Optional lowercase ASCII building slug.' },
       lang:{ ...string, enum:['en','ru'] } },
-    ['countryCode','district'],true,true),
+    ['countryCode','district','buildingSlug'],true,true),
   make('get_action_replay','Fetch a Negotiation Action Replay card',
     'Retrieve or build a zero-PII shareable Negotiation Action Replay (/{lang}/replay/...) comparing asking price, reference deeds, closing taxes, and talking points for a seller or broker.',
     { replayId:{ ...string, pattern:'^a[a-z0-9]{8,11}$', description:'Optional existing short replay card ID.' },
@@ -153,10 +154,11 @@ export async function execute(tool,args,remote) {
     if (!principalRequested) throw new Error('principal_consent_required');
     const freeText = [facts.notes, facts.city].filter(Boolean).join(' ');
     if (freeText && /@|https?:|www\.|\+\d{7}|\/[brp]\//i.test(freeText)) throw new Error('public_facts_only');
-    if (!facts.corridorId && !facts.countryCode && !facts.city) throw new Error('missing_price_inputs');
+    const [limitField, limit] = facts.side === 'seller' ? ['reserveEur', facts.reserveEur] : ['ceilingEur', facts.budgetEur];
+    if (!facts.corridorId || !facts.areaSqm || !limit) throw new Error('missing_price_inputs');
     return remote.call('submit_principal_brief', {
-      ...facts,
-      ...(facts.countryCode ? { countryCode: country(facts.countryCode) } : {}),
+      role: facts.side, corridorId: facts.corridorId, areaSqm: facts.areaSqm, [limitField]: limit,
+      ...(facts.financingMode ? { financingMode: facts.financingMode } : {}),
     });
   }
   if (tool.name === 'get_building_ledger') {
@@ -164,16 +166,16 @@ export async function execute(tool,args,remote) {
     if (/@|https?:|www\.|\+\d{7}|\/[brp]\//i.test(args.district)) throw new Error('public_facts_only');
     return remote.call('get_building_ledger', {
       countryCode: code,
-      district: args.district.trim(),
-      ...(args.buildingSlug ? { buildingSlug: args.buildingSlug } : {}),
-      ...(args.lang ? { lang: args.lang } : {}),
+      districtSlug: args.district.trim(),
+      buildingCode: args.buildingSlug,
     });
   }
   if (tool.name === 'get_action_replay') {
     if (!args.replayId && (!args.corridorId || !args.askingEur || !args.areaSqm)) {
       throw new Error('missing_replay_inputs');
     }
-    return remote.call('get_action_replay', args);
+    const { replayId, lang: _lang, ...inputs } = args;
+    return remote.call('get_action_replay', replayId ? { code: replayId } : inputs);
   }
   const { code,supported } = classify(args);
   if (tool.name === 'mint_verified_broker_brief') {
