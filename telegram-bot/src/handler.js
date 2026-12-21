@@ -105,15 +105,20 @@ export async function planUpdateActions(update,opts={}) {
         : 'Add your brief after /principal: buy or sell, city, floor area and budget.\nExample: <code>/principal buy Sofia Lozenets 80 m² up to €220000</code>');
     }
     const res = await callRealtyApi('/api/principal/intake', { ...opts, body: principal });
-    const rawReceipt = res?.receiptUrl || (typeof res?.token === 'string' && /^[\w-]{8,64}$/.test(res.token)
-      ? `${DEFAULT_API_BASE}/p/${res.token}` : null);
+    const intent = res?.intent || res;
+    const rawToken = res?.token || res?.threadToken || intent?.token || intent?.threadToken;
+    const rawReceipt = res?.receiptUrl || res?.threadUrl || intent?.receiptUrl || intent?.threadUrl ||
+      (typeof rawToken === 'string' && /^[\w-]{8,64}$/.test(rawToken)
+        ? `${DEFAULT_API_BASE}/p/${rawToken}` : null);
     if (!rawReceipt || !/^https:\/\/realty\.peycheff\.com\/p\/[\w-]{8,64}$/.test(rawReceipt)) {
       throw new Error('Invalid principal receipt');
     }
     const normalized = {
       receiptUrl: rawReceipt,
-      side: res?.side || principal.side,
-      dealStatus: res?.dealStatus || res?.status || 'Qualified Active Dealmaking',
+      side: res?.side || intent?.role || intent?.side || principal.side,
+      dealStatus: res?.dealStatus || res?.status ||
+        (intent?.qualifiedPro ? 'Qualified Active Dealmaking' : 'Qualified Active Dealmaking'),
+      ...(Number.isSafeInteger(intent?.blindMatchCount) ? { blindMatchCount: intent.blindMatchCount } : {}),
     };
     return plan(message(id, formatPrincipalHtml(normalized, lang), principalButtons(normalized, lang), true));
   }

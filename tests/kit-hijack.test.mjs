@@ -60,13 +60,28 @@ test('Telegram 35-portal routing matches every portal in extension/manifest.json
 test('Telegram /principal command and natural-language off-market intake call /api/principal/intake and return private /p/<token> receipt', async () => {
   const calls = [];
   const fakeFetch = async (url, init) => {
-    calls.push({ url: String(url), body: JSON.parse(init.body) });
-    return new Response(JSON.stringify({
-      token: 'prin_tok_9876543210ab',
-      receiptUrl: 'https://realty.peycheff.com/p/prin_tok_9876543210ab',
-      side: JSON.parse(init.body).side,
-      dealStatus: 'Qualified Active Dealmaking',
-    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    const reqBody = JSON.parse(init.body);
+    calls.push({ url: String(url), body: reqBody });
+    // First call returns principal-core nested { ok, intent: { threadUrl, token, role, qualifiedPro, blindMatchCount } } shape;
+    // second call returns flat { token, receiptUrl, side, dealStatus } shape.
+    const body = calls.length === 1
+      ? {
+          ok: true,
+          intent: {
+            token: 'prin_tok_9876543210ab',
+            threadUrl: 'https://realty.peycheff.com/p/prin_tok_9876543210ab',
+            role: reqBody.side,
+            qualifiedPro: true,
+            blindMatchCount: 2,
+          },
+        }
+      : {
+          token: 'prin_tok_seller_543210',
+          receiptUrl: 'https://realty.peycheff.com/p/prin_tok_seller_543210',
+          side: reqBody.side,
+          dealStatus: 'Qualified Active Dealmaking',
+        };
+    return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
   };
 
   // 1. Explicit /principal command (with accidental PII that must be redacted)

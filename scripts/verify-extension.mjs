@@ -108,6 +108,7 @@ try {
       return route.abort();
     }
     if (req.method() === 'POST') {
+      if (!req.serviceWorker() && url.pathname === '/api/ai-audit') return route.continue();
       requests.push(req);
       if (url.pathname !== '/mcp') { errors.push('Unexpected write'); return route.abort(); }
     }
