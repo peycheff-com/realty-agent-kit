@@ -7,8 +7,19 @@ workers_dev = true
 [ai]
 binding = "AI"
 
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.05
+
 [vars]
-TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-TEXT_FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
+TEXT_MODEL = "@cf/qwen/qwen3.8-27b"
+TEXT_FALLBACK_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 VISION_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
 VISION_FALLBACK_MODEL = "@cf/google/gemma-3-12b-it"
