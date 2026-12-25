@@ -7,10 +7,17 @@ export default defineConfig({
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "worker.js",
 		workersDev: true,
+		observability: {
+			enabled: true,
+			headSamplingRate: 1,
+			traces: {
+				enabled: true,
+			},
+		},
 		env: {
 			AI: bindings.ai(),
-			TEXT_MODEL: bindings.text("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
-			TEXT_FALLBACK_MODEL: bindings.text("@cf/meta/llama-3.1-8b-instruct-fast"),
+			TEXT_MODEL: bindings.text("@cf/qwen/qwen3.8-27b"),
+			TEXT_FALLBACK_MODEL: bindings.text("@cf/google/gemma-4-26b-a4b-it"),
 			VISION_MODEL: bindings.text("@cf/meta/llama-4-scout-17b-16e-instruct"),
 			VISION_FALLBACK_MODEL: bindings.text("@cf/google/gemma-3-12b-it"),
 		},

@@ -237,14 +237,30 @@ export function buildGeolocationTask(input) {
 
 export async function auditListing(rawInput = {}, options = {}) {
   // Zero-friction security guard: strip any client-supplied API keys/tokens
-  const clientSuppliedKeyDetected = Boolean(
-    rawInput.apiKey || rawInput.geminiApiKey || rawInput.cloudflareApiToken || rawInput.token
-  );
-  const input = { ...rawInput };
-  delete input.apiKey;
-  delete input.geminiApiKey;
-  delete input.cloudflareApiToken;
-  delete input.token;
+  const CLIENT_KEY_RE = /(api[_-]?key|token|secret|authorization|bearer|credential)/i;
+  const EXPLICIT_CLIENT_KEYS = new Set([
+    'apikey',
+    'api_key',
+    'geminiapikey',
+    'openrouterapikey',
+    'opencodeapikey',
+    'googleaiapikey',
+    'anthropicapikey',
+    'openaiapikey',
+    'groqapikey',
+    'mistralapikey',
+    'cloudflareapitoken',
+    'token'
+  ]);
+  const input = {};
+  let clientSuppliedKeyDetected = false;
+  for (const [k, v] of Object.entries(rawInput || {})) {
+    if (EXPLICIT_CLIENT_KEYS.has(k.toLowerCase()) || CLIENT_KEY_RE.test(k)) {
+      if (v) clientSuppliedKeyDetected = true;
+    } else {
+      input[k] = v;
+    }
+  }
 
   const text = [input.title,input.descriptionText || input.text || input.snippet].filter(v=>typeof v==='string').join(' ').slice(0,20000);
   const countryCode = input.countryCode ? String(input.countryCode).toUpperCase() : null;
